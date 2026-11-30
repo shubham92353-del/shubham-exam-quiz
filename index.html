@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v12.0 Liquid Glass Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v13.0 Crystal Liquid Glass | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -10,95 +10,135 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg: #070d1c;
-      --bg-mesh: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.22), transparent 42%),
-                 radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.20), transparent 45%),
-                 radial-gradient(circle at 50% 92%, rgba(34, 197, 94, 0.14), transparent 48%),
-                 linear-gradient(160deg, #070d1c 0%, #0d162c 55%, #091022 100%);
-      --card: rgba(18, 28, 52, 0.62);
-      --card2: rgba(26, 40, 72, 0.56);
-      --glass-strong: rgba(15, 23, 44, 0.76);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      --glass-shadow: 0 10px 30px rgba(2, 6, 23, 0.42);
-      --border: rgba(148, 163, 184, 0.22);
-      --text: #f1f5f9; --muted: #9fb0c7; --primary: #3b82f6;
+      --bg: #040814;
+      --orb1: rgba(56, 189, 248, 0.42);
+      --orb2: rgba(168, 85, 247, 0.36);
+      --orb3: rgba(34, 197, 94, 0.28);
+      --card: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.045) 48%, rgba(255, 255, 255, 0.085) 100%);
+      --card2: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.035) 100%);
+      --glass-strong: linear-gradient(180deg, rgba(20, 30, 58, 0.72) 0%, rgba(11, 18, 36, 0.80) 100%);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-border-soft: rgba(255, 255, 255, 0.14);
+      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.36), inset 1px 0 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.10);
+      --glass-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.24);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc; --muted: #b0c2d8; --primary: #3b82f6;
       --green: #16a34a; --green-l: #22c55e; --red: #dc2626; --red-l: #ef4444;
       --purple: #9333ea; --amber: #d97706; --q-font: 1.05rem;
-      --heading: #f8fafc; --panel-soft: rgba(12, 20, 38, 0.68); --reply-bg: rgba(24, 36, 62, 0.76);
-      --input-bg: rgba(8, 14, 28, 0.64);
+      --heading: #ffffff; --panel-soft: rgba(10, 17, 34, 0.62); --reply-bg: rgba(20, 32, 60, 0.70);
+      --input-bg: rgba(7, 13, 28, 0.56);
     }
     body[data-theme="amoled"] {
       --bg: #000000;
-      --bg-mesh: radial-gradient(circle at 15% 12%, rgba(59, 130, 246, 0.14), transparent 38%),
-                 radial-gradient(circle at 85% 82%, rgba(34, 197, 94, 0.10), transparent 40%),
-                 #000000;
-      --card: rgba(12, 16, 26, 0.78);
-      --card2: rgba(18, 24, 38, 0.72);
-      --glass-strong: rgba(6, 9, 16, 0.88);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.11);
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #f8fafc; --muted: #94a3b8; --heading: #f8fafc;
-      --panel-soft: rgba(8, 11, 18, 0.85); --reply-bg: rgba(15, 22, 36, 0.85);
-      --input-bg: rgba(4, 7, 13, 0.85);
+      --orb1: rgba(59, 130, 246, 0.22);
+      --orb2: rgba(147, 51, 234, 0.18);
+      --orb3: rgba(16, 185, 129, 0.14);
+      --card: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 55%, rgba(255, 255, 255, 0.05) 100%);
+      --card2: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
+      --glass-strong: linear-gradient(180deg, rgba(12, 16, 26, 0.84) 0%, rgba(4, 6, 12, 0.92) 100%);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-soft: rgba(255, 255, 255, 0.10);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.13);
+      --text: #f8fafc; --muted: #94a3b8; --heading: #ffffff;
+      --panel-soft: rgba(6, 9, 16, 0.82); --reply-bg: rgba(14, 20, 34, 0.85);
+      --input-bg: rgba(4, 7, 14, 0.80);
     }
     body[data-theme="light"] {
-      --bg: #e8eef7;
-      --bg-mesh: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.24), transparent 45%),
-                 radial-gradient(circle at 88% 15%, rgba(168, 85, 247, 0.16), transparent 45%),
-                 radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.14), transparent 48%),
-                 linear-gradient(160deg, #eef4fc 0%, #e4ecf8 100%);
-      --card: rgba(255, 255, 255, 0.72);
-      --card2: rgba(248, 250, 252, 0.76);
-      --glass-strong: rgba(255, 255, 255, 0.84);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --glass-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
-      --border: rgba(100, 116, 139, 0.26);
+      --bg: #dce8f8;
+      --orb1: rgba(56, 189, 248, 0.42);
+      --orb2: rgba(192, 132, 252, 0.34);
+      --orb3: rgba(74, 222, 128, 0.30);
+      --card: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.52) 55%, rgba(255, 255, 255, 0.68) 100%);
+      --card2: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 250, 252, 0.48) 100%);
+      --glass-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(241, 245, 252, 0.78) 100%);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-border-soft: rgba(255, 255, 255, 0.75);
+      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 1), inset 1px 0 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(148, 163, 184, 0.22);
+      --glass-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(148, 163, 184, 0.18);
+      --glass-shadow: 0 14px 34px rgba(15, 23, 42, 0.11), 0 2px 8px rgba(15, 23, 42, 0.06);
+      --border: rgba(100, 116, 139, 0.24);
       --text: #0f172a; --muted: #475569; --heading: #0f172a;
-      --panel-soft: rgba(241, 245, 249, 0.82); --reply-bg: rgba(239, 246, 255, 0.9);
-      --input-bg: rgba(255, 255, 255, 0.85);
+      --panel-soft: rgba(255, 255, 255, 0.65); --reply-bg: rgba(239, 246, 255, 0.85);
+      --input-bg: rgba(255, 255, 255, 0.72);
     }
-    body[data-theme="light"] .badge.b-blue { color: #1d4ed8; background: rgba(59,130,246,.14); }
-    body[data-theme="light"] .badge.b-green { color: #15803d; background: rgba(34,197,94,.16); }
-    body[data-theme="light"] .badge.b-red { color: #b91c1c; background: rgba(239,68,68,.14); }
-    body[data-theme="light"] .badge.b-amber { color: #b45309; background: rgba(245,158,11,.18); }
-    body[data-theme="light"] .badge.b-purple { color: #7e22ce; background: rgba(168,85,247,.14); }
+    body[data-theme="light"] .badge.b-blue { color: #1d4ed8; background: rgba(59,130,246,.16); }
+    body[data-theme="light"] .badge.b-green { color: #15803d; background: rgba(34,197,94,.18); }
+    body[data-theme="light"] .badge.b-red { color: #b91c1c; background: rgba(239,68,68,.16); }
+    body[data-theme="light"] .badge.b-amber { color: #b45309; background: rgba(245,158,11,.20); }
+    body[data-theme="light"] .badge.b-purple { color: #7e22ce; background: rgba(168,85,247,.16); }
     body[data-theme="light"] .badge.b-grey { color: #334155; background: rgba(226,232,240,.85); }
-    body[data-theme="light"] .p-num, body[data-theme="light"] .rq-num.rq-skipped { background: #e2e8f0; color: #334155; }
-    body[data-theme="light"] .inapp-ai-box { background: rgba(248,250,252,.85); }
-    body[data-theme="light"] .ai-chip { color: #1e293b; }
-    body[data-theme="light"] .ai-web-btn { color: #1e293b; }
-    body[data-theme="light"] .sahi-ai-card { background: rgba(22,163,74,.10); color: #15803d; }
+    body[data-theme="light"] .p-num, body[data-theme="light"] .rq-num.rq-skipped { background: rgba(255,255,255,.72); color: #334155; }
+    body[data-theme="light"] .inapp-ai-box { background: rgba(255,255,255,.68); }
+    body[data-theme="light"] .ai-chip, body[data-theme="light"] .ai-web-btn, body[data-theme="light"] .subj-chip { color: #1e293b; }
+    body[data-theme="light"] .sahi-ai-card { background: linear-gradient(135deg, rgba(34,197,94,.18), rgba(255,255,255,.65)); color: #15803d; }
     body[data-theme="light"] .sahi-ai-card div { color: #15803d !important; }
-    body[data-theme="light"] .toast { background: rgba(255,255,255,.94); color: #0f172a; box-shadow: 0 10px 28px rgba(15,23,42,.15); }
-    body[data-theme="light"] .inapp-reply-meta { color: #15803d; }
-    body[data-theme="light"] .on-pill { color: #15803d; }
-    body[data-theme="light"] .home-hero { background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(224,242,254,.78), rgba(237,233,254,.72)); }
-    body[data-theme="light"] .hero-quote { background: rgba(255,255,255,.72); color: #334155; }
+    body[data-theme="light"] .toast { background: rgba(255,255,255,.90); color: #0f172a; box-shadow: 0 12px 32px rgba(15,23,42,.16); }
+    body[data-theme="light"] .inapp-reply-meta, body[data-theme="light"] .on-pill { color: #15803d; }
+    body[data-theme="light"] .home-hero { background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(224,242,254,.70), rgba(237,233,254,.68)); }
+    body[data-theme="light"] .hero-quote { background: rgba(255,255,255,.74); color: #334155; }
     body[data-theme="light"] .brand-owner { color: #2563eb; }
     body[data-theme="light"] .sub-panel-title, body[data-theme="light"] .inapp-ai-head { color: #1d4ed8; }
     body[data-theme="light"] .real-img-head { color: #0369a1; }
+    body[data-theme="light"] .h-stat { background: rgba(255,255,255,.66); }
+    body[data-theme="light"] .opt-btn { background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(248,250,252,.58)); }
+    body[data-theme="light"] .hdr-ctrl { background: rgba(255,255,255,.75); }
+    body[data-theme="light"] .btn-outline { background: rgba(255,255,255,.62); }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       background: var(--bg);
-      background-image: var(--bg-mesh);
-      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 98px;
       line-height: 1.5;
+      overflow-x: hidden;
     }
 
-    /* LIQUID GLASS HEADER */
+    /* LUMINOUS Crystal LIQUID AURORA WALLPAPER LAYER (GPU-ONLY, ZERO LAG) */
+    .liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--bg);
+    }
+    .liq-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+      opacity: 0.92;
+    }
+    .liq-orb.o1 {
+      width: 340px; height: 340px; top: -90px; left: -80px;
+      background: radial-gradient(circle, var(--orb1), transparent 70%);
+      animation: orbFloat1 18s ease-in-out infinite alternate;
+    }
+    .liq-orb.o2 {
+      width: 380px; height: 380px; top: 18%; right: -120px;
+      background: radial-gradient(circle, var(--orb2), transparent 70%);
+      animation: orbFloat2 22s ease-in-out infinite alternate;
+    }
+    .liq-orb.o3 {
+      width: 320px; height: 320px; bottom: -80px; left: 22%;
+      background: radial-gradient(circle, var(--orb3), transparent 70%);
+      animation: orbFloat3 20s ease-in-out infinite alternate;
+    }
+    @keyframes orbFloat1 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(38px, 32px, 0) scale(1.12); } }
+    @keyframes orbFloat2 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-42px, 44px, 0) scale(1.08); } }
+    @keyframes orbFloat3 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(30px, -36px, 0) scale(1.1); } }
+    @media (prefers-reduced-motion: reduce) { .liq-orb { animation: none !important; } }
+
+    /* Crystal FLOATING LIQUID GLASS HEADER */
     header {
       background: var(--glass-strong);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
+      -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
       border-bottom: 1px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), 0 4px 20px rgba(2,6,23,.25);
+      box-shadow: var(--glass-rim), 0 10px 28px rgba(0, 0, 0, 0.34);
       padding: 10px 14px;
       display: flex;
       justify-content: space-between;
@@ -108,112 +148,150 @@
       z-index: 50;
       gap: 8px;
     }
-    .brand-title { font-size: 1rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
-    .brand-owner { font-size: 0.71rem; color: #7dd3fc; font-weight: 600; }
+    .brand-title { font-size: 1.02rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+    .brand-owner { font-size: 0.71rem; color: #7dd3fc; font-weight: 700; }
 
     /* LIQUID GLASS BADGES */
     .badge {
       font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; font-weight: 700;
       display: inline-flex; align-items: center; gap: 4px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--glass-rim-sm);
     }
-    .b-blue { background: rgba(59,130,246,.22); color: #93c5fd; border: 1px solid rgba(96,165,250,.45); }
-    .b-amber { background: rgba(245,158,11,.22); color: #fcd34d; border: 1px solid rgba(251,191,36,.45); }
-    .b-green { background: rgba(34,197,94,.22); color: #86efac; border: 1px solid rgba(74,222,128,.45); }
-    .b-red { background: rgba(239,68,68,.22); color: #fca5a5; border: 1px solid rgba(248,113,113,.45); }
-    .b-purple { background: rgba(168,85,247,.22); color: #d8b4fe; border: 1px solid rgba(192,132,252,.45); }
-    .b-grey { background: rgba(148,163,184,.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,.32); }
+    .b-blue { background: rgba(59,130,246,.24); color: #bfdbfe; border: 1px solid rgba(147,197,253,.48); }
+    .b-amber { background: rgba(245,158,11,.24); color: #fde68a; border: 1px solid rgba(252,211,77,.48); }
+    .b-green { background: rgba(34,197,94,.24); color: #bbf7d0; border: 1px solid rgba(134,239,172,.48); }
+    .b-red { background: rgba(239,68,68,.24); color: #fecaca; border: 1px solid rgba(252,165,165,.48); }
+    .b-purple { background: rgba(168,85,247,.26); color: #e9d5ff; border: 1px solid rgba(216,180,254,.50); }
+    .b-grey { background: rgba(255,255,255,.10); color: var(--text); border: 1px solid var(--glass-border-soft); }
 
     .container { max-width: 1020px; margin: 0 auto; padding: 12px; }
 
-    /* LIQUID GLASS CARDS */
+    /* TRUE Crystal LIQUID GLASS CARDS */
     .card {
-      background: var(--card);
-      backdrop-filter: blur(10px) saturate(140%);
-      -webkit-backdrop-filter: blur(10px) saturate(140%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), var(--glass-shadow);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 14px;
-    }
-    .card h2 { font-size: 0.99rem; margin-bottom: 10px; color: var(--heading); letter-spacing: -0.01em; }
-
-    /* DECORATIVE INTERACTIVE HOME HERO DASHBOARD (ZERO LAG) */
-    .home-hero {
       position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, rgba(30, 58, 138, 0.45) 0%, rgba(18, 28, 54, 0.72) 52%, rgba(20, 83, 45, 0.36) 100%);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      border: 1px solid rgba(147, 197, 253, 0.30);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 12px 32px rgba(2, 6, 23, 0.45);
-      border-radius: 18px;
+      background: var(--card);
+      backdrop-filter: blur(22px) saturate(195%) brightness(1.04);
+      -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(1.04);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim), var(--glass-shadow);
+      border-radius: 22px;
       padding: 16px;
       margin-bottom: 14px;
     }
-    .home-hero::before {
-      content: ''; position: absolute; top: -48px; right: -48px; width: 150px; height: 150px;
-      border-radius: 50%; background: radial-gradient(circle, rgba(56,189,248,.28), transparent 70%);
-      pointer-events: none;
+    .card h2 { font-size: 1rem; margin-bottom: 10px; color: var(--heading); letter-spacing: -0.015em; }
+
+    /* DECORATIVE Crystal LIQUID GLASS HOME HERO DASHBOARD */
+    .home-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(168, 85, 247, 0.20) 100%);
+      backdrop-filter: blur(28px) saturate(220%) brightness(1.08);
+      -webkit-backdrop-filter: blur(28px) saturate(220%) brightness(1.08);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 1.5px 0 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(255,255,255,0.14), 0 20px 48px rgba(0, 0, 0, 0.48);
+      border-radius: 26px;
+      padding: 18px;
+      margin-bottom: 15px;
     }
-    .home-hero::after {
-      content: ''; position: absolute; bottom: -55px; left: -35px; width: 140px; height: 140px;
-      border-radius: 50%; background: radial-gradient(circle, rgba(168,85,247,.22), transparent 70%);
+    .home-hero::before {
+      content: ''; position: absolute; top: -50%; left: -20%; width: 70%; height: 140%;
+      background: linear-gradient(115deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 45%, transparent 65%);
+      transform: rotate(-12deg);
       pointer-events: none;
     }
     .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
-    .hero-greet { font-size: 1.15rem; font-weight: 900; color: var(--heading); line-height: 1.25; }
-    .hero-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; box-shadow: 0 0 8px #22c55e; }
-    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 13px; position: relative; z-index: 1; }
+    .hero-greet { font-size: 1.2rem; font-weight: 900; color: var(--heading); line-height: 1.2; letter-spacing: -0.02em; }
+    .hero-sub { font-size: 0.77rem; color: var(--muted); margin-top: 3px; font-weight: 500; }
+    .hero-pills-top { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; display: inline-block; box-shadow: 0 0 10px #22c55e; }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 14px; position: relative; z-index: 1; }
     @media (max-width: 520px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }
     .h-stat {
-      background: rgba(255, 255, 255, 0.06);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
-      border-radius: 13px;
-      padding: 10px 8px;
+      box-shadow: var(--glass-rim-sm), 0 6px 16px rgba(0,0,0,.22);
+      border-radius: 16px;
+      padding: 11px 8px;
       text-align: center;
       cursor: pointer;
-      transition: transform .15s, border-color .15s, background .15s;
+      transition: transform .22s cubic-bezier(.34,1.56,.64,1), border-color .16s, background .16s;
     }
-    .h-stat:hover { border-color: rgba(96,165,250,.65); background: rgba(59,130,246,.14); transform: translateY(-1px); }
-    .h-stat:active { transform: scale(0.97); }
-    .h-stat-val { font-size: 1.15rem; font-weight: 900; line-height: 1.15; }
-    .h-stat-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
-    .hero-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; position: relative; z-index: 1; }
+    .h-stat:hover { border-color: rgba(255,255,255,.5); transform: translateY(-2px); }
+    .h-stat:active { transform: scale(0.95); }
+    .h-stat-val { font-size: 1.2rem; font-weight: 900; line-height: 1.15; }
+    .h-stat-lbl { font-size: 0.71rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+    /* INTERACTIVE LIQUID GLASS SUBJECT RIBBON */
+    .subj-ribbon {
+      display: flex; gap: 7px; overflow-x: auto; padding: 2px 1px 4px; margin-top: 12px;
+      position: relative; z-index: 1; scrollbar-width: none;
+    }
+    .subj-ribbon::-webkit-scrollbar { display: none; }
+    .subj-chip {
+      flex: 0 0 auto;
+      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: var(--glass-rim-sm);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .15s, border-color .15s;
+    }
+    .subj-chip:hover, .subj-chip.active {
+      background: linear-gradient(135deg, rgba(59,130,246,.42), rgba(168,85,247,.32));
+      border-color: rgba(191,219,254,.75);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .subj-chip:active { transform: scale(0.94); }
+
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; position: relative; z-index: 1; }
     .hero-quote {
-      margin-top: 11px; padding: 8px 11px; border-radius: 10px;
-      background: rgba(8, 14, 28, 0.42); border: 1px solid var(--glass-border);
-      font-size: 0.76rem; color: #cbd5e1; display: flex; align-items: center; gap: 7px;
+      margin-top: 12px; padding: 9px 12px; border-radius: 13px;
+      background: rgba(0, 0, 0, 0.26); border: 1px solid var(--glass-border-soft);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+      font-size: 0.76rem; color: var(--text); display: flex; align-items: center; gap: 8px;
       position: relative; z-index: 1;
     }
 
-    /* LIQUID GLASS BUTTONS */
+    /* Crystal LIQUID GLASS BUTTONS (SPECULAR SHEEN + SPRING PHYSICS) */
     .btn {
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 11px; padding: 9px 13px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 14px; padding: 9px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform .14s, filter .14s, box-shadow .14s;
+      transition: transform .22s cubic-bezier(.34,1.56,.64,1), filter .14s, box-shadow .14s;
       color: #fff;
-      background: linear-gradient(180deg, rgba(59,130,246,.95), rgba(37,99,235,.95));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 4px 12px rgba(2,6,23,.25);
+      background: linear-gradient(180deg, rgba(96,165,250,.92) 0%, rgba(37,99,235,.92) 100%);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.46), inset 0 -1px 0 rgba(0,0,0,.18), 0 6px 18px rgba(37,99,235,.32);
+    }
+    .btn::after {
+      content: ''; position: absolute; top: 0; left: 6%; right: 6%; height: 42%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,.30), transparent);
+      pointer-events: none;
     }
     .btn:hover { filter: brightness(1.08); }
     .btn:disabled { opacity: .45; cursor: not-allowed; }
-    .btn-sm { padding: 6px 11px; font-size: 0.77rem; border-radius: 10px; }
+    .btn-sm { padding: 6px 11px; font-size: 0.77rem; border-radius: 12px; }
     .btn-outline {
-      background: rgba(255, 255, 255, 0.06);
+      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--glass-border);
       color: var(--text);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+      box-shadow: var(--glass-rim-sm), 0 4px 12px rgba(0,0,0,.18);
     }
-    .btn-outline:hover { border-color: rgba(96,165,250,.6); background: rgba(59,130,246,.14); }
-    .btn-green { background: linear-gradient(180deg, #22c55e, #15803d); }
-    .btn-red { background: linear-gradient(180deg, #ef4444, #b91c1c); }
-    .btn-purple { background: linear-gradient(180deg, #a855f7, #7e22ce); }
-    .btn-amber { background: linear-gradient(180deg, #f59e0b, #b45309); }
+    .btn-outline::after { opacity: 0.45; }
+    .btn-outline:hover { border-color: rgba(147,197,253,.7); background: rgba(59,130,246,.20); }
+    .btn-green { background: linear-gradient(180deg, rgba(52,211,153,.95), rgba(21,128,61,.95)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.48), 0 6px 18px rgba(22,163,74,.34); }
+    .btn-red { background: linear-gradient(180deg, rgba(248,113,113,.95), rgba(185,28,28,.95)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.42), 0 6px 18px rgba(220,38,38,.32); }
+    .btn-purple { background: linear-gradient(180deg, rgba(192,132,252,.95), rgba(126,34,206,.95)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), 0 6px 18px rgba(147,51,234,.34); }
+    .btn-amber { background: linear-gradient(180deg, rgba(251,191,36,.95), rgba(180,83,9,.95)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), 0 6px 18px rgba(217,119,6,.32); }
 
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
@@ -223,98 +301,104 @@
     input[type=text], input[type=password], input[type=number], select, textarea {
       width: 100%;
       background: var(--input-bg);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       color: var(--text);
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 2px rgba(0,0,0,.18);
-      border-radius: 11px;
-      padding: 9px 11px;
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,.22), 0 1px 0 rgba(255,255,255,.10);
+      border-radius: 13px;
+      padding: 9px 12px;
       font-size: 0.87rem;
       outline: none;
       transition: border-color .15s, box-shadow .15s;
     }
     input:focus, select:focus, textarea:focus {
-      border-color: rgba(96,165,250,.85);
-      box-shadow: 0 0 0 3px rgba(59,130,246,.22);
+      border-color: rgba(147,197,253,.9);
+      box-shadow: 0 0 0 3px rgba(59,130,246,.28), inset 0 1px 2px rgba(0,0,0,.18);
     }
     .hidden { display: none !important; }
 
-    /* FLOATING LIQUID GLASS BOTTOM NAV BAR */
+    /* Floating Crystal FLOATING LIQUID GLASS CAPSULE DOCK */
     .nav-bar {
       position: fixed;
-      bottom: 10px;
-      left: 12px;
-      right: 12px;
-      max-width: 640px;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      max-width: 560px;
       margin: 0 auto;
       background: var(--glass-strong);
-      backdrop-filter: blur(18px) saturate(170%);
-      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      backdrop-filter: blur(28px) saturate(220%) brightness(1.08);
+      -webkit-backdrop-filter: blur(28px) saturate(220%) brightness(1.08);
       border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-highlight), 0 12px 30px rgba(2,6,23,.48);
-      border-radius: 22px;
+      box-shadow: var(--glass-rim), 0 16px 38px rgba(0, 0, 0, 0.52);
+      border-radius: 999px;
       display: flex;
       justify-content: space-around;
-      padding: 6px 6px;
+      padding: 6px 8px;
       z-index: 60;
     }
     .nav-btn {
-      background: transparent; border: 1px solid transparent; border-radius: 15px;
-      color: var(--muted); font-size: 0.72rem; padding: 6px 14px; cursor: pointer;
+      background: transparent; border: 1px solid transparent; border-radius: 999px;
+      color: var(--muted); font-size: 0.72rem; padding: 6px 16px; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 700;
-      transition: .16s;
+      transition: transform .22s cubic-bezier(.34,1.56,.64,1), background .18s, color .18s;
     }
     .nav-btn.active {
-      color: #60a5fa;
-      background: rgba(59, 130, 246, 0.18);
-      border-color: rgba(96, 165, 250, 0.35);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+      color: #fff;
+      background: linear-gradient(145deg, rgba(96, 165, 250, 0.42), rgba(59, 130, 246, 0.24));
+      border-color: rgba(191, 219, 254, 0.55);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), 0 4px 14px rgba(59,130,246,.32);
     }
+    body[data-theme="light"] .nav-btn.active { color: #1d4ed8; background: linear-gradient(145deg, rgba(59,130,246,.22), rgba(255,255,255,.78)); }
 
     .book-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px;
-      background: var(--card2); border-radius: 13px; margin-bottom: 9px;
-      border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight); flex-wrap: wrap;
-      transition: border-color .15s, transform .15s;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px;
+      background: var(--card2); border-radius: 16px; margin-bottom: 9px;
+      border: 1px solid var(--glass-border-soft); box-shadow: var(--glass-rim-sm), 0 6px 16px rgba(0,0,0,.18); flex-wrap: wrap;
+      transition: border-color .15s, transform .2s cubic-bezier(.34,1.56,.64,1);
     }
-    .book-item:hover { border-color: rgba(96,165,250,.48); }
+    .book-item:hover { border-color: rgba(147,197,253,.55); transform: translateY(-1px); }
     .book-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
-    .progress-wrap { background: var(--input-bg); border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0; border: 1px solid var(--glass-border); }
-    .progress-bar { height: 100%; background: linear-gradient(90deg, #38bdf8, #3b82f6, #22c55e); width: 0%; transition: width .3s; }
+    .progress-wrap { background: var(--input-bg); border-radius: 999px; height: 11px; overflow: hidden; margin: 8px 0; border: 1px solid var(--glass-border-soft); }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #38bdf8, #3b82f6, #22c55e); width: 0%; transition: width .3s; box-shadow: 0 0 12px rgba(56,189,248,.6); }
     .last-banner {
-      background: rgba(59,130,246,.14); backdrop-filter: blur(10px);
-      border: 1px solid rgba(96,165,250,.38); box-shadow: var(--glass-highlight);
-      border-radius: 13px; padding: 11px 13px; margin-bottom: 12px; font-size: 0.84rem;
+      background: linear-gradient(135deg, rgba(59,130,246,.22), rgba(168,85,247,.14));
+      backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(147,197,253,.45); box-shadow: var(--glass-rim-sm), 0 8px 22px rgba(0,0,0,.22);
+      border-radius: 16px; padding: 11px 14px; margin-bottom: 13px; font-size: 0.84rem;
     }
 
-    /* TESTBOOK EXAM LAYOUT — LIQUID GLASS OPTIONS */
+    /* TESTBOOK EXAM LAYOUT — Crystal LIQUID GLASS OPTIONS */
     .exam-grid { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
     @media (max-width: 820px) {
       .exam-grid { grid-template-columns: 1fr; }
-      .palette-panel { display: none; position: fixed; inset: 54px 0 0 0; z-index: 80; background: var(--glass-strong); backdrop-filter: blur(18px); padding: 16px; overflow-y: auto; border-radius: 0; }
+      .palette-panel { display: none; position: fixed; inset: 54px 0 0 0; z-index: 80; background: var(--glass-strong); backdrop-filter: blur(26px); padding: 16px; overflow-y: auto; border-radius: 0; }
       .palette-panel.open { display: block; }
     }
     .q-text { font-size: var(--q-font); font-weight: 600; margin: 12px 0 16px; white-space: pre-line; }
     .opt-btn {
       width: 100%; text-align: left;
-      background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+      background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       color: var(--text);
-      border: 1.5px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 4px 12px rgba(2,6,23,.18);
-      border-radius: 13px; padding: 12px 13px; margin-bottom: 9px;
+      border: 1.5px solid var(--glass-border-soft);
+      box-shadow: var(--glass-rim-sm), 0 5px 14px rgba(0,0,0,.20);
+      border-radius: 15px; padding: 12px 14px; margin-bottom: 10px;
       font-size: calc(var(--q-font) - 0.08rem); cursor: pointer;
-      display: flex; gap: 10px; align-items: flex-start; transition: .15s;
+      display: flex; gap: 11px; align-items: flex-start;
+      transition: transform .2s cubic-bezier(.34,1.56,.64,1), border-color .15s, background .15s;
     }
-    .opt-btn:hover { border-color: rgba(96,165,250,.75); background: rgba(59,130,246,.13); }
+    .opt-btn:hover { border-color: rgba(147,197,253,.8); background: linear-gradient(145deg, rgba(59,130,246,.22), rgba(255,255,255,.06)); }
     .opt-btn.selected {
-      border-color: #60a5fa;
-      background: linear-gradient(135deg, rgba(59,130,246,.30), rgba(37,99,235,.16));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 2px rgba(59,130,246,.22);
+      border-color: #93c5fd;
+      background: linear-gradient(135deg, rgba(59,130,246,.38), rgba(37,99,235,.20));
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.42), 0 0 0 2px rgba(96,165,250,.32), 0 8px 20px rgba(37,99,235,.28);
     }
-    .opt-btn.correct { border-color: var(--green-l); background: linear-gradient(135deg, rgba(34,197,94,.28), rgba(22,163,74,.14)); }
-    .opt-btn.wrong { border-color: var(--red-l); background: linear-gradient(135deg, rgba(239,68,68,.28), rgba(220,38,38,.14)); }
+    .opt-btn.correct { border-color: var(--green-l); background: linear-gradient(135deg, rgba(34,197,94,.32), rgba(22,163,74,.16)); }
+    .opt-btn.wrong { border-color: var(--red-l); background: linear-gradient(135deg, rgba(239,68,68,.32), rgba(220,38,38,.16)); }
     .opt-tag {
-      font-weight: 800; min-width: 26px; height: 26px; border-radius: 8px;
-      background: rgba(255,255,255,.10); border: 1px solid var(--glass-border);
+      font-weight: 800; min-width: 28px; height: 28px; border-radius: 10px;
+      background: rgba(255,255,255,.14); border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.32);
       display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0;
     }
 
@@ -327,10 +411,10 @@
     .d-mark { background: var(--purple); border-radius: 50%; }
     .d-ansmark { background: var(--purple); border-radius: 50%; }
     .d-ansmark::after { content: ''; position: absolute; bottom: -1px; right: -1px; width: 7px; height: 7px; border-radius: 50%; background: var(--green-l); border: 1px solid #0b1120; }
-    .d-notv { background: rgba(148,163,184,.2); border: 1px solid var(--glass-border); color: var(--muted); }
+    .d-notv { background: rgba(255,255,255,.12); border: 1px solid var(--glass-border); color: var(--muted); }
 
     .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 8px; }
-    .p-num { height: 36px; border-radius: 9px; border: 1px solid var(--glass-border); background: rgba(255,255,255,.06); color: var(--text); font-weight: 700; cursor: pointer; font-size: 0.84rem; position: relative; }
+    .p-num { height: 36px; border-radius: 10px; border: 1px solid var(--glass-border-soft); background: rgba(255,255,255,.08); color: var(--text); font-weight: 700; cursor: pointer; font-size: 0.84rem; position: relative; box-shadow: var(--glass-rim-sm); }
     .p-num.current { outline: 2px solid #fff; outline-offset: 1px; }
     .p-num.answered { background: var(--green); color: #fff; border-color: var(--green-l); }
     .p-num.skipped { background: var(--red); color: #fff; border-color: var(--red-l); }
@@ -338,75 +422,77 @@
     .p-num.ansmarked { background: var(--purple); color: #fff; border-color: #a855f7; border-radius: 50%; }
     .p-num.ansmarked::after { content: ''; position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--green-l); border: 2px solid #0b1120; }
 
-    .exp-box { background: rgba(59,130,246,.12); border: 1px solid rgba(96,165,250,.28); border-left: 4px solid var(--primary); padding: 12px; border-radius: 12px; margin-top: 12px; font-size: 0.9rem; white-space: pre-line; }
-    .stat-box { background: var(--card2); padding: 11px; border-radius: 12px; text-align: center; border: 1px solid var(--glass-border); }
+    .exp-box { background: rgba(59,130,246,.14); backdrop-filter: blur(12px); border: 1px solid rgba(147,197,253,.32); border-left: 4px solid #60a5fa; box-shadow: var(--glass-rim-sm); padding: 13px; border-radius: 14px; margin-top: 12px; font-size: 0.9rem; white-space: pre-line; }
+    .stat-box { background: var(--card2); padding: 11px; border-radius: 14px; text-align: center; border: 1px solid var(--glass-border-soft); }
     .stat-val { font-size: 1.25rem; font-weight: 800; }
     .stat-lbl { font-size: 0.74rem; color: var(--muted); }
     .tab-pills { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0; }
     .pill {
-      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--glass-border);
-      background: var(--card); color: var(--text); font-size: 0.8rem; cursor: pointer; font-weight: 700;
-      box-shadow: var(--glass-highlight); transition: .15s;
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--glass-border);
+      background: var(--card); backdrop-filter: blur(14px); color: var(--text); font-size: 0.8rem; cursor: pointer; font-weight: 700;
+      box-shadow: var(--glass-rim-sm); transition: .18s;
     }
-    .pill.active { background: linear-gradient(180deg, #3b82f6, #2563eb); border-color: #60a5fa; color: #fff; }
+    .pill.active { background: linear-gradient(180deg, #60a5fa, #2563eb); border-color: #bfdbfe; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(37,99,235,.35); }
     .sources { margin-top: 8px; font-size: 0.75rem; color: #93c5fd; display: flex; flex-wrap: wrap; gap: 6px; }
     .sources a { color: #93c5fd; text-decoration: underline; }
     .ai-web-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border); }
-    .ai-web-btn { text-decoration: none; font-size: 0.74rem; font-weight: 700; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text); display: inline-flex; align-items: center; gap: 4px; }
+    .ai-web-btn { text-decoration: none; font-size: 0.74rem; font-weight: 700; padding: 5px 10px; border-radius: 9px; border: 1px solid var(--glass-border-soft); background: var(--input-bg); color: var(--text); display: inline-flex; align-items: center; gap: 4px; }
     .ai-web-btn:hover { border-color: var(--primary); color: #fff; }
     .ai-web-g { border-color: rgba(59,130,246,.55); color: #93c5fd; }
     .ai-web-p { border-color: rgba(34,197,94,.5); color: #86efac; }
     .ai-web-c { border-color: rgba(168,85,247,.5); color: #d8b4fe; }
     .ai-web-x { border-color: rgba(245,158,11,.5); color: #fcd34d; }
-    .inapp-ai-box { margin-top: 10px; padding: 11px; background: var(--panel-soft); border: 1px solid rgba(96,165,250,.35); border-radius: 12px; box-shadow: var(--glass-highlight); }
+    .inapp-ai-box { margin-top: 10px; padding: 12px; background: var(--panel-soft); backdrop-filter: blur(14px); border: 1px solid rgba(147,197,253,.35); border-radius: 15px; box-shadow: var(--glass-rim-sm); }
     .inapp-ai-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 7px; font-size: 0.78rem; font-weight: 700; color: #93c5fd; flex-wrap: wrap; }
     .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .ai-chip { background: var(--card2); color: var(--text); border: 1px solid var(--glass-border); border-radius: 999px; padding: 5px 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: .15s; box-shadow: var(--glass-highlight); }
-    .ai-chip:hover { border-color: var(--primary); background: rgba(59,130,246,.22); color: #fff; }
+    .ai-chip { background: var(--card2); color: var(--text); border: 1px solid var(--glass-border-soft); border-radius: 999px; padding: 5px 11px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: .16s; box-shadow: var(--glass-rim-sm); }
+    .ai-chip:hover { border-color: #93c5fd; background: rgba(59,130,246,.28); color: #fff; }
     .inapp-ask-row { display: flex; gap: 6px; align-items: center; }
-    .inapp-ask-row input { flex: 1; padding: 7px 10px; font-size: 0.82rem; border-radius: 10px; }
-    .inapp-reply { margin-top: 9px; padding: 10px; background: var(--reply-bg); border-left: 3px solid var(--green-l); border-radius: 10px; font-size: 0.86rem; white-space: pre-line; line-height: 1.55; }
+    .inapp-ask-row input { flex: 1; padding: 7px 11px; font-size: 0.82rem; border-radius: 11px; }
+    .inapp-reply { margin-top: 9px; padding: 11px; background: var(--reply-bg); border-left: 3px solid var(--green-l); border-radius: 12px; font-size: 0.86rem; white-space: pre-line; line-height: 1.55; }
     .inapp-reply-meta { font-size: 0.72rem; color: #86efac; font-weight: 700; margin-bottom: 5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
     details.ext-ai-opt { margin-top: 7px; font-size: 0.74rem; color: var(--muted); }
     details.ext-ai-opt summary { cursor: pointer; user-select: none; }
-    .ai-pick-sel { width: auto !important; padding: 3px 8px !important; font-size: 0.72rem !important; border-radius: 999px !important; background: var(--card2) !important; color: #93c5fd !important; border: 1px solid rgba(59,130,246,.45) !important; }
-    .gov-chip { border-color: rgba(34,197,94,.55) !important; color: #86efac !important; background: rgba(22,163,74,.16) !important; }
-    .api-plus-btn { width: 35px; height: 35px; border-radius: 50%; background: linear-gradient(180deg, #22c55e, #15803d); color: #fff; border: 1px solid rgba(255,255,255,.3); font-size: 1.35rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 12px rgba(22,163,74,.45); transition: .15s; }
-    .api-plus-btn:hover { transform: scale(1.08); filter: brightness(1.1); }
-    .api-entry { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: var(--card2); border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight); border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .ai-pick-sel { width: auto !important; padding: 3px 9px !important; font-size: 0.72rem !important; border-radius: 999px !important; background: var(--card2) !important; color: #93c5fd !important; border: 1px solid rgba(147,197,253,.45) !important; }
+    .gov-chip { border-color: rgba(74,222,128,.55) !important; color: #86efac !important; background: rgba(22,163,74,.20) !important; }
+    .api-plus-btn { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(180deg, #4ade80, #15803d); color: #fff; border: 1px solid rgba(255,255,255,.45); font-size: 1.35rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.5), 0 6px 16px rgba(22,163,74,.48); transition: .2s cubic-bezier(.34,1.56,.64,1); }
+    .api-plus-btn:hover { transform: scale(1.1); filter: brightness(1.08); }
+    .api-entry { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 13px; background: var(--card2); border: 1px solid var(--glass-border-soft); box-shadow: var(--glass-rim-sm); border-radius: 14px; margin-bottom: 8px; flex-wrap: wrap; }
     .api-entry-left { display: flex; flex-direction: column; gap: 3px; min-width: 180px; flex: 1; }
-    .api-add-panel { background: var(--panel-soft); border: 1.5px dashed rgba(34,197,94,.6); border-radius: 14px; padding: 13px; margin-bottom: 12px; }
-    .sahi-ai-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; text-decoration: none; background: linear-gradient(135deg, rgba(22,163,74,.18), rgba(59,130,246,.10)); border: 1.5px solid rgba(74,222,128,.55); box-shadow: var(--glass-highlight); border-radius: 12px; padding: 10px 12px; margin-top: 6px; color: #86efac; transition: .15s; }
-    .sahi-ai-card:hover { background: rgba(22,163,74,.26); border-color: #4ade80; transform: translateY(-1px); }
-    .sahi-ai-pill { background: linear-gradient(90deg, #2563eb, #16a34a); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 10px rgba(37,99,235,.35); }
+    .api-add-panel { background: var(--panel-soft); border: 1.5px dashed rgba(74,222,128,.6); border-radius: 16px; padding: 13px; margin-bottom: 12px; }
+    .sahi-ai-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; text-decoration: none; background: linear-gradient(135deg, rgba(34,197,94,.22), rgba(59,130,246,.14)); backdrop-filter: blur(14px); border: 1.5px solid rgba(134,239,172,.58); box-shadow: var(--glass-rim-sm), 0 6px 18px rgba(22,163,74,.18); border-radius: 15px; padding: 11px 13px; margin-top: 6px; color: #86efac; transition: .18s; }
+    .sahi-ai-card:hover { background: rgba(22,163,74,.28); border-color: #86efac; transform: translateY(-1px); }
+    .sahi-ai-pill { background: linear-gradient(90deg, #3b82f6, #16a34a); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 5px 11px; border-radius: 999px; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 4px 12px rgba(37,99,235,.38); }
     .opt-inapp-det { margin-top: 8px; }
     .opt-inapp-det summary { cursor: pointer; font-size: 0.76rem; color: var(--muted); user-select: none; }
     .gen-stats-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 7px 0 4px; }
-    .on-pill { background: rgba(34,197,94,.18); color: #86efac; border: 1px solid rgba(34,197,94,.45); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+    .on-pill { background: rgba(34,197,94,.20); color: #86efac; border: 1px solid rgba(74,222,128,.5); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
     .auto-det-hint { font-size: 0.76rem; color: #86efac; font-weight: 600; margin-top: 4px; min-height: 16px; }
-    .sub-panel { background: var(--panel-soft); border: 1px dashed rgba(96,165,250,.55); border-radius: 13px; padding: 12px; margin-top: 10px; box-shadow: var(--glass-highlight); }
+    .sub-panel { background: var(--panel-soft); backdrop-filter: blur(12px); border: 1px dashed rgba(147,197,253,.55); border-radius: 15px; padding: 12px; margin-top: 10px; box-shadow: var(--glass-rim-sm); }
     .sub-panel-title { font-size: 0.8rem; font-weight: 700; color: #93c5fd; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; }
     .res-qmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; max-height: 55vh; overflow-y: auto; padding: 4px 2px; margin-top: 10px; }
-    .rq-num { height: 38px; border-radius: 9px; border: 1px solid var(--glass-border); background: rgba(255,255,255,.06); color: var(--text); font-weight: 800; cursor: pointer; font-size: 0.84rem; transition: .12s; }
+    .rq-num { height: 38px; border-radius: 10px; border: 1px solid var(--glass-border-soft); background: rgba(255,255,255,.08); color: var(--text); font-weight: 800; cursor: pointer; font-size: 0.84rem; transition: .15s; box-shadow: var(--glass-rim-sm); }
     .rq-num:hover { transform: scale(1.06); border-color: #fff; }
     .rq-num.rq-correct { background: var(--green); color: #fff; border-color: var(--green-l); }
     .rq-num.rq-wrong { background: var(--red); color: #fff; border-color: var(--red-l); }
-    .rq-num.rq-skipped { background: rgba(148,163,184,.16); color: var(--muted); border-color: var(--glass-border); }
+    .rq-num.rq-skipped { background: rgba(255,255,255,.10); color: var(--muted); border-color: var(--glass-border-soft); }
     .jump-flash { animation: flashBorder 1.8s ease; }
-    @keyframes flashBorder { 0%, 40% { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(59,130,246,.45); } 100% { border-color: var(--glass-border); box-shadow: var(--glass-highlight), var(--glass-shadow); } }
+    @keyframes flashBorder { 0%, 40% { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(96,165,250,.55); } 100% { border-color: var(--glass-border); box-shadow: var(--glass-rim), var(--glass-shadow); } }
     .opt-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .timeup-banner { background: rgba(220,38,38,.18); border: 1px solid rgba(239,68,68,.55); color: #fca5a5; padding: 8px 11px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
-    .btn:active, .opt-btn:active, .ai-chip:active, .p-num:active, .rq-num:active { transform: scale(0.97); }
-    section:not(.hidden) { animation: fadeSlide .22s ease-out; }
-    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .timeup-banner { background: rgba(220,38,38,.22); border: 1px solid rgba(248,113,113,.58); color: #fca5a5; padding: 8px 11px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
+    .btn:active, .opt-btn:active, .ai-chip:active, .p-num:active, .rq-num:active, .nav-btn:active { transform: scale(0.95); }
+    section:not(.hidden) { animation: fadeSlide .24s cubic-bezier(.22,1,.36,1); }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .hdr-ctrl {
-      background: rgba(255,255,255,.08); color: var(--text); border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
-      border-radius: 999px; padding: 5px 9px; font-size: 0.72rem; font-weight: 700; cursor: pointer; width: auto !important; outline: none;
+      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: var(--text); border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim-sm);
+      border-radius: 999px; padding: 5px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; width: auto !important; outline: none;
     }
-    .hdr-ctrl:hover { border-color: var(--primary); }
-    .res-hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--card2); border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .hdr-ctrl:hover { border-color: rgba(147,197,253,.85); }
+    .res-hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--card2); border: 1px solid var(--glass-border); box-shadow: var(--glass-rim-sm); border-radius: 18px; padding: 15px; margin-bottom: 12px; }
     .acc-ring-wrap { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
     .acc-ring-wrap svg { transform: rotate(-90deg); width: 104px; height: 104px; }
     .acc-ring-bg { fill: none; stroke: var(--border); stroke-width: 9; }
@@ -414,29 +500,136 @@
     .acc-ring-txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
     .acc-ring-pct { font-size: 1.28rem; font-weight: 900; line-height: 1.1; }
     .acc-ring-lbl { font-size: 0.64rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .pg-bar-mini { height: 6px; width: 62px; background: var(--input-bg); border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 6px; border: 1px solid var(--glass-border); }
+    .pg-bar-mini { height: 6px; width: 62px; background: var(--input-bg); border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 6px; border: 1px solid var(--glass-border-soft); }
     .pg-bar-fill { height: 100%; border-radius: 999px; }
-    .real-img-wrap { margin-top: 9px; padding: 9px; background: var(--card2); border: 1px solid rgba(56,189,248,.40); border-radius: 12px; box-shadow: var(--glass-highlight); }
+    .real-img-wrap { margin-top: 9px; padding: 10px; background: var(--card2); backdrop-filter: blur(14px); border: 1px solid rgba(125,211,252,.45); border-radius: 15px; box-shadow: var(--glass-rim-sm); }
     .real-img-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.74rem; color: #7dd3fc; font-weight: 700; margin-bottom: 6px; }
-    .real-img-thumb { width: 100%; max-height: 230px; object-fit: contain; border-radius: 9px; background: rgba(0,0,0,.22); cursor: zoom-in; display: block; transition: .15s; }
-    .real-img-thumb:hover { filter: brightness(1.05); }
-    .real-img-cap { font-size: 0.73rem; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .real-img-thumb { width: 100%; max-height: 230px; object-fit: contain; border-radius: 11px; background: rgba(0,0,0,.25); cursor: zoom-in; display: block; transition: .15s; }
+    .real-img-thumb:hover { filter: brightness(1.06); }
+    .real-img-cap { font-size: 0.73rem; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
     .real-img-cap a { color: #60a5fa; text-decoration: underline; }
-    .img-lightbox-img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 10px; background: #000; display: block; margin-bottom: 10px; }
+    .img-lightbox-img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; background: #000; display: block; margin-bottom: 10px; }
     .toast {
       position: fixed; top: 68px; right: 14px;
-      background: var(--glass-strong); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(96,165,250,.55); box-shadow: var(--glass-highlight), 0 10px 28px rgba(0,0,0,.45);
-      padding: 10px 14px; border-radius: 12px; font-size: 0.84rem; z-index: 250; max-width: 320px; font-weight: 600;
+      background: var(--glass-strong); backdrop-filter: blur(22px) saturate(200%); -webkit-backdrop-filter: blur(22px) saturate(200%);
+      border: 1px solid rgba(147,197,253,.6); box-shadow: var(--glass-rim), 0 14px 32px rgba(0,0,0,.48);
+      padding: 10px 15px; border-radius: 15px; font-size: 0.84rem; z-index: 250; max-width: 320px; font-weight: 700;
     }
     .small-muted { font-size: 0.78rem; color: var(--muted); }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,.68); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-card {
-      background: var(--glass-strong); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight), 0 20px 50px rgba(0,0,0,.55);
-      border-radius: 18px; padding: 18px; width: 100%; max-width: 440px;
+      background: var(--glass-strong); backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
+      border: 1px solid var(--glass-border); box-shadow: var(--glass-rim), 0 24px 60px rgba(0,0,0,.58);
+      border-radius: 24px; padding: 18px; width: 100%; max-width: 440px;
     }
+    .modal-grabber { width: 42px; height: 4px; border-radius: 999px; background: rgba(255,255,255,.28); margin: -4px auto 12px; }
+    /* ==================== v13.0 HIGHEST CRYSTAL LIQUID GLASS & SCULPTED ICONS ==================== */
+    .card::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.02) 32%, transparent 60%, rgba(255,255,255,.06) 100%);
+      opacity: 0.9;
+    }
+    body[data-theme="light"] .card::before {
+      background: linear-gradient(125deg, rgba(255,255,255,.65) 0%, rgba(255,255,255,.10) 40%, transparent 70%);
+    }
+    .card > * { position: relative; z-index: 1; }
+
+    /* Brand Medallion in Header */
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-medallion {
+      width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.55) 0%, rgba(59, 130, 246, 0.35) 55%, rgba(168, 85, 247, 0.45) 100%);
+      backdrop-filter: blur(18px) saturate(210%); -webkit-backdrop-filter: blur(18px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(0,0,0,.22), 0 8px 20px rgba(59,130,246,.38);
+      color: #ffffff;
+    }
+    .brand-medallion::after, .lg-ico::after, .stat-orb::after {
+      content: ''; position: absolute; top: 1px; left: 10%; right: 10%; height: 42%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,.45), transparent);
+      pointer-events: none;
+    }
+    .brand-medallion svg { width: 22px; height: 22px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.28)); }
+
+    /* Sculpted Liquid Glass Section & Heading Icons */
+    .h-title-row { display: inline-flex; align-items: center; gap: 9px; }
+    .lg-ico {
+      width: 32px; height: 32px; border-radius: 11px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      backdrop-filter: blur(14px) saturate(200%); -webkit-backdrop-filter: blur(14px) saturate(200%);
+      border: 1px solid rgba(255,255,255,.36);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(0,0,0,.18), 0 5px 14px rgba(0,0,0,.25);
+      color: #fff;
+    }
+    .lg-ico svg { width: 17px; height: 17px; position: relative; z-index: 1; }
+    .lg-blue   { background: linear-gradient(145deg, rgba(56,189,248,.60), rgba(37,99,235,.48)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(59,130,246,.34); }
+    .lg-purple { background: linear-gradient(145deg, rgba(192,132,252,.60), rgba(126,34,206,.48)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(147,51,234,.34); }
+    .lg-green  { background: linear-gradient(145deg, rgba(74,222,128,.58), rgba(21,128,61,.48)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(22,163,74,.34); }
+    .lg-amber  { background: linear-gradient(145deg, rgba(251,191,36,.62), rgba(180,83,9,.50)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(217,119,6,.34); }
+    .lg-red    { background: linear-gradient(145deg, rgba(248,113,113,.62), rgba(185,28,28,.50)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(220,38,38,.34); }
+    .lg-cyan   { background: linear-gradient(145deg, rgba(34,211,238,.60), rgba(14,116,144,.48)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(6,182,212,.34); }
+
+    /* Home Hero Sculpted Liquid Glass Stat Orbs */
+    .stat-orb {
+      width: 36px; height: 36px; border-radius: 12px; margin: 0 auto 6px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.38);
+      color: #fff;
+    }
+    .stat-orb svg { width: 19px; height: 19px; position: relative; z-index: 1; }
+
+    /* Sculpted Liquid Glass Theme Circle Button */
+    .theme-orb-btn {
+      width: 34px; height: 34px; border-radius: 50%; padding: 0 !important;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
+      backdrop-filter: blur(16px) saturate(200%); -webkit-backdrop-filter: blur(16px) saturate(200%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), 0 4px 12px rgba(0,0,0,.22);
+      color: var(--text); cursor: pointer; transition: transform .22s cubic-bezier(.34,1.56,.64,1), border-color .15s;
+    }
+    .theme-orb-btn:hover { border-color: rgba(147,197,253,.85); transform: rotate(14deg) scale(1.06); }
+    .theme-orb-btn:active { transform: scale(0.92); }
+    .theme-orb-btn svg { width: 17px; height: 17px; }
+
+    /* Sculpted Liquid Glass Bottom Dock Icons */
+    .nav-btn { gap: 3px; padding: 5px 12px; }
+    .nav-ico {
+      width: 34px; height: 28px; border-radius: 11px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+      transition: transform .22s cubic-bezier(.34,1.56,.64,1), background .18s, box-shadow .18s;
+    }
+    .nav-ico svg { width: 17px; height: 17px; }
+    .nav-btn.active .nav-ico {
+      background: linear-gradient(145deg, rgba(96,165,250,.65), rgba(37,99,235,.48));
+      border-color: rgba(255,255,255,.55);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.65), 0 4px 14px rgba(59,130,246,.45);
+      color: #fff;
+      transform: translateY(-2px) scale(1.06);
+    }
+    body[data-theme="light"] .nav-ico { background: rgba(15,23,42,.06); border-color: rgba(15,23,42,.10); }
+    body[data-theme="light"] .nav-btn.active .nav-ico { color: #fff; }
+
+    /* Decorative Crystal Top Glint on Home Hero */
+    .hero-spark-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-top: 10px; padding: 7px 11px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.03));
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: var(--glass-rim-sm);
+      font-size: 0.74rem; color: var(--muted); position: relative; z-index: 1;
+    }
+    .real-img-note { font-size: 0.72rem; color: #fde68a; background: rgba(245,158,11,.14); border: 1px solid rgba(251,191,36,.35); padding: 4px 8px; border-radius: 8px; margin-bottom: 6px; }
+    body[data-theme="light"] .real-img-note { color: #92400e; background: rgba(245,158,11,.14); }
     table.mini-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
     table.mini-tbl th, table.mini-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
     table.mini-tbl th { color: var(--muted); font-weight: 600; }
@@ -444,20 +637,39 @@
   </style>
 </head>
 <body>
+<div class="liquid-bg" aria-hidden="true">
+  <div class="liq-orb o1"></div>
+  <div class="liq-orb o2"></div>
+  <div class="liq-orb o3"></div>
+</div>
 
 <header>
-  <div>
-    <div class="brand-title">📘 Shubham Exam Quiz Pro</div>
-    <div class="brand-owner">Owner: Shubham Patel • v12.0 Liquid Glass Pro</div>
+  <div class="brand-wrap">
+    <div class="brand-medallion" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        <path d="M12 6l1.2 2.4L15.8 9l-2 1.8.5 2.6L12 12l-2.3 1.4.5-2.6-2-1.8 2.6-.6z" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title">Shubham Exam Quiz Pro</div>
+      <div class="brand-owner">Owner: Shubham Patel • v13.0 Crystal Liquid Glass</div>
+    </div>
   </div>
-  <div class="row" style="gap:5px;">
+  <div class="row" style="gap:6px;">
     <select id="uiLangSelect" class="hdr-ctrl" onchange="setUILanguage(this.value)" title="UI Language Switcher">
       <option value="hinglish">🌐 Hinglish</option>
       <option value="hi">🌐 हिंदी</option>
       <option value="en">🌐 English</option>
     </select>
-    <button id="btnThemeCycle" type="button" class="hdr-ctrl" onclick="cycleTheme()" title="Theme Change (Midnight / AMOLED / Light)">🌙</button>
-    <button id="btnHeaderQMap" type="button" class="btn btn-sm btn-purple hidden" onclick="openResultQMap()">🧭 Q-Map</button>
+    <button id="btnThemeCycle" type="button" class="theme-orb-btn" onclick="cycleTheme()" title="Theme Change (Midnight / AMOLED / Light)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button id="btnHeaderQMap" type="button" class="btn btn-sm btn-purple hidden" onclick="openResultQMap()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Q-Map</span>
+    </button>
     <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
   </div>
 </header>
@@ -497,7 +709,7 @@
 
 <!-- RESULT QUESTION NAVIGATOR (Q-MAP JUMP PALETTE) -->
 <div id="resultQMapModal" class="modal-bg hidden" onclick="if(event.target===this) closeResultQMap()">
-  <div class="modal-card" style="max-width:520px;">
+  <div class="modal-card" style="max-width:520px;"><div class="modal-grabber"></div>
     <div class="row" style="justify-content:space-between; margin-bottom:8px;">
       <h2 style="margin:0;" data-i18n="mod_qmap_t">🧭 Question Navigator (Direct Jump)</h2>
       <button type="button" class="btn btn-sm btn-outline" onclick="closeResultQMap()">✕</button>
@@ -510,7 +722,7 @@
 
 <!-- REAL IMAGE FULLSCREEN LIGHTBOX MODAL (0 API) -->
 <div id="imgLightboxModal" class="modal-bg hidden" onclick="if(event.target===this) closeImgLightbox()">
-  <div class="modal-card" style="max-width:680px;">
+  <div class="modal-card" style="max-width:680px;"><div class="modal-grabber"></div>
     <div class="row" style="justify-content:space-between; margin-bottom:8px;">
       <strong id="imgLightboxTitle" style="font-size:0.9rem;">🖼️ Real Reference Image</strong>
       <button type="button" class="btn btn-sm btn-outline" onclick="closeImgLightbox()">✕</button>
@@ -534,26 +746,45 @@
           <div id="heroGreeting" class="hero-greet">✨ Welcome Back, Shubham!</div>
           <div class="hero-sub" data-i18n="hero_sub">All-Subject AI Quiz Engine • SSC CGL • UPSSSC • Railway • PCS</div>
         </div>
-        <span class="badge b-green"><span class="live-dot"></span> <span data-i18n="hero_ready">Liquid Glass Ready</span></span>
+        <div class="hero-pills-top">
+          <span id="heroStreakBadge" class="badge b-amber">🔥 1 Day Streak</span>
+          <span class="badge b-green"><span class="live-dot"></span> <span data-i18n="hero_ready">Liquid Glass Active</span></span>
+        </div>
       </div>
 
       <div class="hero-stats">
         <div class="h-stat" onclick="hapticTap(); document.getElementById('libraryCardWrap').scrollIntoView({behavior:'smooth'})">
+          <div class="stat-orb lg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
           <div id="hsBooks" class="h-stat-val" style="color:#60a5fa;">0</div>
-          <div class="h-stat-lbl" data-i18n="hs_books">📚 PDFs Saved</div>
+          <div class="h-stat-lbl" data-i18n="hs_books">PDFs Saved</div>
         </div>
         <div class="h-stat" onclick="hapticTap(); switchTab('vault')">
+          <div class="stat-orb lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
           <div id="hsTests" class="h-stat-val" style="color:#c084fc;">0</div>
-          <div class="h-stat-lbl" data-i18n="hs_tests">📝 Saved Tests</div>
+          <div class="h-stat-lbl" data-i18n="hs_tests">Saved Tests</div>
         </div>
         <div class="h-stat" onclick="hapticTap(); switchTab('history')">
+          <div class="stat-orb lg-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div>
           <div id="hsAcc" class="h-stat-val" style="color:#4ade80;">--%</div>
-          <div class="h-stat-lbl" data-i18n="hs_acc">🎯 Avg Accuracy</div>
+          <div class="h-stat-lbl" data-i18n="hs_acc">Avg Accuracy</div>
         </div>
         <div class="h-stat" onclick="hapticTap(); switchTab('vault')">
+          <div class="stat-orb lg-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2.5-6-.2 1.8-1 2.8-2 3.2C14.2 5.2 13.5 3.5 12 2z"/><path d="M8.5 14.5A5.5 5.5 0 1 0 17.5 10"/></svg></div>
           <div id="hsMistakes" class="h-stat-val" style="color:#fbbf24;">0</div>
-          <div class="h-stat-lbl" data-i18n="hs_mistakes">🔥 Mistake Bank</div>
+          <div class="h-stat-lbl" data-i18n="hs_mistakes">Mistake Bank</div>
         </div>
+      </div>
+
+      <div id="homeSubjectRibbon" class="subj-ribbon">
+        <button type="button" class="subj-chip active" onclick="selectHomeSubject(this, 'Auto-Detect Subject')">✨ All Subjects</button>
+        <button type="button" class="subj-chip" onclick="selectHomeSubject(this, 'History (Itihas)')">🏛️ History</button>
+        <button type="button" class="subj-chip" onclick="selectHomeSubject(this, 'Polity & Constitution')">⚖️ Polity</button>
+        <button type="button" class="subj-chip" onclick="selectHomeSubject(this, 'Geography (Bhugol)')">🌍 Geography</button>
+        <button type="button" class="subj-chip" onclick="selectHomeSubject(this, 'General Science (Physics/Chem/Bio)')">🔬 Science</button>
+        <button type="button" class="subj-chip" onclick="selectHomeSubject(this, 'Indian Economy')">📈 Economy</button>
+        <button type="button" class="subj-chip" onclick="selectHomeSubject(this, 'Computer Knowledge')">💻 Computer</button>
+        <button type="button" class="subj-chip" onclick="selectHomeSubject(this, 'Static GK & Current Affairs')">🎯 Static GK</button>
+        <button type="button" class="subj-chip" onclick="selectHomeSubject(this, 'UP Special / State GK')">🗺️ UP Special</button>
       </div>
 
       <div class="hero-actions">
@@ -573,7 +804,7 @@
 
     <div id="libraryCardWrap" class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-        <h2 style="margin:0;" data-i18n="lib_title">📚 My Library (Sabhi Subjects ki PDFs)</h2>
+        <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="lib_title">My Library (Sabhi Subjects ki PDFs)</span></h2>
         <label class="btn btn-sm btn-green" style="margin:0; color:#fff;">
           <span data-i18n="lib_upload">+ Apni PDF Upload Karein</span>
           <input type="file" id="pdfUploadInput" accept="application/pdf" class="hidden" />
@@ -753,7 +984,7 @@
   <section id="sec-history" class="hidden">
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="hist_title">🕒 Quiz Generation & Study History</h2>
+        <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><span data-i18n="hist_title">Quiz Generation & Study History</span></h2>
         <div class="row">
           <span id="historyTotalBadge" class="badge b-blue">0 Records</span>
           <button class="btn btn-sm btn-red" onclick="clearAllHistory()" data-i18n="btn_clear_all">🗑️ Clear All</button>
@@ -827,7 +1058,7 @@
   <section id="sec-result" class="hidden">
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-        <h2 style="margin:0;" data-i18n="res_title">📊 Final Result & Analysis</h2>
+        <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span data-i18n="res_title">Final Result & Analysis</span></h2>
         <div class="row">
           <button class="btn btn-sm btn-purple" onclick="openResultQMap()" data-i18n="res_qmap">🧭 Q-Jump Map</button>
           <button class="btn btn-sm btn-red" onclick="deleteCurrentResultTest()" data-i18n="res_del">🗑️ Delete Test</button>
@@ -879,7 +1110,7 @@
   <section id="sec-vault" class="hidden">
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="vault_mistake">🎯 Global Mistake Bank</h2>
+        <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span><span data-i18n="vault_mistake">Global Mistake Bank</span></h2>
         <span id="mistakeBankCount" class="badge b-red">0 Questions</span>
       </div>
       <p class="small-muted" style="margin-bottom:10px;" data-i18n="vault_m_desc">Har test ke galat aur skipped sawal yahan auto-save hote hain.</p>
@@ -891,7 +1122,7 @@
 
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-        <h2 style="margin:0;" data-i18n="vault_saved">💾 Saved Tests (Offline Revision)</h2>
+        <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span><span data-i18n="vault_saved">Saved Tests (Offline Revision)</span></h2>
         <div class="row">
           <button class="btn btn-sm btn-red" onclick="clearAllSavedTests()" data-i18n="btn_del_all">🗑️ Delete All</button>
           <button class="btn btn-sm btn-outline" onclick="exportBackup()" data-i18n="btn_export">⬇ Export Backup</button>
@@ -905,7 +1136,7 @@
     </div>
 
     <div class="card">
-      <h2 data-i18n="vault_bm">⭐ Bookmarked Questions</h2>
+      <h2 class="h-title-row"><span class="lg-ico lg-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span data-i18n="vault_bm">Bookmarked Questions</span></h2>
       <div id="bookmarksList"></div>
     </div>
   </section>
@@ -916,7 +1147,7 @@
     <!-- SHARED ACCESS PASS CARD (NO API KEY NEEDED FOR AUTHORIZED USERS) -->
     <div class="card" style="border-color: rgba(74,222,128,.45);">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="set_shared">🔐 Owner Shared Access Pass (Bina API Key Chalayein)</h2>
+        <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span data-i18n="set_shared">Owner Shared Access Pass (Bina API Key Chalayein)</span></h2>
         <span id="sharedPassBadge" class="badge b-grey">Off</span>
       </div>
       <p class="small-muted" style="margin-bottom:10px;" data-i18n="set_shared_desc">Agar Owner (Shubham Patel) ne aapko Access Link ya Code diya hai, to yahan activate karein—aapko koi API key nahi dalni padegi. Jab tak Owner allow rakhenge, app free chalega; access band hone par aap neeche apni khud ki API keys daal kar chala sakte hain.</p>
@@ -950,7 +1181,7 @@
     <!-- DYNAMIC "+" API KEY & MODEL MANAGER (UNLIMITED KEYS, ANY PROVIDER, ANY MODEL) -->
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <h2 style="margin:0;" data-i18n="set_apis">🔑 Apne AI & Gov Search APIs (Jitne Chahein Add Karein)</h2>
+        <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span><span data-i18n="set_apis">Apne AI & Gov Search APIs (Jitne Chahein Add Karein)</span></h2>
         <div class="row">
           <button type="button" class="btn btn-sm btn-outline" onclick="toggleVaultKeyVis()" data-i18n="btn_show_hide">👁 Show/Hide</button>
           <button type="button" class="api-plus-btn" onclick="openAddApiPanel()" title="Add API Key / Model">+</button>
@@ -1037,10 +1268,10 @@
     </div>
 
     <div class="card">
-      <h2 data-i18n="set_info">🔄 App Update & Owner Info</h2>
+      <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v12.0 Liquid Glass Pro • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v13.0 Crystal Liquid Glass • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1049,15 +1280,27 @@
 </main>
 
 <nav id="bottomNav" class="nav-bar">
-  <button class="nav-btn active" data-tab="library" onclick="hapticTap(); switchTab('library')">📚<span data-i18n="nav_lib">Library</span></button>
-  <button class="nav-btn" data-tab="history" onclick="hapticTap(); switchTab('history')">🕒<span data-i18n="nav_hist">History</span></button>
-  <button class="nav-btn" data-tab="vault" onclick="hapticTap(); switchTab('vault')">💾<span data-i18n="nav_vault">Vault</span></button>
-  <button class="nav-btn" data-tab="settings" onclick="hapticTap(); switchTab('settings')">⚙️<span data-i18n="nav_set">Settings</span></button>
+  <button class="nav-btn active" data-tab="library" onclick="hapticTap(); switchTab('library')">
+    <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+    <span data-i18n="nav_lib">Library</span>
+  </button>
+  <button class="nav-btn" data-tab="history" onclick="hapticTap(); switchTab('history')">
+    <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
+    <span data-i18n="nav_hist">History</span>
+  </button>
+  <button class="nav-btn" data-tab="vault" onclick="hapticTap(); switchTab('vault')">
+    <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+    <span data-i18n="nav_vault">Vault</span>
+  </button>
+  <button class="nav-btn" data-tab="settings" onclick="hapticTap(); switchTab('settings')">
+    <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+    <span data-i18n="nav_set">Settings</span>
+  </button>
 </nav>
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v12.0 Liquid Glass Pro';
+const APP_VERSION = 'v13.0 Crystal Liquid Glass';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -1135,17 +1378,21 @@ function hapticTap() { try { if (navigator.vibrate) navigator.vibrate(10); } cat
 
 // ==================== 3-THEME ENGINE (MIDNIGHT / AMOLED BLACK / LIGHT) ====================
 const THEMES = ['midnight', 'amoled', 'light'];
-const THEME_ICONS = { midnight: '🌙', amoled: '🖤', light: '☀️' };
-const THEME_NAMES = { midnight: 'Midnight Dark', amoled: 'AMOLED Pure Black', light: 'Clean Light' };
+const THEME_SVGS = {
+  midnight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+  amoled: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>',
+  light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+};
+const THEME_NAMES = { midnight: 'Midnight Crystal', amoled: 'AMOLED Pure Black', light: 'Crystal Light' };
 
 function applyTheme(theme) {
   const th = THEMES.includes(theme) ? theme : 'midnight';
   document.body.setAttribute('data-theme', th);
   localStorage.setItem('ui_theme', th);
   const btn = document.getElementById('btnThemeCycle');
-  if (btn) btn.textContent = THEME_ICONS[th];
+  if (btn) btn.innerHTML = THEME_SVGS[th];
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.content = th === 'light' ? '#f1f5f9' : (th === 'amoled' ? '#000000' : '#0b1120');
+  if (metaTheme) metaTheme.content = th === 'light' ? '#dce8f8' : (th === 'amoled' ? '#000000' : '#040814');
 }
 function cycleTheme() {
   hapticTap();
@@ -1161,7 +1408,7 @@ const I18N = {
     nav_lib: 'Library', nav_hist: 'History', nav_vault: 'Vault', nav_set: 'Settings',
     hero_sub: 'All-Subject AI Quiz Engine • SSC CGL • UPSSSC • Railway • PCS',
     hero_ready: 'Liquid Glass Ready',
-    hs_books: '📚 PDFs Saved', hs_tests: '📝 Saved Tests', hs_acc: '🎯 Avg Accuracy', hs_mistakes: '🔥 Mistake Bank',
+    hs_books: 'PDFs Saved', hs_tests: 'Saved Tests', hs_acc: 'Avg Accuracy', hs_mistakes: 'Mistake Bank',
     hero_prac_m: '🔁 Practice Mistakes', hero_up: '📤 Upload PDF', hero_apis: '🔑 AI & APIs',
     hero_resume: '⚡ Continue Next Pages',
     hero_quotes: [
@@ -1170,7 +1417,7 @@ const I18N = {
       'Speed aur Accuracy dono ek saath tab badhte hain jab aap timed tests dete hain.'
     ],
     greet_m: '🌅 Good Morning, Shubham!', greet_a: '☀️ Good Afternoon, Shubham!', greet_e: '🌙 Good Evening, Shubham!',
-    lib_title: '📚 My Library (Sabhi Subjects ki PDFs)',
+    lib_title: 'My Library (Sabhi Subjects ki PDFs)',
     lib_upload: '+ Apni PDF Upload Karein',
     lib_desc: 'Apni kisi bhi subject ki PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) ek baar upload karein—permanently save rahegi aur 1 click mein remove bhi hogi.',
     lib_empty: 'Abhi koi PDF upload nahi hai. Upar "+ Apni PDF Upload Karein" dabakar kisi bhi subject ki PDF upload karein.',
@@ -1198,7 +1445,7 @@ const I18N = {
     opt_exp_all: '📦 Pre-Load All Explanations (Offline Revision ke Liye)',
     pat_hint_def: 'Jo type nahi chahiye use 0 ya khali chhod dein:',
     btn_start_gen: '⚡ Turbo Test Banayein',
-    hist_title: '🕒 Quiz Generation & Study History',
+    hist_title: 'Quiz Generation & Study History',
     hist_desc: 'Yahan poora record dikhega ki kis PDF ke kis page se kis page tak, kitne pages aur kitne questions banaye gaye the, aur unmein kya score raha.',
     hist_empty: 'Abhi tak koi test generate nahi kiya gaya hai. Jaise hi aap pehla test banayenge, yahan poora record dikhega.',
     btn_clear_all: '🗑️ Clear All', btn_del_all: '🗑️ Delete All', btn_open_off: '▶ Test Kholen (Offline)', btn_next_pg: '➡ Agle Pages', btn_del: 'Delete',
@@ -1206,22 +1453,22 @@ const I18N = {
     ex_timeup: '⏰ Is question ka time limit khatam ho gaya hai — options locked hain.',
     ex_clear: 'Clear', ex_mark: 'Mark Review & Next', ex_show: '👁 Show Answer', ex_prev: '← Prev', ex_next: 'Save & Next →',
     ex_keys: 'Laptop Shortcuts: 1-4 (Option), ← / → (Prev/Next), M (Mark Review), Esc (Clear)',
-    res_title: '📊 Final Result & Analysis', res_qmap: '🧭 Q-Jump Map', res_del: '🗑️ Delete Test',
+    res_title: 'Final Result & Analysis', res_qmap: '🧭 Q-Jump Map', res_del: '🗑️ Delete Test',
     res_page_perf: '📄 Page-Wise Performance', th_page: 'PDF Page', th_total: 'Total',
     res_live_verify: '🏛️ Gov Web + Live Verify (Wrong + Skipped)', res_re_m: '🔁 Re-Attempt Wrong & Skipped', res_re_all: '📝 Poora Test Dobara (Offline)',
     flt_all: 'Sabhi', flt_wrong: 'Galat', flt_skip: 'Skipped', flt_right: 'Sahi', flt_mark: 'Marked',
-    vault_mistake: '🎯 Global Mistake Bank', vault_m_desc: 'Har test ke galat aur skipped sawal yahan auto-save hote hain.',
+    vault_mistake: 'Global Mistake Bank', vault_m_desc: 'Har test ke galat aur skipped sawal yahan auto-save hote hain.',
     vault_m_btn: '🔁 Practice All Mistakes (Offline)', vault_m_clr: 'Clear Mistake Bank',
-    vault_saved: '💾 Saved Tests (Offline Revision)', btn_export: '⬇ Export Backup', btn_import: '⬆ Import Backup',
-    vault_bm: '⭐ Bookmarked Questions', vault_no_tests: 'Abhi koi saved test nahi hai.', vault_no_bm: 'Abhi koi question bookmark nahi kiya gaya hai.',
-    set_shared: '🔐 Owner Shared Access Pass (Bina API Key Chalayein)',
+    vault_saved: 'Saved Tests (Offline Revision)', btn_export: '⬇ Export Backup', btn_import: '⬆ Import Backup',
+    vault_bm: 'Bookmarked Questions', vault_no_tests: 'Abhi koi saved test nahi hai.', vault_no_bm: 'Abhi koi question bookmark nahi kiya gaya hai.',
+    set_shared: 'Owner Shared Access Pass (Bina API Key Chalayein)',
     set_shared_desc: 'Agar Owner (Shubham Patel) ne aapko Access Link ya Code diya hai, to yahan activate karein—aapko koi API key nahi dalni padegi. Jab tak Owner allow rakhenge, app free chalega; access band hone par aap neeche apni khud ki API keys daal kar chala sakte hain.',
     lbl_owner_url: 'Owner Server URL (Cloudflare Worker)', lbl_acc_code: 'Aapka Access Code', ph_acc_code: 'e.g. didi01 ya friend02',
     btn_act_acc: '✅ Access Activate & Check Karein', btn_dis_acc: 'Disconnect / Own Keys Use Karein',
     owner_tool_sum: '👑 Owner Tool (Sirf Shubham Patel): Friend ke Liye 1-Click Access Link Banayein',
     owner_tool_desc: 'Pehle Cloudflare Worker ke ACCESS_CODES mein naya code (jaise rohit02) add karein, phir wahi code yahan daal kar 1-click WhatsApp link bana lein. Access band karne ke liye Cloudflare se bas wahi code delete kar dein—turant band ho jayega!',
     ph_inv_code: 'Friend ka code likhein (e.g. rohit02)', btn_gen_link: '🔗 Link Banayein & Copy', ph_out_link: 'Generated 1-click access link yahan aayega...',
-    set_apis: '🔑 Apne AI & Gov Search APIs (Jitne Chahein Add Karein)', btn_show_hide: '👁 Show/Hide',
+    set_apis: 'Apne AI & Gov Search APIs (Jitne Chahein Add Karein)', btn_show_hide: '👁 Show/Hide',
     set_apis_desc: 'Upar + icon dabakar kisi bhi AI (GPT/ChatGPT, Gemini, Grok, Perplexity, Claude, DeepSeek, Groq, GitHub Free GPT-4o/Grok, Cerebras, Mistral, OpenRouter, SambaNova, Nvidia, Cohere, HuggingFace, Custom AI) ya Indian Gov Web Search (Tavily/Serper) ki jitni chahein utni keys aur specific models add karein.',
     add_api_title: '➕ Nayi 1-Line API Key Add Karein (Auto-Detect)',
     lbl_api_step1: 'Step 1: Apni 1-Line API Key / Token Yahan Paste Karein', ph_api_key: 'Bas apni key paste karein (github_pat_... / gsk_... / AIza... / tvly-... / sk-...)',
@@ -1231,7 +1478,7 @@ const I18N = {
     btn_add_pool: '✅ Add to Pool (Auto-ON)', btn_add_another: '➕ Add Another API / Model', btn_test_all: '🧪 Sabhi Added APIs Test Karein',
     set_apis_foot: 'Saari API keys sirf aapke device mein locally save hoti hain. Jitni zyada keys add karenge, speed utni tez hogi aur rate limit kabhi nahi aayega.',
     api_empty: 'Abhi koi personal API key add nahi hai. Upar green + button dabakar apni 1-line API key paste karein.',
-    set_info: '🔄 App Update & Owner Info', lbl_app_name: 'App Name:', lbl_owner_name: 'Owner:', btn_check_upd: '🔄 Check & Apply Latest Update Now',
+    set_info: 'App Update & Owner Info', lbl_app_name: 'App Name:', lbl_owner_name: 'Owner:', btn_check_upd: '🔄 Check & Apply Latest Update Now',
     mod_pause_t: '⏸ Test Paused', mod_pause_d: 'Timer ruk gaya hai. Ready hone par wahi se continue karein.', mod_pause_b: '▶ Resume Test',
     mod_rev_t: '🔒 Shared Access Band Ho Gaya Hai', mod_rev_d: 'Owner (Shubham Patel) ne aapka shared access code band kar diya hai. Ab is app ko chalane ke liye Settings mein apni khud ki free API keys dalein.', mod_rev_b: '⚙️ Settings Mein Apni API Key Dalein',
     mod_sub_t: '📋 Exam Submit Summary', mod_sub_d: 'Final submit karne se pehle apna status check karein:', mod_sub_back: 'Wapas Jayein', mod_sub_ok: 'Confirm Submit',
@@ -1245,13 +1492,14 @@ const I18N = {
     chip_gov: '🏛️ Gov & NCERT Explain', chip_det: '📖 Detail Explain', chip_trk: '🧠 Yaad Trick', chip_fct: '📌 5 Extra Exam Facts',
     ph_doubt: 'Is sawal par koi bhi doubt yahi poochein...', btn_ask: 'Poochein',
     opt_sahi_inapp: '🤖 Optional: Is sahi sawal par In-App AI / Gov Web / Yaad Trick chahiye? (Tap karein)',
-    btn_recheck: '🧪 Re-Check'
+    btn_recheck: '🧪 Re-Check',
+    img_not_found: 'Wikipedia/Wikidata par is exact topic ki real photo uplabdh nahi hai (galat/unrelated photo block kar di gayi hai).'
   },
   hi: {
     nav_lib: 'लाइब्रेरी', nav_hist: 'इतिहास', nav_vault: 'वॉल्ट', nav_set: 'सेटिंग्स',
     hero_sub: 'सभी विषयों का AI क्विज़ इंजन • SSC CGL • UPSSSC • रेलवे • PCS',
     hero_ready: 'लिक्विड ग्लास सक्रिय',
-    hs_books: '📚 सेव PDFs', hs_tests: '📝 सेव टेस्ट', hs_acc: '🎯 औसत सटीकता', hs_mistakes: '🔥 मिस्टेक बैंक',
+    hs_books: 'सेव PDFs', hs_tests: 'सेव टेस्ट', hs_acc: 'औसत सटीकता', hs_mistakes: 'मिस्टेक बैंक',
     hero_prac_m: '🔁 गलतियों का अभ्यास', hero_up: '📤 PDF अपलोड करें', hero_apis: '🔑 AI व APIs',
     hero_resume: '⚡ अगले पेज से जारी रखें',
     hero_quotes: [
@@ -1260,7 +1508,7 @@ const I18N = {
       'टाइमर के साथ अभ्यास करने से गति और सटीकता दोनों एक साथ बढ़ती हैं।'
     ],
     greet_m: '🌅 सुप्रभात, शुभम!', greet_a: '☀️ नमस्कार, शुभम!', greet_e: '🌙 शुभ संध्या, शुभम!',
-    lib_title: '📚 मेरी लाइब्रेरी (सभी विषयों की PDF)',
+    lib_title: 'मेरी लाइब्रेरी (सभी विषयों की PDF)',
     lib_upload: '+ अपनी PDF अपलोड करें',
     lib_desc: 'अपनी किसी भी विषय की PDF (इतिहास, राजव्यवस्था, भूगोल, अर्थव्यवस्था, विज्ञान, कंप्यूटर, सामान्य ज्ञान, हिंदी/अंग्रेज़ी, गणित) एक बार अपलोड करें—हमेशा सुरक्षित रहेगी और 1 क्लिक में हट भी जाएगी।',
     lib_empty: 'अभी कोई PDF अपलोड नहीं है। ऊपर "+ अपनी PDF अपलोड करें" दबाकर किसी भी विषय की PDF अपलोड करें।',
@@ -1288,7 +1536,7 @@ const I18N = {
     opt_exp_all: '📦 सभी व्याख्याएँ पहले से लोड करें (ऑफ़लाइन रिवीज़न)',
     pat_hint_def: 'जो प्रकार नहीं चाहिए उसे 0 या खाली छोड़ दें:',
     btn_start_gen: '⚡ टर्बो टेस्ट बनाएँ',
-    hist_title: '🕒 क्विज़ निर्माण व अध्ययन इतिहास',
+    hist_title: 'क्विज़ निर्माण व अध्ययन इतिहास',
     hist_desc: 'यहाँ पूरा रिकॉर्ड दिखेगा कि किस PDF के किस पेज से किस पेज तक, कितने पेज और कितने प्रश्न बनाए गए थे, और उनमें आपका क्या स्कोर रहा।',
     hist_empty: 'अभी तक कोई टेस्ट नहीं बनाया गया है। पहला टेस्ट बनाते ही यहाँ पूरा रिकॉर्ड दिखाई देगा।',
     btn_clear_all: '🗑️ सब साफ़ करें', btn_del_all: '🗑️ सब हटाएँ', btn_open_off: '▶ टेस्ट खोलें (ऑफ़लाइन)', btn_next_pg: '➡ अगले पेज', btn_del: 'हटाएँ',
@@ -1296,22 +1544,22 @@ const I18N = {
     ex_timeup: '⏰ इस प्रश्न की समय सीमा समाप्त हो गई है — विकल्प लॉक हैं।',
     ex_clear: 'हटाएँ', ex_mark: 'रिव्यू व अगला', ex_show: '👁 उत्तर देखें', ex_prev: '← पिछला', ex_next: 'सेव व अगला →',
     ex_keys: 'लैपटॉप शॉर्टकट: 1-4 (विकल्प), ← / → (पिछला/अगला), M (मार्क रिव्यू), Esc (साफ़ करें)',
-    res_title: '📊 अंतिम परिणाम एवं विश्लेषण', res_qmap: '🧭 प्रश्न मैप', res_del: '🗑️ टेस्ट हटाएँ',
+    res_title: 'अंतिम परिणाम एवं विश्लेषण', res_qmap: '🧭 प्रश्न मैप', res_del: '🗑️ टेस्ट हटाएँ',
     res_page_perf: '📄 पेज-वार प्रदर्शन', th_page: 'PDF पेज', th_total: 'कुल',
     res_live_verify: '🏛️ सरकारी वेब + लाइव सत्यापन (गलत + छोड़े गए)', res_re_m: '🔁 गलत व छोड़े गए दोबारा दें', res_re_all: '📝 पूरा टेस्ट दोबारा (ऑफ़लाइन)',
     flt_all: 'सभी', flt_wrong: 'गलत', flt_skip: 'छोड़े गए', flt_right: 'सही', flt_mark: 'चिह्नित',
-    vault_mistake: '🎯 ग्लोबल मिस्टेक बैंक', vault_m_desc: 'हर टेस्ट के गलत और छोड़े गए प्रश्न यहाँ अपने-आप सेव हो जाते हैं।',
+    vault_mistake: 'ग्लोबल मिस्टेक बैंक', vault_m_desc: 'हर टेस्ट के गलत और छोड़े गए प्रश्न यहाँ अपने-आप सेव हो जाते हैं।',
     vault_m_btn: '🔁 सभी गलतियों का अभ्यास (ऑफ़लाइन)', vault_m_clr: 'मिस्टेक बैंक साफ़ करें',
-    vault_saved: '💾 सेव किए गए टेस्ट (ऑफ़लाइन रिवीज़न)', btn_export: '⬇ बैकअप डाउनलोड', btn_import: '⬆ बैकअप इम्पोर्ट',
-    vault_bm: '⭐ बुकमार्क प्रश्न', vault_no_tests: 'अभी कोई सेव टेस्ट नहीं है।', vault_no_bm: 'अभी कोई प्रश्न बुकमार्क नहीं किया गया है।',
-    set_shared: '🔐 ओनर शेयर्ड एक्सेस पास (बिना API कुंजी चलाएँ)',
+    vault_saved: 'सेव किए गए टेस्ट (ऑफ़लाइन रिवीज़न)', btn_export: '⬇ बैकअप डाउनलोड', btn_import: '⬆ बैकअप इम्पोर्ट',
+    vault_bm: 'बुकमार्क प्रश्न', vault_no_tests: 'अभी कोई सेव टेस्ट नहीं है।', vault_no_bm: 'अभी कोई प्रश्न बुकमार्क नहीं किया गया है।',
+    set_shared: 'ओनर शेयर्ड एक्सेस पास (बिना API कुंजी चलाएँ)',
     set_shared_desc: 'यदि ओनर (शुभम पटेल) ने आपको एक्सेस लिंक या कोड दिया है, तो यहाँ सक्रिय करें—आपको कोई API कुंजी नहीं डालनी पड़ेगी। जब तक ओनर अनुमति रखेंगे ऐप चलेगा; एक्सेस बंद होने पर आप नीचे अपनी API कुंजियाँ डालकर चला सकते हैं।',
     lbl_owner_url: 'ओनर सर्वर URL (Cloudflare Worker)', lbl_acc_code: 'आपका एक्सेस कोड', ph_acc_code: 'जैसे didi01 या friend02',
     btn_act_acc: '✅ एक्सेस सक्रिय व जाँच करें', btn_dis_acc: 'डिस्कनेक्ट / अपनी API कुंजी उपयोग करें',
     owner_tool_sum: '👑 ओनर टूल (केवल शुभम पटेल): दोस्त के लिए 1-क्लिक एक्सेस लिंक बनाएँ',
     owner_tool_desc: 'पहले Cloudflare Worker के ACCESS_CODES में नया कोड जोड़ें, फिर वही कोड यहाँ डालकर 1-क्लिक व्हाट्सऐप लिंक बना लें। एक्सेस बंद करने के लिए Cloudflare से वह कोड हटा दें—तुरंत बंद हो जाएगा!',
     ph_inv_code: 'दोस्त का कोड लिखें (जैसे rohit02)', btn_gen_link: '🔗 लिंक बनाएँ व कॉपी करें', ph_out_link: 'बनाया गया 1-क्लिक एक्सेस लिंक यहाँ दिखेगा...',
-    set_apis: '🔑 अपने AI व सरकारी खोज APIs (जितने चाहें जोड़ें)', btn_show_hide: '👁 दिखाएँ/छिपाएँ',
+    set_apis: 'अपने AI व सरकारी खोज APIs (जितने चाहें जोड़ें)', btn_show_hide: '👁 दिखाएँ/छिपाएँ',
     set_apis_desc: 'ऊपर + आइकन दबाकर किसी भी AI (ChatGPT, Gemini, Grok, Perplexity, Claude, DeepSeek, Groq, GitHub फ्री GPT-4o/Grok, Cerebras, Mistral, OpenRouter, SambaNova, Nvidia, Cohere, HuggingFace, कस्टम AI) या सरकारी वेब सर्च (Tavily/Serper) की जितनी चाहें उतनी कुंजियाँ व मॉडल जोड़ें।',
     add_api_title: '➕ नई 1-लाइन API कुंजी जोड़ें (ऑटो-डिटेक्ट)',
     lbl_api_step1: 'चरण 1: अपनी 1-लाइन API कुंजी / टोकन यहाँ पेस्ट करें', ph_api_key: 'बस अपनी कुंजी पेस्ट करें (github_pat_... / gsk_... / AIza... / tvly-... / sk-...)',
@@ -1321,7 +1569,7 @@ const I18N = {
     btn_add_pool: '✅ पूल में जोड़ें (ऑटो-ON)', btn_add_another: '➕ एक और API / मॉडल जोड़ें', btn_test_all: '🧪 सभी जोड़ी गई APIs जाँचें',
     set_apis_foot: 'सभी API कुंजियाँ केवल आपके डिवाइस में सुरक्षित रहती हैं। जितनी अधिक कुंजियाँ जोड़ेंगे, गति उतनी तेज़ होगी और लिमिट कभी नहीं आएगी।',
     api_empty: 'अभी कोई व्यक्तिगत API कुंजी नहीं जोड़ी गई है। ऊपर हरे + बटन को दबाकर अपनी 1-लाइन कुंजी पेस्ट करें।',
-    set_info: '🔄 ऐप अपडेट व ओनर जानकारी', lbl_app_name: 'ऐप का नाम:', lbl_owner_name: 'ओनर:', btn_check_upd: '🔄 नवीनतम अपडेट जाँचें व लागू करें',
+    set_info: 'ऐप अपडेट व ओनर जानकारी', lbl_app_name: 'ऐप का नाम:', lbl_owner_name: 'ओनर:', btn_check_upd: '🔄 नवीनतम अपडेट जाँचें व लागू करें',
     mod_pause_t: '⏸ टेस्ट रुका हुआ है', mod_pause_d: 'टाइमर रुक गया है। तैयार होने पर वहीं से जारी रखें।', mod_pause_b: '▶ टेस्ट जारी रखें',
     mod_rev_t: '🔒 शेयर्ड एक्सेस बंद हो गया है', mod_rev_d: 'ओनर (शुभम पटेल) ने आपका शेयर्ड एक्सेस कोड बंद कर दिया है। अब आगे चलाने के लिए सेटिंग्स में अपनी निःशुल्क API कुंजियाँ डालें।', mod_rev_b: '⚙️ सेटिंग्स में अपनी API कुंजी डालें',
     mod_sub_t: '📋 परीक्षा सबमिट सारांश', mod_sub_d: 'अंतिम सबमिट करने से पहले अपनी स्थिति जाँचें:', mod_sub_back: 'वापस जाएँ', mod_sub_ok: 'सबमिट पुष्टि करें',
@@ -1335,13 +1583,14 @@ const I18N = {
     chip_gov: '🏛️ सरकारी व NCERT व्याख्या', chip_det: '📖 विस्तृत व्याख्या', chip_trk: '🧠 याद करने की ट्रिक', chip_fct: '📌 5 अतिरिक्त परीक्षा तथ्य',
     ph_doubt: 'इस प्रश्न पर कोई भी संदेह यहीं पूछें...', btn_ask: 'पूछें',
     opt_sahi_inapp: '🤖 वैकल्पिक: इस सही प्रश्न पर इन-ऐप AI / सरकारी वेब / ट्रिक चाहिए? (टैप करें)',
-    btn_recheck: '🧪 पुनः जाँचें'
+    btn_recheck: '🧪 पुनः जाँचें',
+    img_not_found: 'इस सटीक विषय की वास्तविक फ़ोटो Wikipedia/Wikidata पर उपलब्ध नहीं है (असंबंधित फ़ोटो ब्लॉक कर दी गई है)।'
   },
   en: {
     nav_lib: 'Library', nav_hist: 'History', nav_vault: 'Vault', nav_set: 'Settings',
     hero_sub: 'All-Subject AI Quiz Engine • SSC CGL • UPSSSC • Railway • PCS',
     hero_ready: 'Liquid Glass Ready',
-    hs_books: '📚 PDFs Saved', hs_tests: '📝 Saved Tests', hs_acc: '🎯 Avg Accuracy', hs_mistakes: '🔥 Mistake Bank',
+    hs_books: 'PDFs Saved', hs_tests: 'Saved Tests', hs_acc: 'Avg Accuracy', hs_mistakes: 'Mistake Bank',
     hero_prac_m: '🔁 Practice Mistakes', hero_up: '📤 Upload PDF', hero_apis: '🔑 AI & APIs',
     hero_resume: '⚡ Continue Next Pages',
     hero_quotes: [
@@ -1350,7 +1599,7 @@ const I18N = {
       'Timed tests sharpen both speed and decision-making for real exam day.'
     ],
     greet_m: '🌅 Good Morning, Shubham!', greet_a: '☀️ Good Afternoon, Shubham!', greet_e: '🌙 Good Evening, Shubham!',
-    lib_title: '📚 My Library (All-Subject PDFs)',
+    lib_title: 'My Library (All-Subject PDFs)',
     lib_upload: '+ Upload Your PDF',
     lib_desc: 'Upload any subject PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) once—stored permanently on your device with 1-click removal.',
     lib_empty: 'No PDF uploaded yet. Tap "+ Upload Your PDF" above to add any subject PDF.',
@@ -1378,7 +1627,7 @@ const I18N = {
     opt_exp_all: '📦 Pre-Load All Explanations (For Offline Revision)',
     pat_hint_def: 'Enter 0 or leave blank for any question type you do not need:',
     btn_start_gen: '⚡ Generate Turbo Test',
-    hist_title: '🕒 Quiz Generation & Study History',
+    hist_title: 'Quiz Generation & Study History',
     hist_desc: 'View the complete log of which PDF pages were scanned, how many questions were generated, and your scores across attempts.',
     hist_empty: 'No tests generated yet. Your full generation and score log will appear here.',
     btn_clear_all: '🗑️ Clear All', btn_del_all: '🗑️ Delete All', btn_open_off: '▶ Open Test (Offline)', btn_next_pg: '➡ Next Pages', btn_del: 'Delete',
@@ -1386,22 +1635,22 @@ const I18N = {
     ex_timeup: '⏰ Time limit for this question has ended — options are locked.',
     ex_clear: 'Clear', ex_mark: 'Mark Review & Next', ex_show: '👁 Show Answer', ex_prev: '← Prev', ex_next: 'Save & Next →',
     ex_keys: 'Keyboard Shortcuts: 1-4 (Option), ← / → (Prev/Next), M (Mark Review), Esc (Clear)',
-    res_title: '📊 Final Result & Analysis', res_qmap: '🧭 Q-Jump Map', res_del: '🗑️ Delete Test',
+    res_title: 'Final Result & Analysis', res_qmap: '🧭 Q-Jump Map', res_del: '🗑️ Delete Test',
     res_page_perf: '📄 Page-Wise Performance', th_page: 'PDF Page', th_total: 'Total',
     res_live_verify: '🏛️ Gov Web + Live Verify (Wrong + Skipped)', res_re_m: '🔁 Re-Attempt Wrong & Skipped', res_re_all: '📝 Re-Attempt Full Test (Offline)',
     flt_all: 'All', flt_wrong: 'Wrong', flt_skip: 'Skipped', flt_right: 'Correct', flt_mark: 'Marked',
-    vault_mistake: '🎯 Global Mistake Bank', vault_m_desc: 'All wrong and skipped questions from every test are auto-saved here for revision.',
+    vault_mistake: 'Global Mistake Bank', vault_m_desc: 'All wrong and skipped questions from every test are auto-saved here for revision.',
     vault_m_btn: '🔁 Practice All Mistakes (Offline)', vault_m_clr: 'Clear Mistake Bank',
-    vault_saved: '💾 Saved Tests (Offline Revision)', btn_export: '⬇ Export Backup', btn_import: '⬆ Import Backup',
-    vault_bm: '⭐ Bookmarked Questions', vault_no_tests: 'No saved tests yet.', vault_no_bm: 'No bookmarked questions yet.',
-    set_shared: '🔐 Owner Shared Access Pass (No API Key Needed)',
+    vault_saved: 'Saved Tests (Offline Revision)', btn_export: '⬇ Export Backup', btn_import: '⬆ Import Backup',
+    vault_bm: 'Bookmarked Questions', vault_no_tests: 'No saved tests yet.', vault_no_bm: 'No bookmarked questions yet.',
+    set_shared: 'Owner Shared Access Pass (No API Key Needed)',
     set_shared_desc: 'If the Owner (Shubham Patel) gave you an Access Link or Code, activate it here—you will not need to enter any API keys. The app works freely while allowed; if access is revoked, simply add your own free API keys below.',
     lbl_owner_url: 'Owner Server URL (Cloudflare Worker)', lbl_acc_code: 'Your Access Code', ph_acc_code: 'e.g. didi01 or friend02',
     btn_act_acc: '✅ Activate & Verify Access', btn_dis_acc: 'Disconnect / Use Own Keys',
     owner_tool_sum: '👑 Owner Tool (Shubham Patel Only): Generate 1-Click Access Link',
     owner_tool_desc: 'First add a new code (e.g. rohit02) in Cloudflare Worker ACCESS_CODES, then enter the same code here to generate a 1-click WhatsApp link. To revoke access anytime, just delete that code in Cloudflare!',
     ph_inv_code: 'Enter friend code (e.g. rohit02)', btn_gen_link: '🔗 Generate & Copy Link', ph_out_link: 'Generated 1-click access link will appear here...',
-    set_apis: '🔑 Your AI & Gov Search APIs (Add Unlimited)', btn_show_hide: '👁 Show/Hide',
+    set_apis: 'Your AI & Gov Search APIs (Add Unlimited)', btn_show_hide: '👁 Show/Hide',
     set_apis_desc: 'Tap the + icon above to add unlimited API keys and custom models for any AI (ChatGPT, Gemini, Grok, Perplexity, Claude, DeepSeek, Groq, GitHub Free GPT-4o/Grok, Cerebras, Mistral, OpenRouter, SambaNova, Nvidia, Cohere, HuggingFace, Custom AI) or Official Indian Govt Web Search (Tavily/Serper).',
     add_api_title: '➕ Add New 1-Line API Key (Auto-Detect)',
     lbl_api_step1: 'Step 1: Paste Your 1-Line API Key / Token Here', ph_api_key: 'Paste your key (github_pat_... / gsk_... / AIza... / tvly-... / sk-...)',
@@ -1411,7 +1660,7 @@ const I18N = {
     btn_add_pool: '✅ Add to Pool (Auto-ON)', btn_add_another: '➕ Add Another API / Model', btn_test_all: '🧪 Test All Added APIs',
     set_apis_foot: 'All API keys stay stored locally on your device only. Adding more keys increases parallel speed and prevents rate limits.',
     api_empty: 'No personal API keys added yet. Tap the green + button above to paste your 1-line API key.',
-    set_info: '🔄 App Update & Owner Info', lbl_app_name: 'App Name:', lbl_owner_name: 'Owner:', btn_check_upd: '🔄 Check & Apply Latest Update Now',
+    set_info: 'App Update & Owner Info', lbl_app_name: 'App Name:', lbl_owner_name: 'Owner:', btn_check_upd: '🔄 Check & Apply Latest Update Now',
     mod_pause_t: '⏸ Test Paused', mod_pause_d: 'The timer is paused. Resume whenever you are ready.', mod_pause_b: '▶ Resume Test',
     mod_rev_t: '🔒 Shared Access Revoked', mod_rev_d: 'The Owner (Shubham Patel) has disabled your shared access code. Add your own free API keys in Settings to continue.', mod_rev_b: '⚙️ Add Your API Keys in Settings',
     mod_sub_t: '📋 Exam Submit Summary', mod_sub_d: 'Review your attempt status before final submission:', mod_sub_back: 'Go Back', mod_sub_ok: 'Confirm Submit',
@@ -1425,7 +1674,8 @@ const I18N = {
     chip_gov: '🏛️ Gov & NCERT Explain', chip_det: '📖 Detail Explain', chip_trk: '🧠 Memory Trick', chip_fct: '📌 5 Extra Exam Facts',
     ph_doubt: 'Ask any doubt on this question right here...', btn_ask: 'Ask',
     opt_sahi_inapp: '🤖 Optional: Need In-App AI / Gov Web / Memory Trick on this correct question? (Tap)',
-    btn_recheck: '🧪 Re-Check'
+    btn_recheck: '🧪 Re-Check',
+    img_not_found: 'No exact verified photo found on Wikipedia/Wikidata for this topic (unrelated images are strictly blocked).'
   }
 };
 
@@ -1483,6 +1733,11 @@ async function renderHomeHeroDashboard(books, history) {
   const elT = document.getElementById('hsTests');
   const elA = document.getElementById('hsAcc');
   const elM = document.getElementById('hsMistakes');
+  const stBadge = document.getElementById('heroStreakBadge');
+  if (stBadge) {
+    const sk = updateAndGetStudyStreak(false);
+    stBadge.textContent = sk > 0 ? `🔥 ${sk} Day Streak` : '🔥 Start Today';
+  }
   if (elB) elB.textContent = books.length;
   if (elT) elT.textContent = tests.length;
   if (elA) elA.textContent = avgAcc;
@@ -1514,7 +1769,7 @@ function resumeLastStudyFromHero() {
   openNextPagesFromHistory(heroLastHistory.bookId, heroLastHistory.endPage + 1);
 }
 
-// ==================== ZERO-API REAL TOPIC IMAGE ENGINE (WIKIPEDIA + WIKIMEDIA COMMONS) ====================
+// ==================== ZERO-API CONTEXT-VERIFIED EXACT REAL IMAGE ENGINE (v13.0 — ZERO WRONG PHOTO) ====================
 const realImageCache = {};
 function isAutoRealImagesOn() {
   return localStorage.getItem('auto_real_images') !== '0';
@@ -1531,83 +1786,459 @@ function toggleAutoRealImages() {
   const next = isAutoRealImagesOn() ? '0' : '1';
   localStorage.setItem('auto_real_images', next);
   updateAutoImgBtnUI();
-  toast(next === '1' ? '🖼️ Wrong/Skipped par Real Image Auto-Load ON!' : '🖼️ Auto-Load OFF — sirf button dabane par image khulegi.');
+  toast(next === '1' ? '🖼️ Exact Context-Verified Real Images Auto-Load ON!' : '🖼️ Auto-Load OFF — sirf button dabane par image khulegi.');
   if (next === '1' && lastResultState) renderResultList(currentFilter);
 }
 
-function getGoogleImagesUrl(q) {
-  const ansText = (q.options && q.options[q.ans] !== undefined) ? q.options[q.ans] : '';
-  const cleanedAns = String(ansText).replace(/^(केवल|दोनों|उपरोक्त|उपर्युक्त|A-|1\s*और).*/i, '').trim();
-  const query = cleanedAns.length >= 3 ? `${cleanedAns} ${q.q.slice(0, 45)}` : q.q.slice(0, 75);
-  return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`;
+// Track Study Streak (pure localStorage, 0 API)
+function updateAndGetStudyStreak(recordToday = false) {
+  const today = new Date().toISOString().slice(0, 10);
+  let lastDate = localStorage.getItem('study_streak_date') || '';
+  let count = parseInt(localStorage.getItem('study_streak_count') || '0', 10) || 0;
+  if (recordToday) {
+    if (lastDate !== today) {
+      const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      count = (lastDate === yest) ? (count + 1) : 1;
+      localStorage.setItem('study_streak_date', today);
+      localStorage.setItem('study_streak_count', String(count));
+    } else if (count < 1) {
+      count = 1;
+      localStorage.setItem('study_streak_count', '1');
+    }
+  }
+  return Math.max(count, lastDate === today ? 1 : 0);
 }
 
-async function fetchWikiImageForQuery(rawQuery) {
-  const cleanQ = String(rawQuery || '').replace(/[?।,"'()\[\]{}:;–—]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+function selectHomeSubject(btn, subjVal) {
+  hapticTap();
+  document.querySelectorAll('#homeSubjectRibbon .subj-chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const sel = document.getElementById('cfgSubject');
+  if (sel) sel.value = subjVal;
+  toast(`📚 Subject preset: ${subjVal === 'Auto-Detect Subject' ? 'All Subjects (Auto)' : subjVal}`);
+}
+
+const IMG_STOP_WORDS = new Set([
+  'का','की','के','को','में','से','पर','और','या','एक','यह','वह','जो','कि','ने','द्वारा','लिए','साथ','तथा','एवं','होता','होती','है','हैं','था','थी','थे','गया','गई','किस','क्या','कौन','कब','कहाँ','क्यों','कैसे','मिलता','मिलती','कहा','जाता','जाती','संबंधित','निम्नलिखित','इनमें','उल्लेख','प्रमुख','प्रसिद्ध','भारत','भारतीय','स्थित','राज्य','देश','काल','युग','समय','वर्ष','साक्ष्य','प्राप्त','हुआ','हुई','हुए',
+  'the','of','in','on','at','to','for','from','by','with','and','or','is','was','are','were','which','what','who','where','when','found','known','called','indian','india','ancient','modern','medieval','age','period','state','located','related','evidence'
+]);
+
+const GENERIC_CATEGORY_WORDS = new Set([
+  'अभिलेख','शिलालेख','स्तंभलेख','प्रशस्ति','आरण्यक','उपनिषद','ब्राह्मण','वेद','पुराण','ग्रंथ','पुस्तक','युद्ध','संधि','वंश','साम्राज्य','राजा','शासक','मंदिर','नदी','पर्वत','दर्रा','झील','सभ्यता','स्थल','पुरास्थल','संविधान','अनुच्छेद','संशोधन','अधिनियम','आयोग','योजना','समिति','सिद्धांत','नियम','रोग','विटामिन',
+  'inscription','edict','pillar','book','text','aranyaka','upanishad','veda','purana','battle','treaty','dynasty','empire','king','temple','river','mountain','pass','lake','civilization','site','article','amendment','act','commission','scheme','committee','theory','law'
+]);
+
+// Broad States, UTs, Countries, Years, Coded Answers -> NEVER use these as the photo subject!
+// (Prevents "Damdama -> Uttar Pradesh -> Taj Mahal Agra" bug 100%!)
+const BROAD_GEO_OR_GENERIC_ANS = new Set([
+  'उत्तर प्रदेश','उ प्र','बिहार','मध्य प्रदेश','म प्र','राजस्थान','गुजरात','महाराष्ट्र','पंजाब','हरियाणा','उत्तराखंड','झारखंड','छत्तीसगढ़','पश्चिम बंगाल','तमिलनाडु','कर्नाटक','केरल','आंध्र प्रदेश','तेलंगाना','ओडिशा','उड़ीसा','असम','हिमाचल प्रदेश','जम्मू और कश्मीर','जम्मू कश्मीर','लद्दाख','दिल्ली','नई दिल्ली','गोवा','मणिपुर','मेघालय','मिजोरम','नागालैंड','सिक्किम','त्रिपुरा','अरुणाचल प्रदेश','चंडीगढ़','पुदुचेरी','लक्षद्वीप','अंडमान और निकोबार',
+  'uttar pradesh','up','bihar','madhya pradesh','mp','rajasthan','gujarat','maharashtra','punjab','haryana','uttarakhand','jharkhand','chhattisgarh','west bengal','tamil nadu','karnataka','kerala','andhra pradesh','telangana','odisha','orissa','assam','himachal pradesh','jammu and kashmir','ladakh','delhi','new delhi','goa','manipur','meghalaya','mizoram','nagaland','sikkim','tripura','arunachal pradesh','chandigarh','puducherry',
+  'भारत','पाकिस्तान','अफगानिस्तान','चीन','नेपाल','भूटान','बांग्लादेश','श्रीलंका','म्यांमार','ईरान','इराक','मिस्र','यूनान','ब्रिटेन','फ्रांस','रूस','अमेरिका','जापान','जर्मनी','एशिया','यूरोप','अफ्रीका',
+  'india','pakistan','afghanistan','china','nepal','bhutan','bangladesh','sri lanka','myanmar','iran','iraq','egypt','greece','britain','england','france','russia','usa','japan','germany','asia','europe','africa',
+  'उत्तर','दक्षिण','पूर्व','पश्चिम','हां','नहीं','दोनों','सभी','इनमें से कोई नहीं','उपर्युक्त सभी','उपरोक्त सभी','न तो 1 न 2','north','south','east','west','yes','no','both','all of the above','none of the above'
+]);
+
+function normImgStr(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[?।,"'‘’“”()\[\]{}:;–—\-/|\\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isBroadOrNonVisualAnswer(ansText) {
+  const n = normImgStr(ansText);
+  if (!n || n.length < 3) return true;
+  if (BROAD_GEO_OR_GENERIC_ANS.has(n)) return true;
+  if (/^(a\s*\d|केवल\s*\d|1\s*और|कथन|उपरोक्त|उपर्युक्त|न\s*तो|इनमें\s*से|अनुच्छेद\s*\d|article\s*\d|भाग\s*\d|part\s*\d|धारा\s*\d|section\s*\d)/i.test(n)) return true;
+  if (/^\d[\d\s.,:%\-–]*(ई\.?\s*पू\.?|ई\.?|bc|bce|ad|ce|वीं|वां|सदी|शताब्दी|वर्ष|साल|km|मीटर|%|करोड़|लाख)?$/i.test(n)) return true;
+  return false;
+}
+
+function getDistinctiveTokens(s) {
+  return normImgStr(s).split(' ').filter(w => w.length >= 2 && !IMG_STOP_WORDS.has(w));
+}
+
+function isStrictEntityMatch(query, candidateTitle, extraAliases = []) {
+  const nq = normImgStr(query);
+  const allTargets = [candidateTitle, ...(extraAliases || [])].map(normImgStr).filter(Boolean);
+  if (!nq || !allTargets.length) return false;
+
+  const qTokens = getDistinctiveTokens(nq);
+  const qCore = qTokens.filter(w => !GENERIC_CATEGORY_WORDS.has(w));
+  if (!qTokens.length) return false;
+
+  for (const nt of allTargets) {
+    if (nt === nq) return true;
+    if (nq.length >= 4 && nt.includes(nq) && (qCore.length > 0 || nt.length <= nq.length + 12)) return true;
+    if (nt.length >= 4 && nq.includes(nt)) {
+      const tCore = getDistinctiveTokens(nt).filter(w => !GENERIC_CATEGORY_WORDS.has(w));
+      if (tCore.length > 0 && tCore.every(w => nq.includes(w))) return true;
+    }
+
+    const tTokens = getDistinctiveTokens(nt);
+    if (!tTokens.length) continue;
+
+    if (qCore.length > 0) {
+      let coreHits = 0;
+      for (const cw of qCore) {
+        const stem = cw.length >= 5 ? cw.slice(0, cw.length - 1) : cw;
+        if (tTokens.some(tw => tw === cw || tw.startsWith(stem) || (tw.length >= 4 && cw.startsWith(tw)))) {
+          coreHits++;
+        }
+      }
+      const needCore = qCore.length === 1 ? 1 : Math.ceil(qCore.length * 0.75);
+      if (coreHits >= needCore && (coreHits / Math.max(1, qCore.length)) >= 0.75) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+// Detect Question Domain Context so we NEVER show Damdama Lake (Gurgaon) for Damdama Archaeological Site (Pratapgarh),
+// and NEVER show Durga Puja / random festival / unrelated modern building for an ancient book or inscription!
+function detectQuestionDomain(qText) {
+  const s = String(qText || '');
+  if (/(अभिलेख|शिलालेख|स्तंभलेख|प्रशस्ति|ताम्रपत्र|inscription|edict|pillar|epigraph)/i.test(s)) return 'inscription';
+  if (/(आरण्यक|उपनिषद|ब्राह्मण\s*ग्रंथ|वेद|पुराण|ग्रंथ|पुस्तक|संहिता|सूत्र|रचना|लेखक|aranyaka|upanishad|veda|manuscript|scripture)/i.test(s)) return 'scripture';
+  if (/(स्थल|पुरास्थल|पाषाण|मध्यपाषाण|नवपाषाण|ताम्रपाषाण|हड़प्पा|सिंधु|सभ्यता|उत्खनन|साक्ष्य|उपकरण|कंकाल|कब्र|श्मशान|microlith|mesolithic|neolithic|paleolithic|harappan|indus|archaeolog|excavat)/i.test(s)) return 'archaeology';
+  if (/(मंदिर|स्तूप|गुफा|किला|महल|मस्जिद|मकबरा|स्थापत्य|मूर्ति|temple|stupa|cave|fort|tomb|mosque|monument)/i.test(s)) return 'monument';
+  return 'general';
+}
+
+function isArticleContextValid(domain, title, desc = '', extract = '') {
+  const blob = normImgStr(`${title} ${desc} ${extract}`);
+  // Always reject obvious irrelevant categories unless explicitly asked
+  if (/(durga puja|pandal|bollywood|film\b|television series|cricketer|footballer|railway station|assembly constituency|lok sabha constituency)/i.test(blob)) {
+    return false;
+  }
+  if (domain === 'archaeology') {
+    // Reject lakes, dams, modern reservoirs, tourist parks, or modern states (fixes Damdama Lake & Taj Mahal!)
+    if (/(lake\b|reservoir|dam\b|झील|बांध|picnic|resort|gurugram|gurgaon|haryana|taj mahal|ताजमहल|administrative division|state in northern india)/i.test(blob)) {
+      return false;
+    }
+    // Require genuine archaeological / prehistoric / artifact / excavation / site context
+    return /(archaeolog|excavat|mesolithic|neolithic|paleolithic|chalcolithic|harappan|indus|microlith|stone tool|burial|skeleton|prehistoric|artifact|settlement|ancient|पुरास्थल|पाषाण|उत्खनन|हड़प्पा|सिंधु|उपकरण|साक्ष्य|सभ्यता|प्रतापगढ़|प्राचीन)/i.test(blob);
+  }
+  if (domain === 'inscription') {
+    if (/(state in |district in |lake\b|city in |village in )/i.test(blob) && !/(inscription|edict|pillar|epigraph|अभिलेख|शिलालेख|स्तंभ|प्रशस्ति)/i.test(blob)) {
+      return false;
+    }
+    return /(inscription|edict|pillar|rock|copper|epigraph|ashoka|samudragupta|rudradaman|kharavela|pulakeshin|अभिलेख|शिलालेख|स्तंभ|प्रशस्ति|उत्कीर्ण|अशोक|समुद्रगुप्त)/i.test(blob);
+  }
+  if (domain === 'scripture') {
+    if (/(durga puja|pandal|festival|lake\b|village\b|district\b|state in)/i.test(blob)) return false;
+    return /(vedic|sanskrit|text|scripture|manuscript|aranyaka|upanishad|veda|purana|brahmana|treatise|sacred thread|upanayana|ritual|book|ग्रंथ|वेद|आरण्यक|उपनिषद|संस्कृत|पांडुलिपि|पुस्तक|यज्ञोपवीत|संस्कार)/i.test(blob);
+  }
+  if (domain === 'monument') {
+    if (/(durga puja|pandal|lake\b|state in northern india)/i.test(blob)) return false;
+  }
+  return true;
+}
+
+const BAD_IMG_FILE = /(flag_of|coat_of_arms|emblem_of|seal_of|symbol|icon|logo|ambox|question_book|edit-clear|stub|disambig|wikimedia|commons-logo|wikisource|wikibooks|wiktionary|speaker|loudspeaker|crystal_clear|nuvola|padlock|folder|magnifying|blank_map|location_map|locator_map|locator|puja|pandal|durga_puja|selfie|crowd|procession|festival_in|alipore|taj_mahal_in_india_crest|\.svg(\.png)?$|\.ogv$|\.webm$|\.pdf$|\.djvu$)/i;
+
+function isCleanPhotoUrl(url, fileName = '') {
+  if (!url) return false;
+  const combined = `${url} ${fileName}`;
+  if (BAD_IMG_FILE.test(combined)) return false;
+  return /\.(jpe?g|png|webp)(\?|$|\/)/i.test(url) || /\/thumb\//i.test(url) || /Special:FilePath\//i.test(url);
+}
+
+// Fetch best clean real image + context intro from an EXACT verified Wikipedia article
+async function getExactWikiArticleImage(lang, exactTitle, domain = 'general') {
+  if (!exactTitle) return null;
+  try {
+    const url = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(exactTitle)}&prop=pageimages|info|langlinks|pageprops|extracts&exintro=1&explaintext=1&exchars=280&inprop=url&lllang=en&pithumbsize=680&ppprop=wikibase_item&redirects=1&format=json&origin=*`;
+    const r = await fetchWithTimeout(url, {}, 5500);
+    if (!r.ok) return null;
+    const d = await r.json();
+    const page = Object.values(d.query?.pages || {})[0];
+    if (!page || page.missing !== undefined) return null;
+
+    const title = page.title || exactTitle;
+    const extract = page.extract || '';
+    const qid = page.pageprops?.wikibase_item || '';
+    const enLink = page.langlinks?.[0]?.['*'] || '';
+
+    // Strict Domain Context Verification (blocks Damdama Lake, blocks Taj Mahal for Damdama, blocks Durga Puja!)
+    if (!isArticleContextValid(domain, title, '', extract)) {
+      return null;
+    }
+
+    const thumb = page.thumbnail?.source;
+    const thumbFile = page.pageimage || '';
+    const pageUrl = page.fullurl || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+
+    if (thumb && isCleanPhotoUrl(thumb, thumbFile)) {
+      return { imgUrl: thumb, title, pageUrl, sourceName: `${lang.toUpperCase()} Wikipedia (Verified)`, qid, enLink };
+    }
+
+    // Check real embedded .jpg/.png photos directly inside this context-verified article!
+    const imgListUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=images&imlimit=12&format=json&origin=*`;
+    const ir = await fetchWithTimeout(imgListUrl, {}, 4500);
+    if (ir.ok) {
+      const idata = await ir.json();
+      const ipage = Object.values(idata.query?.pages || {})[0];
+      const files = (ipage?.images || [])
+        .map(x => x.title)
+        .filter(fn => fn && /\.(jpe?g|png|webp)$/i.test(fn) && !BAD_IMG_FILE.test(fn));
+      if (files.length) {
+        const iiUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(files.slice(0, 3).join('|'))}&prop=imageinfo&iiprop=url|size&iiurlwidth=680&format=json&origin=*`;
+        const iir = await fetchWithTimeout(iiUrl, {}, 4500);
+        if (iir.ok) {
+          const iid = await iir.json();
+          const fpages = Object.values(iid.query?.pages || {});
+          for (const fp of fpages) {
+            const ii = fp.imageinfo?.[0];
+            const src = ii?.thumburl || ii?.url;
+            if (src && (ii?.width || 300) >= 180 && isCleanPhotoUrl(src, fp.title || '')) {
+              return { imgUrl: src, title, pageUrl, sourceName: `${lang.toUpperCase()} Wikipedia Photo`, qid, enLink };
+            }
+          }
+        }
+      }
+    }
+
+    return { imgUrl: null, title, pageUrl, qid, enLink };
+  } catch { return null; }
+}
+
+// Fetch official human-curated Wikidata P18 photo + context check by QID
+async function getWikidataExactImageByQid(qid, fallbackTitle = '', domain = 'general') {
+  if (!qid) return null;
+  try {
+    const r = await fetchWithTimeout(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(qid)}&props=claims|sitelinks|labels|descriptions&languages=hi|en&format=json&origin=*`, {}, 5000);
+    if (!r.ok) return null;
+    const d = await r.json();
+    const ent = d.entities?.[qid];
+    if (!ent) return null;
+    const label = ent.labels?.hi?.value || ent.labels?.en?.value || fallbackTitle || qid;
+    const desc = `${ent.descriptions?.en?.value || ''} ${ent.descriptions?.hi?.value || ''}`.trim();
+    const enTitle = ent.sitelinks?.enwiki?.title || '';
+    const hiTitle = ent.sitelinks?.hiwiki?.title || '';
+
+    if (!isArticleContextValid(domain, `${label} ${enTitle}`, desc, '')) {
+      return null;
+    }
+
+    const pageUrl = enTitle
+      ? `https://en.wikipedia.org/wiki/${encodeURIComponent(enTitle.replace(/ /g, '_'))}`
+      : (hiTitle ? `https://hi.wikipedia.org/wiki/${encodeURIComponent(hiTitle.replace(/ /g, '_'))}` : `https://www.wikidata.org/wiki/${qid}`);
+
+    const p18 = ent.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+    if (p18 && typeof p18 === 'string' && !BAD_IMG_FILE.test(p18)) {
+      const imgUrl = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p18.replace(/ /g, '_'))}?width=680`;
+      return { imgUrl, title: label, pageUrl, sourceName: 'Wikidata Verified (P18)', enTitle };
+    }
+
+    if (enTitle) {
+      const enHit = await getExactWikiArticleImage('en', enTitle, domain);
+      if (enHit && enHit.imgUrl) return { ...enHit, title: `${label} (${enTitle})`, enTitle };
+    }
+    return { imgUrl: null, title: label, pageUrl, enTitle };
+  } catch { return null; }
+}
+
+async function fetchWikiImageForQuery(rawQuery, domain = 'general') {
+  const cleanQ = String(rawQuery || '').replace(/[?।,"'‘’“”()\[\]{}:;–—]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 75);
   if (!cleanQ || cleanQ.length < 2) return null;
-  if (realImageCache[cleanQ] !== undefined) return realImageCache[cleanQ];
+  const cacheKey = `${domain}:${cleanQ}`;
+  if (realImageCache[cacheKey] !== undefined) return realImageCache[cacheKey];
 
-  const badImg = /(flag_of|symbol|icon|logo|ambox|question_book|edit-clear|stub|disambig|wikimedia-logo|commons-logo|\.svg\.png$)/i;
+  const hasDevanagari = /[\u0900-\u097F]/.test(cleanQ);
+  let verifiedEnTitle = '';
+  let verifiedQid = '';
 
-  // 1. Try Hindi Wikipedia & English Wikipedia PageImages (gives best real encyclopedic photos!)
-  for (const lang of ['hi', 'en']) {
+  // STEP 1: Exact Hindi Wikipedia Search -> Strict Title Match + Domain Context Check
+  if (hasDevanagari) {
     try {
-      const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanQ)}&gsrlimit=3&prop=pageimages|info&inprop=url&pithumbsize=640&format=json&origin=*`;
-      const r = await fetchWithTimeout(url, {}, 5500);
-      if (!r.ok) continue;
-      const d = await r.json();
-      const pages = Object.values(d.query?.pages || {}).sort((a, b) => (a.index || 9) - (b.index || 9));
-      for (const p of pages) {
-        const src = p.thumbnail?.source;
-        if (src && !badImg.test(src)) {
-          const hit = {
-            imgUrl: src,
-            title: p.title || cleanQ,
-            pageUrl: p.fullurl || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent((p.title || '').replace(/ /g, '_'))}`,
-            sourceName: `${lang.toUpperCase()} Wikipedia`
-          };
-          realImageCache[cleanQ] = hit;
-          return hit;
+      const sr = await fetchWithTimeout(`https://hi.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&srlimit=5&utf8=1&format=json&origin=*`, {}, 5000);
+      if (sr.ok) {
+        const sd = await sr.json();
+        const matches = (sd.query?.search || []).filter(item => isStrictEntityMatch(cleanQ, item.title));
+        for (const exactPage of matches) {
+          const hiRes = await getExactWikiArticleImage('hi', exactPage.title, domain);
+          if (!hiRes) continue;
+          if (hiRes.imgUrl) { realImageCache[cacheKey] = hiRes; return hiRes; }
+          if (hiRes.enLink) verifiedEnTitle = hiRes.enLink;
+          if (hiRes.qid) verifiedQid = hiRes.qid;
+          if (verifiedEnTitle) {
+            const enRes = await getExactWikiArticleImage('en', verifiedEnTitle, domain);
+            if (enRes?.imgUrl) {
+              enRes.title = `${exactPage.title} (${verifiedEnTitle})`;
+              enRes.sourceName = 'EN Wikipedia (Verified)';
+              realImageCache[cacheKey] = enRes;
+              return enRes;
+            }
+          }
+          if (verifiedQid) {
+            const wdRes = await getWikidataExactImageByQid(verifiedQid, exactPage.title, domain);
+            if (wdRes?.imgUrl) { realImageCache[cacheKey] = wdRes; return wdRes; }
+          }
         }
       }
     } catch {}
   }
 
-  // 2. Fallback: Wikimedia Commons direct image search (great for monuments, artifacts, maps, scientists!)
-  try {
-    const cUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(cleanQ)}&gsrlimit=3&prop=imageinfo&iiprop=url|mime&iiurlwidth=640&format=json&origin=*`;
-    const r = await fetchWithTimeout(cUrl, {}, 5500);
-    if (r.ok) {
-      const d = await r.json();
-      const pages = Object.values(d.query?.pages || {});
-      for (const p of pages) {
-        const ii = p.imageinfo?.[0];
-        const src = ii?.thumburl || ii?.url;
-        if (src && /^image\/(jpeg|png|webp)/i.test(ii?.mime || '') && !badImg.test(src)) {
-          const hit = {
-            imgUrl: src,
-            title: (p.title || cleanQ).replace(/^File:/i, '').replace(/\.[^.]+$/, ''),
-            pageUrl: ii?.descriptionurl || 'https://commons.wikimedia.org',
-            sourceName: 'Wikimedia Commons'
-          };
-          realImageCache[cleanQ] = hit;
-          return hit;
+  // STEP 2: Direct Wikidata Official Entity Search (Bridges Hindi <-> English + Domain Check + P18)
+  for (const wLang of (hasDevanagari ? ['hi', 'en'] : ['en'])) {
+    try {
+      const wr = await fetchWithTimeout(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(cleanQ)}&language=${wLang}&uselang=${wLang}&limit=5&format=json&origin=*`, {}, 5000);
+      if (!wr.ok) continue;
+      const wd = await wr.json();
+      const hits = (wd.search || []).filter(item => isStrictEntityMatch(cleanQ, item.label, [item.match?.text, ...(item.aliases || [])]));
+      for (const hit of hits) {
+        if (!hit.id) continue;
+        if (hit.description && !isArticleContextValid(domain, hit.label || '', hit.description, '')) continue;
+        const qRes = await getWikidataExactImageByQid(hit.id, hit.label || cleanQ, domain);
+        if (qRes?.imgUrl) { realImageCache[cacheKey] = qRes; return qRes; }
+        if (qRes?.enTitle && !verifiedEnTitle) verifiedEnTitle = qRes.enTitle;
+      }
+    } catch {}
+  }
+
+  // STEP 3: Exact English Wikipedia Search (for English terms like Microlith, Taittiriya Aranyaka, etc.)
+  if (!hasDevanagari) {
+    try {
+      const er = await fetchWithTimeout(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&srlimit=5&utf8=1&format=json&origin=*`, {}, 5000);
+      if (er.ok) {
+        const ed = await er.json();
+        const matches = (ed.query?.search || []).filter(item => isStrictEntityMatch(cleanQ, item.title));
+        for (const exactPage of matches) {
+          const enRes = await getExactWikiArticleImage('en', exactPage.title, domain);
+          if (!enRes) continue;
+          if (enRes.imgUrl) { realImageCache[cacheKey] = enRes; return enRes; }
+          if (enRes.qid) {
+            const wdRes = await getWikidataExactImageByQid(enRes.qid, exactPage.title, domain);
+            if (wdRes?.imgUrl) { realImageCache[cacheKey] = wdRes; return wdRes; }
+          }
+          verifiedEnTitle = exactPage.title;
         }
       }
-    }
-  } catch {}
+    } catch {}
+  }
 
-  realImageCache[cleanQ] = null;
+  // STEP 4: STRICT Filename-Only Commons Search ONLY when we already have a Context-Verified English Title
+  if (verifiedEnTitle && verifiedEnTitle.length >= 4) {
+    try {
+      const cUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent('intitle:"' + verifiedEnTitle + '"')}&gsrlimit=4&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=680&format=json&origin=*`;
+      const cr = await fetchWithTimeout(cUrl, {}, 4500);
+      if (cr.ok) {
+        const cd = await cr.json();
+        const pages = Object.values(cd.query?.pages || {});
+        for (const p of pages) {
+          const cleanName = (p.title || '').replace(/^File:/i, '').replace(/\.[^.]+$/, '');
+          const ii = p.imageinfo?.[0];
+          const src = ii?.thumburl || ii?.url;
+          if (src && /^image\/(jpeg|png|webp)/i.test(ii?.mime || '') && (ii?.width || 300) >= 180 && isCleanPhotoUrl(src, cleanName) && isStrictEntityMatch(verifiedEnTitle, cleanName)) {
+            const hit = {
+              imgUrl: src,
+              title: `${verifiedEnTitle} (${cleanName})`,
+              pageUrl: ii?.descriptionurl || 'https://commons.wikimedia.org',
+              sourceName: 'Wikimedia Commons (Exact)'
+            };
+            realImageCache[cacheKey] = hit;
+            return hit;
+          }
+        }
+      }
+    } catch {}
+  }
+
+  realImageCache[cacheKey] = null;
   return null;
 }
 
-function buildRealImageQuery(q) {
+// Smart Priority Candidate Extractor:
+// Handles BOTH:
+//   Case A: "‘दमदमा’ स्थल किस राज्य में है?" Ans: "उत्तर प्रदेश" -> SKIPS "उत्तर प्रदेश" (Taj Mahal!), extracts "दमदमा" (site) + "Microlith" (artifact evidence)!
+//   Case B: "यज्ञोपवीत का उल्लेख किस आरण्यक में मिलता है?" Ans: "तैत्तिरीय आरण्यक" -> Searches "तैत्तिरीय आरण्यक", then "यज्ञोपवीत" (sacred thread)!
+function buildSmartImageCandidates(q) {
+  const qText = String(q.q || '');
   const ansText = (q.options && q.options[q.ans] !== undefined) ? String(q.options[q.ans]).trim() : '';
-  const isCodedOpt = /^(A-|केवल\s*\d|1\s*और|कथन|उपरोक्त|उपर्युक्त|न\s*तो|\d+\s*$)/i.test(ansText);
-  if (ansText.length >= 3 && !isCodedOpt && ansText.length <= 55) {
-    return ansText;
+  const domain = detectQuestionDomain(qText + ' ' + ansText);
+  const ansIsBroad = isBroadOrNonVisualAnswer(ansText);
+  const cands = [];
+  const seen = new Set();
+
+  function pushCand(query, tag, customDomain = null) {
+    const clean = String(query || '').replace(/[?।,"'‘’“”()\[\]{}:;–—]/g, ' ').replace(/\s+/g, ' ').trim();
+    const key = normImgStr(clean);
+    if (!clean || clean.length < 3 || seen.has(key) || isBroadOrNonVisualAnswer(clean)) return;
+    seen.add(key);
+    cands.push({ query: clean, tag, domain: customDomain || domain });
   }
-  return String(q.q || '').replace(/^(कथन\s*\(A\)|निम्नलिखित|सूची-I)[^:]*:/gi, '').trim().slice(0, 70);
+
+  // Extract quoted entities inside question: ‘दमदमा’, 'कालीबंगा', "प्रयाग प्रशस्ति"
+  const quoted = [];
+  const qRegex = /['‘’"“”]([^'‘’"“”]{2,45})['‘’"“”]/g;
+  let qm;
+  while ((qm = qRegex.exec(qText)) !== null) {
+    if (qm[1] && qm[1].trim().length >= 2) quoted.push(qm[1].trim());
+  }
+
+  // Extract parenthetical English / specific terms: (Age of Microlith) -> Microlith
+  const parenTerms = [];
+  const pRegex = /\(([^)]{3,45})\)/g;
+  let pm;
+  while ((pm = pRegex.exec(qText)) !== null) {
+    const inner = pm[1].trim().replace(/^(Age of|Period of|Era of)\s+/i, '').trim();
+    if (inner.length >= 3) parenTerms.push(inner);
+  }
+
+  // Extract specific named compounds like "प्रयाग प्रशस्ति", "जूनागढ़ अभिलेख", "साँची स्तूप", "दमदमा स्थल"
+  const namedCompounds = [];
+  const cRegex = /([ऀ-ॿA-Za-z0-9]{3,22}\s+(?:अभिलेख|शिलालेख|स्तंभलेख|प्रशस्ति|आरण्यक|उपनिषद|ब्राह्मण|स्तूप|मंदिर|गुफा|किला|स्थल|पुरास्थल|सभ्यता|युद्ध|नदी|दर्रा|झील))/g;
+  let cm;
+  while ((cm = cRegex.exec(qText)) !== null) {
+    const firstWord = cm[1].split(/\s+/)[0];
+    if (!IMG_STOP_WORDS.has(firstWord.toLowerCase()) && !/^(किस|कहाँ|कौन|इस|उस|निम्न)$/i.test(firstWord)) {
+      namedCompounds.push(cm[1].trim());
+    }
+  }
+
+  // Priority Order:
+  // If answer is a State/Year/Generic (like "उत्तर प्रदेश"), NEVER use answer! Use Question's quoted site / named compound / artifact!
+  if (!ansIsBroad && ansText.length <= 55) {
+    pushCand(ansText, 'Exact Answer');
+  }
+  quoted.forEach(t => pushCand(t, 'Exact Site / Topic'));
+  namedCompounds.forEach(t => pushCand(t, 'Exact Topic'));
+  parenTerms.forEach(t => pushCand(t, 'Artifact / Evidence', domain === 'archaeology' ? 'archaeology' : 'general'));
+
+  // Focused leading subject from question (e.g. "यज्ञोपवीत", "सूक्ष्म उपकरण")
+  const stripped = qText
+    .replace(/^(कथन\s*\(A\)|निम्नलिखित|सूची-I)[^:]*:/gi, '')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[?।,"'‘’“”\[\]{}:;]/g, ' ')
+    .trim();
+  const toks = stripped.split(/\s+/).filter(w => w.length >= 2 && !IMG_STOP_WORDS.has(w.toLowerCase()));
+  if (toks.length >= 2) pushCand(toks.slice(0, 2).join(' '), 'Related Evidence');
+  if (toks.length >= 1) pushCand(toks[0], 'Related Topic');
+
+  return { domain, ansIsBroad, primarySubject: cands[0]?.query || qText.slice(0, 60), cands };
+}
+
+function getSmartImageContextHint(text, domain) {
+  if (domain === 'inscription') return ' inscription abhilekh real stone photo';
+  if (domain === 'scripture') return ' ancient sanskrit manuscript book text';
+  if (domain === 'archaeology') return ' archaeological site excavation evidence real photo';
+  if (domain === 'monument') return ' real monument architecture photo';
+  return ' real photo';
+}
+
+function getGoogleImagesUrl(q) {
+  const { domain, ansIsBroad, primarySubject } = buildSmartImageCandidates(q);
+  const ansText = (q.options && q.options[q.ans] !== undefined) ? String(q.options[q.ans]).trim() : '';
+  // For "Damdama" + Ans "Uttar Pradesh" -> searches `"दमदमा" उत्तर प्रदेश archaeological site excavation evidence real photo`!
+  const extraLoc = (ansIsBroad && /^(उत्तर प्रदेश|बिहार|मध्य प्रदेश|राजस्थान|गुजरात|महाराष्ट्र|पंजाब|हरियाणा|कर्नाटक|तमिलनाडु|ओडिशा)/i.test(ansText))
+    ? (' ' + ansText) : '';
+  const hint = getSmartImageContextHint(primarySubject + ' ' + (q.q || ''), domain);
+  return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(primarySubject + extraLoc + hint)}`;
 }
 
 function openImgLightbox(imgUrl, title, pageUrl, gImgUrl) {
@@ -1629,45 +2260,51 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
   const box = document.getElementById(`real_img_${ctx}_${safeId}`);
   if (!box) return;
 
+  const { primarySubject, cands } = buildSmartImageCandidates(q);
   const gImgUrl = getGoogleImagesUrl(q);
   if (!silentIfMissing) {
     box.classList.remove('hidden');
-    box.innerHTML = `<div class="real-img-head"><span>🖼️ Real Image load ho rahi hai (0 API — Wikipedia/Wikimedia)...</span></div>`;
+    box.innerHTML = `<div class="real-img-head"><span>🔍 "${escHtml(primarySubject)}" ki exact verified photo dhoondh rahe hain (0 API)...</span></div>`;
   }
 
-  // Try answer-focused query first, then question-focused query
-  let hit = q.realImageData || null;
-  if (!hit) {
-    const primaryQ = buildRealImageQuery(q);
-    hit = await fetchWikiImageForQuery(primaryQ);
-    if (!hit && primaryQ !== q.q.slice(0, 70)) {
-      hit = await fetchWikiImageForQuery(q.q.slice(0, 70));
+  let hit = q.realImageData !== undefined ? q.realImageData : undefined;
+  if (hit === undefined) {
+    for (const c of cands.slice(0, 4)) {
+      const res = await fetchWikiImageForQuery(c.query, c.domain);
+      if (res && res.imgUrl) {
+        hit = { ...res, matchedLabel: c.query, matchedTag: c.tag };
+        break;
+      }
     }
-    if (hit) q.realImageData = hit;
+    q.realImageData = hit || null;
   }
 
   if (hit && hit.imgUrl) {
     box.classList.remove('hidden');
     const safeTitle = escHtml(hit.title).replace(/'/g, '&#39;');
+    const tagNote = (hit.matchedTag && hit.matchedTag !== 'Exact Answer' && hit.matchedTag !== 'Exact Site / Topic')
+      ? `<div class="real-img-note">ℹ️ "${escHtml(primarySubject)}" ki direct site photo Wikipedia par nahi hai — isliye isse jude exact sakshya/topic <strong>"${escHtml(hit.matchedLabel)}"</strong> ki verified photo dikhai gayi hai.</div>`
+      : '';
     box.innerHTML = `
       <div class="real-img-head">
-        <span>🖼️ Real Visual Reference (0 API)</span>
+        <span>🖼️ ${escHtml(hit.matchedTag || 'Exact Verified Photo')} • ${escHtml(hit.matchedLabel || primarySubject)}</span>
         <span class="badge b-blue">${escHtml(hit.sourceName)}</span>
       </div>
+      ${tagNote}
       <img class="real-img-thumb" loading="lazy" src="${escHtml(hit.imgUrl)}" alt="${safeTitle}" onclick="openImgLightbox('${escHtml(hit.imgUrl)}','${safeTitle}','${escHtml(hit.pageUrl)}','${escHtml(gImgUrl)}')" />
       <div class="real-img-cap">
         <span><strong>${escHtml(hit.title)}</strong> (Tap photo to zoom)</span>
         <span class="row" style="gap:8px;">
           <a href="${escHtml(hit.pageUrl)}" target="_blank" rel="noopener">Source</a>
-          <a href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 More Images</a>
+          <a href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 "${escHtml(primarySubject)}" Real Photos</a>
         </span>
       </div>`;
   } else if (!silentIfMissing) {
     box.classList.remove('hidden');
     box.innerHTML = `
-      <div class="row" style="justify-content:space-between;">
-        <span class="small-muted">Is abstract/text fact ki direct Wikipedia photo nahi mili.</span>
-        <a class="btn btn-sm btn-amber" style="text-decoration:none;" href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 Google Images (0 API)</a>
+      <div class="row" style="justify-content:space-between; gap:8px;">
+        <span class="small-muted"><strong>"${escHtml(primarySubject)}"</strong> — ${escHtml(t('img_not_found'))}</span>
+        <a class="btn btn-sm btn-amber" style="text-decoration:none;" href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 "${escHtml(primarySubject)}" Real Photos (0 API)</a>
       </div>`;
   }
 }
@@ -4165,6 +4802,7 @@ async function submitExam() {
     await dbPut('history', hRec);
   }
 
+  updateAndGetStudyStreak(true);
   lastResultState = { testObj: exam.testObj, items, correct, wrong, skipped, posScore, negScore, score, maxScore, acc, totalTime: exam.totalElapsed };
   exam = null;
 
