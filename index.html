@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Shubham Exam Quiz Pro v9.5 Mega-AI + Gov | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -100,6 +101,36 @@
     .pill.active { background: var(--primary); border-color: var(--primary); }
     .sources { margin-top: 8px; font-size: 0.75rem; color: #93c5fd; display: flex; flex-wrap: wrap; gap: 6px; }
     .sources a { color: #93c5fd; text-decoration: underline; }
+    .ai-web-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .ai-web-btn { text-decoration: none; font-size: 0.74rem; font-weight: 700; padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); color: #e2e8f0; display: inline-flex; align-items: center; gap: 4px; }
+    .ai-web-btn:hover { border-color: var(--primary); color: #fff; }
+    .ai-web-g { border-color: rgba(59,130,246,.55); color: #93c5fd; }
+    .ai-web-p { border-color: rgba(34,197,94,.5); color: #86efac; }
+    .ai-web-c { border-color: rgba(168,85,247,.5); color: #d8b4fe; }
+    .ai-web-x { border-color: rgba(245,158,11,.5); color: #fcd34d; }
+    .inapp-ai-box { margin-top: 10px; padding: 10px; background: rgba(11,17,32,.75); border: 1px solid rgba(59,130,246,.38); border-radius: 10px; }
+    .inapp-ai-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 7px; font-size: 0.78rem; font-weight: 700; color: #93c5fd; flex-wrap: wrap; }
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .ai-chip { background: var(--card2); color: #e2e8f0; border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: .15s; }
+    .ai-chip:hover { border-color: var(--primary); background: rgba(59,130,246,.22); color: #fff; }
+    .inapp-ask-row { display: flex; gap: 6px; align-items: center; }
+    .inapp-ask-row input { flex: 1; padding: 7px 10px; font-size: 0.82rem; border-radius: 8px; }
+    .inapp-reply { margin-top: 9px; padding: 10px; background: rgba(30,41,59,.85); border-left: 3px solid var(--green-l); border-radius: 8px; font-size: 0.86rem; white-space: pre-line; line-height: 1.55; }
+    .inapp-reply-meta { font-size: 0.72rem; color: #86efac; font-weight: 700; margin-bottom: 5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+    details.ext-ai-opt { margin-top: 7px; font-size: 0.74rem; color: var(--muted); }
+    details.ext-ai-opt summary { cursor: pointer; user-select: none; }
+    .ai-pick-sel { width: auto !important; padding: 3px 8px !important; font-size: 0.72rem !important; border-radius: 999px !important; background: var(--card2) !important; color: #93c5fd !important; border: 1px solid rgba(59,130,246,.45) !important; }
+    .gov-chip { border-color: rgba(34,197,94,.55) !important; color: #86efac !important; background: rgba(22,163,74,.14) !important; }
+    .api-plus-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; border: none; font-size: 1.3rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(22,163,74,.4); transition: .15s; }
+    .api-plus-btn:hover { transform: scale(1.08); filter: brightness(1.1); }
+    .api-entry { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: var(--card2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .api-entry-left { display: flex; flex-direction: column; gap: 3px; min-width: 180px; flex: 1; }
+    .api-add-panel { background: rgba(15,23,42,.95); border: 1.5px dashed rgba(34,197,94,.6); border-radius: 12px; padding: 13px; margin-bottom: 12px; }
+    .sahi-ai-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; text-decoration: none; background: rgba(22,163,74,.14); border: 1.5px solid rgba(34,197,94,.55); border-radius: 10px; padding: 10px 12px; margin-top: 6px; color: #86efac; transition: .15s; }
+    .sahi-ai-card:hover { background: rgba(22,163,74,.24); border-color: #4ade80; transform: translateY(-1px); }
+    .sahi-ai-pill { background: linear-gradient(90deg, #2563eb, #16a34a); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 8px rgba(37,99,235,.35); }
+    .opt-inapp-det { margin-top: 8px; }
+    .opt-inapp-det summary { cursor: pointer; font-size: 0.76rem; color: var(--muted); user-select: none; }
     .toast { position: fixed; top: 64px; right: 14px; background: #1e293b; border: 1px solid var(--primary); padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; z-index: 250; max-width: 320px; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
     .small-muted { font-size: 0.78rem; color: var(--muted); }
 
@@ -116,7 +147,7 @@
 <header>
   <div>
     <div class="brand-title">📘 Shubham Exam Quiz Pro</div>
-    <div class="brand-owner">Owner: Shubham Patel • v5.5 Zero-Error</div>
+    <div class="brand-owner">Owner: Shubham Patel • v9.5 Mega-AI + Gov</div>
   </div>
   <div class="row">
     <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
@@ -131,6 +162,15 @@
     <h2 style="margin-bottom:8px;">⏸ Test Paused</h2>
     <p class="small-muted" style="margin-bottom:16px;">Timer ruk gaya hai. Ready hone par wahi se continue karein.</p>
     <button class="btn btn-green" style="width:100%;" onclick="togglePauseExam()">▶ Resume Test</button>
+  </div>
+</div>
+
+<!-- ACCESS REVOKED MODAL -->
+<div id="revokedModal" class="modal-bg hidden">
+  <div class="modal-card">
+    <h2 style="margin-bottom:8px; color:#fca5a5;">🔒 Shared Access Band Ho Gaya Hai</h2>
+    <p id="revokedModalMsg" class="small-muted" style="font-size:0.88rem; color:#e2e8f0; margin-bottom:14px;">Owner (Shubham Patel) ne aapka shared access code band kar diya hai. Ab is app ko chalane ke liye Settings mein apni khud ki free API keys dalein.</p>
+    <button class="btn btn-green" style="width:100%;" onclick="closeRevokedModal()">⚙️ Settings Mein Apni API Key Dalein</button>
   </div>
 </div>
 
@@ -155,13 +195,13 @@
 
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-        <h2 style="margin:0;">📚 My Library (Permanent Storage)</h2>
-        <label class="btn btn-sm" style="margin:0; color:#fff;">
-          + Add PDF
+        <h2 style="margin:0;">📚 My Library (Sabhi Subjects ki PDFs)</h2>
+        <label class="btn btn-sm btn-green" style="margin:0; color:#fff;">
+          + Apni PDF Upload Karein
           <input type="file" id="pdfUploadInput" accept="application/pdf" class="hidden" />
         </label>
       </div>
-      <p class="small-muted" style="margin-bottom:10px;">PDF ek baar add karein—hamesha save rahegi aur 1 click mein remove bhi hogi. Har book ke saath last padha hua page bhi dikhega.</p>
+      <p class="small-muted" style="margin-bottom:10px;">Apni kisi bhi subject ki PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) ek baar upload karein—permanently save rahegi aur 1 click mein remove bhi hogi.</p>
       <div id="libraryList"></div>
     </div>
 
@@ -197,11 +237,12 @@
           </select>
         </div>
         <div>
-          <label>Generation Speed (3-Gmail Multi-Key Engine)</label>
+          <label>Generation Speed (Multi-AI Parallel Pool)</label>
           <select id="cfgConcurrency">
-            <option value="3" selected>🚀 3-Gmail Turbo (3 Parallel — Har Key par 1 Worker)</option>
-            <option value="2">⚡ Smart Balanced (2 Parallel Mega-Batches)</option>
-            <option value="1">🛡 Safe Mode (1 Mega-Batch at a time)</option>
+            <option value="4" selected>🚀 Multi-AI Turbo (4 Parallel Workers — Best)</option>
+            <option value="6">🔥 Max Overdrive (6 Parallel — 50+ Pages ke liye)</option>
+            <option value="2">⚡ Balanced (2 Parallel Workers)</option>
+            <option value="1">🛡 Safe Mode (1 Worker)</option>
           </select>
         </div>
         <div>
@@ -218,10 +259,33 @@
           <input type="number" id="cfgMinutes" min="1" placeholder="Auto (48 sec/Q)" />
         </div>
         <div>
+          <label>Subject / Topic (All Subjects Supported)</label>
+          <select id="cfgSubject">
+            <option value="Auto-Detect Subject">✨ Auto-Detect Subject (PDF se khud samjhega)</option>
+            <option value="History (Itihas)">History (Ancient / Medieval / Modern)</option>
+            <option value="Polity & Constitution">Polity & Indian Constitution</option>
+            <option value="Geography (Bhugol)">Geography (Indian & World)</option>
+            <option value="Indian Economy">Indian Economy</option>
+            <option value="General Science (Physics/Chem/Bio)">General Science (Physics / Chem / Bio)</option>
+            <option value="Static GK & Current Affairs">Static GK & Current Affairs</option>
+            <option value="Computer Knowledge">Computer Knowledge</option>
+            <option value="UP Special / State GK">UP Special / State GK</option>
+            <option value="English / Hindi Grammar & Vocab">English / Hindi Grammar & Vocab</option>
+            <option value="Maths / Reasoning Concepts">Maths / Reasoning Concepts</option>
+          </select>
+        </div>
+        <div>
           <label>Question Pattern</label>
           <select id="cfgPattern">
             <option value="mix">Exam Mix (One-Liner + Statement + Sahi Milan)</option>
             <option value="oneliner">Sirf Direct Factual One-Liner</option>
+          </select>
+        </div>
+        <div>
+          <label>Explanation & API Saver Mode</label>
+          <select id="cfgExpMode">
+            <option value="zero_waste" selected>⚡ Fastest + 0 API Waste (Sahi = Google AI Mode | Galat/Skip = Auto In-App)</option>
+            <option value="preload_all">📦 Pre-Load All Explanations (Offline Revision ke Liye)</option>
           </select>
         </div>
       </div>
@@ -332,7 +396,7 @@
       </div>
 
       <div class="row" style="margin-top:12px;">
-        <button id="btnFetchLiveExp" class="btn btn-sm btn-amber" onclick="fetchWrongSkippedExplanations()">🌐 Wrong+Skipped Live Explanation Load/Retry</button>
+        <button id="btnFetchLiveExp" class="btn btn-sm btn-amber" onclick="fetchWrongSkippedExplanations(true)">🏛️ Gov Web + Live Verify (Wrong + Skipped)</button>
         <button id="btnReattemptMistakes" class="btn btn-sm btn-purple" onclick="reattemptMistakes()">🔁 Re-Attempt Wrong & Skipped</button>
         <button class="btn btn-sm btn-green" onclick="reattemptFullTest()">📝 Poora Test Dobara (Offline)</button>
       </div>
@@ -387,62 +451,134 @@
     </div>
   </section>
 
-  <!-- SCREEN 6: SETTINGS & AUTO-UPDATE -->
+  <!-- SCREEN 6: SETTINGS & ALL-TOP-AI + GOV WEB SOURCES -->
   <section id="sec-settings" class="hidden">
-    <div class="card">
-      <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-        <h2 style="margin:0;">🔑 3-Gmail Free API Key Pool (3x Speed + Zero Busy)</h2>
-        <button type="button" class="btn btn-sm btn-outline" onclick="toggleKeyVis()">👁 Show/Hide</button>
-      </div>
-      <p class="small-muted" style="margin-bottom:12px;">Apne teeno alag Gmail accounts se 3 free Gemini API keys nikalkar yahan dalein. App teeno keys par ek saath parallel kaam karega aur busy hone par 0 second mein switch hoga.</p>
 
-      <div style="margin-bottom:10px;">
-        <label>Gmail 1 — Gemini API Key <span id="stKey1" class="small-muted"></span></label>
-        <input type="password" id="inpApiKey" class="key-input" placeholder="Gmail 1 ki AIzaSy... key" />
+    <!-- SHARED ACCESS PASS CARD (NO API KEY NEEDED FOR AUTHORIZED USERS) -->
+    <div class="card" style="border-color: rgba(34,197,94,.55);">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <h2 style="margin:0;">🔐 Owner Shared Access Pass (Bina API Key Chalayein)</h2>
+        <span id="sharedPassBadge" class="badge b-grey">Off</span>
       </div>
-      <div style="margin-bottom:10px;">
-        <label>Gmail 2 — Gemini API Key <span id="stKey2" class="small-muted"></span></label>
-        <input type="password" id="inpApiKey2" class="key-input" placeholder="Gmail 2 ki AIzaSy... key" />
-      </div>
-      <div style="margin-bottom:12px;">
-        <label>Gmail 3 — Gemini API Key <span id="stKey3" class="small-muted"></span></label>
-        <input type="password" id="inpApiKey3" class="key-input" placeholder="Gmail 3 ki AIzaSy... key" />
-      </div>
-
-      <div style="margin-bottom:12px; padding:10px; background:var(--card2); border-radius:10px; border:1px solid rgba(34,197,94,.4);">
-        <label>⚡ Free Groq API Key (Optional — 50+ Pages 5-10s Mein, Zero Busy!) <span id="stGroq" class="small-muted"></span></label>
-        <input type="password" id="inpGroqKey" class="key-input" placeholder="Optional: gsk_... (console.groq.com/keys se 100% free)" />
-        <div class="small-muted" style="margin-top:4px;">Agar Groq key dalenge to Text PDFs seedha Groq par ultra-fast banenge (aur Scanned PDF + Live Search Gemini par chalega).</div>
-      </div>
-
-      <div style="margin-bottom:12px;">
-        <div class="row" style="justify-content:space-between; margin-bottom:4px;">
-          <label style="margin:0;">AI Model (Auto-Detect Latest Working Model)</label>
-          <button type="button" class="btn btn-sm btn-outline" onclick="loadLiveModelsUI(true)">🔄 Live Models Check Karein</button>
+      <p class="small-muted" style="margin-bottom:10px;">Agar Owner (<strong>Shubham Patel</strong>) ne aapko Access Link ya Code diya hai, to yahan activate karein—aapko koi API key nahi dalni padegi. Jab tak Owner allow rakhenge, app free chalega; access band hone par aap neeche apni khud ki API keys daal kar chala sakte hain.</p>
+      <div class="grid2" style="margin-bottom:10px;">
+        <div>
+          <label>Owner Server URL (Cloudflare Worker)</label>
+          <input type="text" id="inpProxyUrl" placeholder="https://shubham-quiz-api.xxx.workers.dev" />
         </div>
-        <select id="inpModel">
-          <option value="auto">Auto (Smart Anti-Busy Rotation across all Flash Models)</option>
-        </select>
-        <div id="liveModelInfo" class="small-muted" style="margin-top:4px;">Auto mode aapki keys ke hisaab se sabhi working Flash/Flash-Lite models par auto-rotate karta hai.</div>
+        <div>
+          <label>Aapka Access Code</label>
+          <input type="text" id="inpAccessCode" placeholder="e.g. didi01 ya friend02" />
+        </div>
       </div>
-
-      <div style="margin-bottom:12px;">
-        <label>Custom Model Override (Optional — khali chhod dein to Auto chalega)</label>
-        <input type="text" id="inpCustomModel" placeholder="e.g. gemini-3.8-flash (optional)" />
-      </div>
-
       <div class="row">
-        <button class="btn btn-green" onclick="saveSettings()">✅ Save All Keys</button>
-        <button type="button" class="btn btn-amber" onclick="testAllKeysLive()">🧪 Sabhi Keys Test Karein</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="activateSharedAccess(true)">✅ Access Activate & Check Karein</button>
+        <button type="button" class="btn btn-red btn-sm" onclick="disconnectSharedAccess()">Disconnect / Own Keys Use Karein</button>
       </div>
-      <p class="small-muted" style="margin-top:10px;">Saari API Keys sirf aapke phone/laptop ke browser mein locally save rehti hain.</p>
+      <div id="sharedProvidersInfo" class="small-muted" style="margin-top:8px;"></div>
+
+      <details style="margin-top:12px; padding:10px; background:var(--card2); border-radius:10px; border:1px solid rgba(56,189,248,.4);">
+        <summary style="cursor:pointer; font-size:0.84rem; font-weight:700; color:#7dd3fc;">👑 Owner Tool (Sirf Shubham Patel): Friend ke Liye 1-Click Access Link Banayein</summary>
+        <p class="small-muted" style="margin:7px 0 9px;">Pehle Cloudflare Worker ke <code>ACCESS_CODES</code> mein naya code (jaise <code>rohit02</code>) add karein, phir wahi code yahan daal kar 1-click WhatsApp link bana lein. Access band karne ke liye Cloudflare se bas wahi code delete kar dein—turant band ho jayega!</p>
+        <div class="row" style="margin-bottom:8px;">
+          <input type="text" id="inpInviteCode" placeholder="Friend ka code likhein (e.g. rohit02)" style="flex:1;" />
+          <button type="button" class="btn btn-sm btn-amber" onclick="generateInviteLink()">🔗 Link Banayein & Copy</button>
+        </div>
+        <input type="text" id="outInviteLink" readonly placeholder="Generated 1-click access link yahan aayega..." style="font-size:0.78rem; color:#86efac;" onclick="this.select()" />
+      </details>
+    </div>
+    <!-- DYNAMIC "+" API KEY & MODEL MANAGER (UNLIMITED KEYS, ANY PROVIDER, ANY MODEL) -->
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <h2 style="margin:0;">🔑 Apne AI & Gov Search APIs (Jitne Chahein Add Karein)</h2>
+        <div class="row">
+          <button type="button" class="btn btn-sm btn-outline" onclick="toggleVaultKeyVis()">👁 Show/Hide</button>
+          <button type="button" class="api-plus-btn" onclick="openAddApiPanel()" title="Nayi API Key / Model Jodein">+</button>
+        </div>
+      </div>
+      <p class="small-muted" style="margin-bottom:11px;">Upar <strong>+</strong> icon dabakar kisi bhi AI (GPT/ChatGPT, Gemini, Grok, Perplexity, Claude, DeepSeek, Groq, GitHub Free GPT-4o/Grok, Cerebras, Mistral, OpenRouter, SambaNova, Custom AI) ya <strong>Indian Gov Web Search (Tavily/Serper)</strong> ki jitni chahein utni keys aur specific models add karein.</p>
+
+      <!-- INLINE "+" ADD API PANEL -->
+      <div id="addApiPanel" class="api-add-panel hidden">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <strong style="color:#86efac; font-size:0.9rem;">➕ Nayi API Key / Model Add Karein</strong>
+          <button type="button" class="btn btn-sm btn-outline" onclick="closeAddApiPanel()">✕ Band</button>
+        </div>
+        <div class="grid2" style="margin-bottom:10px;">
+          <div>
+            <label>AI Provider / Gov Search Chunein</label>
+            <select id="newApiProvider" onchange="onProviderChoiceChange()">
+              <optgroup label="🔥 100% Free & Ultra-Fast AIs (No Card)">
+                <option value="groq">🔥 Groq (Free 14,400/day — console.groq.com/keys)</option>
+                <option value="gemini">🔵 Gemini (Free OCR + Search — aistudio.google.com)</option>
+                <option value="github">🐙 GitHub Models (FREE GPT-4o / Grok / DeepSeek!)</option>
+                <option value="cerebras">⚡ Cerebras (World's Fastest Free AI)</option>
+                <option value="openrouter">🟣 OpenRouter (Free Llama / Gemma / Qwen / DeepSeek)</option>
+                <option value="mistral">🟠 Mistral (Free Tier — Best Hindi)</option>
+                <option value="sambanova">🟢 SambaNova (Free Llama 70B)</option>
+                <option value="nvidia">💚 Nvidia NIM (Free Llama / DeepSeek / Qwen — build.nvidia.com)</option>
+                <option value="cohere">🔷 Cohere (Free Trial — Best Multilingual Hindi)</option>
+                <option value="huggingface">🤗 HuggingFace Free Router (huggingface.co/settings/tokens)</option>
+              </optgroup>
+              <optgroup label="👑 Top-Class Flagship AIs">
+                <option value="openai">🤖 ChatGPT / OpenAI (GPT-4o / GPT-4.1 / GPT-5)</option>
+                <option value="xai">⚡ Grok (xAI Latest)</option>
+                <option value="perplexity">🌐 Perplexity Sonar (Live Web Search)</option>
+                <option value="claude">🧠 Claude (Anthropic)</option>
+                <option value="deepseek">🐋 DeepSeek (V3 / R1)</option>
+              </optgroup>
+              <optgroup label="🏛️ Free Indian Govt & NCERT Live Web Search">
+                <option value="tavily">🏛️ Tavily Gov Search (1,000 FREE/month — app.tavily.com)</option>
+                <option value="serper">🔎 Serper Google Gov Search (2,500 FREE — serper.dev)</option>
+              </optgroup>
+              <optgroup label="🛠️ Koi Bhi Custom AI">
+                <option value="custom">🛠️ Custom OpenAI-Compatible API (Any Endpoint)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div>
+            <label>Label / Naam (Optional)</label>
+            <input type="text" id="newApiLabel" placeholder="e.g. Gmail 1, Gmail 2, My GPT" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label>API Key / Token <span id="newApiLinkHint" class="small-muted"></span></label>
+          <input type="text" id="newApiKeyVal" placeholder="gsk_... / AIzaSy... / github_pat_... / sk-..." />
+        </div>
+
+        <div class="grid2" style="margin-bottom:10px;">
+          <div id="newApiModelWrap">
+            <label>Model Name (Optional — khali chhodein to Auto Latest)</label>
+            <input type="text" id="newApiModelVal" placeholder="Auto (Latest Best Model)" />
+          </div>
+          <div id="newApiBaseUrlWrap" class="hidden">
+            <label>Custom Endpoint URL (OpenAI Chat Completions format)</label>
+            <input type="text" id="newApiBaseUrlVal" placeholder="https://api.example.com/v1/chat/completions" />
+          </div>
+        </div>
+
+        <div class="row">
+          <button type="button" class="btn btn-green btn-sm" onclick="addApiEntryFromForm()">✅ Add to Pool</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeAddApiPanel()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- DYNAMIC LIST OF ADDED API KEYS -->
+      <div id="apiVaultList"></div>
+
+      <div class="row" style="margin-top:10px;">
+        <button type="button" class="btn btn-green btn-sm" onclick="openAddApiPanel()">➕ Add Another API / Model</button>
+        <button type="button" class="btn btn-amber btn-sm" onclick="testAllKeysLive()">🧪 Sabhi Added APIs Test Karein</button>
+      </div>
+      <p class="small-muted" style="margin-top:10px;">Saari API keys sirf aapke device mein locally save hoti hain. Jitni zyada keys add karenge, speed utni tez hogi aur rate limit kabhi nahi aayega.</p>
     </div>
 
     <div class="card">
       <h2>🔄 App Update & Owner Info</h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong>App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong>Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v5.5 Zero-Error • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v9.5 Mega-AI + Gov • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -459,7 +595,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v5.5 Zero-Error';
+const APP_VERSION = 'v9.5 Mega-AI + Gov';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -533,28 +669,201 @@ function toast(msg) {
   window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3800);
 }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-function getAllApiKeys() {
-  const k1 = (localStorage.getItem('gemini_api_key') || '').trim();
-  const k2 = (localStorage.getItem('gemini_api_key_2') || '').trim();
-  const k3 = (localStorage.getItem('gemini_api_key_3') || '').trim();
-  const extraRaw = localStorage.getItem('gemini_extra_keys') || '';
-  const extras = extraRaw.split(/[\n,;\s]+/).map(s => s.trim()).filter(s => s.length > 10);
-  const set = new Set();
-  [k1, k2, k3, ...extras].forEach(k => { if (k && k.length > 10) set.add(k); });
-  return Array.from(set);
+function parseKeyList(raw) {
+  return Array.from(new Set(String(raw || '').split(/[\n,;\s]+/).map(s => s.trim()).filter(s => s.length > 10)));
 }
-function getGroqKey() {
-  return (localStorage.getItem('groq_api_key') || '').trim();
+const PROVIDER_META = {
+  groq:       { name: 'Groq',          icon: '🔥', endpoint: 'https://api.groq.com/openai/v1/chat/completions', defaultModels: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3-32b'], hint: 'console.groq.com/keys', modelHint: 'Auto (e.g. llama-3.3-70b-versatile)', type: 'ai' },
+  gemini:     { name: 'Gemini',        icon: '🔵', endpoint: '', defaultModels: ['auto'], hint: 'aistudio.google.com/app/apikey', modelHint: 'Auto (Latest Working Flash)', type: 'gemini' },
+  github:     { name: 'GitHub Free AI',icon: '🐙', endpoint: 'https://models.github.ai/inference/chat/completions', defaultModels: ['openai/gpt-4o-mini', 'openai/gpt-4o', 'xai/grok-3-mini', 'deepseek/DeepSeek-V3'], hint: 'github.com/settings/personal-access-tokens/new (Models:Read)', modelHint: 'Auto (openai/gpt-4o-mini, xai/grok-3-mini)', type: 'ai' },
+  openai:     { name: 'ChatGPT',       icon: '🤖', endpoint: 'https://api.openai.com/v1/chat/completions', defaultModels: ['gpt-4o-mini', 'gpt-4o'], hint: 'platform.openai.com/api-keys', modelHint: 'Auto (e.g. gpt-4o-mini, gpt-4o)', type: 'ai' },
+  xai:        { name: 'Grok xAI',      icon: '⚡', endpoint: 'https://api.x.ai/v1/chat/completions', defaultModels: ['grok-4.7', 'grok-3-mini'], hint: 'console.x.ai', modelHint: 'Auto (e.g. grok-4.7, grok-3-mini)', type: 'ai' },
+  perplexity: { name: 'Perplexity',    icon: '🌐', endpoint: 'https://api.perplexity.ai/chat/completions', defaultModels: ['sonar', 'sonar-pro'], hint: 'perplexity.ai/settings/api', modelHint: 'Auto (sonar, sonar-pro)', type: 'ai' },
+  claude:     { name: 'Claude',        icon: '🧠', endpoint: 'https://api.anthropic.com/v1/messages', defaultModels: ['claude-3-5-haiku-latest', 'claude-3-5-sonnet-latest'], hint: 'console.anthropic.com', modelHint: 'Auto (claude-3-5-haiku-latest)', type: 'claude' },
+  deepseek:   { name: 'DeepSeek',      icon: '🐋', endpoint: 'https://api.deepseek.com/chat/completions', defaultModels: ['deepseek-chat'], hint: 'platform.deepseek.com/api_keys', modelHint: 'deepseek-chat / deepseek-reasoner', type: 'ai' },
+  cerebras:   { name: 'Cerebras',      icon: '⚡', endpoint: 'https://api.cerebras.ai/v1/chat/completions', defaultModels: ['llama-3.3-70b', 'llama3.1-8b'], hint: 'cloud.cerebras.ai', modelHint: 'Auto (llama-3.3-70b)', type: 'ai' },
+  openrouter: { name: 'OpenRouter',    icon: '🟣', endpoint: 'https://openrouter.ai/api/v1/chat/completions', defaultModels: ['openrouter/free', 'meta-llama/llama-3.3-70b-instruct:free', 'google/gemma-3-27b-it:free'], hint: 'openrouter.ai/keys', modelHint: 'Auto (openrouter/free)', type: 'ai' },
+  mistral:    { name: 'Mistral',       icon: '🟠', endpoint: 'https://api.mistral.ai/v1/chat/completions', defaultModels: ['mistral-small-latest', 'open-mistral-nemo'], hint: 'console.mistral.ai/api-keys', modelHint: 'Auto (mistral-small-latest)', type: 'ai' },
+  sambanova:  { name: 'SambaNova',     icon: '🟢', endpoint: 'https://api.sambanova.ai/v1/chat/completions', defaultModels: ['Meta-Llama-3.3-70B-Instruct'], hint: 'cloud.sambanova.ai/apis', modelHint: 'Auto (Meta-Llama-3.3-70B-Instruct)', type: 'ai' },
+  tavily:     { name: 'Tavily Gov Search', icon: '🏛️', endpoint: 'https://api.tavily.com/search', defaultModels: [], hint: 'app.tavily.com (1000 Free/mo)', modelHint: 'Not needed for Search', type: 'search' },
+  serper:     { name: 'Serper Gov Search', icon: '🔎', endpoint: 'https://google.serper.dev/search', defaultModels: [], hint: 'serper.dev (2500 Free)', modelHint: 'Not needed for Search', type: 'search' },
+  nvidia:     { name: 'Nvidia NIM',    icon: '💚', endpoint: 'https://integrate.api.nvidia.com/v1/chat/completions', defaultModels: ['meta/llama-3.3-70b-instruct', 'deepseek-ai/deepseek-v3.2'], hint: 'build.nvidia.com (Free API credits)', modelHint: 'Auto (meta/llama-3.3-70b-instruct)', type: 'ai' },
+  cohere:     { name: 'Cohere',        icon: '🔷', endpoint: 'https://api.cohere.ai/compatibility/v1/chat/completions', defaultModels: ['command-a-03-2025', 'command-r-plus-08-2024'], hint: 'dashboard.cohere.com/api-keys (Free Trial)', modelHint: 'Auto (command-a-03-2025)', type: 'ai' },
+  huggingface:{ name: 'HuggingFace',   icon: '🤗', endpoint: 'https://router.huggingface.co/v1/chat/completions', defaultModels: ['meta-llama/Llama-3.3-70B-Instruct', 'Qwen/Qwen2.5-72B-Instruct'], hint: 'huggingface.co/settings/tokens (Free Inference)', modelHint: 'Auto (Llama-3.3-70B / Qwen2.5-72B)', type: 'ai' },
+  custom:     { name: 'Custom AI',     icon: '🛠️', endpoint: '', defaultModels: [], hint: 'OpenAI-compatible /chat/completions API', modelHint: 'Required: exact model ID', type: 'ai' }
+};
+
+let vaultMaskKeys = true;
+const vaultTestStatus = {};
+
+function getApiVault() {
+  try {
+    const raw = localStorage.getItem('api_vault_v85');
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) return arr;
+    }
+  } catch {}
+  return [];
+}
+
+function saveApiVault(arr) {
+  localStorage.setItem('api_vault_v85', JSON.stringify(arr || []));
+  cachedWorkingModel = null;
+  liveAvailableModels = [];
+  liveGroqModels = [];
+  liveOpenAIModels = [];
+  liveXAIModels = [];
+  deadModels.clear();
+  minimalPayloadModels.clear();
+  slotCooldowns.clear();
+  updateApiStatus();
+}
+
+function migrateLegacyKeysToVault() {
+  if (localStorage.getItem('api_vault_v85_migrated') === '1') return;
+  const vault = getApiVault();
+  const seen = new Set(vault.map(v => `${v.provider}:${v.apiKey}`));
+  function pushIfNew(provider, apiKey, label, model = '') {
+    const k = String(apiKey || '').trim();
+    if (!k || k.length < 10) return;
+    const sig = `${provider}:${k}`;
+    if (seen.has(sig)) return;
+    seen.add(sig);
+    vault.push({ id: `api_${Date.now()}_${Math.random().toString(36).slice(2,7)}`, provider, apiKey: k, model: model.trim(), baseUrl: '', label });
+  }
+  const customGemModel = (localStorage.getItem('gemini_custom_model') || '').trim();
+  pushIfNew('gemini', localStorage.getItem('gemini_api_key'), 'Gmail 1', customGemModel);
+  pushIfNew('gemini', localStorage.getItem('gemini_api_key_2'), 'Gmail 2', customGemModel);
+  pushIfNew('gemini', localStorage.getItem('gemini_api_key_3'), 'Gmail 3', customGemModel);
+  parseKeyList(localStorage.getItem('gemini_extra_keys')).forEach((k, i) => pushIfNew('gemini', k, `Gemini Extra ${i+1}`));
+  const gMulti = parseKeyList(localStorage.getItem('groq_api_keys'));
+  const gSingle = (localStorage.getItem('groq_api_key') || '').trim();
+  Array.from(new Set([...gMulti, ...(gSingle ? [gSingle] : [])])).forEach((k, i) => pushIfNew('groq', k, `Groq Key ${i+1}`));
+  pushIfNew('github', localStorage.getItem('github_models_token'), 'GitHub Free GPT-4o/Grok');
+  pushIfNew('tavily', localStorage.getItem('tavily_api_key'), 'Tavily Gov Search');
+  pushIfNew('serper', localStorage.getItem('serper_api_key'), 'Serper Gov Search');
+  pushIfNew('openai', localStorage.getItem('openai_api_key'), 'ChatGPT');
+  pushIfNew('xai', localStorage.getItem('xai_api_key'), 'Grok xAI');
+  pushIfNew('perplexity', localStorage.getItem('perplexity_api_key'), 'Perplexity Sonar');
+  pushIfNew('claude', localStorage.getItem('claude_api_key'), 'Claude');
+  pushIfNew('deepseek', localStorage.getItem('deepseek_api_key'), 'DeepSeek');
+  pushIfNew('cerebras', localStorage.getItem('cerebras_api_key'), 'Cerebras');
+  pushIfNew('openrouter', localStorage.getItem('openrouter_api_key'), 'OpenRouter');
+  pushIfNew('mistral', localStorage.getItem('mistral_api_key'), 'Mistral');
+  pushIfNew('sambanova', localStorage.getItem('sambanova_api_key'), 'SambaNova');
+
+  localStorage.setItem('api_vault_v85', JSON.stringify(vault));
+  localStorage.setItem('api_vault_v85_migrated', '1');
+}
+
+function getVaultEntries(provider = null) {
+  const all = getApiVault();
+  return provider ? all.filter(e => e.provider === provider) : all;
+}
+function getAllApiKeys() { return getVaultEntries('gemini').map(e => e.apiKey); }
+function getGroqKeys() { return getVaultEntries('groq').map(e => e.apiKey); }
+function getGroqKey() { return getGroqKeys()[0] || ''; }
+function getCerebrasKey() { return getVaultEntries('cerebras')[0]?.apiKey || ''; }
+function getOpenRouterKey() { return getVaultEntries('openrouter')[0]?.apiKey || ''; }
+function getMistralKey() { return getVaultEntries('mistral')[0]?.apiKey || ''; }
+function getSambaNovaKey() { return getVaultEntries('sambanova')[0]?.apiKey || ''; }
+function getOpenAIKey() { return getVaultEntries('openai')[0]?.apiKey || ''; }
+function getClaudeKey() { return getVaultEntries('claude')[0]?.apiKey || ''; }
+function getXAIKey() { return getVaultEntries('xai')[0]?.apiKey || ''; }
+function getPerplexityKey() { return getVaultEntries('perplexity')[0]?.apiKey || ''; }
+function getDeepSeekKey() { return getVaultEntries('deepseek')[0]?.apiKey || ''; }
+function getGitHubToken() { return getVaultEntries('github')[0]?.apiKey || ''; }
+function getTavilyKey() { return getVaultEntries('tavily')[0]?.apiKey || ''; }
+function getSerperKey() { return getVaultEntries('serper')[0]?.apiKey || ''; }
+
+function getProxyUrl() { return (localStorage.getItem('shared_proxy_url') || '').trim().replace(/\/+$/, ''); }
+function getAccessCode() { return (localStorage.getItem('shared_access_code') || '').trim(); }
+function isSharedModeActive() { return !!(getProxyUrl() && getAccessCode()); }
+let sharedProvidersList = [];
+
+function hasAnyAIKey() {
+  if (isSharedModeActive()) return true;
+  return getApiVault().some(e => PROVIDER_META[e.provider]?.type !== 'search');
+}
+
+function getProviderOptionsHtml() {
+  if (isSharedModeActive()) {
+    const opts = ['<option value="auto">⚡ Auto Best AI (Owner Pool)</option>'];
+    const pStr = sharedProvidersList.join(' ').toLowerCase();
+    if (!pStr || pStr.includes('gpt-4o')) opts.push('<option value="github_gpt4o">GPT-4o (Owner)</option><option value="github_grok">Grok (Owner)</option>');
+    if (!pStr || pStr.includes('perplexity')) opts.push('<option value="perplexity">Perplexity Live</option>');
+    if (!pStr || pStr.includes('chatgpt')) opts.push('<option value="openai">ChatGPT</option>');
+    if (!pStr || pStr.includes('claude')) opts.push('<option value="claude">Claude</option>');
+    if (!pStr || pStr.includes('grok xai')) opts.push('<option value="xai">Grok xAI</option>');
+    if (!pStr || pStr.includes('groq')) opts.push('<option value="groq">Groq Turbo</option>');
+    if (!pStr || pStr.includes('gemini')) opts.push('<option value="gemini_live">Gemini Live Search</option>');
+    return opts.join('');
+  }
+  const opts = ['<option value="auto">⚡ Auto Best AI (All Pool)</option>'];
+  const entries = getApiVault().filter(e => PROVIDER_META[e.provider]?.type !== 'search');
+  entries.forEach(e => {
+    const meta = PROVIDER_META[e.provider] || { icon: '🤖', name: e.provider };
+    const lbl = e.label ? `${meta.name} (${e.label})` : meta.name;
+    const modTag = e.model ? ` [${e.model.split('/').pop()}]` : '';
+    opts.push(`<option value="entry:${escHtml(e.id)}">${meta.icon} ${escHtml(lbl + modTag)}</option>`);
+  });
+  if (getAllApiKeys().length) opts.push('<option value="gemini_live">🔵 Gemini Live Web Search</option>');
+  return opts.join('');
+}
+
+function getGoogleAIModeUrl(q) {
+  const letters = ['A', 'B', 'C', 'D'];
+  const ansText = (q.options && q.options[q.ans] !== undefined) ? q.options[q.ans] : '';
+  const query = `${q.q} Sahi uttar: ${ansText} — iska Indian competitive exam (SSC/UPSSSC/Railway) ke liye Hindi mein detail explanation aur important NCERT/gov.in facts batayein`;
+  return `https://www.google.com/search?q=${encodeURIComponent(query)}&udm=50`;
+}
+const renderedQCache = {};
+function buildInAppAIPanel(q, ctx = 'res') {
+  if (!q || !q.uid) return '';
+  renderedQCache[q.uid] = q;
+  const safeId = String(q.uid).replace(/[^a-zA-Z0-9_-]/g, '_');
+  const boxId = `inapp_reply_${ctx}_${safeId}`;
+  const inpId = `inapp_inp_${ctx}_${safeId}`;
+  const selId = `inapp_sel_${ctx}_${safeId}`;
+  const ansText = (q.options && q.options[q.ans] !== undefined) ? q.options[q.ans] : '';
+  const enc = encodeURIComponent(`${q.q} Sahi uttar: ${ansText} — NCERT gov.in SSC exam Hindi explanation`);
+  return `<div class="inapp-ai-box">
+    <div class="inapp-ai-head">
+      <span>✨ In-App AI + 🏛️ Gov Web Mode (No App Switch)</span>
+      <select id="${selId}" class="ai-pick-sel" title="AI Chunein">${getProviderOptionsHtml()}</select>
+    </div>
+    <div class="chip-bar">
+      <button type="button" class="ai-chip gov-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','gov')">🏛️ Gov & NCERT Explain</button>
+      <button type="button" class="ai-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','detail')">📖 Detail Explain</button>
+      <button type="button" class="ai-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','trick')">🧠 Yaad Trick</button>
+      <button type="button" class="ai-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','facts')">📌 5 Extra Exam Facts</button>
+    </div>
+    <div class="inapp-ask-row">
+      <input type="text" id="${inpId}" placeholder="Is sawal par koi bhi doubt yahi poochein..." onkeydown="if(event.key==='Enter') runInAppAI('${escHtml(q.uid)}','${ctx}','custom')" />
+      <button type="button" class="btn btn-sm btn-green" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','custom')">Poochein</button>
+    </div>
+    <div id="${boxId}" class="inapp-reply hidden"></div>
+    <details class="ext-ai-opt">
+      <summary>↗ Optional: Direct Govt Site / Web AI Link</summary>
+      <div class="ai-web-bar" style="border-top:none; padding-top:6px; margin-top:2px;">
+        <a class="ai-web-btn ai-web-p" href="https://www.google.com/search?q=${encodeURIComponent('site:gov.in OR site:nic.in ' + ansText + ' ' + q.q.slice(0,45))}" target="_blank" rel="noopener">🏛️ Gov.in/NCERT Search</a>
+        <a class="ai-web-btn ai-web-g" href="https://www.google.com/search?q=${enc}&udm=50" target="_blank" rel="noopener">Google AI Mode</a>
+        <a class="ai-web-btn ai-web-p" href="https://www.perplexity.ai/search?q=${enc}" target="_blank" rel="noopener">Perplexity</a>
+        <a class="ai-web-btn ai-web-c" href="https://chatgpt.com/?q=${enc}" target="_blank" rel="noopener">ChatGPT</a>
+        <a class="ai-web-btn ai-web-x" href="https://grok.com/?q=${enc}" target="_blank" rel="noopener">Grok</a>
+      </div>
+    </details>
+  </div>`;
 }
 function getApiKey() {
   const all = getAllApiKeys();
   return all.length ? all[0] : '';
 }
 function getModel() {
-  const custom = (localStorage.getItem('gemini_custom_model') || '').trim().replace(/^models\//, '');
-  if (custom) return custom;
-  const saved = localStorage.getItem('gemini_model') || 'auto';
-  return (saved === 'gemini-2.5-flash' || saved === 'gemini-2.0-flash') ? 'auto' : saved;
+  const gemWithModel = getVaultEntries('gemini').find(e => e.model && e.model.toLowerCase() !== 'auto');
+  if (gemWithModel) return gemWithModel.model.replace(/^models\//, '');
+  return 'auto';
 }
 function fmtBytes(b) { return b > 1048576 ? (b/1048576).toFixed(1)+' MB' : Math.round(b/1024)+' KB'; }
 function fmtTime(sec) {
@@ -630,102 +939,202 @@ function switchTab(tab) {
   if (tab === 'library') renderLibrary();
   if (tab === 'history') renderHistory();
   if (tab === 'vault') renderVault();
+  if (tab === 'settings') renderApiVault();
 }
 function updateApiStatus() {
   const badge = document.getElementById('apiStatusBadge');
-  const keys = getAllApiKeys();
-  const hasGroq = !!getGroqKey();
-  if (keys.length || hasGroq) {
-    const parts = [];
-    if (keys.length) parts.push(`${keys.length} Gemini`);
-    if (hasGroq) parts.push('Groq');
-    badge.textContent = `Ready (${parts.join(' + ')})`;
+  const spBadge = document.getElementById('sharedPassBadge');
+  if (isSharedModeActive()) {
+    badge.textContent = '🔐 Shared Pass Active';
+    badge.className = 'badge b-green';
+    if (spBadge) { spBadge.textContent = 'Active'; spBadge.className = 'badge b-green'; }
+    return;
+  }
+  if (spBadge) { spBadge.textContent = 'Off'; spBadge.className = 'badge b-grey'; }
+  const vault = getApiVault();
+  const aiCount = vault.filter(e => PROVIDER_META[e.provider]?.type !== 'search').length;
+  const govCount = vault.filter(e => PROVIDER_META[e.provider]?.type === 'search').length;
+  if (aiCount > 0) {
+    badge.textContent = `Ready (${aiCount} AI${govCount ? ' + 🏛️Gov' : ''})`;
     badge.className = 'badge b-green';
   } else {
     badge.textContent = 'API Key Missing';
     badge.className = 'badge b-red';
   }
 }
-function toggleKeyVis() {
-  const inputs = document.querySelectorAll('.key-input');
-  const makeText = inputs[0]?.type === 'password';
-  inputs.forEach(inp => { inp.type = makeText ? 'text' : 'password'; });
+
+function toggleVaultKeyVis() {
+  vaultMaskKeys = !vaultMaskKeys;
+  renderApiVault();
 }
-async function saveSettings() {
-  const k1 = document.getElementById('inpApiKey').value.trim();
-  const k2 = document.getElementById('inpApiKey2').value.trim();
-  const k3 = document.getElementById('inpApiKey3').value.trim();
-  const gk = document.getElementById('inpGroqKey').value.trim();
-  localStorage.setItem('gemini_api_key', k1);
-  localStorage.setItem('gemini_api_key_2', k2);
-  localStorage.setItem('gemini_api_key_3', k3);
-  localStorage.setItem('groq_api_key', gk);
-  localStorage.setItem('gemini_model', document.getElementById('inpModel').value || 'auto');
-  localStorage.setItem('gemini_custom_model', document.getElementById('inpCustomModel').value.trim());
-  cachedWorkingModel = null;
-  liveAvailableModels = [];
-  deadModels.clear();
-  minimalPayloadModels.clear();
-  slotCooldowns.clear();
-  updateApiStatus();
-  const count = getAllApiKeys().length;
-  toast(`✅ ${count} Gemini Key${count > 1 ? 's' : ''}${gk ? ' + Groq Key' : ''} save ho gayi!`);
-  if (getApiKey()) await loadLiveModelsUI(false);
+
+function openAddApiPanel() {
+  document.getElementById('addApiPanel').classList.remove('hidden');
+  onProviderChoiceChange();
+  document.getElementById('newApiKeyVal').focus();
 }
-async function testAllKeysLive() {
-  await saveSettings();
-  const slots = [
-    { id: 'stKey1', val: document.getElementById('inpApiKey').value.trim(), label: 'Gmail 1' },
-    { id: 'stKey2', val: document.getElementById('inpApiKey2').value.trim(), label: 'Gmail 2' },
-    { id: 'stKey3', val: document.getElementById('inpApiKey3').value.trim(), label: 'Gmail 3' }
-  ];
-  let okCount = 0;
-  for (const s of slots) {
-    const el = document.getElementById(s.id);
-    if (!s.val) { el.textContent = '• (Khali)'; el.style.color = '#94a3b8'; continue; }
-    el.textContent = '• Live testing...'; el.style.color = '#fcd34d';
-    try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(s.val)}`);
-      if (!r.ok) {
-        el.textContent = `• ❌ Invalid Key (${r.status})`; el.style.color = '#f87171';
-        continue;
-      }
-      const d = await r.json();
-      const usable = filterUsableGeminiModels(d.models || []);
-      let verifiedModel = '';
-      for (const m of usable.slice(0, 4)) {
-        const ping = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m.id)}:generateContent?key=${encodeURIComponent(s.val)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] })
-        });
-        if (ping.ok) { verifiedModel = m.id; cachedWorkingModel = m.id; break; }
-        if (ping.status === 429 || ping.status === 503) { verifiedModel = m.id + ' (busy now)'; break; }
-      }
-      el.textContent = verifiedModel ? `• ✅ Verified (${verifiedModel})` : `• ✅ Key Active (${usable.length} models)`;
-      el.style.color = '#4ade80';
-      okCount++;
-    } catch {
-      el.textContent = '• ❌ Network Error'; el.style.color = '#f87171';
-    }
+function closeAddApiPanel() {
+  document.getElementById('addApiPanel').classList.add('hidden');
+  document.getElementById('newApiKeyVal').value = '';
+  document.getElementById('newApiModelVal').value = '';
+  document.getElementById('newApiLabel').value = '';
+  document.getElementById('newApiBaseUrlVal').value = '';
+}
+
+function onProviderChoiceChange() {
+  const p = document.getElementById('newApiProvider').value;
+  const meta = PROVIDER_META[p] || {};
+  document.getElementById('newApiLinkHint').textContent = meta.hint ? `(${meta.hint})` : '';
+  document.getElementById('newApiModelVal').placeholder = meta.modelHint || 'Auto';
+  document.getElementById('newApiBaseUrlWrap').classList.toggle('hidden', p !== 'custom');
+  document.getElementById('newApiModelWrap').classList.toggle('hidden', meta.type === 'search');
+}
+
+function addApiEntryFromForm() {
+  const provider = document.getElementById('newApiProvider').value;
+  const apiKey = document.getElementById('newApiKeyVal').value.trim();
+  const model = document.getElementById('newApiModelVal').value.trim();
+  const label = document.getElementById('newApiLabel').value.trim();
+  const baseUrl = document.getElementById('newApiBaseUrlVal').value.trim();
+
+  if (!apiKey || apiKey.length < 8) { toast('Sahi API Key / Token paste karein.'); return; }
+  if (provider === 'custom' && (!baseUrl.startsWith('http') || !model)) {
+    toast('Custom AI ke liye Endpoint URL aur Model Name dono dalna zaroori hai.');
+    return;
   }
-  const gVal = document.getElementById('inpGroqKey').value.trim();
-  const gEl = document.getElementById('stGroq');
-  if (gVal) {
-    gEl.textContent = '• Checking...'; gEl.style.color = '#fcd34d';
-    try {
-      const gr = await fetch('https://api.groq.com/openai/v1/models', {
-        headers: { 'Authorization': 'Bearer ' + gVal }
+
+  const vault = getApiVault();
+  const meta = PROVIDER_META[provider] || { name: provider };
+  const sameCount = vault.filter(v => v.provider === provider).length;
+  const entry = {
+    id: `api_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
+    provider,
+    apiKey,
+    model,
+    baseUrl,
+    label: label || `${meta.name} ${sameCount + 1}`
+  };
+  vault.push(entry);
+  saveApiVault(vault);
+  closeAddApiPanel();
+  renderApiVault();
+  toast(`✅ ${entry.label} pool mein add ho gaya!`);
+}
+
+function deleteApiEntry(id) {
+  if (!confirm('Is API key ko pool se remove karein?')) return;
+  const vault = getApiVault().filter(e => e.id !== id);
+  saveApiVault(vault);
+  delete vaultTestStatus[id];
+  renderApiVault();
+  toast('API key remove ho gayi.');
+}
+
+function maskKeyStr(k) {
+  if (!k) return '';
+  if (!vaultMaskKeys) return k;
+  if (k.length <= 10) return '••••••••';
+  return k.slice(0, 6) + '••••••' + k.slice(-4);
+}
+
+function renderApiVault() {
+  const el = document.getElementById('apiVaultList');
+  if (!el) return;
+  const vault = getApiVault();
+  if (!vault.length) {
+    el.innerHTML = '<p class="small-muted" style="padding:8px 0;">Abhi koi personal API key add nahi hai. Upar green <strong>+</strong> button dabakar apni Groq, Gemini, GitHub (Free GPT-4o/Grok), ChatGPT, Perplexity, ya Tavily Gov Search key add karein.</p>';
+    return;
+  }
+  el.innerHTML = vault.map(e => {
+    const meta = PROVIDER_META[e.provider] || { name: e.provider, icon: '🤖', type: 'ai' };
+    const st = vaultTestStatus[e.id] || '';
+    const modelBadge = meta.type === 'search'
+      ? '<span class="badge b-green">🏛️ Gov Search</span>'
+      : `<span class="badge b-blue">${escHtml(e.model || 'Auto Latest')}</span>`;
+    return `
+      <div class="api-entry">
+        <div class="api-entry-left">
+          <div class="row" style="gap:6px;">
+            <strong>${meta.icon} ${escHtml(e.label || meta.name)}</strong>
+            ${modelBadge}
+            ${st ? `<span class="small-muted" style="font-weight:700;">${st}</span>` : ''}
+          </div>
+          <div class="small-muted" style="font-family:monospace; word-break:break-all;">${escHtml(maskKeyStr(e.apiKey))}${e.baseUrl ? ' • ' + escHtml(e.baseUrl) : ''}</div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-sm btn-outline" onclick="testSingleApiEntry('${e.id}')">🧪 Test</button>
+          <button type="button" class="btn btn-sm btn-red" onclick="deleteApiEntry('${e.id}')">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function testSingleApiEntry(id, silent = false) {
+  const e = getApiVault().find(x => x.id === id);
+  if (!e) return false;
+  vaultTestStatus[id] = '<span style="color:#fcd34d;">Checking...</span>';
+  renderApiVault();
+  try {
+    let ok = false;
+    let info = 'Active';
+    if (e.provider === 'gemini') {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(e.apiKey)}`);
+      if (r.ok) {
+        const d = await r.json();
+        const cnt = filterUsableGeminiModels(d.models || []).length;
+        ok = true; info = `Active (${cnt} models)`;
+      } else info = `Invalid (${r.status})`;
+    } else if (e.provider === 'github') {
+      const r = await fetch('https://models.github.ai/inference/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + e.apiKey },
+        body: JSON.stringify({ model: e.model || 'openai/gpt-4o-mini', messages: [{ role: 'user', content: 'OK' }], max_tokens: 5 })
       });
-      if (gr.ok) { gEl.textContent = '• ✅ Active (Zero-Busy Turbo Ready)'; gEl.style.color = '#4ade80'; }
-      else { gEl.textContent = `• ❌ Invalid (${gr.status})`; gEl.style.color = '#f87171'; }
-    } catch {
-      gEl.textContent = '• ❌ Network Error'; gEl.style.color = '#f87171';
+      ok = r.ok; info = r.ok ? 'Active (Free GPT/Grok!)' : `Error (${r.status})`;
+    } else if (e.provider === 'tavily') {
+      const r = await fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: e.apiKey, query: 'NCERT India', max_results: 1, include_domains: ['ncert.nic.in', 'gov.in'] })
+      });
+      ok = r.ok; info = r.ok ? 'Active (Gov Search)' : `Error (${r.status})`;
+    } else if (['serper','perplexity','claude','custom','nvidia','cohere','huggingface'].includes(e.provider)) {
+      ok = true; info = 'Saved & Ready';
+    } else {
+      const checkUrls = {
+        groq: 'https://api.groq.com/openai/v1/models',
+        openai: 'https://api.openai.com/v1/models',
+        xai: 'https://api.x.ai/v1/models',
+        deepseek: 'https://api.deepseek.com/models',
+        cerebras: 'https://api.cerebras.ai/v1/models',
+        openrouter: 'https://openrouter.ai/api/v1/auth/key',
+        mistral: 'https://api.mistral.ai/v1/models',
+        sambanova: 'https://api.sambanova.ai/v1/models'
+      };
+      const r = await fetch(checkUrls[e.provider], { headers: { 'Authorization': 'Bearer ' + e.apiKey } });
+      ok = r.ok; info = r.ok ? 'Active' : `Invalid (${r.status})`;
     }
-  } else {
-    gEl.textContent = '';
+    vaultTestStatus[id] = ok ? `<span style="color:#4ade80;">✅ ${info}</span>` : `<span style="color:#f87171;">❌ ${info}</span>`;
+    renderApiVault();
+    if (!silent) toast(ok ? `✅ ${e.label}: ${info}` : `❌ ${e.label}: ${info}`);
+    return ok;
+  } catch {
+    vaultTestStatus[id] = '<span style="color:#f87171;">❌ Network Error</span>';
+    renderApiVault();
+    if (!silent) toast(`❌ ${e.label}: Network Error`);
+    return false;
   }
-  toast(`Live Test Complete: ${okCount}/3 Gemini Keys Verified!`);
+}
+
+async function testAllKeysLive() {
+  const vault = getApiVault();
+  if (!vault.length) { toast('Pehle + dabakar kam se kam 1 API key add karein.'); return; }
+  let okCount = 0;
+  for (const e of vault) {
+    if (await testSingleApiEntry(e.id, true)) okCount++;
+  }
+  toast(`Live Test Complete: ${okCount}/${vault.length} Keys Active!`);
 }
 async function forceCheckUpdate() {
   toast('Latest update check ho raha hai...');
@@ -787,7 +1196,7 @@ async function renderLibrary() {
 
   const list = document.getElementById('libraryList');
   if (!books.length) {
-    list.innerHTML = '<p class="small-muted">Abhi koi PDF add nahi hai. Upar "+ Add PDF" dabakar apni History PDF add karein.</p>';
+    list.innerHTML = '<p class="small-muted">Abhi koi PDF upload nahi hai. Upar "+ Apni PDF Upload Karein" dabakar kisi bhi subject ki PDF upload karein.</p>';
     return;
   }
   list.innerHTML = books.map(b => {
@@ -886,6 +1295,115 @@ async function deleteHistoryItem(id) {
   renderHistory();
 }
 
+// ==================== OWNER SHARED ACCESS PROXY CLIENT & INSTANT REVOKE ====================
+function handleAccessRevoked(msg) {
+  localStorage.removeItem('shared_access_code');
+  sharedProvidersList = [];
+  const inpCode = document.getElementById('inpAccessCode');
+  if (inpCode) inpCode.value = '';
+  const infoEl = document.getElementById('sharedProvidersInfo');
+  if (infoEl) infoEl.textContent = '❌ Shared Access band ho gaya hai. Ab neeche apni khud ki API keys dalein.';
+  updateApiStatus();
+  const modalMsg = document.getElementById('revokedModalMsg');
+  if (modalMsg && msg) modalMsg.textContent = msg;
+  document.getElementById('revokedModal').classList.remove('hidden');
+}
+
+function closeRevokedModal() {
+  document.getElementById('revokedModal').classList.add('hidden');
+  switchTab('settings');
+}
+
+async function callOwnerProxy(action, payload, opts = {}) {
+  const url = getProxyUrl();
+  const code = getAccessCode();
+  if (!url || !code) throw new Error('Shared Access configured nahi hai.');
+
+  const res = await fetchWithTimeout(`${url}/proxy`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Access-Code': code
+    },
+    body: JSON.stringify({ action, payload })
+  }, opts.timeoutMs || 60000, opts.signal);
+
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 403 || data.error === 'ACCESS_REVOKED') {
+    handleAccessRevoked(data.message);
+    throw new Error('ACCESS_REVOKED: Owner ne aapka shared access band kar diya hai.');
+  }
+  if (!res.ok || data.ok === false) {
+    throw new Error(data.error || ('Owner Server Error ' + res.status));
+  }
+  return data;
+}
+
+async function activateSharedAccess(showToast = true) {
+  const url = (document.getElementById('inpProxyUrl').value || '').trim().replace(/\/+$/, '');
+  const code = (document.getElementById('inpAccessCode').value || '').trim();
+  const infoEl = document.getElementById('sharedProvidersInfo');
+  if (!url || !code) {
+    if (showToast) toast('Owner Server URL aur Access Code dono dalein.');
+    return false;
+  }
+  if (infoEl) { infoEl.textContent = '🔄 Access verify ho raha hai...'; infoEl.style.color = '#fcd34d'; }
+  try {
+    const r = await fetchWithTimeout(`${url}/status`, {
+      method: 'GET',
+      headers: { 'X-Access-Code': code }
+    }, 12000);
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 403 || d.error === 'ACCESS_REVOKED') {
+      localStorage.removeItem('shared_access_code');
+      sharedProvidersList = [];
+      updateApiStatus();
+      if (infoEl) { infoEl.textContent = '❌ ' + (d.message || 'Access code invalid ya band kar diya gaya hai.'); infoEl.style.color = '#f87171'; }
+      if (showToast) toast('❌ Access Code invalid ya band hai!');
+      return false;
+    }
+    if (!r.ok || !d.ok) throw new Error(d.error || 'Server connect nahi hua');
+    localStorage.setItem('shared_proxy_url', url);
+    localStorage.setItem('shared_access_code', code);
+    sharedProvidersList = d.providers || [];
+    updateApiStatus();
+    if (infoEl) {
+      infoEl.textContent = `✅ Shared Access Active (Owner: ${d.owner || APP_OWNER}) • Active AIs: ${sharedProvidersList.join(', ') || 'Ready'}`;
+      infoEl.style.color = '#4ade80';
+    }
+    if (showToast) toast('✅ Shared Access Activate ho gaya! Ab bina API key ke chalayein.');
+    return true;
+  } catch (err) {
+    if (infoEl) { infoEl.textContent = '❌ Server verify nahi hua: ' + err.message; infoEl.style.color = '#f87171'; }
+    if (showToast) toast('Verify error: ' + err.message);
+    return false;
+  }
+}
+
+function disconnectSharedAccess() {
+  localStorage.removeItem('shared_access_code');
+  sharedProvidersList = [];
+  document.getElementById('inpAccessCode').value = '';
+  document.getElementById('sharedProvidersInfo').textContent = 'Shared Pass disconnect ho gaya. Ab aap apni khud ki API keys use kar sakte hain.';
+  updateApiStatus();
+  toast('Shared Access band kiya gaya. Own Keys mode active!');
+}
+
+function generateInviteLink() {
+  const url = (document.getElementById('inpProxyUrl').value || getProxyUrl()).trim().replace(/\/+$/, '');
+  const code = (document.getElementById('inpInviteCode').value || '').trim();
+  if (!url) { toast('Pehle upar Owner Server URL (Cloudflare Worker) dalein.'); return; }
+  if (!code) { toast('Friend ka code likhein (jaise rohit02).'); return; }
+  localStorage.setItem('shared_proxy_url', url);
+  const base = location.origin + location.pathname;
+  const link = `${base}?proxy=${encodeURIComponent(url)}&code=${encodeURIComponent(code)}`;
+  const out = document.getElementById('outInviteLink');
+  out.value = link;
+  out.select();
+  navigator.clipboard?.writeText(link).catch(() => {});
+  toast('🔗 1-Click Access Link copy ho gaya! WhatsApp par bhej dein.');
+}
+
 // ==================== GEMINI ZERO-ERROR ENGINE (SELF-HEALING PAYLOAD + 3-KEY + GROQ) ====================
 let liveAvailableModels = [];
 let cachedWorkingModel = null;
@@ -936,6 +1454,7 @@ async function fetchLiveAvailableModels(force = false) {
 
 async function loadLiveModelsUI(showToast = false) {
   const sel = document.getElementById('inpModel');
+  if (!sel) return;
   const info = document.getElementById('liveModelInfo');
   const savedChoice = localStorage.getItem('gemini_model') || 'auto';
   try {
@@ -1038,6 +1557,14 @@ function sanitizeParts(parts) {
 }
 
 async function callGemini(rawParts, opts = {}) {
+  if (isSharedModeActive()) {
+    const parts = sanitizeParts(rawParts);
+    if (opts.onModel) opts.onModel('Owner Shared Gemini');
+    return await callOwnerProxy('gemini_vision', {
+      parts,
+      opts: { jsonMode: !!opts.jsonMode, useSearch: !!opts.useSearch, workerIdx: opts.preferredKeyIdx ?? 0 }
+    }, { timeoutMs: opts.timeoutMs || 65000, signal: opts.signal });
+  }
   const keys = getAllApiKeys();
   if (!keys.length) throw new Error('Pehle Settings mein apni Free Gemini API Key save karein.');
 
@@ -1177,56 +1704,279 @@ async function callGemini(rawParts, opts = {}) {
   throw new Error(`Sabhi Gemini slots try kiye (${lastError}). Settings mein "🧪 Sabhi Keys Test Karein" dabakar check karein ya free Groq key add karein.`);
 }
 
-// ==================== GROQ ULTRA-FAST ENGINE (TEXT PDFs — 14,400 FREE REQ/DAY) ====================
-async function callGroqText(promptText, opts = {}) {
-  const gKey = getGroqKey();
-  if (!gKey) throw new Error('Groq key missing');
-  const cleanPrompt = sanitizePromptText(promptText);
-  const groqModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
-  let lastErr = 'Groq busy';
+// ==================== UNIFIED MULTI-AI POOL (CEREBRAS + MULTI-GROQ + SAMBANOVA + MISTRAL + OPENROUTER + GEMINI) ====================
+let liveGroqModels = [];
+let liveOpenAIModels = [];
+let liveXAIModels = [];
+let multiAiCursor = 0;
 
-  for (const gm of groqModels) {
-    if (opts.signal?.aborted) throw new Error('USER_CANCELLED');
-    if (opts.onModel) opts.onModel(`Groq/${gm.split('-')[0]}-${gm.split('-')[1]}`);
-    for (const useJsonFmt of [true, false]) {
-      const payload = {
-        model: gm,
-        temperature: 0.25,
-        messages: [
-          { role: 'system', content: 'You are an expert Indian SSC/UPSSSC Hindi exam paper setter. Output ONLY valid JSON: {"questions":[{"p":1,"q":"Hindi question","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]}. Write pure Devanagari Hindi.' },
-          { role: 'user', content: cleanPrompt }
-        ]
-      };
-      if (useJsonFmt) payload.response_format = { type: 'json_object' };
+async function fetchLiveOpenAIModels(apiKey) {
+  if (liveOpenAIModels.length) return liveOpenAIModels;
+  const fallback = ['gpt-4o-mini', 'gpt-4.1-mini', 'gpt-4o'];
+  try {
+    const r = await fetch('https://api.openai.com/v1/models', { headers: { 'Authorization': 'Bearer ' + apiKey } });
+    if (!r.ok) return fallback;
+    const d = await r.json();
+    const blocked = /(audio|realtime|tts|whisper|embedding|dall-e|image|moderation|transcribe|search|codex|instruct|babbage|davinci)/i;
+    const ids = (d.data || []).map(m => m.id).filter(id => /^gpt-/i.test(id) && !blocked.test(id));
+    const rank = id => {
+      const l = id.toLowerCase();
+      let s = 0;
+      if (l.includes('mini') || l.includes('nano')) s += 40;
+      const vm = l.match(/gpt-(\d+)(?:\.(\d+))?/);
+      if (vm) s += Number(vm[1]) * 100 + (vm[2] ? Number(vm[2]) * 10 : 0);
+      if (l.includes('4o')) s += 450;
+      return s;
+    };
+    const sorted = ids.sort((a, b) => rank(b) - rank(a));
+    if (sorted.length) { liveOpenAIModels = sorted.slice(0, 3); return liveOpenAIModels; }
+  } catch {}
+  return fallback;
+}
 
-      let res;
-      try {
-        res = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + gKey
-          },
-          body: JSON.stringify(payload)
-        }, 45000, opts.signal);
-      } catch (e) {
-        if (e.message === 'USER_CANCELLED') throw e;
-        lastErr = 'Groq timeout';
-        break;
+async function fetchLiveXAIModels(apiKey) {
+  if (liveXAIModels.length) return liveXAIModels;
+  const fallback = ['grok-4.7', 'grok-4.1-fast', 'grok-3-mini'];
+  try {
+    const r = await fetch('https://api.x.ai/v1/models', { headers: { 'Authorization': 'Bearer ' + apiKey } });
+    if (!r.ok) return fallback;
+    const d = await r.json();
+    const blocked = /(image|video|voice|imagine|embed)/i;
+    const ids = (d.data || []).map(m => m.id).filter(id => /grok/i.test(id) && !blocked.test(id));
+    const rank = id => {
+      const l = id.toLowerCase();
+      let s = 0;
+      if (l.includes('fast') || l.includes('mini')) s += 30;
+      const vm = l.match(/grok-(\d+)(?:\.(\d+))?/);
+      if (vm) s += Number(vm[1]) * 100 + (vm[2] ? Number(vm[2]) * 10 : 0);
+      return s;
+    };
+    const sorted = ids.sort((a, b) => rank(b) - rank(a));
+    if (sorted.length) { liveXAIModels = sorted.slice(0, 3); return liveXAIModels; }
+  } catch {}
+  return fallback;
+}
+
+async function fetchLiveGroqModels(apiKey) {
+  if (liveGroqModels.length) return liveGroqModels;
+  const fallback = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3-32b', 'meta-llama/llama-4-scout-17b-16e-instruct'];
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/models', {
+      headers: { 'Authorization': 'Bearer ' + apiKey }
+    });
+    if (!res.ok) return fallback;
+    const data = await res.json();
+    const blocked = /(whisper|guard|tts|audio|orpheus|playai|distil-whisper|prompt-guard|safeguard)/i;
+    const ids = (data.data || [])
+      .map(m => m.id)
+      .filter(id => id && !blocked.test(id));
+    // Prioritize best Hindi-capable fast models
+    const rank = id => {
+      const l = id.toLowerCase();
+      if (l.includes('llama-3.3-70b')) return 100;
+      if (l.includes('llama-4-scout') || l.includes('llama-4-maverick')) return 95;
+      if (l.includes('qwen')) return 90;
+      if (l.includes('70b')) return 85;
+      if (l.includes('32b') || l.includes('27b') || l.includes('24b')) return 80;
+      if (l.includes('llama-3.1-8b')) return 75;
+      return 50;
+    };
+    const sorted = ids.sort((a, b) => rank(b) - rank(a));
+    if (sorted.length) { liveGroqModels = sorted; return sorted; }
+  } catch {}
+  return fallback;
+}
+
+async function callOpenAICompatible({ provider, endpoint, apiKey, model, systemPrompt, userPrompt, jsonMode, extraHeaders, signal }) {
+  const headers = {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + apiKey,
+    ...(extraHeaders || {})
+  };
+
+  for (const useJsonFmt of (jsonMode ? [true, false] : [false])) {
+    const body = {
+      model,
+      temperature: 0.25,
+      messages: [
+        { role: 'system', content: sanitizePromptText(systemPrompt) },
+        { role: 'user', content: sanitizePromptText(userPrompt) }
+      ]
+    };
+    if (useJsonFmt) body.response_format = { type: 'json_object' };
+
+    const res = await fetchWithTimeout(endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body)
+    }, 45000, signal);
+
+    if (res.status === 429 || res.status === 503) {
+      const err = new Error(`${provider} ${res.status}`);
+      err.code = res.status;
+      throw err;
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      if (res.status === 400 && useJsonFmt) continue;
+      const err = new Error(data.error?.message || `${provider} ${res.status}`);
+      err.code = res.status;
+      throw err;
+    }
+    const text = data.choices?.[0]?.message?.content || '';
+    if (!text) throw new Error(`${provider} empty response`);
+    return { text, sources: [], modelUsed: `${provider}/${model.split('/').pop()}` };
+  }
+  throw new Error(`${provider} failed`);
+}
+
+async function buildTextAISlots() {
+  const slots = [];
+  const vault = getApiVault();
+  const priorityOrder = ['cerebras', 'groq', 'github', 'sambanova', 'mistral', 'nvidia', 'cohere', 'openrouter', 'huggingface', 'openai', 'xai', 'perplexity', 'deepseek', 'claude', 'custom'];
+
+  // Pre-fetch live Groq models once if any Groq entry uses Auto
+  const groqEntries = vault.filter(e => e.provider === 'groq');
+  let autoGroqModels = [];
+  if (groqEntries.some(e => !e.model)) {
+    autoGroqModels = (await fetchLiveGroqModels(groqEntries[0].apiKey)).slice(0, 4);
+  }
+
+  for (const prov of priorityOrder) {
+    const entries = vault.filter(e => e.provider === prov);
+    if (!entries.length) continue;
+    const meta = PROVIDER_META[prov];
+    const extraHeaders = prov === 'openrouter' ? { 'HTTP-Referer': location.origin, 'X-Title': 'Shubham Exam Quiz Pro' } : undefined;
+
+    for (let idx = 0; idx < entries.length; idx++) {
+      const e = entries[idx];
+      let models = [];
+      if (e.model && e.model.toLowerCase() !== 'auto') {
+        models = [e.model];
+      } else if (prov === 'groq') {
+        models = autoGroqModels.length ? autoGroqModels : meta.defaultModels;
+      } else if (prov === 'openai') {
+        models = await fetchLiveOpenAIModels(e.apiKey);
+      } else if (prov === 'xai') {
+        models = await fetchLiveXAIModels(e.apiKey);
+      } else {
+        models = meta.defaultModels || [];
       }
 
-      if (res.status === 429 || res.status === 503) { lastErr = 'Groq 429'; break; }
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        lastErr = data.error?.message || ('Groq ' + res.status);
-        if (res.status === 400 && useJsonFmt) continue; // Retry without response_format
-        break;
-      }
-      const text = data.choices?.[0]?.message?.content || '';
-      if (text) return { text, sources: [], modelUsed: 'Groq/' + gm };
+      const endpoint = prov === 'custom' ? e.baseUrl : meta.endpoint;
+      if (!endpoint && prov !== 'claude') continue;
+
+      models.forEach(m => {
+        slots.push({
+          id: `${e.id}:${m}`,
+          provider: e.label || meta.name,
+          endpoint,
+          apiKey: e.apiKey,
+          model: m,
+          isClaude: prov === 'claude',
+          extraHeaders
+        });
+      });
     }
   }
+  return slots;
+}
+
+async function callClaudeDirect({ apiKey, model, systemPrompt, userPrompt, signal }) {
+  const modelsToTry = [model, 'claude-3-5-sonnet-latest', 'claude-3-haiku-20240307'];
+  let lastErr = 'Claude error';
+  for (const m of modelsToTry) {
+    const res = await fetchWithTimeout('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: m,
+        max_tokens: 4096,
+        system: sanitizePromptText(systemPrompt),
+        messages: [{ role: 'user', content: sanitizePromptText(userPrompt) }]
+      })
+    }, 45000, signal);
+    if (res.status === 429 || res.status === 529) { const e = new Error('Claude busy'); e.code = 429; throw e; }
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) { lastErr = d.error?.message || ('Claude ' + res.status); continue; }
+    const text = (d.content || []).map(c => c.text || '').join('\n').trim();
+    if (text) return { text, sources: [], modelUsed: 'Claude/' + m };
+  }
   throw new Error(lastErr);
+}
+
+async function callMultiAIText(systemPrompt, userPrompt, opts = {}) {
+  if (isSharedModeActive()) {
+    if (opts.onModel) opts.onModel('Owner Shared Multi-AI');
+    const out = await callOwnerProxy('ai_text', {
+      systemPrompt: sanitizePromptText(systemPrompt),
+      userPrompt: sanitizePromptText(userPrompt),
+      jsonMode: !!opts.jsonMode,
+      providerChoice: opts.providerChoice || 'auto',
+      preferGovSearch: !!opts.preferGovSearch,
+      workerIdx: opts.workerIdx ?? 0
+    }, { timeoutMs: 60000, signal: opts.signal });
+    if (opts.onModel && out.modelUsed) opts.onModel('Owner/' + out.modelUsed);
+    return out;
+  }
+  const slots = await buildTextAISlots();
+  const hasGemini = getAllApiKeys().length > 0;
+  if (!slots.length && !hasGemini) {
+    throw new Error('Koi AI API key nahi mili. Settings mein Groq ya Gemini key dalein.');
+  }
+
+  let lastErr = 'All AI slots busy';
+  if (slots.length) {
+    const startOffset = (opts.workerIdx !== undefined ? opts.workerIdx : multiAiCursor++) % slots.length;
+    const now = Date.now();
+    // Order slots starting at startOffset, putting non-cooldown slots first
+    const ordered = [];
+    for (let i = 0; i < slots.length; i++) ordered.push(slots[(startOffset + i) % slots.length]);
+    const readyFirst = ordered.filter(s => (slotCooldowns.get(s.id) || 0) <= now);
+    const tryOrder = readyFirst.length ? readyFirst : ordered;
+
+    for (const slot of tryOrder) {
+      if (opts.signal?.aborted) throw new Error('USER_CANCELLED');
+      if (opts.onModel) opts.onModel(`${slot.provider}/${slot.model.split('/').pop()}`);
+      try {
+        if (slot.isClaude) {
+          return await callClaudeDirect({ apiKey: slot.apiKey, model: slot.model, systemPrompt, userPrompt, signal: opts.signal });
+        }
+        return await callOpenAICompatible({
+          ...slot,
+          systemPrompt,
+          userPrompt,
+          jsonMode: !!opts.jsonMode,
+          signal: opts.signal
+        });
+      } catch (err) {
+        if (err.message === 'USER_CANCELLED') throw err;
+        lastErr = err.message;
+        const cool = (err.code === 429) ? 25000 : (err.code === 401 || err.code === 403 || err.code === 404) ? 600000 : 12000;
+        slotCooldowns.set(slot.id, Date.now() + cool);
+        if (opts.onStatus) opts.onStatus(`${slot.provider} busy — 0ms mein agle AI par switch...`);
+      }
+    }
+  }
+
+  // Final fallback: 3-Gmail Gemini Pool!
+  if (hasGemini) {
+    if (opts.onStatus) opts.onStatus('Gemini 3-Key Pool fallback chal raha hai...');
+    return await callGemini([{ text: systemPrompt + '\n\n' + userPrompt }], {
+      jsonMode: !!opts.jsonMode,
+      preferredKeyIdx: opts.workerIdx ?? 0,
+      signal: opts.signal,
+      onModel: opts.onModel,
+      onStatus: opts.onStatus
+    });
+  }
+
+  throw new Error(`Sabhi AI busy hain (${lastErr}). 10 second baad retry karein ya Settings mein extra free key add karein.`);
 }
 
 // ==================== TURBO AUTO-DETECT MEGA-BATCH PDF SCANNER ====================
@@ -1299,8 +2049,8 @@ function cancelGeneration() {
 
 async function generateTest() {
   if (!activeBook) return;
-  if (!getApiKey() && !getGroqKey()) {
-    toast('Pehle Settings tab mein Gemini ya Groq API Key save karein!');
+  if (!hasAnyAIKey()) {
+    toast('Pehle Settings tab mein koi bhi free AI Key (Groq ya Gemini) save karein!');
     switchTab('settings');
     return;
   }
@@ -1310,9 +2060,12 @@ async function generateTest() {
   const qPerPage = parseInt(document.getElementById('cfgQPerPage').value, 10) || 10;
   const totalCap = parseInt(document.getElementById('cfgTotalCap').value, 10) || 0;
   const scanModePref = document.getElementById('cfgScanMode').value;
-  const concurrency = parseInt(document.getElementById('cfgConcurrency').value, 10) || 3;
+  const concurrency = parseInt(document.getElementById('cfgConcurrency').value, 10) || 4;
   const [posM, negM] = document.getElementById('cfgMarking').value.split(',').map(Number);
   const pattern = document.getElementById('cfgPattern').value;
+  const subjectName = document.getElementById('cfgSubject').value || 'Auto-Detect Subject';
+  const expMode = document.getElementById('cfgExpMode')?.value || 'zero_waste';
+  const embedExpNow = (expMode === 'preload_all');
   const customMin = parseInt(document.getElementById('cfgMinutes').value, 10) || 0;
 
   if (isNaN(startP) || isNaN(endP) || startP < 1 || endP > activeBook.totalPages || startP > endP) {
@@ -1334,21 +2087,22 @@ async function generateTest() {
   const signal = activeGenAbort.signal;
 
   const tStart = Date.now();
-  let activeModelLabel = getGroqKey() ? 'Groq + Gemini' : getModel();
+  let activeModelLabel = 'Multi-AI Pool';
   let totalGeneratedSoFar = 0;
   let elapsedTimer = setInterval(() => {
     const sec = Math.floor((Date.now() - tStart) / 1000);
-    pMeta.textContent = `⏱ ${sec}s • Model: ${activeModelLabel} • Ready: ${totalGeneratedSoFar} Qs`;
-  }, 500);
+    pMeta.textContent = `⏱ ${sec}s • AI: ${activeModelLabel} • Ready: ${totalGeneratedSoFar} Qs`;
+  }, 400);
 
   try {
-    pTxt.textContent = `Phase 1: ${totalPagesToScan} pages locally analyze ho rahe hain...`;
+    pTxt.textContent = `Phase 1: ${totalPagesToScan} pages locally scan ho rahe hain...`;
     pBar.style.width = '5%';
     pPct.textContent = '5%';
 
     const [pdfDoc] = await Promise.all([
       pdfjsLib.getDocument({ data: activeBook.data.slice(0) }).promise,
-      getApiKey() ? fetchLiveAvailableModels(false).catch(() => []) : Promise.resolve([])
+      getApiKey() ? fetchLiveAvailableModels(false).catch(() => []) : Promise.resolve([]),
+      getGroqKey() ? fetchLiveGroqModels(getGroqKey()).catch(() => []) : Promise.resolve([])
     ]);
 
     const pageInfos = [];
@@ -1366,9 +2120,13 @@ async function generateTest() {
     }
 
     const perPageTarget = totalCap > 0 ? Math.max(1, Math.ceil(totalCap / totalPagesToScan)) : qPerPage;
-    // Optimal batch size: ~25-35 MCQs per call so JSON never truncates and speed stays ultra-high
-    const maxTextPagesPerBatch = Math.max(1, Math.min(5, Math.floor(32 / Math.max(1, perPageTarget))));
-    const maxImgPagesPerBatch = Math.max(1, Math.min(2, Math.floor(20 / Math.max(1, perPageTarget))));
+    // Zero-Waste mode skips "e" during MCQ generation -> 2x faster & bigger batches (up to 5 pages / 35 MCQs per call!)
+    const maxTextPagesPerBatch = embedExpNow
+      ? Math.max(1, Math.min(4, Math.floor(24 / Math.max(1, perPageTarget))))
+      : Math.max(1, Math.min(5, Math.floor(35 / Math.max(1, perPageTarget))));
+    const maxImgPagesPerBatch = embedExpNow
+      ? Math.max(1, Math.min(2, Math.floor(18 / Math.max(1, perPageTarget))))
+      : Math.max(1, Math.min(3, Math.floor(25 / Math.max(1, perPageTarget))));
 
     const batches = [];
     let curBatch = [];
@@ -1392,11 +2150,14 @@ async function generateTest() {
       ? 'Mostly direct factual MCQs, plus 1-2 Sahi Milan/Kathan sawal agar table ho.'
       : 'Sirf direct factual one-day exam MCQs.';
 
-    const keyCount = getAllApiKeys().length;
-    const hasGroq = !!getGroqKey();
+    const subjectLabel = subjectName === 'Auto-Detect Subject' ? 'the exact subject/topic found in the PDF notes (History, Polity, Geography, Economy, Science, Computer, Static GK, Maths, English, or UP Special)' : subjectName;
+    const sysPrompt = embedExpNow
+      ? `You are an expert Indian competitive exam (SSC CGL, UPSSSC, Railway, High Court, State PCS) paper setter for ${subjectLabel}. Output ONLY valid JSON: {"questions":[{"p":1,"q":"Exam question in clean Hindi (or English if English subject PDF)","o":["A","B","C","D"],"a":0,"y":"Important Fact","e":"2-line accurate Hindi explanation with key exam fact"}]}.`
+      : `You are an expert Indian competitive exam (SSC CGL, UPSSSC, Railway, High Court, State PCS) paper setter for ${subjectLabel}. Output ONLY compact valid JSON (NO explanation field for maximum speed): {"questions":[{"p":1,"q":"Exam question in clean Hindi (or English if English subject PDF)","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]}.`;
+
     pBar.style.width = '12%';
     pPct.textContent = '12%';
-    pTxt.textContent = `⚡ ${batches.length} Batches ready (${Math.min(concurrency, batches.length)} workers • ${keyCount} Gemini${hasGroq ? ' + Groq' : ''})...`;
+    pTxt.textContent = `⚡ ${batches.length} Batches ready (${Math.min(concurrency, batches.length)}x Multi-AI Parallel Workers)...`;
 
     let completedBatches = 0;
     let completedPages = 0;
@@ -1408,70 +2169,62 @@ async function generateTest() {
       const b = batches[bIdx];
       const pageListStr = b.pages.map(x => x.pageNum).join(', ');
       const totalQForBatch = b.pages.length * perPageTarget;
-      let parts = [];
+      let resp;
 
       if (b.mode === 'text_fast') {
-        const perPageCharCap = Math.min(4200, Math.floor(15000 / b.pages.length));
+        const perPageCharCap = Math.min(4000, Math.floor(14000 / b.pages.length));
         const combinedText = b.pages.map(p =>
           `=== PAGE ${p.pageNum} ===\n${p.structuredText.slice(0, perPageCharCap)}`
         ).join('\n\n');
 
-        const prompt = `SSC CGL/UPSSSC/Railway senior paper setter banein.
-Niche ${b.pages.length} pages (Pages: ${pageListStr}) ka structured table/notes text diya hai.
+        const userPrompt = `Niche ${b.pages.length} pages (Pages: ${pageListStr}) ka structured table/notes text diya hai.
 HAR PAGE se EXACT ${perPageTarget} (Total ${totalQForBatch}) exam-oriented shuddh Hindi (Devanagari) MCQs banayein.
 Rules:
-1. Coaching naam/watermark chhodkar sirf core exam facts (dates, rulers, sites, books, battles, treaties, inscriptions, dynasties, terms) se sawal banayein.
+1. Coaching naam/watermark chhodkar is PDF ke exact subject ke core exam facts (dates, articles, amendments, concepts, formulas, scientific laws, rivers/maps, books, terms, events, definitions) se sawal banayein.
 2. ${patternInstr} 4 close exam-level options dein.
 3. "y" (PYQ): Page par exam+year likha ho ya 100% confirm prasiddh PYQ ho tabhi likhein (e.g. "SSC CGL 2023"), warna "Important Fact".
-4. Sirf valid JSON array return karein:
-[{"p":${b.pages[0].pageNum},"q":"Sawal Hindi mein","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]
+${embedExpNow
+  ? `4. "e" (Hindi Explanation): Har sawal ka 2-3 line shuddh Hindi explanation aur extra exam fact likhein.
+5. Sirf JSON object return karein:
+{"questions":[{"p":${b.pages[0].pageNum},"q":"Sawal Hindi mein","o":["A","B","C","D"],"a":0,"y":"Important Fact","e":"2 line Hindi explanation."}]}`
+  : `4. Sirf compact JSON object return karein (fast mode — explanation mat likhein):
+{"questions":[{"p":${b.pages[0].pageNum},"q":"Sawal Hindi mein","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]}`}
 
 ${combinedText}`;
-        parts = [{ text: prompt }];
+
+        resp = await callMultiAIText(sysPrompt, userPrompt, {
+          jsonMode: true,
+          workerIdx: wIdx,
+          signal,
+          onModel: m => { activeModelLabel = m; },
+          onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; }
+        });
       } else if (b.mode === 'hybrid') {
         const combinedText = b.pages.map(p => `=== PAGE ${p.pageNum} ===\n${p.structuredText.slice(0, 3000)}`).join('\n\n');
-        const prompt = `SSC CGL/UPSSSC/Railway paper setter banein. Pages (${pageListStr}) ka structured text + visual images diye hain. Cross-verify karke HAR PAGE se EXACT ${perPageTarget} (Total ${totalQForBatch}) shuddh Hindi MCQs banayein. ${patternInstr}
-Sirf valid JSON array dein: [{"p":${b.pages[0].pageNum},"q":"Sawal","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]\n\n${combinedText}`;
-        parts = [{ text: prompt }];
+        const prompt = `SSC CGL/UPSSSC/Railway paper setter banein (${subjectLabel}). Pages (${pageListStr}) ka structured text + visual images diye hain. Cross-verify karke HAR PAGE se EXACT ${perPageTarget} (Total ${totalQForBatch}) shuddh Hindi MCQs${embedExpNow ? ' aur 2-line Hindi explanation ("e")' : ''} banayein. ${patternInstr}
+Sirf JSON array dein: [{"p":${b.pages[0].pageNum},"q":"Sawal","o":["A","B","C","D"],"a":0,"y":"Important Fact"${embedExpNow ? ',"e":"2 line Hindi explanation"' : ''}}]\n\n${combinedText}`;
+        const parts = [{ text: prompt }];
         for (const p of b.pages) {
           const img = await renderPageCanvasImage(pdfDoc, p.pageNum, 1.2, 0.68, false);
           parts.push({ inline_data: { mime_type: 'image/jpeg', data: img } });
         }
+        resp = await callGemini(parts, {
+          jsonMode: true,
+          preferredKeyIdx: wIdx,
+          signal,
+          onModel: m => { activeModelLabel = m; },
+          onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; }
+        });
       } else {
-        const prompt = `Expert Hindi OCR reader + SSC/UPSSSC paper setter banein. Ye ${b.pages.length} SCANNED PDF pages hain (order mein: Pages ${pageListStr}).
-Har image ke text, table, dates aur Hindi matra ko dhyan se padhkar HAR PAGE se EXACT ${perPageTarget} (Total ${totalQForBatch}) exam-oriented shuddh Hindi MCQs banayein. ${patternInstr}
-Coaching naam/watermark chhodein. Sirf valid JSON array dein:
-[{"p":${b.pages[0].pageNum},"q":"Sawal","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]`;
-        parts = [{ text: prompt }];
+        const prompt = `Expert Hindi OCR reader + SSC/UPSSSC paper setter banein (${subjectLabel}). Ye ${b.pages.length} SCANNED PDF pages hain (Pages ${pageListStr}).
+Har image ke text, table, dates aur Hindi matra padhkar HAR PAGE se EXACT ${perPageTarget} (Total ${totalQForBatch}) exam-oriented shuddh Hindi MCQs${embedExpNow ? ' aur 2-line Hindi explanation ("e")' : ''} banayein. ${patternInstr}
+Coaching naam/watermark chhodein. Sirf JSON array dein:
+[{"p":${b.pages[0].pageNum},"q":"Sawal","o":["A","B","C","D"],"a":0,"y":"Important Fact"${embedExpNow ? ',"e":"2 line Hindi explanation"' : ''}}]`;
+        const parts = [{ text: prompt }];
         for (const p of b.pages) {
           const img = await renderPageCanvasImage(pdfDoc, p.pageNum, 1.5, 0.72, true);
           parts.push({ inline_data: { mime_type: 'image/jpeg', data: img } });
         }
-      }
-
-      let resp;
-      // SMART ENGINE ROUTING:
-      // Agar Groq key dali hai aur ye Text PDF batch hai -> Seedha Groq Turbo chalayein (0 busy, 2-3s), aur fail hone par 3-Gmail Gemini par fallback!
-      if (b.mode === 'text_fast' && hasGroq) {
-        try {
-          pTxt.textContent = `Pages ${pageListStr}: ⚡ Groq Turbo chal raha hai...`;
-          resp = await callGroqText(parts[0].text, {
-            signal,
-            onModel: m => { activeModelLabel = m; }
-          });
-        } catch (groqErr) {
-          if (groqErr.message === 'USER_CANCELLED') throw groqErr;
-          if (!keyCount) throw groqErr;
-          pTxt.textContent = `Pages ${pageListStr}: Groq busy — 3-Gmail Gemini par switch...`;
-          resp = await callGemini(parts, {
-            jsonMode: true,
-            preferredKeyIdx: wIdx,
-            signal,
-            onModel: m => { activeModelLabel = m; },
-            onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; }
-          });
-        }
-      } else {
         resp = await callGemini(parts, {
           jsonMode: true,
           preferredKeyIdx: wIdx,
@@ -1495,7 +2248,8 @@ Coaching naam/watermark chhodein. Sirf valid JSON array dein:
             options: optsArr,
             ans: normalizeAnsIndex(item.a !== undefined ? item.a : item.ans),
             pyq: item.y || item.pyq || 'Important Fact',
-            explanation: '',
+            explanation: item.e || item.exp || item.explanation || '',
+            liveVerified: false,
             sources: []
           });
         }
@@ -1512,7 +2266,6 @@ Coaching naam/watermark chhodein. Sirf valid JSON array dein:
     }
 
     async function worker(wIdx) {
-      if (wIdx > 0 && keyCount <= 1 && !hasGroq) await sleep(wIdx * 1200);
       while (true) {
         if (signal.aborted) return;
         const idx = nextIdx++;
@@ -1544,10 +2297,10 @@ Coaching naam/watermark chhodein. Sirf valid JSON array dein:
     const totalSec = ((Date.now() - tStart) / 1000).toFixed(1);
 
     const scanParts = [];
-    if (textCount > 0) scanParts.push(`${hasGroq ? 'Groq Turbo' : 'Fast Text'} (${textCount}p)`);
+    if (textCount > 0) scanParts.push(`Multi-AI Text (${textCount}p)`);
     if (hybridCount > 0) scanParts.push(`Deep Hybrid (${hybridCount}p)`);
     if (scannedCount > 0) scanParts.push(`Parallel OCR (${scannedCount}p)`);
-    const scanSummary = scanParts.join(' + ') || 'Smart Auto';
+    const scanSummary = scanParts.join(' + ') || 'Multi-AI Auto';
 
     const testId = 'test_' + Date.now();
     const testObj = {
@@ -1683,7 +2436,11 @@ function renderExamQuestion() {
   const expBox = document.getElementById('instantExpBox');
   if (isPeeked) {
     expBox.classList.remove('hidden');
-    expBox.innerHTML = `<strong>Sahi Uttar: (${letters[q.ans]}) ${escHtml(q.options[q.ans])}</strong>\n${q.explanation ? escHtml(q.explanation) : 'Live internet se Hindi explanation load ho raha hai...'}`;
+    const gAiUrl = getGoogleAIModeUrl(q);
+    expBox.innerHTML = `<a class="sahi-ai-card" style="margin-top:0; margin-bottom:8px;" href="${gAiUrl}" target="_blank" rel="noopener">
+      <span><strong>✅ Sahi Uttar: (${letters[q.ans]}) ${escHtml(q.options[q.ans])}</strong></span>
+      <span class="sahi-ai-pill">✨ Touch → Google AI Mode (0 API)</span>
+    </a>${q.explanation ? escHtml(q.explanation) : 'In-App Hindi explanation load ho raha hai...'}${buildInAppAIPanel(q, "exam")}`;
   } else {
     expBox.classList.add('hidden');
   }
@@ -1764,7 +2521,7 @@ async function showInstantAnswer() {
   const q = exam.questions[idx];
   exam.peeked.add(idx);
   renderExamQuestion();
-  if (!q.explanation && getApiKey()) {
+  if (!q.explanation && hasAnyAIKey()) {
     try {
       const res = await fetchLiveExplanationBatch([{ index: idx, q }]);
       if (res[idx]) {
@@ -1810,6 +2567,7 @@ async function toggleBookmarkObj(q) {
 
 document.addEventListener('keydown', (e) => {
   if (!exam || exam.paused || document.getElementById('sec-exam').classList.contains('hidden')) return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
   if (['1','2','3','4'].includes(e.key)) selectOption(Number(e.key) - 1);
   else if (e.key === 'ArrowRight') moveQ(1);
   else if (e.key === 'ArrowLeft') moveQ(-1);
@@ -1881,8 +2639,9 @@ async function submitExam() {
   renderResultSummary();
   renderResultList('all');
 
-  if (wrong + skipped > 0 && getApiKey()) {
-    fetchWrongSkippedExplanations();
+  const missingExp = items.some(it => (it.status === 'wrong' || it.status === 'skipped') && !it.q.explanation);
+  if (missingExp && hasAnyAIKey()) {
+    fetchWrongSkippedExplanations(false);
   }
 }
 
@@ -1939,13 +2698,42 @@ function renderResultList(filter) {
   }
   el.innerHTML = list.map(it => {
     const q = it.q;
-    const stBadge = it.status === 'correct' ? '<span class="badge b-green">Sahi</span>'
+    const isCorrect = it.status === 'correct';
+    const stBadge = isCorrect ? '<span class="badge b-green">Sahi</span>'
       : it.status === 'wrong' ? '<span class="badge b-red">Galat</span>'
       : '<span class="badge b-amber">Skipped</span>';
     const peekBadge = it.peeked ? '<span class="badge b-purple">Show Answer Used</span>' : '';
     const srcHtml = (q.sources && q.sources.length)
-      ? '<div class="sources">Live Sources: ' + q.sources.slice(0,3).map(s => `<a href="${escHtml(s.uri)}" target="_blank">${escHtml(s.title)}</a>`).join(' • ') + '</div>'
+      ? '<div class="sources">🏛️ Live Sources: ' + q.sources.slice(0,3).map(s => `<a href="${escHtml(s.uri)}" target="_blank">${escHtml(s.title)}</a>`).join(' • ') + '</div>'
       : '';
+    const gAiUrl = getGoogleAIModeUrl(q);
+
+    // Sahi Jawab card — TOUCH karte hi seedha Google AI Mode mein poora solution (0 API Waste!)
+    const sahiTouchCard = `
+      <a class="sahi-ai-card" href="${gAiUrl}" target="_blank" rel="noopener" title="Touch karein — Google AI Mode mein direct free solution (0 API)">
+        <div>
+          <div style="font-size:0.74rem; color:#bbf7d0; font-weight:600;">✅ Sahi Jawab (Touch karein direct AI Mode solution ke liye)</div>
+          <div style="font-size:0.95rem; font-weight:800; color:#4ade80;">${letters[q.ans]}) ${escHtml(q.options[q.ans])}</div>
+        </div>
+        <span class="sahi-ai-pill">✨ Google AI Mode (0 API)</span>
+      </a>`;
+
+    let expSectionHtml = '';
+    if (isCorrect) {
+      // ZERO API WASTE FOR CORRECT ANSWERS: Direct Google AI Mode touch card primary; In-App AI optional collapsed!
+      expSectionHtml = `
+        ${q.explanation ? `<div class="exp-box"><strong>⚡ Saved Hindi Explanation:</strong>\n${escHtml(q.explanation)}${srcHtml}</div>` : ''}
+        <details class="opt-inapp-det">
+          <summary>🤖 Optional: Is sahi sawal par In-App AI / Gov Web / Yaad Trick chahiye? (Tap karein)</summary>
+          ${buildInAppAIPanel(q, "res")}
+        </details>`;
+    } else {
+      // WRONG & SKIPPED: Full Auto In-App Gov Web + Multi-AI Hindi Explanation + In-App AI Panel!
+      expSectionHtml = q.explanation
+        ? `<div class="exp-box"><strong>${q.liveVerified ? '🏛️ Live Gov & Web Verified Hindi Explanation:' : '⚡ Instant Hindi Explanation:'}</strong>\n${escHtml(q.explanation)}${srcHtml}${!q.liveVerified ? `<div style="margin-top:8px;"><button class="btn btn-sm btn-outline" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ Live Gov Web Deep Verify</button></div>` : ''}${buildInAppAIPanel(q, "res")}</div>`
+        : `<div style="margin-top:8px;"><span class="small-muted" style="display:block; margin-bottom:6px;">⚡ Galat/Skipped explanation live load ho raha hai (ya upar Sahi Jawab touch karke 0-API Google AI Mode dekhein)...</span><button class="btn btn-sm btn-amber" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ In-App Gov + Hindi Explanation Load Karein</button>${buildInAppAIPanel(q, "res")}</div>`;
+    }
+
     return `
       <div class="card">
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
@@ -1960,13 +2748,8 @@ function renderResultList(filter) {
         </div>
         <div style="font-weight:600; margin-bottom:8px;">Q${it.i + 1}. ${escHtml(q.q)}</div>
         <div class="small-muted" style="margin-bottom:4px;">Aapka Jawab: <strong>${it.uAns !== undefined ? letters[it.uAns] + ') ' + escHtml(q.options[it.uAns]) : 'Skipped'}</strong></div>
-        <div style="color:var(--green-l); font-size:.9rem;">Sahi Jawab: <strong>${letters[q.ans]}) ${escHtml(q.options[q.ans])}</strong></div>
-        ${q.explanation
-          ? `<div class="exp-box"><strong>🌐 Live Hindi Explanation:</strong>\n${escHtml(q.explanation)}${srcHtml}</div>`
-          : (it.status !== 'correct'
-              ? '<p class="small-muted" style="margin-top:8px;">Live internet explanation queue mein hai...</p>'
-              : `<button class="btn btn-sm btn-outline" style="margin-top:8px;" onclick="fetchSingleResultExp(${it.i})">🌐 Live Hindi Explanation Dekhein</button>`)
-        }
+        ${sahiTouchCard}
+        ${expSectionHtml}
       </div>
     `;
   }).join('');
@@ -1977,67 +2760,452 @@ async function bookmarkFromResult(uid) {
   if (item) { await toggleBookmarkObj(item.q); renderResultList(currentFilter); }
 }
 
-// ==================== LIVE INTERNET EXPLANATION ====================
-async function fetchLiveExplanationBatch(batch) {
+// ==================== OFFICIAL INDIAN GOV WEB + LIVE KNOWLEDGE ENGINE ====================
+const GOV_DOMAINS = [
+  'ncert.nic.in', 'epathshala.nic.in', 'diksha.gov.in', 'egyankosh.ac.in', 'nios.ac.in',
+  'pib.gov.in', 'india.gov.in', 'knowindia.india.gov.in', 'newsonair.gov.in',
+  'indianculture.gov.in', 'asi.nic.in', 'ignca.gov.in', 'archive.gov.in',
+  'legislative.gov.in', 'indiacode.nic.in', 'sci.gov.in', 'eci.gov.in', 'sansad.in',
+  'rbi.org.in', 'mospi.gov.in', 'finmin.nic.in', 'niti.gov.in', 'sebi.gov.in',
+  'isro.gov.in', 'drdo.gov.in', 'dst.gov.in', 'censusindia.gov.in', 'mea.gov.in', 'up.gov.in'
+];
+
+async function searchWikipediaLive(queryText, deepExtract = false) {
+  const cleanQ = String(queryText || '').replace(/[?।,"'()]/g, ' ').trim().slice(0, 90);
+  if (!cleanQ) return null;
+  for (const lang of ['hi', 'en']) {
+    try {
+      const url = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&srlimit=1&utf8=1&format=json&origin=*`;
+      const r = await fetchWithTimeout(url, {}, 5000);
+      if (!r.ok) continue;
+      const d = await r.json();
+      const hit = d.query?.search?.[0];
+      if (hit && hit.title) {
+        let snippet = String(hit.snippet || '').replace(/<[^>]+>/g, '').trim();
+        if (deepExtract) {
+          try {
+            const exUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&exchars=950&titles=${encodeURIComponent(hit.title)}&format=json&origin=*`;
+            const exRes = await fetchWithTimeout(exUrl, {}, 5000);
+            if (exRes.ok) {
+              const exData = await exRes.json();
+              const pages = exData.query?.pages || {};
+              const firstPage = Object.values(pages)[0];
+              if (firstPage && firstPage.extract) snippet = firstPage.extract.trim();
+            }
+          } catch {}
+        }
+        return {
+          title: `${lang.toUpperCase()} Wikipedia: ${hit.title}`,
+          uri: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`,
+          snippet
+        };
+      }
+    } catch {}
+  }
+  return null;
+}
+
+async function searchWikidataLive(term) {
+  const clean = String(term || '').replace(/[?।,"'()]/g, ' ').trim().slice(0, 60);
+  if (!clean) return null;
+  try {
+    const url = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(clean)}&language=en&uselang=hi&limit=1&format=json&origin=*`;
+    const r = await fetchWithTimeout(url, {}, 4000);
+    if (!r.ok) return null;
+    const d = await r.json();
+    const hit = d.search?.[0];
+    if (hit && hit.description) {
+      return {
+        title: `Wikidata: ${hit.label || clean}`,
+        uri: `https://www.wikidata.org/wiki/${hit.id}`,
+        snippet: `${hit.label || ''}: ${hit.description}`
+      };
+    }
+  } catch {}
+  return null;
+}
+
+async function searchWikisourceBooksLive(term) {
+  const clean = String(term || '').replace(/[?।,"'()]/g, ' ').trim().slice(0, 70);
+  if (!clean) return null;
+  for (const host of ['hi.wikisource.org', 'en.wikibooks.org']) {
+    try {
+      const url = `https://${host}/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(clean)}&srlimit=1&utf8=1&format=json&origin=*`;
+      const r = await fetchWithTimeout(url, {}, 4000);
+      if (!r.ok) continue;
+      const d = await r.json();
+      const hit = d.query?.search?.[0];
+      if (hit && hit.title && hit.snippet) {
+        return {
+          title: (host.startsWith('hi.') ? 'HI Wikisource: ' : 'Wikibooks: ') + hit.title,
+          uri: `https://${host}/wiki/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`,
+          snippet: String(hit.snippet).replace(/<[^>]+>/g, '').trim()
+        };
+      }
+    } catch {}
+  }
+  return null;
+}
+
+async function searchGovWebViaTavily(queryText) {
+  const tvKey = getTavilyKey();
+  if (!tvKey) return [];
+  const cleanQ = String(queryText || '').replace(/[?।,"']/g, ' ').trim().slice(0, 140);
+  try {
+    // Pass 1: Strictly official Indian Govt & NCERT/IGNOU/ASI/PIB domains
+    let r = await fetchWithTimeout('https://api.tavily.com/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        api_key: tvKey,
+        query: cleanQ,
+        search_depth: 'basic',
+        max_results: 3,
+        include_domains: GOV_DOMAINS
+      })
+    }, 8000);
+    let d = r.ok ? await r.json().catch(() => ({})) : {};
+    let hits = (d.results || []).filter(x => x.url && x.content);
+    // Pass 2: If strict gov returned 0 hits, broaden to general verified web
+    if (!hits.length) {
+      r = await fetchWithTimeout('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: tvKey, query: cleanQ + ' NCERT India official', search_depth: 'basic', max_results: 2 })
+      }, 8000);
+      d = r.ok ? await r.json().catch(() => ({})) : {};
+      hits = (d.results || []).filter(x => x.url && x.content);
+    }
+    return hits.map(x => {
+      const isGov = /(\.gov\.in|\.nic\.in|egyankosh\.ac\.in|nios\.ac\.in)/i.test(x.url);
+      return {
+        title: (isGov ? '🏛️ ' : '🌐 ') + (x.title || new URL(x.url).hostname),
+        uri: x.url,
+        snippet: String(x.content || '').slice(0, 450)
+      };
+    });
+  } catch { return []; }
+}
+
+async function searchGovWebViaSerper(queryText) {
+  const spKey = getSerperKey();
+  if (!spKey) return [];
+  const cleanQ = String(queryText || '').replace(/[?।,"']/g, ' ').trim().slice(0, 110);
+  try {
+    const r = await fetchWithTimeout('https://google.serper.dev/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-API-KEY': spKey },
+      body: JSON.stringify({ q: `(site:gov.in OR site:nic.in OR site:rbi.org.in OR site:egyankosh.ac.in) ${cleanQ}`, gl: 'in', num: 3 })
+    }, 8000);
+    if (!r.ok) return [];
+    const d = await r.json().catch(() => ({}));
+    return (d.organic || []).slice(0, 3).map(x => ({
+      title: '🏛️ ' + (x.title || 'Gov.in Source'),
+      uri: x.link,
+      snippet: String(x.snippet || '')
+    }));
+  } catch { return []; }
+}
+
+async function fetchGovAndWebFacts(q, deepExtract = true) {
+  const ansText = q.options?.[q.ans] || '';
+  const query = `${ansText} ${q.q.slice(0, 65)}`;
+  const [tavilyHits, serperHits, wikiHit, wdHit, wbHit] = await Promise.all([
+    isSharedModeActive()
+      ? callOwnerProxy('gov_search', { query }, { timeoutMs: 12000 }).then(r => r.results || []).catch(() => [])
+      : searchGovWebViaTavily(query),
+    isSharedModeActive() ? Promise.resolve([]) : searchGovWebViaSerper(query),
+    searchWikipediaLive(query, deepExtract),
+    searchWikidataLive(ansText),
+    deepExtract ? searchWikisourceBooksLive(ansText) : Promise.resolve(null)
+  ]);
+
+  const allSources = [];
+  const ctxLines = [];
+  const seenUrls = new Set();
+
+  function addSource(item) {
+    if (!item || !item.uri || seenUrls.has(item.uri)) return;
+    seenUrls.add(item.uri);
+    allSources.push({ title: item.title, uri: item.uri });
+    if (item.snippet) ctxLines.push(`[${item.title}]: ${item.snippet}`);
+  }
+
+  tavilyHits.forEach(addSource);
+  serperHits.forEach(addSource);
+  if (wikiHit) addSource(wikiHit);
+  if (wdHit) addSource(wdHit);
+  if (wbHit) addSource(wbHit);
+
+  return {
+    sources: allSources,
+    contextText: ctxLines.length ? '\n\nLIVE GOV & WEB VERIFIED FACTS:\n' + ctxLines.join('\n') : ''
+  };
+}
+
+// ==================== PROVIDER-SPECIFIC IN-APP ROUTER ====================
+async function callChosenProvider(providerChoice, sysPrompt, userPrompt, preferGovSearch = false) {
+  if (isSharedModeActive()) {
+    return await callOwnerProxy('ai_text', {
+      systemPrompt: sanitizePromptText(sysPrompt),
+      userPrompt: sanitizePromptText(userPrompt),
+      jsonMode: false,
+      providerChoice,
+      preferGovSearch
+    }, { timeoutMs: 60000 });
+  }
+
+  // Direct specific entry selected from user's "+" API Vault!
+  if (providerChoice && providerChoice.startsWith('entry:')) {
+    const eid = providerChoice.slice(6);
+    const e = getApiVault().find(x => x.id === eid);
+    if (e) {
+      const meta = PROVIDER_META[e.provider] || {};
+      if (e.provider === 'gemini') {
+        const resp = await callGemini([{ text: sysPrompt + '\n\n' + userPrompt }], { useSearch: preferGovSearch, timeoutMs: 30000 });
+        resp.modelUsed = (e.label || 'Gemini') + '/' + resp.modelUsed;
+        return resp;
+      }
+      if (e.provider === 'claude') {
+        return await callClaudeDirect({ apiKey: e.apiKey, model: e.model || 'claude-3-5-haiku-latest', systemPrompt: sysPrompt, userPrompt });
+      }
+      let model = e.model;
+      if (!model || model.toLowerCase() === 'auto') {
+        if (e.provider === 'groq') model = (await fetchLiveGroqModels(e.apiKey))[0] || 'llama-3.3-70b-versatile';
+        else if (e.provider === 'openai') model = (await fetchLiveOpenAIModels(e.apiKey))[0] || 'gpt-4o-mini';
+        else if (e.provider === 'xai') model = (await fetchLiveXAIModels(e.apiKey))[0] || 'grok-4.7';
+        else model = (meta.defaultModels || [])[0] || '';
+      }
+      const endpoint = e.provider === 'custom' ? e.baseUrl : meta.endpoint;
+      const extraHeaders = e.provider === 'openrouter' ? { 'HTTP-Referer': location.origin, 'X-Title': 'Shubham Exam Quiz Pro' } : undefined;
+      return await callOpenAICompatible({
+        provider: e.label || meta.name,
+        endpoint,
+        apiKey: e.apiKey,
+        model,
+        systemPrompt: sysPrompt,
+        userPrompt,
+        jsonMode: false,
+        extraHeaders
+      });
+    }
+  }
+
+  if (providerChoice === 'gemini_live' && getAllApiKeys().length) {
+    const resp = await callGemini([{ text: sysPrompt + '\n\n' + userPrompt }], { useSearch: true, timeoutMs: 28000 });
+    resp.modelUsed = 'Gemini Live Search/' + resp.modelUsed;
+    return resp;
+  }
+
+  if (preferGovSearch) {
+    const pxEntry = getVaultEntries('perplexity')[0];
+    if (pxEntry) {
+      try {
+        return await callOpenAICompatible({
+          provider: pxEntry.label || 'Perplexity Gov Live',
+          endpoint: 'https://api.perplexity.ai/chat/completions',
+          apiKey: pxEntry.apiKey,
+          model: pxEntry.model || 'sonar',
+          systemPrompt: sysPrompt,
+          userPrompt,
+          jsonMode: false
+        });
+      } catch {}
+    }
+    if (getAllApiKeys().length && !getTavilyKey() && !getSerperKey()) {
+      try {
+        const resp = await callGemini([{ text: sysPrompt + '\n\n' + userPrompt }], { useSearch: true, timeoutMs: 25000 });
+        resp.modelUsed = 'Gemini Gov Search/' + resp.modelUsed;
+        return resp;
+      } catch {}
+    }
+  }
+
+  return await callMultiAIText(sysPrompt, userPrompt, { jsonMode: false });
+}
+
+// ==================== IN-APP AI + GOV WEB EXPLANATION (ZERO APP SWITCH) ====================
+async function runInAppAI(uid, ctx, mode) {
+  const q = renderedQCache[uid];
+  if (!q) { toast('Question data reload karein.'); return; }
+  if (!hasAnyAIKey()) {
+    toast('Pehle Settings mein apni Free Groq, GitHub ya Gemini key save karein!');
+    switchTab('settings');
+    return;
+  }
+
+  const safeId = String(uid).replace(/[^a-zA-Z0-9_-]/g, '_');
+  const replyEl = document.getElementById(`inapp_reply_${ctx}_${safeId}`);
+  const inpEl = document.getElementById(`inapp_inp_${ctx}_${safeId}`);
+  const selEl = document.getElementById(`inapp_sel_${ctx}_${safeId}`);
+  const providerChoice = selEl ? selEl.value : 'auto';
+  if (!replyEl) return;
+
+  let customDoubt = '';
+  if (mode === 'custom') {
+    customDoubt = (inpEl?.value || '').trim();
+    if (!customDoubt) { toast('Apna doubt likh kar Poochein dabayein.'); inpEl?.focus(); return; }
+  }
+
+  replyEl.classList.remove('hidden');
+  replyEl.innerHTML = `<div class="inapp-reply-meta"><span>${mode === 'gov' ? '🏛️ Official Indian Govt (NCERT / PIB / ASI / IndianCulture) + Live Web search ho raha hai...' : '⚡ In-App AI Mode live jawab bana raha hai...'}</span></div>`;
+
   const letters = ['A', 'B', 'C', 'D'];
-  const qBlock = batch.map(b =>
-    `ID: ${b.index}\nSawal: ${b.q.q}\nSahi Option: ${letters[b.q.ans]}) ${b.q.options[b.q.ans]}\nCurrent PYQ: ${b.q.pyq}`
-  ).join('\n---\n');
+  const ansText = q.options?.[q.ans] || '';
+  const optsLine = (q.options || []).map((o, i) => `${letters[i]}) ${o}`).join(' | ');
 
-  const prompt = `Google Search se live verify karke niche diye gaye one-day exam History sawalon ka accurate Hindi explanation (2 se 4 lines, exam-focused facts ke saath) text form mein dein.
-Agar live search mein pakka confirm ho ki ye sawal kisi exam (SSC CGL, CHSL, NTPC, UPSSSC, PCS, Railway) ke exact saal mein pucha gaya tha, to PYQ mein wahi likhein, warna "KEEP" likhein.
+  // Live Indian Govt Web (Tavily/Serper) + Hindi/Eng Wikipedia + Wikidata
+  const webBundle = await fetchGovAndWebFacts(q, true);
 
-STRICT OUTPUT FORMAT:
-<<<ITEM:ID_NUMBER>>>
-PYQ: Exam Name Year ya KEEP
-EXP: Shuddh Hindi mein accurate explanation aur extra exam fact.
-<<<END>>>
+  let taskInstr = '';
+  let titleTag = '';
+  if (mode === 'gov') {
+    titleTag = '🏛️ Official Govt & NCERT Verified Explanation';
+    taskInstr = 'NCERT, PIB (pib.gov.in), India.gov.in, Legislative.gov.in, RBI, ISRO, ASI, IndianCulture.gov.in, eGyanKosh aur diye gaye Live Gov/Web Facts ke aadhar par is sawal ka 100% authoritative shuddh Hindi explanation dein: 1) Official verified fact/rule/article/concept, 2) Agar koi recent government update ya amendment ho to mention karein, 3) SSC/UPSSSC/Railway exam ke liye 2-3 related confirmed facts.';
+  } else if (mode === 'detail') {
+    titleTag = '📖 Detail Hindi Explanation';
+    taskInstr = 'Is sawal ka Google AI Mode jaisa crystal-clear, structured Hindi explanation dein: 1) Sahi uttar kyun sahi hai, 2) Baaki options galat kyun hain (short), 3) Exam mein puchhe jaane wale 2-3 zaroori dates/facts.';
+  } else if (mode === 'trick') {
+    titleTag = '🧠 Yaad Karne ki Smart Trick';
+    taskInstr = 'Is fact aur iske sahi uttar ko hamesha yaad rakhne ke liye ek zabardast, aasaan Hindi memory trick / mnemonic / kahani batayein jo SSC/UPSSSC revision mein turant yaad aa jaye.';
+  } else if (mode === 'facts') {
+    titleTag = '📌 5 Related One-Day Exam Facts';
+    taskInstr = 'Isi topic se jude 5 sabse important SSC CGL / UPSSSC / Railway one-day exam bullet-point facts (dates, rulers, books, places ke saath) shuddh Hindi mein dein.';
+  } else {
+    titleTag = `💬 Doubt: ${customDoubt}`;
+    taskInstr = `Student ka specific doubt solve karein (official facts ke saath, shuddh aur aasaan Hindi mein): "${customDoubt}"`;
+  }
+
+  const sysPrompt = 'You are an expert Indian competitive exam (SSC CGL, UPSSSC, Railway, High Court, State PCS) mentor for ALL subjects (History, Polity, Geography, Economy, Science, Computer, GK, Maths, English, UP Special). Prioritize NCERT, PIB, Legislative.gov.in, RBI, ISRO, ASI, IndianCulture.gov.in, and official Government of India facts. Answer strictly in clean Devanagari Hindi (with standard English exam terms where natural). Be accurate, concise, structured. Do NOT output JSON.';
+  const userPrompt = `SAWAL: ${q.q}\nOPTIONS: ${optsLine}\nSAHI UTTAR: ${letters[q.ans]}) ${ansText}\nPDF PAGE: ${q.pageNo || '-'}${webBundle.contextText}\n\nTASK: ${taskInstr}`;
+
+  try {
+    const resp = await callChosenProvider(providerChoice, sysPrompt, userPrompt, mode === 'gov');
+
+    const combinedSources = [];
+    const seenU = new Set();
+    [...(resp.sources || []), ...(webBundle.sources || [])].forEach(s => {
+      if (s && s.uri && !seenU.has(s.uri)) { seenU.add(s.uri); combinedSources.push(s); }
+    });
+
+    const srcHtml = combinedSources.length
+      ? '<div class="sources" style="margin-top:7px;">🏛️ Verified Sources: ' + combinedSources.slice(0, 4).map(s => `<a href="${escHtml(s.uri)}" target="_blank">${escHtml(s.title)}</a>`).join(' • ') + '</div>'
+      : '';
+
+    replyEl.innerHTML = `<div class="inapp-reply-meta"><span>${escHtml(titleTag)}</span><span>⚡ ${escHtml(resp.modelUsed || 'Multi-AI')}</span></div>${escHtml(resp.text.trim())}${srcHtml}`;
+
+    if ((mode === 'gov' || mode === 'detail') && resp.text.trim()) {
+      q.explanation = resp.text.trim();
+      q.liveVerified = true;
+      if (combinedSources.length) q.sources = combinedSources;
+      syncQuestionToTestDB(q).catch(() => {});
+    }
+    if (mode === 'custom' && inpEl) inpEl.value = '';
+  } catch (err) {
+    replyEl.innerHTML = `<div class="inapp-reply-meta" style="color:#fca5a5;"><span>❌ Error</span></div>${escHtml(err.message)}`;
+  }
+}
+
+async function fetchLiveExplanationBatch(batch, wIdx = 0) {
+  const letters = ['A', 'B', 'C', 'D'];
+
+  // Parallel Live Indian Govt Web (Tavily/Serper) + Wikipedia + Wikidata for every question in batch!
+  const bundles = await Promise.all(batch.map(b => fetchGovAndWebFacts(b.q, false)));
+
+  const qBlock = batch.map((b, idx) => {
+    const webCtx = bundles[idx]?.contextText || '';
+    return `ID: ${b.index}\nSawal: ${b.q.q}\nSahi Option: ${letters[b.q.ans]}) ${b.q.options[b.q.ans]}\nCurrent PYQ: ${b.q.pyq}${webCtx}`;
+  }).join('\n---\n');
+
+  const sysPrompt = 'You are a senior Indian competitive exam teacher for ALL subjects (SSC CGL, UPSSSC, Railway, High Court, PCS). Prioritize official Indian Govt sources (NCERT, PIB, India.gov.in, Legislative.gov.in, RBI, ISRO, ASI, IndianCulture.gov.in, eGyanKosh). Return ONLY valid JSON: {"items":[{"id":0,"pyq":"KEEP","exp":"3-4 lines shuddh Devanagari Hindi explanation with official facts"}]}.';
+  const userPrompt = `Niche diye gaye sawalon aur unke Live Gov & Web Facts ko verify karke har sawal ka accurate, exam-focused Hindi explanation (3-4 lines, official dates/rulers/extra facts ke saath) dein.
+Agar 100% confirm ho ki ye sawal kisi exam (SSC CGL, CHSL, NTPC, UPSSSC, PCS, Railway) ke exact saal mein aaya hai to "pyq" mein wahi likhein, warna "KEEP".
+Sirf JSON object dein: {"items":[{"id":ID_NUMBER,"pyq":"KEEP","exp":"Hindi explanation"}]}
 
 SAWAL:
 ${qBlock}`;
 
-  const resp = await callGemini([{ text: prompt }], { useSearch: true });
-  const results = {};
-  const regex = /<<<ITEM:(\d+)>>>([\s\S]*?)<<<END>>>/g;
-  let m;
-  while ((m = regex.exec(resp.text)) !== null) {
-    const idx = Number(m[1]);
-    const body = m[2];
-    const pyqMatch = body.match(/PYQ:\s*(.*)/i);
-    const expMatch = body.match(/EXP:\s*([\s\S]*)/i);
-    const pyqVal = pyqMatch ? pyqMatch[1].trim() : '';
-    results[idx] = {
-      pyq: (pyqVal && !['KEEP','NONE','N/A'].includes(pyqVal.toUpperCase())) ? pyqVal : '',
-      exp: expMatch ? expMatch[1].trim() : body.trim(),
-      sources: resp.sources
-    };
+  let resp;
+  if (getPerplexityKey()) {
+    try {
+      resp = await callOpenAICompatible({
+        provider: 'Perplexity',
+        endpoint: 'https://api.perplexity.ai/chat/completions',
+        apiKey: getPerplexityKey(),
+        model: 'sonar',
+        systemPrompt: sysPrompt,
+        userPrompt,
+        jsonMode: false
+      });
+    } catch {
+      resp = await callMultiAIText(sysPrompt, userPrompt, { jsonMode: true, workerIdx: wIdx });
+    }
+  } else {
+    resp = await callMultiAIText(sysPrompt, userPrompt, { jsonMode: true, workerIdx: wIdx });
   }
-  if (!Object.keys(results).length && batch.length === 1) {
-    results[batch[0].index] = { pyq: '', exp: resp.text.trim(), sources: resp.sources };
+
+  const results = {};
+  const srcMap = {};
+  batch.forEach((b, idx) => { srcMap[b.index] = bundles[idx]?.sources || []; });
+
+  try {
+    let clean = resp.text.replace(/```json/gi, '').replace(/```/g, '').trim();
+    const s = clean.indexOf('{');
+    const e = clean.lastIndexOf('}');
+    if (s !== -1 && e > s) clean = clean.slice(s, e + 1);
+    const parsed = JSON.parse(clean);
+    const arr = Array.isArray(parsed) ? parsed : (parsed.items || parsed.questions || []);
+    for (const item of arr) {
+      const idx = Number(item.id);
+      if (!isNaN(idx) && item.exp) {
+        const pyqVal = String(item.pyq || '').trim();
+        results[idx] = {
+          pyq: (pyqVal && !['KEEP','NONE','N/A'].includes(pyqVal.toUpperCase())) ? pyqVal : '',
+          exp: String(item.exp).trim(),
+          sources: (resp.sources && resp.sources.length) ? resp.sources : (srcMap[idx] || [])
+        };
+      }
+    }
+  } catch {
+    if (batch.length === 1) {
+      results[batch[0].index] = {
+        pyq: '',
+        exp: resp.text.trim(),
+        sources: srcMap[batch[0].index] || []
+      };
+    }
   }
   return results;
 }
 
-async function fetchSingleResultExp(itemIndex) {
+async function fetchSingleResultExp(itemIndex, forceLive = false) {
   const it = lastResultState.items.find(x => x.i === itemIndex);
-  if (!it || !getApiKey()) { toast('API Key missing hai.'); return; }
-  toast('Live explanation load ho raha hai...');
+  if (!it || !hasAnyAIKey()) { toast('Koi AI API key save nahi hai.'); return; }
+  toast('🏛️ Gov Web + Multi-AI explanation load ho raha hai...');
   try {
-    const res = await fetchLiveExplanationBatch([{ index: it.i, q: it.q }]);
+    const res = await fetchLiveExplanationBatch([{ index: it.i, q: it.q }], 0);
     if (res[it.i]) {
       it.q.explanation = res[it.i].exp;
       if (res[it.i].pyq) it.q.pyq = res[it.i].pyq;
       it.q.sources = res[it.i].sources || [];
+      it.q.liveVerified = true;
       await syncQuestionToTestDB(it.q);
       renderResultList(currentFilter);
+      toast('✅ Gov Web Hindi explanation updated!');
     }
   } catch (e) { toast('Error: ' + e.message); }
 }
 
-async function fetchWrongSkippedExplanations() {
+async function fetchWrongSkippedExplanations(forceRefreshAll = false) {
   if (!lastResultState) return;
-  const targets = lastResultState.items.filter(it => (it.status === 'wrong' || it.status === 'skipped') && !it.q.explanation);
-  if (!targets.length) { toast('Sabhi galat aur skipped sawalon ke explanations loaded hain!'); return; }
+  const targets = lastResultState.items.filter(it => {
+    if (it.status !== 'wrong' && it.status !== 'skipped') return false;
+    return forceRefreshAll ? !it.q.liveVerified : !it.q.explanation;
+  });
+  if (!targets.length) {
+    toast('✅ Sabhi galat aur skipped sawalon ke explanations pehle se ready hain!');
+    return;
+  }
 
   const box = document.getElementById('liveExpProgress');
   const bar = document.getElementById('liveExpBar');
@@ -2053,26 +3221,27 @@ async function fetchWrongSkippedExplanations() {
   let doneCount = 0;
   let bPtr = 0;
   try {
-    txt.textContent = `⚡ Live internet se ${targets.length} sawalon ka Hindi explanation aa raha hai (Parallel)...`;
-    bar.style.width = '10%';
+    txt.textContent = `🏛️ Official Gov Web + Multi-AI se ${targets.length} sawalon ka Hindi explanation aa raha hai...`;
+    bar.style.width = '12%';
 
-    async function expWorker() {
+    async function expWorker(wIdx) {
       while (true) {
         const bi = bPtr++;
         if (bi >= expBatches.length) return;
         const slice = expBatches[bi];
-        const res = await fetchLiveExplanationBatch(slice);
+        const res = await fetchLiveExplanationBatch(slice, wIdx);
         for (const s of slice) {
           if (res[s.index]) {
             s.q.explanation = res[s.index].exp;
             if (res[s.index].pyq) s.q.pyq = res[s.index].pyq;
             s.q.sources = res[s.index].sources || [];
+            s.q.liveVerified = true;
             await dbPut('mistakes', { id: s.q.uid, q: s.q, savedAt: Date.now() });
           }
         }
         doneCount += slice.length;
         bar.style.width = Math.round((doneCount / targets.length) * 100) + '%';
-        txt.textContent = `⚡ Live explanation loaded (${doneCount} / ${targets.length})...`;
+        txt.textContent = `🏛️ Gov Verified explanation ready (${doneCount} / ${targets.length})...`;
         if (lastResultState.testObj.id !== 'global_mistakes') {
           await dbPut('tests', lastResultState.testObj);
         }
@@ -2080,10 +3249,11 @@ async function fetchWrongSkippedExplanations() {
       }
     }
 
-    await Promise.all(Array.from({ length: Math.min(2, expBatches.length) }, () => expWorker()));
+    await Promise.all(Array.from({ length: Math.min(3, expBatches.length) }, (_, wIdx) => expWorker(wIdx)));
     bar.style.width = '100%';
-    txt.textContent = '✅ Sabhi galat aur skipped sawalon ka live Hindi explanation ready hai!';
-    toast('⚡ Live Hindi explanations loaded!');
+    txt.textContent = '✅ Sabhi galat aur skipped sawalon ka official Gov Web verified Hindi explanation ready hai!';
+    toast('🏛️ Official Gov Hindi explanations ready!');
+    setTimeout(() => box.classList.add('hidden'), 2500);
   } catch (err) {
     txt.textContent = 'Error: ' + err.message;
     toast('Explanation Error: ' + err.message);
@@ -2133,7 +3303,7 @@ async function renderVault() {
       </div>
       <div style="font-weight:600; margin-top:6px;">${escHtml(b.q.q)}</div>
       <div style="color:var(--green-l); font-size:.88rem;">Ans: ${letters[b.q.ans]}) ${escHtml(b.q.options[b.q.ans])}</div>
-      ${b.q.explanation ? `<div class="small-muted" style="margin-top:4px; white-space:pre-line;">${escHtml(b.q.explanation)}</div>` : ''}
+      ${b.q.explanation ? `<div class="small-muted" style="margin-top:4px; white-space:pre-line;">${escHtml(b.q.explanation)}</div>` : ''}${buildInAppAIPanel(b.q, "bm")}
     </div>
   `).join('') : '<p class="small-muted">Abhi koi question bookmark nahi kiya gaya hai.</p>';
 }
@@ -2179,7 +3349,7 @@ async function exportBackup() {
   const blob = new Blob([JSON.stringify({ owner: APP_OWNER, tests, bookmarks, mistakes, history }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'shubham-exam-quiz-backup.json';
+  a.download = 'shubham-exam-quiz-all-subjects-backup.json';
   a.click();
   toast('Full backup (Tests, History, Bookmarks, Mistakes) download ho gaya!');
 }
@@ -2210,13 +3380,28 @@ document.getElementById('importBackupInput').addEventListener('change', async (e
   }
   await openDB();
   await loadBookmarkSet();
-  document.getElementById('inpApiKey').value = (localStorage.getItem('gemini_api_key') || '').trim();
-  document.getElementById('inpApiKey2').value = (localStorage.getItem('gemini_api_key_2') || '').trim();
-  document.getElementById('inpApiKey3').value = (localStorage.getItem('gemini_api_key_3') || '').trim();
-  document.getElementById('inpGroqKey').value = (localStorage.getItem('groq_api_key') || '').trim();
-  document.getElementById('inpCustomModel').value = localStorage.getItem('gemini_custom_model') || '';
-  document.getElementById('inpModel').value = 'auto';
-  document.getElementById('appVersionText').textContent = `Version: ${APP_VERSION} • 24x7 Auto-Hosted PWA (Auto Model Healing)`;
+  migrateLegacyKeysToVault();
+  renderApiVault();
+  document.getElementById('inpProxyUrl').value = getProxyUrl();
+  document.getElementById('inpAccessCode').value = getAccessCode();
+  document.getElementById('appVersionText').textContent = `Version: ${APP_VERSION} • 24x7 Auto-Hosted PWA (Owner Access Control)`;
+
+  // Auto-activate Magic Invite Link (?proxy=...&code=...)
+  const urlParams = new URLSearchParams(location.search);
+  const qProxy = (urlParams.get('proxy') || '').trim();
+  const qCode = (urlParams.get('code') || '').trim();
+  if (qProxy && qCode) {
+    document.getElementById('inpProxyUrl').value = qProxy;
+    document.getElementById('inpAccessCode').value = qCode;
+    await activateSharedAccess(true);
+    try { history.replaceState({}, '', location.pathname); } catch {}
+  } else if (isSharedModeActive()) {
+    // Silent background verify on app open — if Owner revoked access, revoke immediately!
+    activateSharedAccess(false).then(ok => {
+      if (!ok) handleAccessRevoked('Owner (Shubham Patel) ne aapka shared access band kar diya hai. Ab apni khud ki free API keys Settings mein dalein.');
+    });
+  }
+
   updateApiStatus();
   if (getApiKey()) loadLiveModelsUI(false);
   renderLibrary();
