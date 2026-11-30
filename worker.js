@@ -33,9 +33,9 @@ function splitList(val) {
 }
 
 function isCodeAuthorized(code, env) {
-  const clean = String(code || '').trim();
+  const clean = String(code || '').trim().toLowerCase();
   if (!clean) return false;
-  const allowed = splitList(env.ACCESS_CODES);
+  const allowed = splitList(env.ACCESS_CODES).map(c => c.toLowerCase());
   return allowed.includes(clean);
 }
 
