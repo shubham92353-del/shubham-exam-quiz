@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v10.0 Hyper-Extreme Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v11.0 Interactive Pro | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -14,7 +14,33 @@
       --text: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6;
       --green: #16a34a; --green-l: #22c55e; --red: #dc2626; --red-l: #ef4444;
       --purple: #9333ea; --amber: #d97706; --q-font: 1.05rem;
+      --heading: #e2e8f0; --panel-soft: rgba(15,23,42,.9); --reply-bg: rgba(30,41,59,.85);
     }
+    body[data-theme="amoled"] {
+      --bg: #000000; --card: #090c14; --card2: #111726; --border: #1e293b;
+      --text: #f8fafc; --muted: #94a3b8; --heading: #f1f5f9;
+      --panel-soft: #060911; --reply-bg: #0f1624;
+    }
+    body[data-theme="light"] {
+      --bg: #f1f5f9; --card: #ffffff; --card2: #f8fafc; --border: #cbd5e1;
+      --text: #0f172a; --muted: #475569; --heading: #0f172a;
+      --panel-soft: #f8fafc; --reply-bg: #eff6ff;
+    }
+    body[data-theme="light"] .badge.b-blue { color: #1d4ed8; background: rgba(59,130,246,.14); }
+    body[data-theme="light"] .badge.b-green { color: #15803d; background: rgba(34,197,94,.16); }
+    body[data-theme="light"] .badge.b-red { color: #b91c1c; background: rgba(239,68,68,.14); }
+    body[data-theme="light"] .badge.b-amber { color: #b45309; background: rgba(245,158,11,.18); }
+    body[data-theme="light"] .badge.b-purple { color: #7e22ce; background: rgba(168,85,247,.14); }
+    body[data-theme="light"] .badge.b-grey { color: #334155; background: #e2e8f0; }
+    body[data-theme="light"] .p-num, body[data-theme="light"] .rq-num.rq-skipped { background: #e2e8f0; color: #334155; }
+    body[data-theme="light"] .inapp-ai-box { background: #f8fafc; }
+    body[data-theme="light"] .ai-chip { color: #1e293b; }
+    body[data-theme="light"] .ai-web-btn { color: #1e293b; }
+    body[data-theme="light"] .sahi-ai-card { background: rgba(22,163,74,.10); color: #15803d; }
+    body[data-theme="light"] .sahi-ai-card div { color: #15803d !important; }
+    body[data-theme="light"] .toast { background: #ffffff; color: #0f172a; box-shadow: 0 8px 24px rgba(15,23,42,.15); }
+    body[data-theme="light"] .inapp-reply-meta { color: #15803d; }
+    body[data-theme="light"] .on-pill { color: #15803d; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; line-height: 1.5; }
     header { background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; gap: 8px; }
@@ -29,7 +55,7 @@
     .b-grey { background: rgba(148,163,184,.15); color: #cbd5e1; border: 1px solid rgba(148,163,184,.3); }
     .container { max-width: 1020px; margin: 0 auto; padding: 12px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 13px; }
-    .card h2 { font-size: 0.98rem; margin-bottom: 10px; color: #e2e8f0; }
+    .card h2 { font-size: 0.98rem; margin-bottom: 10px; color: var(--heading); }
     .btn { border: none; border-radius: 8px; padding: 9px 13px; font-size: 0.86rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: .15s; color: #fff; background: var(--primary); }
     .btn:hover { filter: brightness(1.1); }
     .btn:disabled { opacity: .45; cursor: not-allowed; }
@@ -115,7 +141,7 @@
     .ai-chip:hover { border-color: var(--primary); background: rgba(59,130,246,.22); color: #fff; }
     .inapp-ask-row { display: flex; gap: 6px; align-items: center; }
     .inapp-ask-row input { flex: 1; padding: 7px 10px; font-size: 0.82rem; border-radius: 8px; }
-    .inapp-reply { margin-top: 9px; padding: 10px; background: rgba(30,41,59,.85); border-left: 3px solid var(--green-l); border-radius: 8px; font-size: 0.86rem; white-space: pre-line; line-height: 1.55; }
+    .inapp-reply { margin-top: 9px; padding: 10px; background: var(--reply-bg); border-left: 3px solid var(--green-l); border-radius: 8px; font-size: 0.86rem; white-space: pre-line; line-height: 1.55; }
     .inapp-reply-meta { font-size: 0.72rem; color: #86efac; font-weight: 700; margin-bottom: 5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
     details.ext-ai-opt { margin-top: 7px; font-size: 0.74rem; color: var(--muted); }
     details.ext-ai-opt summary { cursor: pointer; user-select: none; }
@@ -134,7 +160,7 @@
     .gen-stats-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 7px 0 4px; }
     .on-pill { background: rgba(34,197,94,.18); color: #86efac; border: 1px solid rgba(34,197,94,.45); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
     .auto-det-hint { font-size: 0.76rem; color: #86efac; font-weight: 600; margin-top: 4px; min-height: 16px; }
-    .sub-panel { background: rgba(15,23,42,.9); border: 1px dashed rgba(59,130,246,.55); border-radius: 10px; padding: 11px; margin-top: 10px; }
+    .sub-panel { background: var(--panel-soft); border: 1px dashed rgba(59,130,246,.55); border-radius: 10px; padding: 11px; margin-top: 10px; }
     .sub-panel-title { font-size: 0.8rem; font-weight: 700; color: #93c5fd; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; }
     .res-qmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; max-height: 55vh; overflow-y: auto; padding: 4px 2px; margin-top: 10px; }
@@ -147,6 +173,28 @@
     @keyframes flashBorder { 0%, 40% { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(59,130,246,.45); } 100% { border-color: var(--border); box-shadow: none; } }
     .opt-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .timeup-banner { background: rgba(220,38,38,.18); border: 1px solid rgba(239,68,68,.55); color: #fca5a5; padding: 8px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
+    .btn:active, .opt-btn:active, .ai-chip:active, .p-num:active, .rq-num:active { transform: scale(0.97); }
+    section:not(.hidden) { animation: fadeSlide .22s ease-out; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .hdr-ctrl { background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; width: auto !important; outline: none; }
+    .hdr-ctrl:hover { border-color: var(--primary); }
+    .res-hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .acc-ring-wrap { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
+    .acc-ring-wrap svg { transform: rotate(-90deg); width: 104px; height: 104px; }
+    .acc-ring-bg { fill: none; stroke: var(--border); stroke-width: 9; }
+    .acc-ring-fg { fill: none; stroke: var(--green-l); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset .7s cubic-bezier(.22,1,.36,1); }
+    .acc-ring-txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .acc-ring-pct { font-size: 1.28rem; font-weight: 900; line-height: 1.1; }
+    .acc-ring-lbl { font-size: 0.64rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .pg-bar-mini { height: 6px; width: 62px; background: var(--bg); border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 6px; border: 1px solid var(--border); }
+    .pg-bar-fill { height: 100%; border-radius: 999px; }
+    .real-img-wrap { margin-top: 9px; padding: 9px; background: var(--card2); border: 1px solid rgba(56,189,248,.38); border-radius: 10px; }
+    .real-img-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.74rem; color: #7dd3fc; font-weight: 700; margin-bottom: 6px; }
+    .real-img-thumb { width: 100%; max-height: 230px; object-fit: contain; border-radius: 8px; background: rgba(0,0,0,.22); cursor: zoom-in; display: block; transition: .15s; }
+    .real-img-thumb:hover { filter: brightness(1.05); }
+    .real-img-cap { font-size: 0.73rem; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .real-img-cap a { color: #60a5fa; text-decoration: underline; }
+    .img-lightbox-img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 10px; background: #000; display: block; margin-bottom: 10px; }
     .toast { position: fixed; top: 64px; right: 14px; background: #1e293b; border: 1px solid var(--primary); padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; z-index: 250; max-width: 320px; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
     .small-muted { font-size: 0.78rem; color: var(--muted); }
 
@@ -163,9 +211,15 @@
 <header>
   <div>
     <div class="brand-title">📘 Shubham Exam Quiz Pro</div>
-    <div class="brand-owner">Owner: Shubham Patel • v10.0 Hyper-Extreme Pro</div>
+    <div class="brand-owner">Owner: Shubham Patel • v11.0 Interactive Pro</div>
   </div>
-  <div class="row">
+  <div class="row" style="gap:5px;">
+    <select id="uiLangSelect" class="hdr-ctrl" onchange="setUILanguage(this.value)" title="UI Language Switcher">
+      <option value="hinglish">🌐 Hinglish</option>
+      <option value="hi">🌐 हिंदी</option>
+      <option value="en">🌐 English</option>
+    </select>
+    <button id="btnThemeCycle" type="button" class="hdr-ctrl" onclick="cycleTheme()" title="Theme Change (Midnight / AMOLED / Light)">🌙</button>
     <button id="btnHeaderQMap" type="button" class="btn btn-sm btn-purple hidden" onclick="openResultQMap()">🧭 Q-Map</button>
     <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
   </div>
@@ -217,6 +271,21 @@
   </div>
 </div>
 
+<!-- REAL IMAGE FULLSCREEN LIGHTBOX MODAL (0 API) -->
+<div id="imgLightboxModal" class="modal-bg hidden" onclick="if(event.target===this) closeImgLightbox()">
+  <div class="modal-card" style="max-width:680px;">
+    <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+      <strong id="imgLightboxTitle" style="font-size:0.9rem;">🖼️ Real Reference Image</strong>
+      <button type="button" class="btn btn-sm btn-outline" onclick="closeImgLightbox()">✕</button>
+    </div>
+    <img id="imgLightboxEl" class="img-lightbox-img" src="" alt="Topic Reference Image" />
+    <div class="row" style="justify-content:space-between;">
+      <a id="imgLightboxSource" href="#" target="_blank" rel="noopener" class="small-muted" style="color:#60a5fa; text-decoration:underline;">Wikipedia / Wikimedia Source</a>
+      <a id="imgLightboxGoogle" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-amber" style="text-decoration:none;">🔎 Google Images (0 API)</a>
+    </div>
+  </div>
+</div>
+
 <main class="container">
 
   <!-- SCREEN 1: MY LIBRARY & TEST SETUP -->
@@ -225,13 +294,13 @@
 
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-        <h2 style="margin:0;">📚 My Library (Sabhi Subjects ki PDFs)</h2>
+        <h2 style="margin:0;" data-i18n="lib_title">📚 My Library (Sabhi Subjects ki PDFs)</h2>
         <label class="btn btn-sm btn-green" style="margin:0; color:#fff;">
-          + Apni PDF Upload Karein
+          <span data-i18n="lib_upload">+ Apni PDF Upload Karein</span>
           <input type="file" id="pdfUploadInput" accept="application/pdf" class="hidden" />
         </label>
       </div>
-      <p class="small-muted" style="margin-bottom:10px;">Apni kisi bhi subject ki PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) ek baar upload karein—permanently save rahegi aur 1 click mein remove bhi hogi.</p>
+      <p class="small-muted" style="margin-bottom:10px;" data-i18n="lib_desc">Apni kisi bhi subject ki PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) ek baar upload karein—permanently save rahegi aur 1 click mein remove bhi hogi.</p>
       <div id="libraryList"></div>
     </div>
 
@@ -396,7 +465,7 @@
       </div>
 
       <div class="row" style="margin-top:14px;">
-        <button id="btnStartGen" class="btn btn-green" onclick="generateTest()" style="flex:1;">⚡ Turbo Test Banayein</button>
+        <button id="btnStartGen" class="btn btn-green" onclick="generateTest()" style="flex:1;" data-i18n="btn_start_gen">⚡ Turbo Test Banayein</button>
       </div>
     </div>
   </section>
@@ -405,7 +474,7 @@
   <section id="sec-history" class="hidden">
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <h2 style="margin:0;">🕒 Quiz Generation & Study History</h2>
+        <h2 style="margin:0;" data-i18n="hist_title">🕒 Quiz Generation & Study History</h2>
         <div class="row">
           <span id="historyTotalBadge" class="badge b-blue">0 Records</span>
           <button class="btn btn-sm btn-red" onclick="clearAllHistory()">🗑️ Clear All</button>
@@ -452,13 +521,13 @@
 
         <div class="row" style="margin-top:14px; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px;">
           <div class="row">
-            <button class="btn btn-sm btn-outline" onclick="clearResponse()">Clear</button>
-            <button class="btn btn-sm btn-purple" onclick="markReviewAndNext()">Mark Review & Next</button>
-            <button id="btnShowAnswer" class="btn btn-sm btn-amber" onclick="showInstantAnswer()">👁 Show Answer</button>
+            <button class="btn btn-sm btn-outline" onclick="clearResponse()" data-i18n="ex_clear">Clear</button>
+            <button class="btn btn-sm btn-purple" onclick="markReviewAndNext()" data-i18n="ex_mark">Mark Review & Next</button>
+            <button id="btnShowAnswer" class="btn btn-sm btn-amber" onclick="showInstantAnswer()" data-i18n="ex_show">👁 Show Answer</button>
           </div>
           <div class="row">
-            <button class="btn btn-sm btn-outline" onclick="moveQ(-1)">← Prev</button>
-            <button class="btn btn-sm btn-green" onclick="moveQ(1)">Save & Next →</button>
+            <button class="btn btn-sm btn-outline" onclick="moveQ(-1)" data-i18n="ex_prev">← Prev</button>
+            <button class="btn btn-sm btn-green" onclick="moveQ(1)" data-i18n="ex_next">Save & Next →</button>
           </div>
         </div>
         <p class="small-muted" style="margin-top:8px;">Laptop Shortcuts: 1-4 (Option), ← / → (Prev/Next), M (Mark Review), Esc (Clear)</p>
@@ -479,7 +548,7 @@
   <section id="sec-result" class="hidden">
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-        <h2 style="margin:0;">📊 Final Result & Analysis</h2>
+        <h2 style="margin:0;" data-i18n="res_title">📊 Final Result & Analysis</h2>
         <div class="row">
           <button class="btn btn-sm btn-purple" onclick="openResultQMap()">🧭 Q-Jump Map</button>
           <button class="btn btn-sm btn-red" onclick="deleteCurrentResultTest()">🗑️ Delete Test</button>
@@ -489,7 +558,7 @@
       <div id="resultStats" class="grid2"></div>
 
       <div style="margin-top:14px;">
-        <h2 style="font-size:.88rem; color:var(--muted); margin-bottom:6px;">📄 Page-Wise Performance</h2>
+        <h2 style="font-size:.88rem; color:var(--muted); margin-bottom:6px;" data-i18n="res_page_perf">📄 Page-Wise Performance</h2>
         <table class="mini-tbl">
           <thead><tr><th>PDF Page</th><th>Total</th><th>Sahi</th><th>Galat</th><th>Skipped</th></tr></thead>
           <tbody id="pageBreakdownBody"></tbody>
@@ -497,6 +566,7 @@
       </div>
 
       <div class="row" style="margin-top:12px;">
+        <button id="btnToggleAutoImg" class="btn btn-sm btn-outline" onclick="toggleAutoRealImages()">🖼️ Auto Real Images: ON</button>
         <button id="btnFetchLiveExp" class="btn btn-sm btn-amber" onclick="fetchWrongSkippedExplanations(true)">🏛️ Gov Web + Live Verify (Wrong + Skipped)</button>
         <button id="btnReattemptMistakes" class="btn btn-sm btn-purple" onclick="reattemptMistakes()">🔁 Re-Attempt Wrong & Skipped</button>
         <button class="btn btn-sm btn-green" onclick="reattemptFullTest()">📝 Poora Test Dobara (Offline)</button>
@@ -508,11 +578,11 @@
     </div>
 
     <div class="tab-pills">
-      <button class="pill active" onclick="filterResults('all', this)">Sabhi</button>
-      <button class="pill" onclick="filterResults('wrong', this)">Galat</button>
-      <button class="pill" onclick="filterResults('skipped', this)">Skipped</button>
-      <button class="pill" onclick="filterResults('correct', this)">Sahi</button>
-      <button class="pill" onclick="filterResults('marked', this)">Marked</button>
+      <button class="pill active" onclick="filterResults('all', this)" data-i18n="flt_all">Sabhi</button>
+      <button class="pill" onclick="filterResults('wrong', this)" data-i18n="flt_wrong">Galat</button>
+      <button class="pill" onclick="filterResults('skipped', this)" data-i18n="flt_skip">Skipped</button>
+      <button class="pill" onclick="filterResults('correct', this)" data-i18n="flt_right">Sahi</button>
+      <button class="pill" onclick="filterResults('marked', this)" data-i18n="flt_mark">Marked</button>
     </div>
 
     <div id="resultReviewList"></div>
@@ -522,7 +592,7 @@
   <section id="sec-vault" class="hidden">
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <h2 style="margin:0;">🎯 Global Mistake Bank</h2>
+        <h2 style="margin:0;" data-i18n="vault_mistake">🎯 Global Mistake Bank</h2>
         <span id="mistakeBankCount" class="badge b-red">0 Questions</span>
       </div>
       <p class="small-muted" style="margin-bottom:10px;">Har test ke galat aur skipped sawal yahan auto-save hote hain.</p>
@@ -534,7 +604,7 @@
 
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-        <h2 style="margin:0;">💾 Saved Tests (Offline Revision)</h2>
+        <h2 style="margin:0;" data-i18n="vault_saved">💾 Saved Tests (Offline Revision)</h2>
         <div class="row">
           <button class="btn btn-sm btn-red" onclick="clearAllSavedTests()">🗑️ Delete All</button>
           <button class="btn btn-sm btn-outline" onclick="exportBackup()">⬇ Export Backup</button>
@@ -548,7 +618,7 @@
     </div>
 
     <div class="card">
-      <h2>⭐ Bookmarked Questions</h2>
+      <h2 data-i18n="vault_bm">⭐ Bookmarked Questions</h2>
       <div id="bookmarksList"></div>
     </div>
   </section>
@@ -559,7 +629,7 @@
     <!-- SHARED ACCESS PASS CARD (NO API KEY NEEDED FOR AUTHORIZED USERS) -->
     <div class="card" style="border-color: rgba(34,197,94,.55);">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <h2 style="margin:0;">🔐 Owner Shared Access Pass (Bina API Key Chalayein)</h2>
+        <h2 style="margin:0;" data-i18n="set_shared">🔐 Owner Shared Access Pass (Bina API Key Chalayein)</h2>
         <span id="sharedPassBadge" class="badge b-grey">Off</span>
       </div>
       <p class="small-muted" style="margin-bottom:10px;">Agar Owner (<strong>Shubham Patel</strong>) ne aapko Access Link ya Code diya hai, to yahan activate karein—aapko koi API key nahi dalni padegi. Jab tak Owner allow rakhenge, app free chalega; access band hone par aap neeche apni khud ki API keys daal kar chala sakte hain.</p>
@@ -592,7 +662,7 @@
     <!-- DYNAMIC "+" API KEY & MODEL MANAGER (UNLIMITED KEYS, ANY PROVIDER, ANY MODEL) -->
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <h2 style="margin:0;">🔑 Apne AI & Gov Search APIs (Jitne Chahein Add Karein)</h2>
+        <h2 style="margin:0;" data-i18n="set_apis">🔑 Apne AI & Gov Search APIs (Jitne Chahein Add Karein)</h2>
         <div class="row">
           <button type="button" class="btn btn-sm btn-outline" onclick="toggleVaultKeyVis()">👁 Show/Hide</button>
           <button type="button" class="api-plus-btn" onclick="openAddApiPanel()" title="Nayi API Key / Model Jodein">+</button>
@@ -679,10 +749,10 @@
     </div>
 
     <div class="card">
-      <h2>🔄 App Update & Owner Info</h2>
+      <h2 data-i18n="set_info">🔄 App Update & Owner Info</h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong>App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong>Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v10.0 Hyper-Extreme Pro • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v11.0 Interactive Pro • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -691,15 +761,15 @@
 </main>
 
 <nav id="bottomNav" class="nav-bar">
-  <button class="nav-btn active" data-tab="library" onclick="switchTab('library')">📚<span>Library</span></button>
-  <button class="nav-btn" data-tab="history" onclick="switchTab('history')">🕒<span>History</span></button>
-  <button class="nav-btn" data-tab="vault" onclick="switchTab('vault')">💾<span>Vault</span></button>
-  <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">⚙️<span>Settings</span></button>
+  <button class="nav-btn active" data-tab="library" onclick="switchTab('library')">📚<span data-i18n="nav_lib">Library</span></button>
+  <button class="nav-btn" data-tab="history" onclick="switchTab('history')">🕒<span data-i18n="nav_hist">History</span></button>
+  <button class="nav-btn" data-tab="vault" onclick="switchTab('vault')">💾<span data-i18n="nav_vault">Vault</span></button>
+  <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">⚙️<span data-i18n="nav_set">Settings</span></button>
 </nav>
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v10.0 Hyper-Extreme Pro';
+const APP_VERSION = 'v11.0 Interactive Pro';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -773,6 +843,306 @@ function toast(msg) {
   window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3800);
 }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function hapticTap() { try { if (navigator.vibrate) navigator.vibrate(10); } catch {} }
+
+// ==================== 3-THEME ENGINE (MIDNIGHT / AMOLED BLACK / LIGHT) ====================
+const THEMES = ['midnight', 'amoled', 'light'];
+const THEME_ICONS = { midnight: '🌙', amoled: '🖤', light: '☀️' };
+const THEME_NAMES = { midnight: 'Midnight Dark', amoled: 'AMOLED Pure Black', light: 'Clean Light' };
+
+function applyTheme(theme) {
+  const th = THEMES.includes(theme) ? theme : 'midnight';
+  document.body.setAttribute('data-theme', th);
+  localStorage.setItem('ui_theme', th);
+  const btn = document.getElementById('btnThemeCycle');
+  if (btn) btn.textContent = THEME_ICONS[th];
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.content = th === 'light' ? '#f1f5f9' : (th === 'amoled' ? '#000000' : '#0b1120');
+}
+function cycleTheme() {
+  hapticTap();
+  const cur = localStorage.getItem('ui_theme') || 'midnight';
+  const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+  applyTheme(next);
+  toast(`🎨 Theme: ${THEME_NAMES[next]}`);
+}
+
+// ==================== 3-LANGUAGE SWITCHER (HINGLISH / हिंदी / ENGLISH — 0 API) ====================
+const I18N = {
+  hinglish: {
+    nav_lib: 'Library', nav_hist: 'History', nav_vault: 'Vault', nav_set: 'Settings',
+    lib_title: '📚 My Library (Sabhi Subjects ki PDFs)',
+    lib_upload: '+ Apni PDF Upload Karein',
+    lib_desc: 'Apni kisi bhi subject ki PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) ek baar upload karein—permanently save rahegi aur 1 click mein remove bhi hogi.',
+    btn_start_gen: '⚡ Turbo Test Banayein',
+    hist_title: '🕒 Quiz Generation & Study History',
+    res_title: '📊 Final Result & Analysis',
+    res_page_perf: '📄 Page-Wise Performance',
+    flt_all: 'Sabhi', flt_wrong: 'Galat', flt_skip: 'Skipped', flt_right: 'Sahi', flt_mark: 'Marked',
+    vault_mistake: '🎯 Global Mistake Bank',
+    vault_saved: '💾 Saved Tests (Offline Revision)',
+    vault_bm: '⭐ Bookmarked Questions',
+    set_shared: '🔐 Owner Shared Access Pass (Bina API Key Chalayein)',
+    set_apis: '🔑 Apne AI & Gov Search APIs (Jitne Chahein Add Karein)',
+    set_info: '🔄 App Update & Owner Info',
+    ex_clear: 'Clear', ex_mark: 'Mark Review & Next', ex_show: '👁 Show Answer', ex_prev: '← Prev', ex_next: 'Save & Next →',
+    btn_make_test: 'Test Banayein', btn_remove: 'Remove',
+    lbl_your_ans: 'Aapka Jawab', lbl_correct_ans: '✅ Sahi Jawab (Touch karein direct AI Mode solution ke liye)',
+    lbl_sahi: 'Sahi', lbl_galat: 'Galat', lbl_skipped: 'Skipped',
+    lbl_score: 'Final Score', lbl_acc: 'Accuracy', lbl_time: 'Total Time',
+    btn_real_img: '🖼️ Real Image Dekhein (0 API)'
+  },
+  hi: {
+    nav_lib: 'लाइब्रेरी', nav_hist: 'इतिहास', nav_vault: 'वॉल्ट', nav_set: 'सेटिंग्स',
+    lib_title: '📚 मेरी लाइब्रेरी (सभी विषयों की PDF)',
+    lib_upload: '+ अपनी PDF अपलोड करें',
+    lib_desc: 'अपनी किसी भी विषय की PDF (इतिहास, राजव्यवस्था, भूगोल, अर्थव्यवस्था, विज्ञान, कंप्यूटर, सामान्य ज्ञान, हिंदी/अंग्रेज़ी, गणित) एक बार अपलोड करें—हमेशा सुरक्षित रहेगी और 1 क्लिक में हट भी जाएगी।',
+    btn_start_gen: '⚡ टर्बो टेस्ट बनाएँ',
+    hist_title: '🕒 क्विज़ निर्माण व अध्ययन इतिहास',
+    res_title: '📊 अंतिम परिणाम एवं विश्लेषण',
+    res_page_perf: '📄 पेज-वार प्रदर्शन',
+    flt_all: 'सभी', flt_wrong: 'गलत', flt_skip: 'छोड़े गए', flt_right: 'सही', flt_mark: 'चिह्नित',
+    vault_mistake: '🎯 ग्लोबल मिस्टेक बैंक',
+    vault_saved: '💾 सेव किए गए टेस्ट (ऑफ़लाइन रिवीज़न)',
+    vault_bm: '⭐ बुकमार्क प्रश्न',
+    set_shared: '🔐 ओनर शेयर्ड एक्सेस पास (बिना API कुंजी चलाएँ)',
+    set_apis: '🔑 अपने AI व सरकारी खोज APIs (जितने चाहें जोड़ें)',
+    set_info: '🔄 ऐप अपडेट व ओनर जानकारी',
+    ex_clear: 'हटाएँ', ex_mark: 'रिव्यू व अगला', ex_show: '👁 उत्तर देखें', ex_prev: '← पिछला', ex_next: 'सेव व अगला →',
+    btn_make_test: 'टेस्ट बनाएँ', btn_remove: 'हटाएँ',
+    lbl_your_ans: 'आपका उत्तर', lbl_correct_ans: '✅ सही उत्तर (सीधे AI मोड समाधान के लिए टच करें)',
+    lbl_sahi: 'सही', lbl_galat: 'गलत', lbl_skipped: 'छोड़ा गया',
+    lbl_score: 'अंतिम स्कोर', lbl_acc: 'सटीकता', lbl_time: 'कुल समय',
+    btn_real_img: '🖼️ असली फ़ोटो देखें (0 API)'
+  },
+  en: {
+    nav_lib: 'Library', nav_hist: 'History', nav_vault: 'Vault', nav_set: 'Settings',
+    lib_title: '📚 My Library (All-Subject PDFs)',
+    lib_upload: '+ Upload Your PDF',
+    lib_desc: 'Upload any subject PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) once—stored permanently on your device with 1-click removal.',
+    btn_start_gen: '⚡ Generate Turbo Test',
+    hist_title: '🕒 Quiz Generation & Study History',
+    res_title: '📊 Final Result & Analysis',
+    res_page_perf: '📄 Page-Wise Performance',
+    flt_all: 'All', flt_wrong: 'Wrong', flt_skip: 'Skipped', flt_right: 'Correct', flt_mark: 'Marked',
+    vault_mistake: '🎯 Global Mistake Bank',
+    vault_saved: '💾 Saved Tests (Offline Revision)',
+    vault_bm: '⭐ Bookmarked Questions',
+    set_shared: '🔐 Owner Shared Access Pass (No API Key Needed)',
+    set_apis: '🔑 Your AI & Gov Search APIs (Add Unlimited)',
+    set_info: '🔄 App Update & Owner Info',
+    ex_clear: 'Clear', ex_mark: 'Mark Review & Next', ex_show: '👁 Show Answer', ex_prev: '← Prev', ex_next: 'Save & Next →',
+    btn_make_test: 'Create Test', btn_remove: 'Remove',
+    lbl_your_ans: 'Your Answer', lbl_correct_ans: '✅ Correct Answer (Tap for direct Google AI Mode solution)',
+    lbl_sahi: 'Correct', lbl_galat: 'Wrong', lbl_skipped: 'Skipped',
+    lbl_score: 'Final Score', lbl_acc: 'Accuracy', lbl_time: 'Total Time',
+    btn_real_img: '🖼️ View Real Image (0 API)'
+  }
+};
+
+function getUILang() {
+  const l = localStorage.getItem('ui_lang') || 'hinglish';
+  return I18N[l] ? l : 'hinglish';
+}
+function t(key) {
+  const lang = getUILang();
+  return I18N[lang]?.[key] || I18N.hinglish[key] || key;
+}
+function applyUILanguage() {
+  const lang = getUILang();
+  const sel = document.getElementById('uiLangSelect');
+  if (sel) sel.value = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (k && t(k)) el.textContent = t(k);
+  });
+}
+function setUILanguage(lang) {
+  hapticTap();
+  const clean = I18N[lang] ? lang : 'hinglish';
+  localStorage.setItem('ui_lang', clean);
+  applyUILanguage();
+  // Refresh active view dynamically
+  if (!document.getElementById('sec-library').classList.contains('hidden')) renderLibrary();
+  if (!document.getElementById('sec-result').classList.contains('hidden') && lastResultState) {
+    renderResultSummary();
+    renderResultList(currentFilter);
+  }
+  toast(clean === 'hi' ? '🌐 भाषा: हिंदी सक्रिय!' : clean === 'en' ? '🌐 Language: English active!' : '🌐 Language: Hinglish active!');
+}
+
+// ==================== ZERO-API REAL TOPIC IMAGE ENGINE (WIKIPEDIA + WIKIMEDIA COMMONS) ====================
+const realImageCache = {};
+function isAutoRealImagesOn() {
+  return localStorage.getItem('auto_real_images') !== '0';
+}
+function updateAutoImgBtnUI() {
+  const btn = document.getElementById('btnToggleAutoImg');
+  if (!btn) return;
+  const on = isAutoRealImagesOn();
+  btn.textContent = on ? '🖼️ Auto Real Images: ON' : '🖼️ Auto Real Images: OFF';
+  btn.className = on ? 'btn btn-sm btn-green' : 'btn btn-sm btn-outline';
+}
+function toggleAutoRealImages() {
+  hapticTap();
+  const next = isAutoRealImagesOn() ? '0' : '1';
+  localStorage.setItem('auto_real_images', next);
+  updateAutoImgBtnUI();
+  toast(next === '1' ? '🖼️ Wrong/Skipped par Real Image Auto-Load ON!' : '🖼️ Auto-Load OFF — sirf button dabane par image khulegi.');
+  if (next === '1' && lastResultState) renderResultList(currentFilter);
+}
+
+function getGoogleImagesUrl(q) {
+  const ansText = (q.options && q.options[q.ans] !== undefined) ? q.options[q.ans] : '';
+  const cleanedAns = String(ansText).replace(/^(केवल|दोनों|उपरोक्त|उपर्युक्त|A-|1\s*और).*/i, '').trim();
+  const query = cleanedAns.length >= 3 ? `${cleanedAns} ${q.q.slice(0, 45)}` : q.q.slice(0, 75);
+  return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`;
+}
+
+async function fetchWikiImageForQuery(rawQuery) {
+  const cleanQ = String(rawQuery || '').replace(/[?।,"'()\[\]{}:;–—]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+  if (!cleanQ || cleanQ.length < 2) return null;
+  if (realImageCache[cleanQ] !== undefined) return realImageCache[cleanQ];
+
+  const badImg = /(flag_of|symbol|icon|logo|ambox|question_book|edit-clear|stub|disambig|wikimedia-logo|commons-logo|\.svg\.png$)/i;
+
+  // 1. Try Hindi Wikipedia & English Wikipedia PageImages (gives best real encyclopedic photos!)
+  for (const lang of ['hi', 'en']) {
+    try {
+      const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanQ)}&gsrlimit=3&prop=pageimages|info&inprop=url&pithumbsize=640&format=json&origin=*`;
+      const r = await fetchWithTimeout(url, {}, 5500);
+      if (!r.ok) continue;
+      const d = await r.json();
+      const pages = Object.values(d.query?.pages || {}).sort((a, b) => (a.index || 9) - (b.index || 9));
+      for (const p of pages) {
+        const src = p.thumbnail?.source;
+        if (src && !badImg.test(src)) {
+          const hit = {
+            imgUrl: src,
+            title: p.title || cleanQ,
+            pageUrl: p.fullurl || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent((p.title || '').replace(/ /g, '_'))}`,
+            sourceName: `${lang.toUpperCase()} Wikipedia`
+          };
+          realImageCache[cleanQ] = hit;
+          return hit;
+        }
+      }
+    } catch {}
+  }
+
+  // 2. Fallback: Wikimedia Commons direct image search (great for monuments, artifacts, maps, scientists!)
+  try {
+    const cUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(cleanQ)}&gsrlimit=3&prop=imageinfo&iiprop=url|mime&iiurlwidth=640&format=json&origin=*`;
+    const r = await fetchWithTimeout(cUrl, {}, 5500);
+    if (r.ok) {
+      const d = await r.json();
+      const pages = Object.values(d.query?.pages || {});
+      for (const p of pages) {
+        const ii = p.imageinfo?.[0];
+        const src = ii?.thumburl || ii?.url;
+        if (src && /^image\/(jpeg|png|webp)/i.test(ii?.mime || '') && !badImg.test(src)) {
+          const hit = {
+            imgUrl: src,
+            title: (p.title || cleanQ).replace(/^File:/i, '').replace(/\.[^.]+$/, ''),
+            pageUrl: ii?.descriptionurl || 'https://commons.wikimedia.org',
+            sourceName: 'Wikimedia Commons'
+          };
+          realImageCache[cleanQ] = hit;
+          return hit;
+        }
+      }
+    }
+  } catch {}
+
+  realImageCache[cleanQ] = null;
+  return null;
+}
+
+function buildRealImageQuery(q) {
+  const ansText = (q.options && q.options[q.ans] !== undefined) ? String(q.options[q.ans]).trim() : '';
+  const isCodedOpt = /^(A-|केवल\s*\d|1\s*और|कथन|उपरोक्त|उपर्युक्त|न\s*तो|\d+\s*$)/i.test(ansText);
+  if (ansText.length >= 3 && !isCodedOpt && ansText.length <= 55) {
+    return ansText;
+  }
+  return String(q.q || '').replace(/^(कथन\s*\(A\)|निम्नलिखित|सूची-I)[^:]*:/gi, '').trim().slice(0, 70);
+}
+
+function openImgLightbox(imgUrl, title, pageUrl, gImgUrl) {
+  document.getElementById('imgLightboxEl').src = imgUrl;
+  document.getElementById('imgLightboxTitle').textContent = '🖼️ ' + (title || 'Real Reference Image');
+  document.getElementById('imgLightboxSource').href = pageUrl || '#';
+  document.getElementById('imgLightboxGoogle').href = gImgUrl || '#';
+  document.getElementById('imgLightboxModal').classList.remove('hidden');
+}
+function closeImgLightbox() {
+  document.getElementById('imgLightboxModal').classList.add('hidden');
+  document.getElementById('imgLightboxEl').src = '';
+}
+
+async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
+  const q = renderedQCache[uid];
+  if (!q) return;
+  const safeId = String(uid).replace(/[^a-zA-Z0-9_-]/g, '_');
+  const box = document.getElementById(`real_img_${ctx}_${safeId}`);
+  if (!box) return;
+
+  const gImgUrl = getGoogleImagesUrl(q);
+  if (!silentIfMissing) {
+    box.classList.remove('hidden');
+    box.innerHTML = `<div class="real-img-head"><span>🖼️ Real Image load ho rahi hai (0 API — Wikipedia/Wikimedia)...</span></div>`;
+  }
+
+  // Try answer-focused query first, then question-focused query
+  let hit = q.realImageData || null;
+  if (!hit) {
+    const primaryQ = buildRealImageQuery(q);
+    hit = await fetchWikiImageForQuery(primaryQ);
+    if (!hit && primaryQ !== q.q.slice(0, 70)) {
+      hit = await fetchWikiImageForQuery(q.q.slice(0, 70));
+    }
+    if (hit) q.realImageData = hit;
+  }
+
+  if (hit && hit.imgUrl) {
+    box.classList.remove('hidden');
+    const safeTitle = escHtml(hit.title).replace(/'/g, '&#39;');
+    box.innerHTML = `
+      <div class="real-img-head">
+        <span>🖼️ Real Visual Reference (0 API)</span>
+        <span class="badge b-blue">${escHtml(hit.sourceName)}</span>
+      </div>
+      <img class="real-img-thumb" loading="lazy" src="${escHtml(hit.imgUrl)}" alt="${safeTitle}" onclick="openImgLightbox('${escHtml(hit.imgUrl)}','${safeTitle}','${escHtml(hit.pageUrl)}','${escHtml(gImgUrl)}')" />
+      <div class="real-img-cap">
+        <span><strong>${escHtml(hit.title)}</strong> (Tap photo to zoom)</span>
+        <span class="row" style="gap:8px;">
+          <a href="${escHtml(hit.pageUrl)}" target="_blank" rel="noopener">Source</a>
+          <a href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 More Images</a>
+        </span>
+      </div>`;
+  } else if (!silentIfMissing) {
+    box.classList.remove('hidden');
+    box.innerHTML = `
+      <div class="row" style="justify-content:space-between;">
+        <span class="small-muted">Is abstract/text fact ki direct Wikipedia photo nahi mili.</span>
+        <a class="btn btn-sm btn-amber" style="text-decoration:none;" href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 Google Images (0 API)</a>
+      </div>`;
+  }
+}
+
+function buildRealImageSectionHtml(q, ctx = 'res') {
+  if (!q || !q.uid) return '';
+  renderedQCache[q.uid] = q;
+  const safeId = String(q.uid).replace(/[^a-zA-Z0-9_-]/g, '_');
+  const boxId = `real_img_${ctx}_${safeId}`;
+  const gImgUrl = getGoogleImagesUrl(q);
+  return `
+    <div class="row" style="margin-top:8px; gap:6px;">
+      <button type="button" class="btn btn-sm btn-outline" onclick="hapticTap(); loadRealImageIntoBox('${escHtml(q.uid)}','${ctx}', false)">${t('btn_real_img')}</button>
+      <a class="btn btn-sm btn-outline" style="text-decoration:none;" href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 Google Images</a>
+    </div>
+    <div id="${boxId}" class="real-img-wrap hidden"></div>`;
+}
+
 function parseKeyList(raw) {
   return Array.from(new Set(String(raw || '').split(/[\n,;\s]+/).map(s => s.trim()).filter(s => s.length > 10)));
 }
@@ -1390,8 +1760,8 @@ async function renderLibrary() {
           <div class="book-meta">📄 ${b.totalPages} Pages • 💾 ${fmtBytes(b.size)}${lastInfo}</div>
         </div>
         <div class="row">
-          <button class="btn btn-sm btn-green" onclick="openSetup('${b.id}')">Test Banayein</button>
-          <button class="btn btn-sm btn-red" onclick="removeBook('${b.id}')">Remove</button>
+          <button class="btn btn-sm btn-green" onclick="hapticTap(); openSetup('${b.id}')">${t('btn_make_test')}</button>
+          <button class="btn btn-sm btn-red" onclick="removeBook('${b.id}')">${t('btn_remove')}</button>
         </div>
       </div>
     `;
@@ -3056,9 +3426,9 @@ function renderExamQuestion() {
     expBox.classList.remove('hidden');
     const gAiUrl = getGoogleAIModeUrl(q);
     expBox.innerHTML = `<a class="sahi-ai-card" style="margin-top:0; margin-bottom:8px;" href="${gAiUrl}" target="_blank" rel="noopener">
-      <span><strong>✅ Sahi Uttar: (${letters[q.ans]}) ${escHtml(q.options[q.ans])}</strong></span>
+      <span><strong>✅ (${letters[q.ans]}) ${escHtml(q.options[q.ans])}</strong></span>
       <span class="sahi-ai-pill">✨ Touch → Google AI Mode (0 API)</span>
-    </a>${q.explanation ? escHtml(q.explanation) : 'In-App Hindi explanation load ho raha hai...'}${buildInAppAIPanel(q, "exam")}`;
+    </a>${q.explanation ? escHtml(q.explanation) : 'In-App Hindi explanation load ho raha hai...'}${buildRealImageSectionHtml(q, "exam")}${buildInAppAIPanel(q, "exam")}`;
   } else {
     expBox.classList.add('hidden');
   }
@@ -3067,6 +3437,7 @@ function renderExamQuestion() {
 
 function selectOption(oi) {
   if (exam.peeked.has(exam.idx) || exam.timedOut.has(exam.idx)) return;
+  hapticTap();
   exam.answers[exam.idx] = oi;
   renderExamQuestion();
 }
@@ -3271,13 +3642,34 @@ async function submitExam() {
 function renderResultSummary() {
   const r = lastResultState;
   const avgSec = r.items.length ? Math.round(r.totalTime / r.items.length) : 0;
+  const circ = 2 * Math.PI * 42;
+  const offset = circ - (r.acc / 100) * circ;
+  const ringColor = r.acc >= 75 ? '#22c55e' : r.acc >= 45 ? '#f59e0b' : '#ef4444';
+
+  updateAutoImgBtnUI();
+
   document.getElementById('resultStats').innerHTML = `
-    <div class="stat-box"><div class="stat-val" style="color:#60a5fa;">${r.score} / ${r.maxScore}</div><div class="stat-lbl">Final Score (+${r.posScore} / -${r.negScore})</div></div>
-    <div class="stat-box"><div class="stat-val" style="color:var(--green-l);">${r.correct}</div><div class="stat-lbl">Sahi (Correct)</div></div>
-    <div class="stat-box"><div class="stat-val" style="color:var(--red-l);">${r.wrong}</div><div class="stat-lbl">Galat (Wrong)</div></div>
-    <div class="stat-box"><div class="stat-val" style="color:#fbbf24;">${r.skipped}</div><div class="stat-lbl">Skipped</div></div>
-    <div class="stat-box"><div class="stat-val">${r.acc}%</div><div class="stat-lbl">Accuracy</div></div>
-    <div class="stat-box"><div class="stat-val">${fmtTime(r.totalTime)}</div><div class="stat-lbl">Time (Avg ${avgSec}s/Q)</div></div>
+    <div class="res-hero" style="grid-column: 1 / -1;">
+      <div class="acc-ring-wrap">
+        <svg viewBox="0 0 100 100">
+          <circle class="acc-ring-bg" cx="50" cy="50" r="42"></circle>
+          <circle class="acc-ring-fg" cx="50" cy="50" r="42" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" style="stroke:${ringColor};"></circle>
+        </svg>
+        <div class="acc-ring-txt">
+          <div class="acc-ring-pct" style="color:${ringColor};">${r.acc}%</div>
+          <div class="acc-ring-lbl">${t('lbl_acc')}</div>
+        </div>
+      </div>
+      <div style="flex:1; min-width:180px;">
+        <div style="font-size:1.35rem; font-weight:900; color:#60a5fa;">${r.score} / ${r.maxScore}</div>
+        <div class="small-muted" style="margin-bottom:8px;">${t('lbl_score')} (+${r.posScore} / -${r.negScore}) • ⏱ ${fmtTime(r.totalTime)} (Avg ${avgSec}s/Q)</div>
+        <div class="row" style="gap:6px;">
+          <span class="badge b-green">✅ ${t('lbl_sahi')}: ${r.correct}</span>
+          <span class="badge b-red">❌ ${t('lbl_galat')}: ${r.wrong}</span>
+          <span class="badge b-amber">⏭ ${t('lbl_skipped')}: ${r.skipped}</span>
+        </div>
+      </div>
+    </div>
   `;
 
   const pgMap = {};
@@ -3287,15 +3679,19 @@ function renderResultSummary() {
     pgMap[p].total++;
     pgMap[p][it.status]++;
   });
-  document.getElementById('pageBreakdownBody').innerHTML = Object.keys(pgMap).sort((a,b) => a-b).map(p => `
-    <tr>
-      <td><strong>Page ${p}</strong></td>
-      <td>${pgMap[p].total}</td>
-      <td style="color:var(--green-l);">${pgMap[p].correct}</td>
-      <td style="color:var(--red-l);">${pgMap[p].wrong}</td>
-      <td style="color:#fbbf24;">${pgMap[p].skipped}</td>
-    </tr>
-  `).join('');
+  document.getElementById('pageBreakdownBody').innerHTML = Object.keys(pgMap).sort((a,b) => a-b).map(p => {
+    const pgPct = pgMap[p].total ? Math.round((pgMap[p].correct / pgMap[p].total) * 100) : 0;
+    const barCol = pgPct >= 75 ? '#22c55e' : pgPct >= 45 ? '#f59e0b' : '#ef4444';
+    return `
+      <tr>
+        <td><strong>Pg ${p}</strong><span class="pg-bar-mini"><span class="pg-bar-fill" style="width:${pgPct}%; background:${barCol}; display:block;"></span></span></td>
+        <td>${pgMap[p].total}</td>
+        <td style="color:var(--green-l); font-weight:700;">${pgMap[p].correct}</td>
+        <td style="color:var(--red-l); font-weight:700;">${pgMap[p].wrong}</td>
+        <td style="color:#fbbf24;">${pgMap[p].skipped}</td>
+      </tr>
+    `;
+  }).join('');
 
   document.getElementById('btnReattemptMistakes').disabled = (r.wrong + r.skipped === 0);
 }
@@ -3322,39 +3718,39 @@ function renderResultList(filter) {
   el.innerHTML = list.map(it => {
     const q = it.q;
     const isCorrect = it.status === 'correct';
-    const stBadge = isCorrect ? '<span class="badge b-green">Sahi</span>'
-      : it.status === 'wrong' ? '<span class="badge b-red">Galat</span>'
-      : '<span class="badge b-amber">Skipped</span>';
+    const stBadge = isCorrect ? `<span class="badge b-green">${t('lbl_sahi')}</span>`
+      : it.status === 'wrong' ? `<span class="badge b-red">${t('lbl_galat')}</span>`
+      : `<span class="badge b-amber">${t('lbl_skipped')}</span>`;
     const peekBadge = it.peeked ? '<span class="badge b-purple">Show Answer Used</span>' : '';
     const srcHtml = (q.sources && q.sources.length)
       ? '<div class="sources">🏛️ Live Sources: ' + q.sources.slice(0,3).map(s => `<a href="${escHtml(s.uri)}" target="_blank">${escHtml(s.title)}</a>`).join(' • ') + '</div>'
       : '';
     const gAiUrl = getGoogleAIModeUrl(q);
 
-    // Sahi Jawab card — TOUCH karte hi seedha Google AI Mode mein poora solution (0 API Waste!)
     const sahiTouchCard = `
       <a class="sahi-ai-card" href="${gAiUrl}" target="_blank" rel="noopener" title="Touch karein — Google AI Mode mein direct free solution (0 API)">
         <div>
-          <div style="font-size:0.74rem; color:#bbf7d0; font-weight:600;">✅ Sahi Jawab (Touch karein direct AI Mode solution ke liye)</div>
+          <div style="font-size:0.74rem; color:#bbf7d0; font-weight:600;">${t('lbl_correct_ans')}</div>
           <div style="font-size:0.95rem; font-weight:800; color:#4ade80;">${letters[q.ans]}) ${escHtml(q.options[q.ans])}</div>
         </div>
         <span class="sahi-ai-pill">✨ Google AI Mode (0 API)</span>
       </a>`;
 
+    const realImgHtml = buildRealImageSectionHtml(q, 'res');
+
     let expSectionHtml = '';
     if (isCorrect) {
-      // ZERO API WASTE FOR CORRECT ANSWERS: Direct Google AI Mode touch card primary; In-App AI optional collapsed!
       expSectionHtml = `
+        ${realImgHtml}
         ${q.explanation ? `<div class="exp-box"><strong>⚡ Saved Hindi Explanation:</strong>\n${escHtml(q.explanation)}${srcHtml}</div>` : ''}
         <details class="opt-inapp-det">
           <summary>🤖 Optional: Is sahi sawal par In-App AI / Gov Web / Yaad Trick chahiye? (Tap karein)</summary>
           ${buildInAppAIPanel(q, "res")}
         </details>`;
     } else {
-      // WRONG & SKIPPED: Full Auto In-App Gov Web + Multi-AI Hindi Explanation + In-App AI Panel!
       expSectionHtml = q.explanation
-        ? `<div class="exp-box"><strong>${q.liveVerified ? '🏛️ Live Gov & Web Verified Hindi Explanation:' : '⚡ Instant Hindi Explanation:'}</strong>\n${escHtml(q.explanation)}${srcHtml}${!q.liveVerified ? `<div style="margin-top:8px;"><button class="btn btn-sm btn-outline" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ Live Gov Web Deep Verify</button></div>` : ''}${buildInAppAIPanel(q, "res")}</div>`
-        : `<div style="margin-top:8px;"><span class="small-muted" style="display:block; margin-bottom:6px;">⚡ Galat/Skipped explanation live load ho raha hai (ya upar Sahi Jawab touch karke 0-API Google AI Mode dekhein)...</span><button class="btn btn-sm btn-amber" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ In-App Gov + Hindi Explanation Load Karein</button>${buildInAppAIPanel(q, "res")}</div>`;
+        ? `${realImgHtml}<div class="exp-box"><strong>${q.liveVerified ? '🏛️ Live Gov & Web Verified Hindi Explanation:' : '⚡ Instant Hindi Explanation:'}</strong>\n${escHtml(q.explanation)}${srcHtml}${!q.liveVerified ? `<div style="margin-top:8px;"><button class="btn btn-sm btn-outline" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ Live Gov Web Deep Verify</button></div>` : ''}${buildInAppAIPanel(q, "res")}</div>`
+        : `${realImgHtml}<div style="margin-top:8px;"><span class="small-muted" style="display:block; margin-bottom:6px;">⚡ Galat/Skipped explanation live load ho raha hai (ya upar Sahi Jawab touch karke 0-API Google AI Mode dekhein)...</span><button class="btn btn-sm btn-amber" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ In-App Gov + Hindi Explanation Load Karein</button>${buildInAppAIPanel(q, "res")}</div>`;
     }
 
     return `
@@ -3367,15 +3763,23 @@ function renderResultList(filter) {
             ${peekBadge}
             <span class="small-muted">⏱ ${it.timeSec}s</span>
           </div>
-          <button class="btn btn-sm btn-outline" onclick="bookmarkFromResult('${q.uid}')">${bookmarkedIds.has(q.uid) ? '★ Saved' : '☆ Save'}</button>
+          <button class="btn btn-sm btn-outline" onclick="hapticTap(); bookmarkFromResult('${q.uid}')">${bookmarkedIds.has(q.uid) ? '★ Saved' : '☆ Save'}</button>
         </div>
         <div style="font-weight:600; margin-bottom:8px;">Q${it.i + 1}. ${escHtml(q.q)}</div>
-        <div class="small-muted" style="margin-bottom:4px;">Aapka Jawab: <strong>${it.uAns !== undefined ? letters[it.uAns] + ') ' + escHtml(q.options[it.uAns]) : 'Skipped'}</strong></div>
+        <div class="small-muted" style="margin-bottom:4px;">${t('lbl_your_ans')}: <strong>${it.uAns !== undefined ? letters[it.uAns] + ') ' + escHtml(q.options[it.uAns]) : t('lbl_skipped')}</strong></div>
         ${sahiTouchCard}
         ${expSectionHtml}
       </div>
     `;
   }).join('');
+
+  // Auto-load real topic photos silently (0 AI API!) for Wrong & Skipped items if enabled (capped to first 12 visible for instant smooth scroll!)
+  if (isAutoRealImagesOn()) {
+    const autoTargets = list.filter(it => it.status !== 'correct').slice(0, 12);
+    autoTargets.forEach((it, idx) => {
+      setTimeout(() => loadRealImageIntoBox(it.q.uid, 'res', true), 120 * idx);
+    });
+  }
 }
 
 async function bookmarkFromResult(uid) {
@@ -3998,7 +4402,7 @@ async function renderVault() {
       </div>
       <div style="font-weight:600; margin-top:6px;">${escHtml(b.q.q)}</div>
       <div style="color:var(--green-l); font-size:.88rem;">Ans: ${letters[b.q.ans]}) ${escHtml(b.q.options[b.q.ans])}</div>
-      ${b.q.explanation ? `<div class="small-muted" style="margin-top:4px; white-space:pre-line;">${escHtml(b.q.explanation)}</div>` : ''}${buildInAppAIPanel(b.q, "bm")}
+      ${b.q.explanation ? `<div class="small-muted" style="margin-top:4px; white-space:pre-line;">${escHtml(b.q.explanation)}</div>` : ''}${buildRealImageSectionHtml(b.q, "bm")}${buildInAppAIPanel(b.q, "bm")}
     </div>
   `).join('') : '<p class="small-muted">Abhi koi question bookmark nahi kiya gaya hai.</p>';
 }
@@ -4072,6 +4476,8 @@ document.getElementById('importBackupInput').addEventListener('change', async (e
 
 // ==================== INIT & AUTO-UPDATE SW ====================
 (async function init() {
+  applyTheme(localStorage.getItem('ui_theme') || 'midnight');
+  applyUILanguage();
   if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').then(reg => {
