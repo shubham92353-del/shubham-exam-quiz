@@ -121,16 +121,65 @@ async function callClaude(apiKey, systemPrompt, userPrompt) {
   throw new Error('Claude unavailable');
 }
 
+// Dynamic Live Gemini Model Discovery (auto-adapts to latest Flash models, NEVER crashes on deprecated 2.0-flash!)
+let cachedLiveGemModels = null;
+let cachedLiveGemAt = 0;
+
+function scoreFlashModel(id) {
+  const low = String(id || '').toLowerCase();
+  let score = 0;
+  if (low.includes('flash')) score += 1200;
+  if (low.includes('lite')) score += 60;
+  if (low.includes('thinking')) score -= 600;
+  if (low.includes('preview') || low.includes('exp')) score -= 25;
+  if (low.includes('pro')) score += 50;
+  const vm = low.match(/gemini-(\d+)(?:\.(\d+))?/);
+  if (vm) score += Number(vm[1]) * 100 + (vm[2] ? Number(vm[2]) * 10 : 0);
+  if (low.includes('latest')) score += 15;
+  return score;
+}
+
+async function getLiveGeminiModels(apiKey) {
+  const now = Date.now();
+  if (cachedLiveGemModels && cachedLiveGemModels.length && (now - cachedLiveGemAt) < 600000) {
+    return [...cachedLiveGemModels];
+  }
+  const blocked = /(embedding|imagen|veo|aqa|tts|audio|robotics|computer-use|deep-research|gemma|image|live|learnlm|vision|transcribe|translate|customtools|nano|banana|video|music|lyria|chirp|bisect|1\.0|1\.5|2\.0)/i;
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+    if (r.ok) {
+      const d = await r.json();
+      const usable = (d.models || [])
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map(m => String(m.name || '').replace(/^models\//, ''))
+        .filter(id => id.toLowerCase().startsWith('gemini-') && !blocked.test(id))
+        .sort((a, b) => scoreFlashModel(b) - scoreFlashModel(a));
+      if (usable.length) {
+        cachedLiveGemModels = usable.slice(0, 6);
+        cachedLiveGemAt = now;
+        return [...cachedLiveGemModels];
+      }
+    }
+  } catch {}
+  return ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3.0-flash', 'gemini-3.8-flash'];
+}
+
 async function callGeminiPool(parts, opts, env) {
   const keys = splitList(env.GEMINI_KEYS);
   if (!keys.length) throw new Error('Owner server par GEMINI_KEYS configured nahi hai.');
-  const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
   const startK = (Number(opts?.workerIdx) || 0) % keys.length;
+  const models = await getLiveGeminiModels(keys[startK]);
+  const triedModels = new Set();
   let lastErr = 'Gemini busy';
 
-  for (const model of models) {
+  for (let mIdx = 0; mIdx < models.length && triedModels.size < 8; mIdx++) {
+    const model = models[mIdx];
+    if (triedModels.has(model)) continue;
+    triedModels.add(model);
+
     for (let i = 0; i < keys.length; i++) {
       const apiKey = keys[(startK + i) % keys.length];
+      let modelDead = false;
       for (const minimal of [false, true]) {
         const body = { contents: [{ parts }] };
         if (!minimal) {
@@ -140,12 +189,22 @@ async function callGeminiPool(parts, opts, env) {
           if (opts?.useSearch) body.tools = [{ google_search: {} }];
         }
         const r = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
           { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
         );
         if (!r.ok) {
           const errD = await r.json().catch(() => ({}));
-          lastErr = errD.error?.message || `Gemini ${r.status}`;
+          const errMsg = errD.error?.message || `Gemini ${r.status}`;
+          lastErr = errMsg;
+          // Auto-heal: if Google suggests a newer model (e.g. "use models/gemini-3.8-flash"), queue it immediately!
+          const sug = errMsg.match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
+          if (sug && sug[1] && !models.includes(sug[1])) {
+            models.splice(mIdx + 1, 0, sug[1]);
+          }
+          if (r.status === 404 || /no longer available|not found|deprecated/i.test(errMsg)) {
+            modelDead = true;
+            break;
+          }
           if (r.status === 400 && !minimal) continue;
           break;
         }
@@ -156,6 +215,7 @@ async function callGeminiPool(parts, opts, env) {
         const sources = chunks.filter(c => c.web?.uri).map(c => ({ title: c.web.title || 'Web Source', uri: c.web.uri }));
         if (text) return { ok: true, text, sources, modelUsed: model };
       }
+      if (modelDead) break;
     }
   }
   throw new Error(lastErr);
@@ -468,7 +528,7 @@ async function handleAiImage(payload, env) {
     const keys = splitList(env.GEMINI_KEYS);
     if (!keys.length) return null;
     for (const key of keys.slice(0, 2)) {
-      for (const im of ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation']) {
+      for (const im of ['gemini-2.5-flash-image', 'gemini-2.5-flash-image-preview']) {
         try {
           const r = await fetch(
             `https://generativelanguage.googleapis.com/v1beta/models/${im}:generateContent?key=${encodeURIComponent(key)}`,

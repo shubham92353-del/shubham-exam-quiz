@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v17.2 Full Shared Pass Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v17.3 Auto-Vision & Live-Model Pro | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -759,7 +759,7 @@
     </div>
     <div>
       <div class="brand-title">Shubham Exam Quiz Pro</div>
-      <div class="brand-owner">Owner: Shubham Patel • v17.2 Full Shared Pass Pro</div>
+      <div class="brand-owner">Owner: Shubham Patel • v17.3 Auto-Vision & Live-Model Pro</div>
     </div>
   </div>
   <div class="row" style="gap:6px;">
@@ -1556,7 +1556,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v17.2 Full Shared Pass Pro • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v17.3 Auto-Vision & Live-Model Pro • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1589,7 +1589,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v17.2 Full Shared Pass Pro';
+const APP_VERSION = 'v17.3 Auto-Vision & Live-Model Pro';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -4324,6 +4324,12 @@ function tryParseSingleMcqLocally(qItem) {
   }
   const cleanQ = cleanQLines.join('\n').trim();
   if (cleanQ.length < 6) return null;
+  // REJECT if Hindi text uses scrambled coaching PDF font (Chanakya/CMap) -> Vision HD OCR will read crisp clean Hindi!
+  if (isGarbledLegacyHindiFont(cleanQ) || isGarbledLegacyHindiFont(opts.join(' '))) return null;
+  // REJECT if options are just placeholder letters like ["A","B","C","D"] (happens when Math options √(-16), 1/√7 are embedded vector/image equations!)
+  const placeholderOptCount = opts.filter(o => /^[\[\(]?[A-Da-d][\]\)\.]?$/.test(o.trim())).length;
+  if (placeholderOptCount >= 2) return null;
+  if (new Set(opts.map(o => o.trim().toLowerCase())).size < 3) return null;
   // If math symbols appear garbled/broken (e.g., lone boxes or empty radicals), let Visual HD handle it!
   if (/[\uFFFD□]|\√\s*$/.test(cleanQ + ' ' + opts.join(' '))) return null;
 
@@ -4358,7 +4364,7 @@ async function scanMcqSheetMetadata(arrayBuffer, sheetIdForCache = null) {
   for (const pt of pageTexts) {
     if (pt.detectedType !== 'text_fast') scannedPages++;
     // Only flag as needing Vision if PDF is scanned OR has broken radical/garbled math font
-    if (/[\uFFFD□]/.test(pt.rawText)) brokenMathCount++;
+    if (/[\uFFFD□]/.test(pt.rawText) || isGarbledLegacyHindiFont(pt.rawText)) brokenMathCount++;
     const lines = (pt.structuredText || '').split('\n');
     for (const ln of lines) {
       const clean = ln.trim();
@@ -4772,8 +4778,11 @@ async function generateSheetQuiz() {
         endPage = Math.min(activeSheet.totalPages, endPage + 1);
       }
 
+      const hasRuntimeGarbledOrImgOpts = matchedQTexts.some(it =>
+        isGarbledLegacyHindiFont(it.text) || !tryParseSingleMcqLocally(it)
+      );
       const useVision = (readMode === 'vision_hd') ||
-        (readMode === 'auto' && (activeSheet.hasMathSymbols || matchedQTexts.length < Math.max(1, Math.floor(totalTargetQs * 0.55))));
+        (readMode === 'auto' && (activeSheet.hasMathSymbols || hasRuntimeGarbledOrImgOpts || matchedQTexts.length < Math.max(1, Math.floor(totalTargetQs * 0.55))));
 
       const batches = [];
       let renderedImgsByPage = {};
@@ -4835,7 +4844,7 @@ Return ONLY compact JSON: {"questions":[{"n":1,"p":1,"q":"Exact question","o":["
         let resp;
         if (b.mode === 'vision') {
           const pStr = b.pages.join(',');
-          const prompt = `Pages ${pStr}: Extract ONLY exact Q${fromQ}–Q${toQ} verbatim (keep bilingual text + exact math symbols √, fractions, signs), 4 options without [A]-[D] labels, PYQ tag "y", and solved index "a" (0-3). Ignore watermarks. Compact JSON ONLY: {"questions":[{"n":${fromQ},"p":${b.pages[0]},"q":"...","o":["A","B","C","D"],"a":0,"y":"Tag"}]}`;
+          const prompt = `Pages ${pStr}: Visually read and transcribe ONLY Q${fromQ}–Q${toQ} accurately from these sheet images. Keep clean English AND clean shuddh Unicode Devanagari Hindi (if bilingual), plus exact mathematical symbols/roots/fractions (e.g. √(-16), 1/√7, 2/3, x²). Put the REAL option values (NOT letters A/B/C/D) in "o", exam PYQ tag in "y", and mathematically solved correct index (0=A,1=B,2=C,3=D) in "a". Ignore coaching watermarks/Telegram links. Compact JSON ONLY: {"questions":[{"n":${fromQ},"p":${b.pages[0]},"q":"Exact bilingual question text","o":["val1","val2","val3","val4"],"a":0,"y":"Exam tag"}]}`;
           const parts = [{ text: prompt }];
           for (const pNum of b.pages) {
             parts.push({ inline_data: { mime_type: 'image/jpeg', data: renderedImgsByPage[pNum] } });
@@ -5252,7 +5261,7 @@ function scoreFlashModel(id) {
 
 function filterUsableGeminiModels(rawList) {
   // Strictly exclude image/audio/tts/video/embedding/robotics/nano/customtools/legacy models that throw 400 INVALID_ARGUMENT
-  const blocked = /(embedding|imagen|veo|aqa|tts|audio|robotics|computer-use|deep-research|gemma|image|live|learnlm|vision|transcribe|translate|customtools|nano|banana|video|music|lyria|chirp|bisect|1\.0|1\.5)/i;
+  const blocked = /(embedding|imagen|veo|aqa|tts|audio|robotics|computer-use|deep-research|gemma|image|live|learnlm|vision|transcribe|translate|customtools|nano|banana|video|music|lyria|chirp|bisect|1\.0|1\.5|2\.0)/i;
   return (rawList || [])
     .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
     .map(m => ({ id: m.name.replace(/^models\//, ''), displayName: m.displayName || m.name }))
@@ -5935,11 +5944,24 @@ async function callMultiAIText(systemPrompt, userPrompt, opts = {}) {
 
 // ==================== TURBO AUTO-DETECT MEGA-BATCH PDF SCANNER ====================
 function isGarbledLegacyHindiFont(text) {
-  const devanagariCount = (text.match(/[\u0900-\u097F]/g) || []).length;
-  if (devanagariCount >= 20) return false;
-  const krutiTokens = (text.match(/\b(gS|dks|esa|fd;k|vkSj|ls|dh|dk|ds|ij|ugha|Fkk|Fks|gSa)\b/g) || []).length;
-  const weirdMidWord = (text.match(/[a-zA-Z][;\[\]\\~^]+[a-zA-Z]/g) || []).length;
-  return krutiTokens >= 3 || weirdMidWord >= 5;
+  const s = String(text || '');
+  if (!s.trim()) return false;
+
+  // 1) Detect Scrambled Devanagari Custom-CMap PDFs (Chanakya / DV-TT / Coaching Maths PDFs where
+  // characters are in U+0900-097F range, e.g. "इनभें ळे कोन ळी ळंख्या न तॉ ऩरयभेम वै ओय न वी नू र्ांक वै")
+  const rareHindiChars = (s.match(/[\u0933\u0929\u0934\u0931\u090D\u0945]/g) || []).length; // ळ ऩ ऴ ऱ ऍ ॅ
+  const scrambledHindiTokens = (s.match(/(?:^|[\s।,()\[\]])(इनभें|ळे|ळी|ळंख्या|ऩरय|वै|वैं|ओय|तॉ|भें|कय|कयता|कयने|होंगें|नू\s*र्|ऩू|ऴ|ळभी|ळफळे|आऩ)(?=[\s?।,()\[\]]|$)/g) || []).length;
+  if (rareHindiChars >= 2 || scrambledHindiTokens >= 2) return true;
+  if (rareHindiChars >= 1 && /(भें|वै|ओय|तॉ|कोन|ळं|ऩर|र्ां)/.test(s)) return true;
+
+  // 2) Detect ASCII-encoded Kruti Dev / DevLys legacy Hindi fonts
+  const devanagariCount = (s.match(/[\u0900-\u097F]/g) || []).length;
+  if (devanagariCount < 20) {
+    const krutiTokens = (s.match(/\b(gS|dks|esa|fd;k|vkSj|ls|dh|dk|ds|ij|ugha|Fkk|Fks|gSa)\b/g) || []).length;
+    const weirdMidWord = (s.match(/[a-zA-Z][;\[\]\\~^]+[a-zA-Z]/g) || []).length;
+    if (krutiTokens >= 3 || weirdMidWord >= 5) return true;
+  }
+  return false;
 }
 
 async function extractMultiLayerText(pdfDoc, pageNum) {
