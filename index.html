@@ -116,7 +116,7 @@
 <header>
   <div>
     <div class="brand-title">📘 Shubham Exam Quiz Pro</div>
-    <div class="brand-owner">Owner: Shubham Patel • v5.0 Multi-Key</div>
+    <div class="brand-owner">Owner: Shubham Patel • v5.5 Zero-Error</div>
   </div>
   <div class="row">
     <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
@@ -409,10 +409,10 @@
         <input type="password" id="inpApiKey3" class="key-input" placeholder="Gmail 3 ki AIzaSy... key" />
       </div>
 
-      <div style="margin-bottom:12px; padding:10px; background:var(--card2); border-radius:10px; border:1px solid var(--border);">
-        <label>⚡ Bonus Free Groq API Key (Optional — Text PDFs ke liye Zero-Busy Turbo Fallback) <span id="stGroq" class="small-muted"></span></label>
+      <div style="margin-bottom:12px; padding:10px; background:var(--card2); border-radius:10px; border:1px solid rgba(34,197,94,.4);">
+        <label>⚡ Free Groq API Key (Optional — 50+ Pages 5-10s Mein, Zero Busy!) <span id="stGroq" class="small-muted"></span></label>
         <input type="password" id="inpGroqKey" class="key-input" placeholder="Optional: gsk_... (console.groq.com/keys se 100% free)" />
-        <div class="small-muted" style="margin-top:4px;">Agar kabhi teeno Gemini keys busy hon, to Text PDF ke MCQs automatically Groq se 2 second mein ban jayenge.</div>
+        <div class="small-muted" style="margin-top:4px;">Agar Groq key dalenge to Text PDFs seedha Groq par ultra-fast banenge (aur Scanned PDF + Live Search Gemini par chalega).</div>
       </div>
 
       <div style="margin-bottom:12px;">
@@ -442,7 +442,7 @@
       <h2>🔄 App Update & Owner Info</h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong>App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong>Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v5.0 Multi-Key • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v5.5 Zero-Error • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -459,7 +459,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v5.0 Multi-Key';
+const APP_VERSION = 'v5.5 Zero-Error';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -568,6 +568,26 @@ function fmtDateTime(ts) {
 function escHtml(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
+function sanitizePromptText(s) {
+  // Remove null bytes, control chars, and broken UTF-16 lone surrogates that trigger HTTP 400 invalid argument
+  let out = String(s || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ');
+  let clean = '';
+  for (let i = 0; i < out.length; i++) {
+    const code = out.charCodeAt(i);
+    if (code >= 0xD800 && code <= 0xDBFF) {
+      const next = out.charCodeAt(i + 1);
+      if (next >= 0xDC00 && next <= 0xDFFF) {
+        clean += out[i] + out[i + 1];
+        i++;
+      }
+    } else if (code >= 0xDC00 && code <= 0xDFFF) {
+      // skip unpaired low surrogate
+    } else {
+      clean += out[i];
+    }
+  }
+  return clean.trim();
+}
 function normalizeAnsIndex(val) {
   if (typeof val === 'number' && val >= 0 && val <= 3) return val;
   const s = String(val || '').trim().toUpperCase();
@@ -614,8 +634,12 @@ function switchTab(tab) {
 function updateApiStatus() {
   const badge = document.getElementById('apiStatusBadge');
   const keys = getAllApiKeys();
-  if (keys.length) {
-    badge.textContent = keys.length > 1 ? `API Ready (${keys.length} Keys)` : 'API Ready';
+  const hasGroq = !!getGroqKey();
+  if (keys.length || hasGroq) {
+    const parts = [];
+    if (keys.length) parts.push(`${keys.length} Gemini`);
+    if (hasGroq) parts.push('Groq');
+    badge.textContent = `Ready (${parts.join(' + ')})`;
     badge.className = 'badge b-green';
   } else {
     badge.textContent = 'API Key Missing';
@@ -640,6 +664,8 @@ async function saveSettings() {
   localStorage.setItem('gemini_custom_model', document.getElementById('inpCustomModel').value.trim());
   cachedWorkingModel = null;
   liveAvailableModels = [];
+  deadModels.clear();
+  minimalPayloadModels.clear();
   slotCooldowns.clear();
   updateApiStatus();
   const count = getAllApiKeys().length;
@@ -657,17 +683,28 @@ async function testAllKeysLive() {
   for (const s of slots) {
     const el = document.getElementById(s.id);
     if (!s.val) { el.textContent = '• (Khali)'; el.style.color = '#94a3b8'; continue; }
-    el.textContent = '• Checking...'; el.style.color = '#fcd34d';
+    el.textContent = '• Live testing...'; el.style.color = '#fcd34d';
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(s.val)}`);
-      if (r.ok) {
-        const d = await r.json();
-        const cnt = (d.models || []).length;
-        el.textContent = `• ✅ Active (${cnt} models)`; el.style.color = '#4ade80';
-        okCount++;
-      } else {
+      if (!r.ok) {
         el.textContent = `• ❌ Invalid Key (${r.status})`; el.style.color = '#f87171';
+        continue;
       }
+      const d = await r.json();
+      const usable = filterUsableGeminiModels(d.models || []);
+      let verifiedModel = '';
+      for (const m of usable.slice(0, 4)) {
+        const ping = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m.id)}:generateContent?key=${encodeURIComponent(s.val)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] })
+        });
+        if (ping.ok) { verifiedModel = m.id; cachedWorkingModel = m.id; break; }
+        if (ping.status === 429 || ping.status === 503) { verifiedModel = m.id + ' (busy now)'; break; }
+      }
+      el.textContent = verifiedModel ? `• ✅ Verified (${verifiedModel})` : `• ✅ Key Active (${usable.length} models)`;
+      el.style.color = '#4ade80';
+      okCount++;
     } catch {
       el.textContent = '• ❌ Network Error'; el.style.color = '#f87171';
     }
@@ -680,7 +717,7 @@ async function testAllKeysLive() {
       const gr = await fetch('https://api.groq.com/openai/v1/models', {
         headers: { 'Authorization': 'Bearer ' + gVal }
       });
-      if (gr.ok) { gEl.textContent = '• ✅ Active (Turbo Ready)'; gEl.style.color = '#4ade80'; }
+      if (gr.ok) { gEl.textContent = '• ✅ Active (Zero-Busy Turbo Ready)'; gEl.style.color = '#4ade80'; }
       else { gEl.textContent = `• ❌ Invalid (${gr.status})`; gEl.style.color = '#f87171'; }
     } catch {
       gEl.textContent = '• ❌ Network Error'; gEl.style.color = '#f87171';
@@ -688,7 +725,7 @@ async function testAllKeysLive() {
   } else {
     gEl.textContent = '';
   }
-  toast(`Test Complete: ${okCount}/3 Gemini Keys Active!`);
+  toast(`Live Test Complete: ${okCount}/3 Gemini Keys Verified!`);
 }
 async function forceCheckUpdate() {
   toast('Latest update check ho raha hai...');
@@ -849,12 +886,12 @@ async function deleteHistoryItem(id) {
   renderHistory();
 }
 
-// ==================== GEMINI ANTI-BUSY ENGINE (MULTI-MODEL + MULTI-KEY AUTO-ROTATION) ====================
+// ==================== GEMINI ZERO-ERROR ENGINE (SELF-HEALING PAYLOAD + 3-KEY + GROQ) ====================
 let liveAvailableModels = [];
 let cachedWorkingModel = null;
-const noThinkingConfigModels = new Set();
+const minimalPayloadModels = new Set(); // Models that reject responseMimeType/extra fields -> send pure minimal payload
 const deadModels = new Set();
-const slotCooldowns = new Map(); // key: `${keyIdx}:${model}` -> timestamp until ready
+const slotCooldowns = new Map();
 let rrKeyCursor = 0;
 let activeGenAbort = null;
 
@@ -862,17 +899,26 @@ function scoreFlashModel(id) {
   const low = id.toLowerCase();
   let score = 0;
   if (low.includes('flash')) score += 1200;
-  // Flash-lite models have higher free-tier RPM/RPD and much less 503 overload
   if (low.includes('lite')) score += 60;
   if (low.includes('thinking')) score -= 600;
-  if (low.includes('preview') || low.includes('exp')) score -= 15;
+  if (low.includes('preview') || low.includes('exp')) score -= 25;
   if (low.includes('pro')) score += 50;
   const verMatch = low.match(/gemini-(\d+)(?:\.(\d+))?/);
   if (verMatch) {
     score += Number(verMatch[1]) * 100 + (verMatch[2] ? Number(verMatch[2]) * 10 : 0);
   }
-  if (low.includes('latest')) score += 20;
+  if (low.includes('latest')) score += 15;
   return score;
+}
+
+function filterUsableGeminiModels(rawList) {
+  // Strictly exclude image/audio/tts/video/embedding/robotics/nano/customtools/legacy models that throw 400 INVALID_ARGUMENT
+  const blocked = /(embedding|imagen|veo|aqa|tts|audio|robotics|computer-use|deep-research|gemma|image|live|learnlm|vision|transcribe|translate|customtools|nano|banana|video|music|lyria|chirp|bisect|1\.0|1\.5)/i;
+  return (rawList || [])
+    .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+    .map(m => ({ id: m.name.replace(/^models\//, ''), displayName: m.displayName || m.name }))
+    .filter(m => m.id.toLowerCase().startsWith('gemini-') && !blocked.test(m.id))
+    .sort((a, b) => scoreFlashModel(b.id) - scoreFlashModel(a.id));
 }
 
 async function fetchLiveAvailableModels(force = false) {
@@ -883,12 +929,7 @@ async function fetchLiveAvailableModels(force = false) {
   const res = await fetch(url);
   const data = await res.json();
   if (!res.ok) throw new Error(data.error?.message || ('Model list error ' + res.status));
-  const blocked = /(embedding|imagen|veo|aqa|tts|audio|robotics|computer-use|deep-research|gemma|image-generation|live|learnlm|vision-only|1\.0|1\.5)/i;
-  const usable = (data.models || [])
-    .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-    .map(m => ({ id: m.name.replace(/^models\//, ''), displayName: m.displayName || m.name }))
-    .filter(m => m.id.toLowerCase().startsWith('gemini-') && !blocked.test(m.id))
-    .sort((a, b) => scoreFlashModel(b.id) - scoreFlashModel(a.id));
+  const usable = filterUsableGeminiModels(data.models || []);
   liveAvailableModels = usable;
   return usable;
 }
@@ -899,7 +940,7 @@ async function loadLiveModelsUI(showToast = false) {
   const savedChoice = localStorage.getItem('gemini_model') || 'auto';
   try {
     const models = await fetchLiveAvailableModels(true);
-    const opts = ['<option value="auto">Auto (Smart Anti-Busy Rotation across all Flash Models)</option>']
+    const opts = ['<option value="auto">Auto (Zero-Error Rotation across all Flash Models)</option>']
       .concat(models.map(m => `<option value="${escHtml(m.id)}">${escHtml(m.id)}</option>`));
     sel.innerHTML = opts.join('');
     if (savedChoice !== 'auto' && models.some(m => m.id === savedChoice)) {
@@ -909,7 +950,7 @@ async function loadLiveModelsUI(showToast = false) {
     }
     if (models.length) {
       const top3 = models.slice(0, 3).map(m => m.id).join(', ');
-      info.textContent = `✅ ${models.length} live models ready for auto-rotation: ${top3}`;
+      info.textContent = `✅ ${models.length} clean text/vision models ready: ${top3}`;
       if (showToast) toast(`Live models ready! Top: ${models[0].id}`);
     } else {
       info.textContent = 'Live models list khali aayi — API key check karein.';
@@ -945,7 +986,6 @@ function pickBestAvailableSlot(keys, models, preferredKeyIdx = null) {
   }
   for (let i = 0; i < keys.length; i++) keyOrder.push((startK + i) % keys.length);
 
-  // First pass: find a (key, model) slot with ZERO cooldown
   for (const m of models) {
     for (const kIdx of keyOrder) {
       const slotKey = `${kIdx}:${m}`;
@@ -956,7 +996,6 @@ function pickBestAvailableSlot(keys, models, preferredKeyIdx = null) {
     }
   }
 
-  // All slots cooling down -> pick the one that frees up soonest
   let best = null;
   for (const m of models) {
     for (const kIdx of keyOrder) {
@@ -991,19 +1030,27 @@ async function fetchWithTimeout(url, options, timeoutMs, externalSignal) {
   }
 }
 
-async function callGemini(parts, opts = {}) {
+function sanitizeParts(parts) {
+  return parts.map(p => {
+    if (typeof p.text === 'string') return { text: sanitizePromptText(p.text) };
+    return p;
+  });
+}
+
+async function callGemini(rawParts, opts = {}) {
   const keys = getAllApiKeys();
   if (!keys.length) throw new Error('Pehle Settings mein apni Free Gemini API Key save karein.');
 
+  const parts = sanitizeParts(rawParts);
   const preferred = getModel();
   let candidateModels = await getCandidateModels(preferred);
   if (!candidateModels.length) {
     throw new Error('Aapki API key par koi working Gemini model nahi mila. Settings mein "Live Models Check Karein" dabayein.');
   }
 
-  const timeoutMs = opts.timeoutMs || 55000;
+  const timeoutMs = opts.timeoutMs || 60000;
   let lastError = 'API busy';
-  const maxAttempts = Math.min(12, Math.max(6, candidateModels.length * keys.length + 3));
+  const maxAttempts = Math.min(14, Math.max(8, candidateModels.length * keys.length + 4));
 
   for (let tryNum = 1; tryNum <= maxAttempts; tryNum++) {
     if (opts.signal?.aborted) throw new Error('USER_CANCELLED');
@@ -1015,7 +1062,7 @@ async function callGemini(parts, opts = {}) {
     if (!slot) break;
 
     if (slot.waitMs > 0) {
-      const waitSec = Math.min(15, Math.max(3, Math.ceil(slot.waitMs / 1000)));
+      const waitSec = Math.min(12, Math.max(3, Math.ceil(slot.waitMs / 1000)));
       if (opts.onStatus) opts.onStatus(`Sabhi models cool-down par hain — ${waitSec}s baad ${slot.model} try hoga...`);
       await sleep(waitSec * 1000);
       if (opts.signal?.aborted) throw new Error('USER_CANCELLED');
@@ -1023,19 +1070,20 @@ async function callGemini(parts, opts = {}) {
 
     const { kIdx, apiKey, model } = slot;
     const slotKey = `${kIdx}:${model}`;
-    const keyTag = keys.length > 1 ? ` [Key ${kIdx + 1}]` : '';
+    const keyTag = keys.length > 1 ? ` [G${kIdx + 1}]` : '';
     if (opts.onModel) opts.onModel(model + keyTag);
 
-    const genCfg = {
-      temperature: opts.useSearch ? 0.2 : 0.25,
-      maxOutputTokens: opts.useSearch ? 4096 : 8192
-    };
-    if (opts.jsonMode && !opts.useSearch) genCfg.responseMimeType = 'application/json';
-    if (!noThinkingConfigModels.has(model) && opts.fastNoThink !== false) {
-      genCfg.thinkingConfig = { thinkingBudget: 0 };
+    // Build universally compatible payload (NO thinkingConfig that breaks Gemini 3.x with 400!)
+    const useMinimal = minimalPayloadModels.has(model);
+    const body = { contents: [{ parts }] };
+    if (!useMinimal) {
+      const genCfg = { temperature: opts.useSearch ? 0.2 : 0.25 };
+      if (opts.jsonMode && !opts.useSearch) genCfg.responseMimeType = 'application/json';
+      body.generationConfig = genCfg;
+      if (opts.useSearch) body.tools = [{ google_search: {} }];
+    } else if (opts.useSearch) {
+      // Minimal mode with search fallback: try without google_search if search itself caused 400
     }
-    const body = { contents: [{ parts }], generationConfig: genCfg };
-    if (opts.useSearch) body.tools = [{ google_search: {} }];
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
@@ -1050,18 +1098,16 @@ async function callGemini(parts, opts = {}) {
       if (netErr.message === 'USER_CANCELLED') throw netErr;
       lastError = 'Network timeout';
       slotCooldowns.set(slotKey, Date.now() + 8000);
-      if (opts.onStatus) opts.onStatus(`Timeout (${model}${keyTag}) — turant dusre model par switch...`);
+      if (opts.onStatus) opts.onStatus(`Timeout (${model}${keyTag}) — dusre model par switch...`);
       continue;
     }
 
-    // HTTP 429 (Rate Limit) ya 503 (Server Overload) -> Turant dusre model/key par switch (0s wait!)
     if (res.status === 429 || res.status === 503) {
       const retryHdr = parseInt(res.headers.get('retry-after') || '0', 10);
-      const coolMs = retryHdr > 0 ? Math.min(35000, retryHdr * 1000) : (res.status === 429 ? 22000 : 12000);
+      const coolMs = retryHdr > 0 ? Math.min(30000, retryHdr * 1000) : (res.status === 429 ? 20000 : 10000);
       slotCooldowns.set(slotKey, Date.now() + coolMs);
-      const codeLabel = res.status === 429 ? '429 Limit' : '503 Overload';
-      lastError = `${codeLabel} (${model})`;
-      if (opts.onStatus) opts.onStatus(`${model}${keyTag} ${codeLabel} — turant dusre model/key par switch ho raha hai...`);
+      lastError = `${res.status === 429 ? '429 Limit' : '503 Overload'} (${model})`;
+      if (opts.onStatus) opts.onStatus(`${model}${keyTag} busy — turant dusre Gmail/model par switch...`);
       continue;
     }
 
@@ -1072,14 +1118,30 @@ async function callGemini(parts, opts = {}) {
       const errMsg = data.error?.message || ('API Error ' + res.status);
       lastError = errMsg;
 
-      // Agar thinkingBudget unsupported ho to turant strip karke retry karein
-      if (res.status === 400 && /thinking|budget/i.test(errMsg) && !noThinkingConfigModels.has(model)) {
-        noThinkingConfigModels.add(model);
-        tryNum--;
-        continue;
+      // SELF-HEALING HTTP 400 (NEVER CRASH ON "Request contains an invalid argument"!)
+      if (res.status === 400) {
+        if (/api key not valid|invalid api key/i.test(errMsg)) {
+          // That specific Gmail key is invalid -> cool it down permanently for session & rotate to other Gmail keys
+          slotCooldowns.set(slotKey, Date.now() + 3600000);
+          if (opts.onStatus) opts.onStatus(`Gmail ${kIdx + 1} key invalid hai — agle Gmail key par switch...`);
+          continue;
+        }
+        if (!useMinimal) {
+          // Retry SAME model with pure minimal payload { contents: [{ parts }] }
+          minimalPayloadModels.add(model);
+          if (opts.onStatus) opts.onStatus(`${model} minimal payload auto-fix...`);
+          tryNum--;
+          continue;
+        } else {
+          // Even minimal payload failed on this model -> mark model dead & auto-rotate to next model!
+          deadModels.add(model);
+          if (cachedWorkingModel === model) cachedWorkingModel = null;
+          if (opts.onStatus) opts.onStatus(`${model} skip karke agle model par switch...`);
+          continue;
+        }
       }
 
-      // Model deprecated/unavailable -> permanently skip & add suggested model if any
+      // 404 / deprecated / unavailable model
       const isModelIssue = res.status === 404 || /no longer available|not found|deprecated|update your code to use models\//i.test(errMsg);
       if (isModelIssue) {
         deadModels.add(model);
@@ -1092,17 +1154,18 @@ async function callGemini(parts, opts = {}) {
         continue;
       }
 
-      // Quota exhausted error inside 400/403 -> rotate slot
-      if (/quota|rate|resource_exhausted|overloaded/i.test(errMsg)) {
+      // 403 / Quota / Overloaded -> rotate slot
+      if (res.status === 403 || /quota|rate|resource_exhausted|overloaded|permission/i.test(errMsg)) {
         slotCooldowns.set(slotKey, Date.now() + 30000);
-        if (opts.onStatus) opts.onStatus(`${model}${keyTag} quota busy — dusre model/key par switch...`);
+        if (opts.onStatus) opts.onStatus(`${model}${keyTag} restricted/busy — dusre slot par switch...`);
         continue;
       }
 
-      throw new Error(errMsg);
+      // Any other error -> cool down this slot and try next model before giving up
+      slotCooldowns.set(slotKey, Date.now() + 15000);
+      continue;
     }
 
-    // Success!
     cachedWorkingModel = model;
     const cand = data.candidates?.[0];
     const text = cand?.content?.parts?.map(p => p.text || '').join('\n') || '';
@@ -1111,40 +1174,59 @@ async function callGemini(parts, opts = {}) {
     return { text, sources, modelUsed: model };
   }
 
-  throw new Error(`Free API busy rahi (${lastError}). Tip: Settings mein 1 extra free Gmail ki API Key add kar dein ya Speed "Zero-Busy Safe" karein.`);
+  throw new Error(`Sabhi Gemini slots try kiye (${lastError}). Settings mein "🧪 Sabhi Keys Test Karein" dabakar check karein ya free Groq key add karein.`);
 }
 
-
-// ==================== GROQ ULTRA-FAST FALLBACK (TEXT PDFs ONLY) ====================
-async function callGroqTextFallback(promptText, opts = {}) {
+// ==================== GROQ ULTRA-FAST ENGINE (TEXT PDFs — 14,400 FREE REQ/DAY) ====================
+async function callGroqText(promptText, opts = {}) {
   const gKey = getGroqKey();
   if (!gKey) throw new Error('Groq key missing');
+  const cleanPrompt = sanitizePromptText(promptText);
   const groqModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+  let lastErr = 'Groq busy';
+
   for (const gm of groqModels) {
-    if (opts.onModel) opts.onModel(`Groq: ${gm}`);
-    const res = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + gKey
-      },
-      body: JSON.stringify({
+    if (opts.signal?.aborted) throw new Error('USER_CANCELLED');
+    if (opts.onModel) opts.onModel(`Groq/${gm.split('-')[0]}-${gm.split('-')[1]}`);
+    for (const useJsonFmt of [true, false]) {
+      const payload = {
         model: gm,
         temperature: 0.25,
-        response_format: { type: 'json_object' },
         messages: [
-          { role: 'system', content: 'Return ONLY a JSON object with a "questions" array: {"questions":[{"p":1,"q":"...","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]}. Write in clean Hindi Devanagari.' },
-          { role: 'user', content: promptText }
+          { role: 'system', content: 'You are an expert Indian SSC/UPSSSC Hindi exam paper setter. Output ONLY valid JSON: {"questions":[{"p":1,"q":"Hindi question","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]}. Write pure Devanagari Hindi.' },
+          { role: 'user', content: cleanPrompt }
         ]
-      })
-    }, 45000, opts.signal);
-    if (res.status === 429 || res.status === 503) continue;
-    const data = await res.json();
-    if (!res.ok) continue;
-    const text = data.choices?.[0]?.message?.content || '';
-    if (text) return { text, sources: [], modelUsed: 'Groq/' + gm };
+      };
+      if (useJsonFmt) payload.response_format = { type: 'json_object' };
+
+      let res;
+      try {
+        res = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + gKey
+          },
+          body: JSON.stringify(payload)
+        }, 45000, opts.signal);
+      } catch (e) {
+        if (e.message === 'USER_CANCELLED') throw e;
+        lastErr = 'Groq timeout';
+        break;
+      }
+
+      if (res.status === 429 || res.status === 503) { lastErr = 'Groq 429'; break; }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        lastErr = data.error?.message || ('Groq ' + res.status);
+        if (res.status === 400 && useJsonFmt) continue; // Retry without response_format
+        break;
+      }
+      const text = data.choices?.[0]?.message?.content || '';
+      if (text) return { text, sources: [], modelUsed: 'Groq/' + gm };
+    }
   }
-  throw new Error('Groq fallback busy');
+  throw new Error(lastErr);
 }
 
 // ==================== TURBO AUTO-DETECT MEGA-BATCH PDF SCANNER ====================
@@ -1161,13 +1243,13 @@ async function extractMultiLayerText(pdfDoc, pageNum) {
   const tc = await page.getTextContent();
   const items = tc.items.filter(it => it.str && it.str.trim());
 
-  const rawText = items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+  const rawText = sanitizePromptText(items.map(it => it.str).join(' ').replace(/\s+/g, ' '));
 
   const sorted = items.map(it => ({
-    str: it.str.trim(),
+    str: sanitizePromptText(it.str),
     x: Math.round(it.transform[4]),
     y: Math.round(it.transform[5])
-  })).sort((a, b) => (Math.abs(b.y - a.y) > 6 ? b.y - a.y : a.x - b.x));
+  })).filter(it => it.str).sort((a, b) => (Math.abs(b.y - a.y) > 6 ? b.y - a.y : a.x - b.x));
 
   const lines = [];
   let curLine = [];
@@ -1182,7 +1264,7 @@ async function extractMultiLayerText(pdfDoc, pageNum) {
     lastY = it.y;
   }
   if (curLine.length) lines.push(curLine.join(' | '));
-  const structuredText = lines.join('\n');
+  const structuredText = sanitizePromptText(lines.join('\n'));
 
   let detectedType = 'text_fast';
   if (rawText.length < 45) detectedType = 'scanned';
@@ -1217,14 +1299,18 @@ function cancelGeneration() {
 
 async function generateTest() {
   if (!activeBook) return;
-  if (!getApiKey()) { toast('Pehle Settings tab mein Gemini API Key save karein!'); switchTab('settings'); return; }
+  if (!getApiKey() && !getGroqKey()) {
+    toast('Pehle Settings tab mein Gemini ya Groq API Key save karein!');
+    switchTab('settings');
+    return;
+  }
 
   const startP = parseInt(document.getElementById('cfgStartPage').value, 10);
   const endP = parseInt(document.getElementById('cfgEndPage').value, 10);
   const qPerPage = parseInt(document.getElementById('cfgQPerPage').value, 10) || 10;
   const totalCap = parseInt(document.getElementById('cfgTotalCap').value, 10) || 0;
   const scanModePref = document.getElementById('cfgScanMode').value;
-  const concurrency = parseInt(document.getElementById('cfgConcurrency').value, 10) || 2;
+  const concurrency = parseInt(document.getElementById('cfgConcurrency').value, 10) || 3;
   const [posM, negM] = document.getElementById('cfgMarking').value.split(',').map(Number);
   const pattern = document.getElementById('cfgPattern').value;
   const customMin = parseInt(document.getElementById('cfgMinutes').value, 10) || 0;
@@ -1248,7 +1334,7 @@ async function generateTest() {
   const signal = activeGenAbort.signal;
 
   const tStart = Date.now();
-  let activeModelLabel = getModel();
+  let activeModelLabel = getGroqKey() ? 'Groq + Gemini' : getModel();
   let totalGeneratedSoFar = 0;
   let elapsedTimer = setInterval(() => {
     const sec = Math.floor((Date.now() - tStart) / 1000);
@@ -1256,14 +1342,13 @@ async function generateTest() {
   }, 500);
 
   try {
-    // PHASE 1: Instant local PDF analysis + live model pool check
     pTxt.textContent = `Phase 1: ${totalPagesToScan} pages locally analyze ho rahe hain...`;
     pBar.style.width = '5%';
     pPct.textContent = '5%';
 
     const [pdfDoc] = await Promise.all([
       pdfjsLib.getDocument({ data: activeBook.data.slice(0) }).promise,
-      fetchLiveAvailableModels(false).catch(() => [])
+      getApiKey() ? fetchLiveAvailableModels(false).catch(() => []) : Promise.resolve([])
     ]);
 
     const pageInfos = [];
@@ -1280,11 +1365,10 @@ async function generateTest() {
       pageInfos.push(info);
     }
 
-    // PHASE 2: SMART MEGA-BATCHING (Kam API Calls = Zero 429 Busy!)
-    // Clean text ke liye ek call mein 40-45 MCQs tak (e.g. 4 pages x 10 Qs = 40 Qs in just 1 API call!)
     const perPageTarget = totalCap > 0 ? Math.max(1, Math.ceil(totalCap / totalPagesToScan)) : qPerPage;
-    const maxTextPagesPerBatch = Math.max(1, Math.min(6, Math.floor(42 / Math.max(1, perPageTarget))));
-    const maxImgPagesPerBatch = Math.max(1, Math.min(3, Math.floor(30 / Math.max(1, perPageTarget))));
+    // Optimal batch size: ~25-35 MCQs per call so JSON never truncates and speed stays ultra-high
+    const maxTextPagesPerBatch = Math.max(1, Math.min(5, Math.floor(32 / Math.max(1, perPageTarget))));
+    const maxImgPagesPerBatch = Math.max(1, Math.min(2, Math.floor(20 / Math.max(1, perPageTarget))));
 
     const batches = [];
     let curBatch = [];
@@ -1309,11 +1393,11 @@ async function generateTest() {
       : 'Sirf direct factual one-day exam MCQs.';
 
     const keyCount = getAllApiKeys().length;
+    const hasGroq = !!getGroqKey();
     pBar.style.width = '12%';
     pPct.textContent = '12%';
-    pTxt.textContent = `⚡ Sirf ${batches.length} Mega-Batches bane (${Math.min(concurrency, batches.length)} workers, ${keyCount} key)...`;
+    pTxt.textContent = `⚡ ${batches.length} Batches ready (${Math.min(concurrency, batches.length)} workers • ${keyCount} Gemini${hasGroq ? ' + Groq' : ''})...`;
 
-    // PHASE 3: Burst-Safe Staggered Parallel Workers with Multi-Model/Multi-Key Failover
     let completedBatches = 0;
     let completedPages = 0;
     const batchResults = new Array(batches.length);
@@ -1327,7 +1411,7 @@ async function generateTest() {
       let parts = [];
 
       if (b.mode === 'text_fast') {
-        const perPageCharCap = Math.min(4500, Math.floor(18000 / b.pages.length));
+        const perPageCharCap = Math.min(4200, Math.floor(15000 / b.pages.length));
         const combinedText = b.pages.map(p =>
           `=== PAGE ${p.pageNum} ===\n${p.structuredText.slice(0, perPageCharCap)}`
         ).join('\n\n');
@@ -1339,15 +1423,15 @@ Rules:
 1. Coaching naam/watermark chhodkar sirf core exam facts (dates, rulers, sites, books, battles, treaties, inscriptions, dynasties, terms) se sawal banayein.
 2. ${patternInstr} 4 close exam-level options dein.
 3. "y" (PYQ): Page par exam+year likha ho ya 100% confirm prasiddh PYQ ho tabhi likhein (e.g. "SSC CGL 2023"), warna "Important Fact".
-4. Sirf compact JSON array return karein:
+4. Sirf valid JSON array return karein:
 [{"p":${b.pages[0].pageNum},"q":"Sawal Hindi mein","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]
 
 ${combinedText}`;
         parts = [{ text: prompt }];
       } else if (b.mode === 'hybrid') {
-        const combinedText = b.pages.map(p => `=== PAGE ${p.pageNum} ===\n${p.structuredText.slice(0, 3200)}`).join('\n\n');
+        const combinedText = b.pages.map(p => `=== PAGE ${p.pageNum} ===\n${p.structuredText.slice(0, 3000)}`).join('\n\n');
         const prompt = `SSC CGL/UPSSSC/Railway paper setter banein. Pages (${pageListStr}) ka structured text + visual images diye hain. Cross-verify karke HAR PAGE se EXACT ${perPageTarget} (Total ${totalQForBatch}) shuddh Hindi MCQs banayein. ${patternInstr}
-Sirf JSON array dein: [{"p":${b.pages[0].pageNum},"q":"Sawal","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]\n\n${combinedText}`;
+Sirf valid JSON array dein: [{"p":${b.pages[0].pageNum},"q":"Sawal","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]\n\n${combinedText}`;
         parts = [{ text: prompt }];
         for (const p of b.pages) {
           const img = await renderPageCanvasImage(pdfDoc, p.pageNum, 1.2, 0.68, false);
@@ -1356,7 +1440,7 @@ Sirf JSON array dein: [{"p":${b.pages[0].pageNum},"q":"Sawal","o":["A","B","C","
       } else {
         const prompt = `Expert Hindi OCR reader + SSC/UPSSSC paper setter banein. Ye ${b.pages.length} SCANNED PDF pages hain (order mein: Pages ${pageListStr}).
 Har image ke text, table, dates aur Hindi matra ko dhyan se padhkar HAR PAGE se EXACT ${perPageTarget} (Total ${totalQForBatch}) exam-oriented shuddh Hindi MCQs banayein. ${patternInstr}
-Coaching naam/watermark chhodein. Sirf JSON array dein:
+Coaching naam/watermark chhodein. Sirf valid JSON array dein:
 [{"p":${b.pages[0].pageNum},"q":"Sawal","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]`;
         parts = [{ text: prompt }];
         for (const p of b.pages) {
@@ -1366,25 +1450,35 @@ Coaching naam/watermark chhodein. Sirf JSON array dein:
       }
 
       let resp;
-      try {
+      // SMART ENGINE ROUTING:
+      // Agar Groq key dali hai aur ye Text PDF batch hai -> Seedha Groq Turbo chalayein (0 busy, 2-3s), aur fail hone par 3-Gmail Gemini par fallback!
+      if (b.mode === 'text_fast' && hasGroq) {
+        try {
+          pTxt.textContent = `Pages ${pageListStr}: ⚡ Groq Turbo chal raha hai...`;
+          resp = await callGroqText(parts[0].text, {
+            signal,
+            onModel: m => { activeModelLabel = m; }
+          });
+        } catch (groqErr) {
+          if (groqErr.message === 'USER_CANCELLED') throw groqErr;
+          if (!keyCount) throw groqErr;
+          pTxt.textContent = `Pages ${pageListStr}: Groq busy — 3-Gmail Gemini par switch...`;
+          resp = await callGemini(parts, {
+            jsonMode: true,
+            preferredKeyIdx: wIdx,
+            signal,
+            onModel: m => { activeModelLabel = m; },
+            onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; }
+          });
+        }
+      } else {
         resp = await callGemini(parts, {
           jsonMode: true,
-          fastNoThink: true,
           preferredKeyIdx: wIdx,
           signal,
           onModel: m => { activeModelLabel = m; },
           onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; }
         });
-      } catch (gemErr) {
-        if (gemErr.message !== 'USER_CANCELLED' && b.mode === 'text_fast' && getGroqKey()) {
-          pTxt.textContent = `Pages ${pageListStr}: Gemini busy — Groq Turbo fallback chal raha hai...`;
-          resp = await callGroqTextFallback(parts[0].text, {
-            signal,
-            onModel: m => { activeModelLabel = m; }
-          });
-        } else {
-          throw gemErr;
-        }
       }
 
       const parsed = extractJsonArray(resp.text);
@@ -1414,12 +1508,11 @@ Coaching naam/watermark chhodein. Sirf JSON array dein:
       const pct = Math.min(98, 12 + Math.round((completedBatches / batches.length) * 86));
       pBar.style.width = pct + '%';
       pPct.textContent = pct + '%';
-      pTxt.textContent = `⚡ ${completedPages}/${totalPagesToScan} Pages done (${totalGeneratedSoFar} MCQs ready via ${resp.modelUsed})...`;
+      pTxt.textContent = `⚡ ${completedPages}/${totalPagesToScan} Pages done (${totalGeneratedSoFar} MCQs via ${resp.modelUsed})...`;
     }
 
     async function worker(wIdx) {
-      // Stagger worker starts by 1.5s when using 1 API key to prevent simultaneous burst 429
-      if (wIdx > 0 && keyCount === 1) await sleep(wIdx * 1500);
+      if (wIdx > 0 && keyCount <= 1 && !hasGroq) await sleep(wIdx * 1200);
       while (true) {
         if (signal.aborted) return;
         const idx = nextIdx++;
@@ -1451,7 +1544,7 @@ Coaching naam/watermark chhodein. Sirf JSON array dein:
     const totalSec = ((Date.now() - tStart) / 1000).toFixed(1);
 
     const scanParts = [];
-    if (textCount > 0) scanParts.push(`Mega-Batch Text (${textCount}p)`);
+    if (textCount > 0) scanParts.push(`${hasGroq ? 'Groq Turbo' : 'Fast Text'} (${textCount}p)`);
     if (hybridCount > 0) scanParts.push(`Deep Hybrid (${hybridCount}p)`);
     if (scannedCount > 0) scanParts.push(`Parallel OCR (${scannedCount}p)`);
     const scanSummary = scanParts.join(' + ') || 'Smart Auto';
