@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v15.0 MCQ Sheet + Mega Images | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v15.5 Live Sheet Language Pro | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -608,6 +608,49 @@
     .img-ext-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .img-ext-pill { text-decoration: none; font-size: 0.71rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--glass-border-soft); background: var(--input-bg); color: var(--text); display: inline-flex; align-items: center; gap: 4px; }
     .img-ext-pill:hover { border-color: #93c5fd; color: #fff; }
+    /* LIVE SHEET LANGUAGE SWITCHER BAR (EXAM SCREEN — SHEETS ONLY) */
+    .sheet-lang-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-top: 9px; padding: 7px 10px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.10));
+      border: 1px solid rgba(147, 197, 253, 0.34);
+      box-shadow: var(--glass-rim-sm);
+    }
+    body[data-theme="light"] .sheet-lang-bar {
+      background: linear-gradient(135deg, rgba(224, 242, 254, 0.85), rgba(243, 232, 255, 0.78));
+      border-color: rgba(59, 130, 246, 0.30);
+    }
+    .sl-seg {
+      display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 999px;
+      background: var(--input-bg); border: 1px solid var(--glass-border-soft);
+    }
+    .sl-pill {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      border-radius: 999px; padding: 4px 10px; font-size: 0.73rem; font-weight: 800; cursor: pointer;
+      transition: transform .15s, background .15s, color .15s;
+    }
+    .sl-pill.active {
+      background: linear-gradient(180deg, rgba(96,165,250,.95), rgba(37,99,235,.95));
+      border-color: rgba(255,255,255,.45);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.48), 0 3px 10px rgba(37,99,235,.35);
+    }
+    .sl-pill:active, .sl-apply-btn:active { transform: scale(0.94); }
+    .sl-apply-btn {
+      border: 1px solid rgba(134, 239, 172, 0.50);
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.28), rgba(21, 128, 61, 0.18));
+      color: #bbf7d0; border-radius: 999px; padding: 5px 11px; font-size: 0.72rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      box-shadow: var(--glass-rim-sm); transition: .15s;
+    }
+    .sl-apply-btn:hover { background: rgba(22, 163, 74, 0.42); border-color: #86efac; color: #fff; }
+    .sl-apply-btn.applied {
+      background: linear-gradient(180deg, rgba(52,211,153,.95), rgba(21,128,61,.95));
+      color: #fff; border-color: rgba(255,255,255,.55);
+    }
+    body[data-theme="light"] .sl-apply-btn { color: #15803d; background: rgba(34,197,94,.16); }
+    body[data-theme="light"] .sl-apply-btn.applied { color: #fff; background: linear-gradient(180deg, #22c55e, #15803d); }
+    .sl-scope-tag { font-size: 0.70rem; color: var(--muted); font-weight: 700; }
 
     table.mini-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
     table.mini-tbl th, table.mini-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
@@ -629,7 +672,7 @@
     </div>
     <div>
       <div class="brand-title">Shubham Exam Quiz Pro</div>
-      <div class="brand-owner">Owner: Shubham Patel • v15.0 MCQ Sheet + Mega Images</div>
+      <div class="brand-owner">Owner: Shubham Patel • v15.5 Live Sheet Language Pro</div>
     </div>
   </div>
   <div class="row" style="gap:6px;">
@@ -1122,6 +1165,19 @@
           <button id="btnBookmarkQ" class="btn btn-sm btn-outline" onclick="toggleCurrentBookmark()">☆ Save</button>
         </div>
 
+        <!-- LIVE SHEET LANGUAGE BAR (VISIBLE ONLY ON MCQ SHEET QUIZZES) -->
+        <div id="examSheetLangBar" class="sheet-lang-bar hidden">
+          <div class="row" style="gap:6px; align-items:center;">
+            <div class="sl-seg" role="group" aria-label="Question Language">
+              <button type="button" id="slBtnExact" class="sl-pill" onclick="switchExamSheetLang('exact')">📄 Sheet</button>
+              <button type="button" id="slBtnHi" class="sl-pill" onclick="switchExamSheetLang('hi')">🇮🇳 हिंदी</button>
+              <button type="button" id="slBtnEn" class="sl-pill" onclick="switchExamSheetLang('en')">🇬🇧 EN</button>
+            </div>
+            <span id="slScopeTag" class="sl-scope-tag"></span>
+          </div>
+          <button type="button" id="btnApplyLangUpcoming" class="sl-apply-btn" onclick="applyCurrentLangToUpcoming()" title="Aage ke sabhi upcoming questions & options par yahi language set karein">⏩ Apply Upcoming</button>
+        </div>
+
         <div id="qTimeUpBanner" class="timeup-banner hidden" data-i18n="ex_timeup">⏰ Is question ka time limit khatam ho gaya hai — options locked hain.</div>
         <div id="qText" class="q-text"></div>
         <div id="optionsContainer"></div>
@@ -1370,7 +1426,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v15.0 MCQ Sheet + Mega Images • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v15.5 Live Sheet Language Pro • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1403,7 +1459,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v15.0 MCQ Sheet + Mega Images';
+const APP_VERSION = 'v15.5 Live Sheet Language Pro';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -3871,11 +3927,7 @@ async function generateSheetQuiz() {
     const useVision = (readMode === 'vision_hd') ||
       (readMode === 'auto' && (activeSheet.hasMathSymbols || matchedQTexts.length < Math.max(1, Math.floor(totalTargetQs * 0.6))));
 
-    const langRule = langMode === 'hi'
-      ? 'Keep ONLY the Hindi text of each question and option (clean math formulas intact).'
-      : langMode === 'en'
-        ? 'Keep ONLY the English text of each question and option (clean math formulas intact).'
-        : 'Keep the EXACT question text and options as written in the sheet (preserve bilingual English + Hindi if present, and exact math notation like √(-16), 1/√7, 2/3, x²).';
+    const langRule = 'For EVERY question, extract ALL 3 clean forms in the same JSON object: (1) "q" & "o" = EXACT as written in the sheet (bilingual if sheet has both English + Hindi, preserving all math like √(-16), 1/√7, 2/3, x²); (2) "qh" & "oh" = Pure Hindi-only question & 4 Hindi-only options (keep math symbols/numbers intact); (3) "qe" & "oe" = Pure English-only question & 4 English-only options (keep math symbols/numbers intact). If an option is purely numeric/symbolic (like -10, 2/3, √7), keep it identical in o, oh, oe.';
 
     const batches = [];
     if (useVision && (getAllApiKeys().length > 0 || isSharedModeActive())) {
@@ -3922,7 +3974,7 @@ CRITICAL RULES:
 4. Extract exact 4 options [A, B, C, D] without option letter prefixes like "[A]" inside the option string.
 5. Extract exact exam tag shown under the question (e.g. "SSC CHSL PRE 2025", "SSC SELECTION PHASE-XIII 2025", "RRB NTPC 2025") into "y". If none, use "Practice Sheet".
 6. Solve each question with 100% mathematical/factual accuracy to set the exact correct answer index "a" (0=A, 1=B, 2=C, 3=D).
-7. Output ONLY valid JSON: {"questions":[{"n":1,"p":1,"q":"Exact question","o":["optA","optB","optC","optD"],"a":0,"y":"SSC CHSL PRE 2025","e":"Short accurate 2-line solution/trick in Hindi"}]}.`;
+7. Output ONLY valid JSON: {"questions":[{"n":1,"p":1,"q":"Exact sheet text","o":["A","B","C","D"],"qh":"Hindi only Q","oh":["A hi","B hi","C hi","D hi"],"qe":"English only Q","oe":["A en","B en","C en","D en"],"a":0,"y":"SSC CHSL PRE 2025","e":"Short accurate 2-line solution/trick in Hindi"}]}.`;
 
     async function runSheetBatch(bIdx, wIdx) {
       const b = batches[bIdx];
@@ -3934,7 +3986,7 @@ CRITICAL RULES:
 Sirf Question Number ${fromQ} se ${toQ} ke beech aane wale EXACT questions (jinke chaaro options [A][B][C][D] in pages par dikh rahe hon) ko verbatim extract karein aur har sawal ko 100% sahi solve karke correct option index "a" (0=A,1=B,2=C,3=D) aur short 2-line Hindi solution "e" dein.
 ${langRule}
 Coaching watermark/header/logo ignore karein. Sirf valid JSON dein:
-{"questions":[{"n":${fromQ},"p":${b.pages[0]},"q":"Exact question text","o":["A text","B text","C text","D text"],"a":0,"y":"Exam tag if shown","e":"2-line short solution"}]}`;
+{"questions":[{"n":${fromQ},"p":${b.pages[0]},"q":"Exact sheet text","o":["A","B","C","D"],"qh":"Hindi only Q","oh":["A hi","B hi","C hi","D hi"],"qe":"English only Q","oe":["A en","B en","C en","D en"],"a":0,"y":"Exam tag if shown","e":"2-line short solution"}]}`;
 
         const parts = [{ text: prompt }];
         for (const pNum of b.pages) {
@@ -3982,14 +4034,33 @@ Coaching watermark/header/logo ignore karein. Sirf valid JSON dein:
         const qNumVal = parseInt(item?.n || item?.qNo || item?.number, 10);
         if (qText && Array.isArray(optsArr) && optsArr.length === 4) {
           if (!isNaN(qNumVal) && (qNumVal < fromQ || qNumVal > toQ)) return;
-          const cleanOpts = optsArr.map(o => String(o || '').replace(/^[\[\(]?\s*[A-Da-d]\s*[\]\)\.\-:]\s*/, '').trim());
+          const stripOptPfx = arr => Array.isArray(arr) && arr.length === 4
+            ? arr.map(o => String(o || '').replace(/^[\[\(]?\s*[A-Da-d]\s*[\]\)\.\-:]\s*/, '').trim())
+            : null;
+          const stripQPfx = s => String(s || '').replace(/^(?:Q\.?\s*)?\d{1,3}\s*[\.\)]\s*/, '').trim();
+          const cleanExactQ = stripQPfx(qText);
+          const cleanExactOpts = stripOptPfx(optsArr);
+          const cleanHiQ = item.qh ? stripQPfx(item.qh) : '';
+          const cleanHiOpts = stripOptPfx(item.oh);
+          const cleanEnQ = item.qe ? stripQPfx(item.qe) : '';
+          const cleanEnOpts = stripOptPfx(item.oe);
+
+          // Choose initial display q/options based on user's starting langMode (all 3 variants stay saved!)
+          const initQ = (langMode === 'hi' && cleanHiQ) ? cleanHiQ : ((langMode === 'en' && cleanEnQ) ? cleanEnQ : cleanExactQ);
+          const initOpts = (langMode === 'hi' && cleanHiOpts) ? cleanHiOpts : ((langMode === 'en' && cleanEnOpts) ? cleanEnOpts : cleanExactOpts);
           const officialKeyAns = (!isNaN(qNumVal) && answerKeyMap[qNumVal] !== undefined) ? answerKeyMap[qNumVal] : null;
           mapped.push({
             uid: `sq_${Date.now()}_${bIdx}_${idx}`,
             sheetQNo: !isNaN(qNumVal) ? qNumVal : null,
             pageNo: Number(item.p || item.pageNo) || (b.pages?.[0] || b.qItems?.[0]?.startPage || 1),
-            q: String(qText).replace(/^(?:Q\.?\s*)?\d{1,3}\s*[\.\)]\s*/, '').trim(),
-            options: cleanOpts,
+            q: initQ,
+            options: initOpts,
+            qExact: cleanExactQ,
+            optionsExact: cleanExactOpts,
+            qHi: cleanHiQ || '',
+            optionsHi: cleanHiOpts || null,
+            qEn: cleanEnQ || '',
+            optionsEn: cleanEnOpts || null,
             ans: officialKeyAns !== null ? officialKeyAns : normalizeAnsIndex(item.a !== undefined ? item.a : item.ans),
             pyq: item.y || item.pyq || 'Practice Sheet',
             explanation: item.e || item.exp || item.explanation || '',
@@ -4068,6 +4139,7 @@ Coaching watermark/header/logo ignore karein. Sirf valid JSON dein:
       createdAt: Date.now(),
       config: {
         posM, negM, timeMode,
+        sheetLangMode: langMode,
         totalLimitSec: finalTotalSec,
         perQSec: finalPerQSec,
         minutes: finalTotalSec > 0 ? Math.ceil(finalTotalSec / 60) : 0
@@ -5468,8 +5540,15 @@ async function startExam(testObj, subsetQuestions = null) {
     qs.forEach((_, i) => { qRemainingSec[i] = perQSec; });
   }
 
+  const isSheetMode = !!(testObj && testObj.isSheetQuiz);
+  const initSheetLang = (cfg && cfg.sheetLangMode) ? cfg.sheetLangMode : 'exact';
   exam = {
     testObj,
+    isSheetQuiz: isSheetMode,
+    sheetStartLang: initSheetLang,
+    sheetUpcomingLang: initSheetLang,
+    sheetUpcomingFromIdx: 0,
+    qLangOverrides: {},
     questions: qs,
     answers: {},
     visited: new Set([0]),
@@ -5571,6 +5650,214 @@ function togglePauseExam() {
   document.getElementById('pauseOverlay').classList.toggle('hidden', !exam.paused);
 }
 
+// ==================== LIVE SHEET QUESTION LANGUAGE SWITCHER (EXAM SCREEN — SHEETS ONLY) ====================
+function hasDevanagariText(s) { return /[\u0900-\u097F]/.test(String(s || '')); }
+function hasLatinWords(s) { return /[A-Za-z]{2,}/.test(String(s || '')); }
+
+// Instant 0-API local bilingual splitter (handles "Natural number / प्राकृतिक संख्या" & bilingual lines while preserving math fractions 1/√7, 2/3!)
+function splitBilingualOptionLocally(opt, targetLang) {
+  const s = String(opt || '').trim();
+  if (!s) return s;
+  if (s.includes('/')) {
+    const parts = s.split('/').map(p => p.trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      const hiParts = parts.filter(p => hasDevanagariText(p));
+      const enParts = parts.filter(p => !hasDevanagariText(p) && hasLatinWords(p));
+      if (hiParts.length && enParts.length) {
+        return targetLang === 'hi' ? hiParts.join(' / ') : enParts.join(' / ');
+      }
+    }
+  }
+  return s;
+}
+
+function splitBilingualQuestionLocally(qText, targetLang) {
+  const lines = String(qText || '').split('\n').map(l => l.trim()).filter(Boolean);
+  if (lines.length < 2) return null;
+  const hiLines = lines.filter(l => hasDevanagariText(l));
+  const enLines = lines.filter(l => !hasDevanagariText(l) && hasLatinWords(l));
+  const symLines = lines.filter(l => !hasDevanagariText(l) && !hasLatinWords(l));
+  if (hiLines.length && enLines.length) {
+    if (targetLang === 'hi') return [...hiLines, ...symLines].join('\n');
+    if (targetLang === 'en') return [...enLines, ...symLines].join('\n');
+  }
+  return null;
+}
+
+function getEffectiveSheetLang(qIdx) {
+  if (!exam || !exam.isSheetQuiz) return 'exact';
+  if (exam.qLangOverrides && exam.qLangOverrides[qIdx]) return exam.qLangOverrides[qIdx];
+  if (qIdx >= (exam.sheetUpcomingFromIdx || 0)) return exam.sheetUpcomingLang || exam.sheetStartLang || 'exact';
+  return exam.sheetStartLang || 'exact';
+}
+
+function getSheetQuestionVariant(q, lang) {
+  const exactQ = q.qExact || q.q || '';
+  const exactOpts = (Array.isArray(q.optionsExact) && q.optionsExact.length === 4) ? q.optionsExact : (q.options || []);
+  if (lang === 'exact') {
+    return { qText: exactQ, opts: exactOpts, needsTranslate: false };
+  }
+  if (lang === 'hi') {
+    if (q.qHi && Array.isArray(q.optionsHi) && q.optionsHi.length === 4) {
+      return { qText: q.qHi, opts: q.optionsHi, needsTranslate: false };
+    }
+    // Try instant 0-API local split if sheet text is bilingual
+    const locQ = splitBilingualQuestionLocally(exactQ, 'hi');
+    if (locQ) {
+      const locOpts = exactOpts.map(o => splitBilingualOptionLocally(o, 'hi'));
+      q.qHi = locQ; q.optionsHi = locOpts;
+      return { qText: locQ, opts: locOpts, needsTranslate: false };
+    }
+    if (hasDevanagariText(exactQ) && !hasLatinWords(exactQ.replace(/\b(SSC|CHSL|CGL|RRB|NTPC|CPO|PRE|MAINS|CBT|NOT)\b/gi, ''))) {
+      return { qText: exactQ, opts: exactOpts.map(o => splitBilingualOptionLocally(o, 'hi')), needsTranslate: false };
+    }
+    return { qText: exactQ, opts: exactOpts, needsTranslate: true };
+  }
+  if (lang === 'en') {
+    if (q.qEn && Array.isArray(q.optionsEn) && q.optionsEn.length === 4) {
+      return { qText: q.qEn, opts: q.optionsEn, needsTranslate: false };
+    }
+    const locQ = splitBilingualQuestionLocally(exactQ, 'en');
+    if (locQ) {
+      const locOpts = exactOpts.map(o => splitBilingualOptionLocally(o, 'en'));
+      q.qEn = locQ; q.optionsEn = locOpts;
+      return { qText: locQ, opts: locOpts, needsTranslate: false };
+    }
+    if (!hasDevanagariText(exactQ)) {
+      return { qText: exactQ, opts: exactOpts.map(o => splitBilingualOptionLocally(o, 'en')), needsTranslate: false };
+    }
+    return { qText: exactQ, opts: exactOpts, needsTranslate: true };
+  }
+  return { qText: exactQ, opts: exactOpts, needsTranslate: false };
+}
+
+const activeSheetTranslateUids = new Set();
+
+async function translateSheetQuestionLive(q, targetLang, qIdxForRender = null) {
+  if (!q || (targetLang !== 'hi' && targetLang !== 'en')) return;
+  const lockKey = `${q.uid}:${targetLang}`;
+  if (activeSheetTranslateUids.has(lockKey)) return;
+  if (!hasAnyAIKey()) {
+    if (qIdxForRender !== null) toast('AI translate ke liye Settings mein API key chahiye (bilingual sheet offline switch hoti hai).');
+    return;
+  }
+  activeSheetTranslateUids.add(lockKey);
+  try {
+    const exactQ = q.qExact || q.q || '';
+    const exactOpts = (Array.isArray(q.optionsExact) && q.optionsExact.length === 4) ? q.optionsExact : (q.options || []);
+    const langFull = targetLang === 'hi' ? 'pure Devanagari Hindi' : 'pure clean English';
+    const sysP = `Indian exam translator. Translate ONLY the language of this MCQ question and its 4 options into ${langFull}. Keep ALL mathematical formulas, roots (√), fractions, signs, numbers, and symbols 100% unchanged. Return ONLY valid JSON: {"q":"translated question","o":["optA","optB","optC","optD"]}.`;
+    const usrP = `QUESTION:\n${exactQ}\n\nOPTIONS:\n${JSON.stringify(exactOpts)}`;
+    const resp = await callMultiAIText(sysP, usrP, { jsonMode: true });
+    let clean = resp.text.replace(/```json/gi, '').replace(/```/g, '').trim();
+    const s = clean.indexOf('{'); const e = clean.lastIndexOf('}');
+    if (s !== -1 && e > s) clean = clean.slice(s, e + 1);
+    const parsed = JSON.parse(clean);
+    if (parsed && parsed.q && Array.isArray(parsed.o) && parsed.o.length === 4) {
+      if (targetLang === 'hi') { q.qHi = String(parsed.q).trim(); q.optionsHi = parsed.o.map(x => String(x || '').trim()); }
+      else { q.qEn = String(parsed.q).trim(); q.optionsEn = parsed.o.map(x => String(x || '').trim()); }
+      syncQuestionToTestDB(q).catch(() => {});
+      if (exam && qIdxForRender !== null && exam.idx === qIdxForRender) {
+        renderExamQuestion();
+      }
+    }
+  } catch (err) {
+    if (qIdxForRender !== null) toast('Translate error: ' + err.message);
+  } finally {
+    activeSheetTranslateUids.delete(lockKey);
+  }
+}
+
+function updateSheetLangBarUI(curLang) {
+  const bar = document.getElementById('examSheetLangBar');
+  if (!bar) return;
+  if (!exam || !exam.isSheetQuiz) {
+    bar.classList.add('hidden');
+    return;
+  }
+  bar.classList.remove('hidden');
+  document.getElementById('slBtnExact')?.classList.toggle('active', curLang === 'exact');
+  document.getElementById('slBtnHi')?.classList.toggle('active', curLang === 'hi');
+  document.getElementById('slBtnEn')?.classList.toggle('active', curLang === 'en');
+
+  const isSingleOverride = !!(exam.qLangOverrides && exam.qLangOverrides[exam.idx]);
+  const upcomingDefault = (exam.idx >= (exam.sheetUpcomingFromIdx || 0))
+    ? (exam.sheetUpcomingLang || exam.sheetStartLang)
+    : exam.sheetStartLang;
+  const alreadyMatchesUpcoming = (curLang === exam.sheetUpcomingLang && exam.idx >= (exam.sheetUpcomingFromIdx || 0));
+
+  const scopeEl = document.getElementById('slScopeTag');
+  if (scopeEl) {
+    if (isSingleOverride && curLang !== upcomingDefault) {
+      scopeEl.textContent = `• Only Q${exam.idx + 1}`;
+    } else if (exam.sheetUpcomingFromIdx > 0 && exam.idx >= exam.sheetUpcomingFromIdx) {
+      scopeEl.textContent = `• Q${exam.sheetUpcomingFromIdx + 1}+ All`;
+    } else {
+      scopeEl.textContent = '';
+    }
+  }
+
+  const applyBtn = document.getElementById('btnApplyLangUpcoming');
+  if (applyBtn) {
+    const langShort = curLang === 'hi' ? 'हिंदी' : (curLang === 'en' ? 'EN' : 'Sheet');
+    if (alreadyMatchesUpcoming && !isSingleOverride) {
+      applyBtn.classList.add('applied');
+      applyBtn.textContent = `✅ All Next: ${langShort}`;
+    } else {
+      applyBtn.classList.remove('applied');
+      applyBtn.textContent = `⏩ Apply ${langShort} to All Next`;
+    }
+  }
+}
+
+// Default tap: changes ONLY the current question (all other questions keep their original/default language!)
+function switchExamSheetLang(newLang) {
+  if (!exam || !exam.isSheetQuiz) return;
+  hapticTap();
+  const idx = exam.idx;
+  exam.qLangOverrides[idx] = newLang;
+  const q = exam.questions[idx];
+  const v = getSheetQuestionVariant(q, newLang);
+  renderExamQuestion();
+  if (v.needsTranslate) {
+    const qEl = document.getElementById('qText');
+    if (qEl) qEl.textContent = `Q${idx + 1}. 🔄 ${newLang === 'hi' ? 'Hindi' : 'English'} mein translate ho raha hai...\n\n${v.qText}`;
+    translateSheetQuestionLive(q, newLang, idx);
+  }
+}
+
+// Small button tap: locks the currently chosen language onto THIS question + ALL UPCOMING questions & options!
+function applyCurrentLangToUpcoming() {
+  if (!exam || !exam.isSheetQuiz) return;
+  hapticTap();
+  const curIdx = exam.idx;
+  const curLang = getEffectiveSheetLang(curIdx);
+  // Preserve previous questions' effective language before updating upcoming default
+  for (let p = 0; p < curIdx; p++) {
+    if (!exam.qLangOverrides[p]) {
+      exam.qLangOverrides[p] = getEffectiveSheetLang(p);
+    }
+  }
+  // Clear individual overrides on curIdx..end so all upcoming questions follow the new language!
+  for (let k = curIdx; k < exam.questions.length; k++) {
+    delete exam.qLangOverrides[k];
+  }
+  exam.sheetUpcomingLang = curLang;
+  exam.sheetUpcomingFromIdx = curIdx;
+  renderExamQuestion();
+
+  const langLbl = curLang === 'hi' ? '🇮🇳 Hindi Only' : (curLang === 'en' ? '🇬🇧 English Only' : '📄 Exact Sheet');
+  toast(`✅ ${langLbl} ab Q${curIdx + 1} se aage ke sabhi upcoming questions par apply ho gaya!`);
+
+  // Background pre-translate next question if it's single-language and needs AI translation
+  if (curIdx + 1 < exam.questions.length) {
+    const nextQ = exam.questions[curIdx + 1];
+    if (getSheetQuestionVariant(nextQ, curLang).needsTranslate) {
+      translateSheetQuestionLive(nextQ, curLang, null);
+    }
+  }
+}
+
 function renderExamQuestion() {
   const q = exam.questions[exam.idx];
   exam.visited.add(exam.idx);
@@ -5578,7 +5865,33 @@ function renderExamQuestion() {
   updateExamTimerDisplays();
   document.getElementById('qPageBadge').textContent = q.sheetQNo ? `Sheet Q${q.sheetQNo} (Pg ${q.pageNo})` : `PDF Page ${q.pageNo}`;
   document.getElementById('qPyqBadge').textContent = q.pyq || 'Important Fact';
-  document.getElementById('qText').textContent = `Q${exam.idx + 1}. ${q.q}`;
+
+  // Resolve Sheet-Only Live Language for this question (never affects regular Library PDFs!)
+  let displayQ = q.q;
+  let displayOpts = q.options;
+  if (exam.isSheetQuiz) {
+    const effLang = getEffectiveSheetLang(exam.idx);
+    const v = getSheetQuestionVariant(q, effLang);
+    displayQ = v.qText;
+    displayOpts = v.opts;
+    updateSheetLangBarUI(effLang);
+    if (v.needsTranslate) {
+      displayQ = `🔄 ${effLang === 'hi' ? 'Hindi' : 'English'} translate ho raha hai...\n\n${v.qText}`;
+      translateSheetQuestionLive(q, effLang, exam.idx);
+    }
+    // Quietly pre-translate upcoming Q+1 if needed so next tap feels instant
+    if (exam.idx + 1 < exam.questions.length) {
+      const nLang = getEffectiveSheetLang(exam.idx + 1);
+      const nextQ = exam.questions[exam.idx + 1];
+      if (getSheetQuestionVariant(nextQ, nLang).needsTranslate) {
+        translateSheetQuestionLive(nextQ, nLang, null);
+      }
+    }
+  } else {
+    updateSheetLangBarUI('exact');
+  }
+
+  document.getElementById('qText').textContent = `Q${exam.idx + 1}. ${displayQ}`;
   document.getElementById('btnBookmarkQ').textContent = bookmarkedIds.has(q.uid) ? '★ Saved' : '☆ Save';
 
   const isPeeked = exam.peeked.has(exam.idx);
@@ -5587,7 +5900,7 @@ function renderExamQuestion() {
 
   const sel = exam.answers[exam.idx];
   const letters = ['A', 'B', 'C', 'D'];
-  document.getElementById('optionsContainer').innerHTML = q.options.map((opt, oi) => {
+  document.getElementById('optionsContainer').innerHTML = displayOpts.map((opt, oi) => {
     let cls = 'opt-btn';
     if (isPeeked) {
       if (oi === q.ans) cls += ' correct';
@@ -5604,7 +5917,7 @@ function renderExamQuestion() {
     expBox.classList.remove('hidden');
     const gAiUrl = getGoogleAIModeUrl(q);
     expBox.innerHTML = `<a class="sahi-ai-card" style="margin-top:0; margin-bottom:8px;" href="${gAiUrl}" target="_blank" rel="noopener">
-      <span><strong>✅ (${letters[q.ans]}) ${escHtml(q.options[q.ans])}</strong></span>
+      <span><strong>✅ (${letters[q.ans]}) ${escHtml(displayOpts[q.ans] || q.options[q.ans])}</strong></span>
       <span class="sahi-ai-pill">✨ Touch → Google AI Mode (0 API)</span>
     </a>${q.explanation ? escHtml(q.explanation) : 'In-App Hindi explanation load ho raha hai...'}${buildRealImageSectionHtml(q, "exam")}${buildInAppAIPanel(q, "exam")}`;
   } else {
@@ -5712,6 +6025,8 @@ async function syncQuestionToTestDB(q) {
     found.explanation = q.explanation;
     found.pyq = q.pyq;
     found.sources = q.sources;
+    if (q.qHi) { found.qHi = q.qHi; found.optionsHi = q.optionsHi; }
+    if (q.qEn) { found.qEn = q.qEn; found.optionsEn = q.optionsEn; }
     await dbPut('tests', targetTest);
   }
 }
@@ -5769,6 +6084,16 @@ async function submitExam() {
   let correct = 0, wrong = 0, skipped = 0;
 
   const items = exam.questions.map((q, i) => {
+    if (exam.isSheetQuiz) {
+      const usedLang = getEffectiveSheetLang(i);
+      const v = getSheetQuestionVariant(q, usedLang);
+      if (!v.needsTranslate && v.qText && Array.isArray(v.opts) && v.opts.length === 4) {
+        if (!q.qExact) q.qExact = q.q;
+        if (!q.optionsExact) q.optionsExact = q.options;
+        q.q = v.qText;
+        q.options = v.opts;
+      }
+    }
     const uAns = exam.answers[i];
     let status = 'skipped';
     if (uAns === undefined) skipped++;
