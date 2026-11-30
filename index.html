@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v17.0 Ultimate Peak Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v17.1 Peak Pro + Smart AI Visuals | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -651,7 +651,23 @@
     body[data-theme="light"] .sl-apply-btn { color: #15803d; background: rgba(34,197,94,.16); }
     body[data-theme="light"] .sl-apply-btn.applied { color: #fff; background: linear-gradient(180deg, #22c55e, #15803d); }
     .sl-scope-tag { font-size: 0.70rem; color: var(--muted); font-weight: 700; }
-    /* HOME-ONLY TOP INFO (i) ORB BUTTON */
+    /* HOME-ONLY TINY SUBTLE CORNER (i) BUTTON */
+    .home-corner-info {
+      position: absolute; top: 9px; right: 9px; z-index: 4;
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 1px solid rgba(191, 219, 254, 0.45);
+      background: rgba(15, 25, 52, 0.48);
+      color: #bae6fd;
+      font-family: Georgia, serif; font-style: italic; font-weight: 800; font-size: 0.74rem; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; opacity: 0.78;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+      transition: opacity .15s, transform .15s, border-color .15s;
+    }
+    .home-corner-info:hover, .home-corner-info:active { opacity: 1; transform: scale(1.1); border-color: #93c5fd; color: #fff; }
+    body[data-theme="light"] .home-corner-info {
+      background: rgba(255,255,255,0.75); color: #1d4ed8; border-color: rgba(59,130,246,0.40);
+    }
     .info-orb-btn {
       background: linear-gradient(145deg, rgba(56, 189, 248, 0.45), rgba(59, 130, 246, 0.25));
       border-color: rgba(147, 197, 253, 0.65);
@@ -743,7 +759,7 @@
     </div>
     <div>
       <div class="brand-title">Shubham Exam Quiz Pro</div>
-      <div class="brand-owner">Owner: Shubham Patel • v17.0 Ultimate Peak Pro</div>
+      <div class="brand-owner">Owner: Shubham Patel • v17.1 Peak Pro + Smart AI Visuals</div>
     </div>
   </div>
   <div class="row" style="gap:6px;">
@@ -752,9 +768,6 @@
       <option value="hi">🌐 हिंदी</option>
       <option value="en">🌐 English</option>
     </select>
-    <button id="btnHomeInfo" type="button" class="theme-orb-btn info-orb-btn" onclick="openAppGuideModal()" title="Complete App Guide (All Options & How to Use)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-    </button>
     <button id="btnThemeCycle" type="button" class="theme-orb-btn" onclick="cycleTheme()" title="Theme Change (Midnight / AMOLED / Light)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
@@ -861,7 +874,8 @@
   <section id="sec-library">
     <!-- INTERACTIVE LIQUID GLASS HOME HERO DASHBOARD -->
     <div id="homeHeroCard" class="home-hero">
-      <div class="hero-top">
+      <button id="btnHomeInfo" type="button" class="home-corner-info" onclick="openAppGuideModal()" title="App Guide — Sabhi Options ki Jankari" aria-label="App Guide">i</button>
+      <div class="hero-top" style="padding-right:26px;">
         <div>
           <div id="heroGreeting" class="hero-greet">✨ Welcome Back, Shubham!</div>
           <div class="hero-sub" data-i18n="hero_sub">All-Subject AI Quiz Engine • SSC CGL • UPSSSC • Railway • PCS</div>
@@ -1539,7 +1553,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v17.0 Ultimate Peak Pro • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v17.1 Peak Pro + Smart AI Visuals • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1572,7 +1586,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v17.0 Ultimate Peak Pro';
+const APP_VERSION = 'v17.1 Peak Pro + Smart AI Visuals';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -2836,10 +2850,30 @@ function openLMArenaWithPrompt(uid) {
   window.open('https://lmarena.ai/?mode=direct', '_blank', 'noopener');
 }
 
+// Zero-CORS Direct Browser Image Preloader (works for Pollinations GET /image/{prompt}?model=...&key=... even when fetch() is CORS-restricted!)
+function preloadImageUrlSafe(url, timeoutMs = 24000) {
+  return new Promise(resolve => {
+    const img = new Image();
+    let done = false;
+    const finish = ok => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      resolve(ok ? url : null);
+    };
+    const timer = setTimeout(() => finish(false), timeoutMs);
+    img.onload = () => finish(img.naturalWidth >= 64 && img.naturalHeight >= 64);
+    img.onerror = () => finish(false);
+    img.referrerPolicy = 'no-referrer';
+    img.src = url;
+  });
+}
+
 async function generateFastAIImageForQuestion(q, preferredEngine = 'auto') {
   const prompt = buildEducationalImagePrompt(q);
   const { primarySubject } = buildSmartImageCandidates(q);
   const want = (preferredEngine || 'auto').toLowerCase();
+  const diagErrors = [];
 
   const wrap = (url, capTag, srcName) => ({
     imgUrl: url,
@@ -2850,30 +2884,114 @@ async function generateFastAIImageForQuestion(q, preferredEngine = 'auto') {
     isAiGenerated: true
   });
 
-  // 1) OPENAI GPT IMAGE MODEL (gpt-image-1 / gpt-image-1-mini / dall-e-3)
-  async function tryOpenAIGptImage() {
-    const key = getOpenAIKey();
-    if (!key) return null;
-    for (const model of ['gpt-image-1-mini', 'gpt-image-1', 'dall-e-3']) {
+  // 1) POLLINATIONS DIRECT IMAGE (Zero-CORS <img> preload + model fallback: seedream -> flux -> zimage -> gptimage!)
+  async function tryPollinations(forceModel = null) {
+    const polEntry = getVaultEntries('pollinations')[0];
+    if (!polEntry) return null;
+    const userModel = (polEntry.model && polEntry.model.toLowerCase() !== 'auto') ? polEntry.model : null;
+    const tryModels = forceModel
+      ? [forceModel, 'flux', 'zimage']
+      : (userModel ? [userModel, 'flux', 'zimage'] : ['flux', 'zimage', 'seedream', 'gptimage']);
+    const uniqueModels = Array.from(new Set(tryModels));
+    const seed = Math.floor(Math.random() * 999999);
+    const shortPrompt = prompt.slice(0, 340);
+
+    for (const m of uniqueModels) {
+      // Method A: Direct Zero-CORS GET URL with ?model=&key= (official Pollinations endpoint!)
+      const directUrl = `https://gen.pollinations.ai/image/${encodeURIComponent(shortPrompt)}?model=${encodeURIComponent(m)}&width=768&height=512&seed=${seed}&nologo=true&key=${encodeURIComponent(polEntry.apiKey)}`;
+      const loaded = await preloadImageUrlSafe(directUrl, 22000);
+      if (loaded) return wrap(loaded, `Pollinations ${m}`, `🌸 Pollinations (${m})`);
+
+      // Method B: Authorized fetch fallback (in case browser strips query or needs Bearer header)
       try {
-        const body = model.startsWith('gpt-image')
-          ? { model, prompt, size: '1024x1024', quality: 'medium' }
-          : { model, prompt, size: '1024x1024', response_format: 'url' };
-        const r = await fetchWithTimeout('https://api.openai.com/v1/images/generations', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-          body: JSON.stringify(body)
-        }, 28000);
-        if (!r.ok) continue;
-        const d = await r.json();
-        const url = d.data?.[0]?.url || (d.data?.[0]?.b64_json ? 'data:image/png;base64,' + d.data[0].b64_json : '');
-        if (url) return wrap(url, `OpenAI ${model}`, `🤖 ${model}`);
-      } catch {}
+        const r = await fetchWithTimeout(
+          `https://gen.pollinations.ai/image/${encodeURIComponent(shortPrompt)}?model=${encodeURIComponent(m)}&width=768&height=512&seed=${seed}&nologo=true`,
+          { headers: { 'Authorization': 'Bearer ' + polEntry.apiKey } },
+          20000
+        );
+        if (r.ok && (r.headers.get('content-type') || '').startsWith('image/')) {
+          return wrap(URL.createObjectURL(await r.blob()), `Pollinations ${m}`, `🌸 Pollinations (${m})`);
+        }
+        diagErrors.push(`Pollinations(${m}): HTTP ${r.status}`);
+      } catch (e) {
+        diagErrors.push(`Pollinations(${m}): ${e.message}`);
+      }
     }
     return null;
   }
 
-  // 2) SEEDREAM DIRECT (BytePlus ModelArk Seedream 3.0 / 4.5 / 5.0)
+  // 2) TOGETHER AI (FREE FLUX.1-schnell-Free -> FLUX.1-schnell!)
+  async function tryTogetherFlux() {
+    const tg = getTogetherEntry();
+    if (!tg) return null;
+    const mList = (tg.model && tg.model.toLowerCase() !== 'auto')
+      ? [tg.model]
+      : ['black-forest-labs/FLUX.1-schnell-Free', 'black-forest-labs/FLUX.1-schnell'];
+    for (const m of mList) {
+      try {
+        const r = await fetchWithTimeout('https://api.together.xyz/v1/images/generations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tg.apiKey },
+          body: JSON.stringify({ model: m, prompt, width: 1024, height: 768, steps: 4, response_format: 'b64_json' })
+        }, 22000);
+        if (!r.ok) { diagErrors.push(`Together(${m.split('/').pop()}): ${r.status}`); continue; }
+        const d = await r.json();
+        const url = d.data?.[0]?.url || (d.data?.[0]?.b64_json ? 'data:image/png;base64,' + d.data[0].b64_json : '');
+        if (url) return wrap(url, 'Together FLUX', '⚡ Together FLUX');
+      } catch (e) { diagErrors.push(`Together: ${e.message}`); }
+    }
+    return null;
+  }
+
+  // 3) FAL.AI ULTRA-FAST (Seedream v3 / FLUX Schnell)
+  async function tryFalFast(preferSeedream = false) {
+    const fal = getFalEntry();
+    if (!fal) return null;
+    const models = (fal.model && fal.model.toLowerCase() !== 'auto')
+      ? [fal.model]
+      : (preferSeedream
+        ? ['fal-ai/bytedance/seedream/v3/text-to-image', 'fal-ai/flux/schnell']
+        : ['fal-ai/flux/schnell', 'fal-ai/bytedance/seedream/v3/text-to-image']);
+    for (const m of models) {
+      try {
+        const r = await fetchWithTimeout(`https://fal.run/${m}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Key ' + fal.apiKey },
+          body: JSON.stringify({ prompt, image_size: 'landscape_4_3', num_images: 1 })
+        }, 22000);
+        if (!r.ok) { diagErrors.push(`Fal(${m.split('/').pop()}): ${r.status}`); continue; }
+        const d = await r.json();
+        const url = d.images?.[0]?.url || '';
+        if (url) return wrap(url, `Fal ${m.split('/').pop()}`, `🚀 Fal (${m.split('/').pop()})`);
+      } catch (e) { diagErrors.push(`Fal: ${e.message}`); }
+    }
+    return null;
+  }
+
+  // 4) OPENAI GPT IMAGE MODEL (gpt-image-1-mini -> gpt-image-1 -> dall-e-3 -> dall-e-2)
+  async function tryOpenAIGptImage() {
+    const key = getOpenAIKey();
+    if (!key) return null;
+    for (const model of ['gpt-image-1-mini', 'gpt-image-1', 'dall-e-3', 'dall-e-2']) {
+      try {
+        const body = model.startsWith('gpt-image')
+          ? { model, prompt, size: '1024x1024', quality: 'medium' }
+          : { model, prompt: prompt.slice(0, 950), size: model === 'dall-e-2' ? '512x512' : '1024x1024', response_format: 'url' };
+        const r = await fetchWithTimeout('https://api.openai.com/v1/images/generations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+          body: JSON.stringify(body)
+        }, 26000);
+        if (!r.ok) { diagErrors.push(`OpenAI(${model}): ${r.status}`); continue; }
+        const d = await r.json();
+        const url = d.data?.[0]?.url || (d.data?.[0]?.b64_json ? 'data:image/png;base64,' + d.data[0].b64_json : '');
+        if (url) return wrap(url, `OpenAI ${model}`, `🤖 ${model}`);
+      } catch (e) { diagErrors.push(`OpenAI(${model}): ${e.message}`); }
+    }
+    return null;
+  }
+
+  // 5) SEEDREAM DIRECT (BytePlus ModelArk)
   async function trySeedreamDirect() {
     const sdEntry = getSeedreamEntry();
     if (!sdEntry) return null;
@@ -2881,89 +2999,17 @@ async function generateFastAIImageForQuestion(q, preferredEngine = 'auto') {
       const r = await fetchWithTimeout(sdEntry.baseUrl || 'https://ark.ap-southeast.bytepluses.com/api/v3/images/generations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + sdEntry.apiKey },
-        body: JSON.stringify({
-          model: sdEntry.model || 'seedream-3-0-t2i-250415',
-          prompt,
-          size: '1024x768',
-          response_format: 'url',
-          watermark: false
-        })
+        body: JSON.stringify({ model: sdEntry.model || 'seedream-3-0-t2i-250415', prompt, size: '1024x768', response_format: 'url', watermark: false })
       }, 24000);
-      if (!r.ok) return null;
+      if (!r.ok) { diagErrors.push(`Seedream: ${r.status}`); return null; }
       const d = await r.json();
       const url = d.data?.[0]?.url || (d.data?.[0]?.b64_json ? 'data:image/jpeg;base64,' + d.data[0].b64_json : '');
       if (url) return wrap(url, 'Seedream Direct AI', '🎨 Seedream AI');
-    } catch {}
+    } catch (e) { diagErrors.push(`Seedream: ${e.message}`); }
     return null;
   }
 
-  // 3) TOGETHER AI (FREE FLUX.1-schnell-Free — super fast!)
-  async function tryTogetherFlux() {
-    const tg = getTogetherEntry();
-    if (!tg) return null;
-    try {
-      const m = (tg.model && tg.model.toLowerCase() !== 'auto') ? tg.model : 'black-forest-labs/FLUX.1-schnell-Free';
-      const r = await fetchWithTimeout('https://api.together.xyz/v1/images/generations', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tg.apiKey },
-        body: JSON.stringify({ model: m, prompt, width: 1024, height: 768, steps: 4, response_format: 'b64_json' })
-      }, 22000);
-      if (!r.ok) return null;
-      const d = await r.json();
-      const url = d.data?.[0]?.url || (d.data?.[0]?.b64_json ? 'data:image/png;base64,' + d.data[0].b64_json : '');
-      if (url) return wrap(url, 'Together FLUX', '⚡ FLUX.1 Free');
-    } catch {}
-    return null;
-  }
-
-  // 4) FAL.AI ULTRA-FAST (Seedream v3 / FLUX Schnell)
-  async function tryFalFast(preferSeedream = false) {
-    const fal = getFalEntry();
-    if (!fal) return null;
-    try {
-      const m = (fal.model && fal.model.toLowerCase() !== 'auto')
-        ? fal.model
-        : (preferSeedream ? 'fal-ai/bytedance/seedream/v3/text-to-image' : 'fal-ai/flux/schnell');
-      const r = await fetchWithTimeout(`https://fal.run/${m}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Key ' + fal.apiKey },
-        body: JSON.stringify({ prompt, image_size: 'landscape_4_3', num_images: 1 })
-      }, 22000);
-      if (!r.ok) return null;
-      const d = await r.json();
-      const url = d.images?.[0]?.url || '';
-      if (url) return wrap(url, `Fal ${m.split('/').pop()}`, `🚀 Fal (${m.split('/').pop()})`);
-    } catch {}
-    return null;
-  }
-
-  // 5) POLLINATIONS MULTI-MODEL (seedream / gptimage / flux / zimage)
-  async function tryPollinations(forceModel = null) {
-    const polEntry = getVaultEntries('pollinations')[0];
-    if (!polEntry) return null;
-    const polModel = forceModel || ((polEntry.model && polEntry.model.toLowerCase() !== 'auto') ? polEntry.model : 'seedream');
-    try {
-      const r = await fetchWithTimeout('https://gen.pollinations.ai/v1/images/generations', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + polEntry.apiKey },
-        body: JSON.stringify({ model: polModel, prompt, size: '768x512', response_format: 'b64_json' })
-      }, 24000);
-      if (r.ok) {
-        const d = await r.json();
-        const url = d.data?.[0]?.url || (d.data?.[0]?.b64_json ? 'data:image/png;base64,' + d.data[0].b64_json : '');
-        if (url) return wrap(url, `Pollinations ${polModel}`, `🌸 AI (${polModel})`);
-      } else {
-        const getUrl = `https://gen.pollinations.ai/image/${encodeURIComponent(prompt.slice(0, 320))}?model=${encodeURIComponent(polModel)}&width=768&height=512&nologo=true&key=${encodeURIComponent(polEntry.apiKey)}`;
-        const gr = await fetchWithTimeout(getUrl, {}, 20000);
-        if (gr.ok && (gr.headers.get('content-type') || '').startsWith('image/')) {
-          return wrap(URL.createObjectURL(await gr.blob()), `Pollinations ${polModel}`, `🌸 AI (${polModel})`);
-        }
-      }
-    } catch {}
-    return null;
-  }
-
-  // 6) xAI GROK IMAGE (grok-2-image-1212)
+  // 6) xAI GROK IMAGE
   async function tryGrokImage() {
     const key = getXAIKey();
     if (!key) return null;
@@ -2973,15 +3019,15 @@ async function generateFastAIImageForQuestion(q, preferredEngine = 'auto') {
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
         body: JSON.stringify({ model: 'grok-2-image-1212', prompt, response_format: 'url' })
       }, 24000);
-      if (!r.ok) return null;
+      if (!r.ok) { diagErrors.push(`Grok: ${r.status}`); return null; }
       const d = await r.json();
       const url = d.data?.[0]?.url || (d.data?.[0]?.b64_json ? 'data:image/jpeg;base64,' + d.data[0].b64_json : '');
       if (url) return wrap(url, 'Grok Aurora AI', '⚡ Grok Aurora');
-    } catch {}
+    } catch (e) { diagErrors.push(`Grok: ${e.message}`); }
     return null;
   }
 
-  // 7) OPENROUTER TOP IMAGE MODELS (Seedream 4.5 / GPT-Image-1 / FLUX.2 Pro)
+  // 7) OPENROUTER TOP IMAGE MODELS
   async function tryOpenRouterImage(modelList = ['bytedance-seed/seedream-4.5', 'openai/gpt-image-1', 'black-forest-labs/flux.2-pro']) {
     const orKey = getOpenRouterKey();
     if (!orKey) return null;
@@ -2989,15 +3035,10 @@ async function generateFastAIImageForQuestion(q, preferredEngine = 'auto') {
       try {
         const r = await fetchWithTimeout('https://openrouter.ai/api/v1/images', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + orKey,
-            'HTTP-Referer': location.origin,
-            'X-Title': 'Shubham Exam Quiz Pro'
-          },
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + orKey, 'HTTP-Referer': location.origin, 'X-Title': 'Shubham Exam Quiz Pro' },
           body: JSON.stringify({ model: m, prompt, aspect_ratio: '4:3' })
         }, 24000);
-        if (!r.ok) continue;
+        if (!r.ok) { diagErrors.push(`OpenRouter(${m.split('/').pop()}): ${r.status}`); continue; }
         const d = await r.json();
         const url = d.data?.[0]?.url || (d.data?.[0]?.b64_json ? 'data:image/png;base64,' + d.data[0].b64_json : '');
         if (url) return wrap(url, m.split('/').pop(), `🟣 ${m.split('/').pop()}`);
@@ -3006,7 +3047,7 @@ async function generateFastAIImageForQuestion(q, preferredEngine = 'auto') {
     return null;
   }
 
-  // 8) HUGGINGFACE FREE FLUX.1-SCHNELL IMAGE (works with user's existing HF token!)
+  // 8) HUGGINGFACE FREE FLUX.1-SCHNELL
   async function tryHuggingFaceFlux() {
     const hfEntry = getVaultEntries('huggingface')[0];
     if (!hfEntry) return null;
@@ -3019,97 +3060,65 @@ async function generateFastAIImageForQuestion(q, preferredEngine = 'auto') {
       if (r.ok && (r.headers.get('content-type') || '').startsWith('image/')) {
         return wrap(URL.createObjectURL(await r.blob()), 'HF FLUX.1-schnell', '🤗 FLUX.1 Schnell');
       }
-    } catch {}
+      diagErrors.push(`HF FLUX: ${r.status}`);
+    } catch (e) { diagErrors.push(`HF FLUX: ${e.message}`); }
     return null;
   }
 
-  // 9) GOOGLE GEMINI FLASH IMAGE + IMAGEN 3 (works immediately with user's existing FREE Gemini keys!)
+  // 9) GOOGLE GEMINI FLASH IMAGE + IMAGEN 3 (loops through ALL user's Gemini keys!)
   async function tryGeminiImagen() {
     const gemKeys = getAllApiKeys();
     if (!gemKeys.length) return null;
-    const key = gemKeys[rrKeyCursor % gemKeys.length];
-    // Try Imagen 3 predict first, then Gemini Flash native image models
-    try {
-      const ir = await fetchWithTimeout(
-        `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(key)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ instances: [{ prompt }], parameters: { sampleCount: 1, aspectRatio: '4:3' } })
-        },
-        22000
-      );
-      if (ir.ok) {
-        const id = await ir.json();
-        const b64 = id.predictions?.[0]?.bytesBase64Encoded;
-        if (b64) return wrap(`data:image/jpeg;base64,${b64}`, 'Google Imagen 3', '🔵 Imagen 3 AI');
+    for (const key of gemKeys.slice(0, 3)) {
+      for (const im of ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation']) {
+        try {
+          const r = await fetchWithTimeout(
+            `https://generativelanguage.googleapis.com/v1beta/models/${im}:generateContent?key=${encodeURIComponent(key)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['IMAGE', 'TEXT'] } })
+            },
+            20000
+          );
+          if (!r.ok) { diagErrors.push(`Gemini(${im.slice(7,18)}): ${r.status}`); continue; }
+          const d = await r.json();
+          const parts = d.candidates?.[0]?.content?.parts || [];
+          const imgPart = parts.find(p => p.inlineData?.data || p.inline_data?.data);
+          if (imgPart) {
+            const idata = imgPart.inlineData || imgPart.inline_data;
+            const mime = idata.mimeType || idata.mime_type || 'image/png';
+            return wrap(`data:${mime};base64,${idata.data}`, 'Gemini Flash Image', '🔵 Gemini Image AI');
+          }
+        } catch {}
       }
-    } catch {}
-
-    for (const im of ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation']) {
-      try {
-        const r = await fetchWithTimeout(
-          `https://generativelanguage.googleapis.com/v1beta/models/${im}:generateContent?key=${encodeURIComponent(key)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
-            })
-          },
-          22000
-        );
-        if (!r.ok) continue;
-        const d = await r.json();
-        const parts = d.candidates?.[0]?.content?.parts || [];
-        const imgPart = parts.find(p => p.inlineData?.data || p.inline_data?.data);
-        if (imgPart) {
-          const idata = imgPart.inlineData || imgPart.inline_data;
-          const mime = idata.mimeType || idata.mime_type || 'image/png';
-          return wrap(`data:${mime};base64,${idata.data}`, 'Gemini Flash Image', '🔵 Gemini Image AI');
-        }
-      } catch {}
     }
     return null;
   }
 
-  // 10) PUBLIC POLLINATIONS 0-KEY FALLBACK
-  async function tryPublicPollinations(m = 'flux') {
-    try {
-      const freeUrl = `https://gen.pollinations.ai/image/${encodeURIComponent(prompt.slice(0, 260))}?model=${m}&width=768&height=512&nologo=true`;
-      const fr = await fetchWithTimeout(freeUrl, {}, 16000);
-      if (fr.ok && (fr.headers.get('content-type') || '').startsWith('image/')) {
-        return wrap(URL.createObjectURL(await fr.blob()), `Fast ${m.toUpperCase()} AI`, `🎨 ${m.toUpperCase()} AI`);
-      }
-    } catch {}
-    return null;
-  }
-
-  // Build ordered pipeline based on user's chosen model pill!
+  // Build ordered pipeline based on chosen model pill (Pollinations & Together FIRST since they work reliably in browser!)
   let pipeline = [];
   if (want === 'gptimage') {
-    pipeline = [tryOpenAIGptImage, () => tryPollinations('gptimage'), () => tryOpenRouterImage(['openai/gpt-image-1']), tryGeminiImagen];
+    pipeline = [() => tryPollinations('gptimage'), tryOpenAIGptImage, () => tryOpenRouterImage(['openai/gpt-image-1']), tryGeminiImagen];
   } else if (want === 'seedream') {
-    pipeline = [trySeedreamDirect, () => tryPollinations('seedream'), () => tryFalFast(true), () => tryOpenRouterImage(['bytedance-seed/seedream-4.5']), tryGeminiImagen];
+    pipeline = [() => tryPollinations('seedream'), trySeedreamDirect, () => tryFalFast(true), () => tryOpenRouterImage(['bytedance-seed/seedream-4.5']), tryGeminiImagen];
   } else if (want === 'flux') {
-    pipeline = [tryTogetherFlux, () => tryFalFast(false), tryHuggingFaceFlux, () => tryPollinations('flux'), () => tryOpenRouterImage(['black-forest-labs/flux.2-pro']), () => tryPublicPollinations('flux')];
+    pipeline = [tryTogetherFlux, () => tryPollinations('flux'), () => tryFalFast(false), tryHuggingFaceFlux, () => tryOpenRouterImage(['black-forest-labs/flux.2-pro'])];
   } else if (want === 'grok') {
-    pipeline = [tryGrokImage, tryOpenAIGptImage, tryGeminiImagen];
+    pipeline = [tryGrokImage, () => tryPollinations('flux'), tryOpenAIGptImage];
   } else if (want === 'gemini') {
-    pipeline = [tryGeminiImagen, () => tryOpenRouterImage(['google/gemini-2.5-flash-image-preview']), trySeedreamDirect];
+    pipeline = [tryGeminiImagen, () => tryPollinations('flux'), tryTogetherFlux];
   } else {
     pipeline = [
-      trySeedreamDirect,
-      tryOpenAIGptImage,
-      tryTogetherFlux,
-      () => tryFalFast(false),
       () => tryPollinations(null),
+      tryTogetherFlux,
+      trySeedreamDirect,
+      () => tryFalFast(false),
+      tryHuggingFaceFlux,
+      tryOpenAIGptImage,
       tryGrokImage,
       () => tryOpenRouterImage(),
-      tryHuggingFaceFlux,
-      tryGeminiImagen,
-      () => tryPublicPollinations('flux')
+      tryGeminiImagen
     ];
   }
 
@@ -3117,7 +3126,7 @@ async function generateFastAIImageForQuestion(q, preferredEngine = 'auto') {
     const out = await fn();
     if (out && out.imgUrl) return out;
   }
-  return null;
+  return { imgUrl: null, diagErrors };
 }
 
 function openImgLightbox(imgUrl, title, pageUrl, gImgUrl, uUrl = '', gtUrl = '') {
@@ -3227,8 +3236,12 @@ async function forceAiGenerateVisual(uid, ctx = 'res', explicitEngine = null) {
     const nextSel = document.getElementById(`img_ai_sel_${ctx}_${safeId}`);
     if (nextSel) nextSel.value = chosenEngine;
   } else {
+    const diagTxt = (aiHit && aiHit.diagErrors && aiHit.diagErrors.length)
+      ? `<div class="small-muted" style="color:#fca5a5; margin-bottom:6px;">Status: ${escHtml(aiHit.diagErrors.slice(0, 4).join(' • '))}</div>`
+      : '';
     box.innerHTML = `
-      <div style="margin-bottom:7px;"><span class="small-muted">🎨 Direct AI Image ke liye Settings → <strong>+</strong> mein <strong>Together (Free FLUX)</strong>, <strong>Seedream</strong>, <strong>OpenAI (GPT-Image)</strong>, <strong>Pollinations</strong>, ya <strong>Gemini</strong> key add karein — ya 1-tap <strong>🏟️ LMArena</strong> / Stores kholein:</span></div>
+      ${diagTxt}
+      <div style="margin-bottom:7px;"><span class="small-muted">🎨 AI Image generate nahi hui — Settings mein check karein ki aapki Pollinations (<code>sk_...</code>) / Together / Fal / OpenAI key <strong>sahi provider</strong> ke andar saved ho (Groq mein nahi), ya 1-tap <strong>🏟️ LMArena</strong> / Stores kholein:</span></div>
       <div class="img-ext-links">
         <button type="button" class="img-fix-btn" onclick="openLMArenaWithPrompt('${escHtml(uid)}')">🏟️ LMArena (Prompt Copy)</button>
         <a class="img-ext-pill" href="${escHtml(getUnsplashSearchUrl(q))}" target="_blank" rel="noopener">📷 Unsplash</a>
@@ -3278,7 +3291,8 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
 
       // STEP 3: TOP MULTI-AI IMAGE GENERATION FALLBACK (Seedream / GPT-Image / FLUX / Grok / Gemini)
       if (!found) {
-        found = await generateFastAIImageForQuestion(q, 'auto');
+        const aiTry = await generateFastAIImageForQuestion(q, 'auto');
+        if (aiTry && aiTry.imgUrl) found = aiTry;
       }
 
       hit = found ? { ...found, matchedLabel: primarySubject, matchedTag: found.isAiGenerated ? 'Exact AI Reference' : topTag, customNote: topNote, activeIdx: 0 } : null;
@@ -3362,10 +3376,10 @@ const PROVIDER_META = {
   serper:     { name: 'Serper Gov Search', icon: '🔎', endpoint: 'https://google.serper.dev/search', defaultModels: [], hint: 'serper.dev (2500 Free)', modelHint: 'Not needed for Search', type: 'search' },
   unsplash:   { name: 'Unsplash Photos',   icon: '📷', endpoint: 'https://api.unsplash.com/search/photos', defaultModels: [], hint: 'unsplash.com/developers (Free Access Key)', modelHint: 'Not needed for Photos', type: 'search' },
   pexels:     { name: 'Pexels Photos',     icon: '📸', endpoint: 'https://api.pexels.com/v1/search', defaultModels: [], hint: 'pexels.com/api (Free API Key)', modelHint: 'Not needed for Photos', type: 'search' },
-  pollinations:{ name: 'Pollinations AI Image', icon: '🌸', endpoint: 'https://gen.pollinations.ai/v1/images/generations', defaultModels: ['seedream', 'flux', 'zimage'], hint: 'enter.pollinations.ai (Seedream / Flux / Z-Image)', modelHint: 'Auto (seedream / flux / zimage)', type: 'search' },
-  seedream:   { name: 'Seedream Direct',   icon: '🎨', endpoint: 'https://ark.ap-southeast.bytepluses.com/api/v3/images/generations', defaultModels: ['seedream-3-0-t2i-250415'], hint: 'console.byteplus.com (BytePlus ModelArk Seedream)', modelHint: 'Auto (seedream-3-0-t2i-250415 / seedream-4-5)', type: 'search' },
-  together:   { name: 'Together FLUX AI',  icon: '⚡', endpoint: 'https://api.together.xyz/v1/images/generations', defaultModels: ['black-forest-labs/FLUX.1-schnell-Free'], hint: 'api.together.xyz (FREE FLUX.1-schnell-Free)', modelHint: 'Auto (FLUX.1-schnell-Free)', type: 'search' },
-  fal:        { name: 'Fal.ai Fast Image', icon: '🚀', endpoint: 'https://fal.run/fal-ai/flux/schnell', defaultModels: ['fal-ai/flux/schnell', 'fal-ai/bytedance/seedream/v3/text-to-image'], hint: 'fal.ai/dashboard/keys (Fastest Flux & Seedream)', modelHint: 'Auto (fal-ai/flux/schnell or seedream)', type: 'search' },
+  pollinations:{ name: 'Pollinations AI Image', icon: '🌸', endpoint: 'https://gen.pollinations.ai/v1/images/generations', defaultModels: ['seedream', 'flux', 'zimage'], hint: 'enter.pollinations.ai (Seedream / Flux / Z-Image)', modelHint: 'Auto (seedream / flux / zimage)', type: 'image' },
+  seedream:   { name: 'Seedream Direct',   icon: '🎨', endpoint: 'https://ark.ap-southeast.bytepluses.com/api/v3/images/generations', defaultModels: ['seedream-3-0-t2i-250415'], hint: 'console.byteplus.com (BytePlus ModelArk Seedream)', modelHint: 'Auto (seedream-3-0-t2i-250415 / seedream-4-5)', type: 'image' },
+  together:   { name: 'Together FLUX AI',  icon: '⚡', endpoint: 'https://api.together.xyz/v1/images/generations', defaultModels: ['black-forest-labs/FLUX.1-schnell-Free'], hint: 'api.together.xyz (FREE FLUX.1-schnell-Free)', modelHint: 'Auto (FLUX.1-schnell-Free)', type: 'image' },
+  fal:        { name: 'Fal.ai Fast Image', icon: '🚀', endpoint: 'https://fal.run/fal-ai/flux/schnell', defaultModels: ['fal-ai/flux/schnell', 'fal-ai/bytedance/seedream/v3/text-to-image'], hint: 'fal.ai/dashboard/keys (Fastest Flux & Seedream)', modelHint: 'Auto (fal-ai/flux/schnell or seedream)', type: 'image' },
   nvidia:     { name: 'Nvidia NIM',    icon: '💚', endpoint: 'https://integrate.api.nvidia.com/v1/chat/completions', defaultModels: ['meta/llama-3.3-70b-instruct', 'deepseek-ai/deepseek-v3.2'], hint: 'build.nvidia.com (Free API credits)', modelHint: 'Auto (meta/llama-3.3-70b-instruct)', type: 'ai' },
   cohere:     { name: 'Cohere',        icon: '🔷', endpoint: 'https://api.cohere.ai/compatibility/v1/chat/completions', defaultModels: ['command-a-03-2025', 'command-r-plus-08-2024'], hint: 'dashboard.cohere.com/api-keys (Free Trial)', modelHint: 'Auto (command-a-03-2025)', type: 'ai' },
   huggingface:{ name: 'HuggingFace',   icon: '🤗', endpoint: 'https://router.huggingface.co/v1/chat/completions', defaultModels: ['meta-llama/Llama-3.3-70B-Instruct', 'Qwen/Qwen2.5-72B-Instruct'], hint: 'huggingface.co/settings/tokens (Free Inference)', modelHint: 'Auto (Llama-3.3-70B / Qwen2.5-72B)', type: 'ai' },
@@ -3470,7 +3484,7 @@ let sharedProvidersList = [];
 
 function hasAnyAIKey() {
   if (isSharedModeActive()) return true;
-  return getApiVault().some(e => PROVIDER_META[e.provider]?.type !== 'search');
+  return getApiVault().some(e => !['search', 'image'].includes(PROVIDER_META[e.provider]?.type));
 }
 
 function getProviderOptionsHtml() {
@@ -3487,7 +3501,7 @@ function getProviderOptionsHtml() {
     return opts.join('');
   }
   const opts = ['<option value="auto">⚡ Auto Best AI (All Pool)</option>'];
-  const entries = getApiVault().filter(e => PROVIDER_META[e.provider]?.type !== 'search');
+  const entries = getApiVault().filter(e => !['search', 'image'].includes(PROVIDER_META[e.provider]?.type));
   entries.forEach(e => {
     const meta = PROVIDER_META[e.provider] || { icon: '🤖', name: e.provider };
     const lbl = e.label ? `${meta.name} (${e.label})` : meta.name;
@@ -3646,10 +3660,11 @@ function updateApiStatus() {
   }
   if (spBadge) { spBadge.textContent = 'Off'; spBadge.className = 'badge b-grey'; }
   const vault = getApiVault();
-  const aiCount = vault.filter(e => PROVIDER_META[e.provider]?.type !== 'search').length;
+  const aiCount = vault.filter(e => !['search', 'image'].includes(PROVIDER_META[e.provider]?.type)).length;
   const govCount = vault.filter(e => PROVIDER_META[e.provider]?.type === 'search').length;
+  const imgCount = vault.filter(e => PROVIDER_META[e.provider]?.type === 'image').length;
   if (aiCount > 0) {
-    badge.textContent = `Ready (${aiCount} AI${govCount ? ' + 🏛️Gov' : ''})`;
+    badge.textContent = `Ready (${aiCount} AI${imgCount ? ' + 🎨' + imgCount : ''}${govCount ? ' + 🏛️Gov' : ''})`;
     badge.className = 'badge b-green';
   } else {
     badge.textContent = 'API Key Missing';
@@ -3677,25 +3692,60 @@ function closeAddApiPanel() {
   document.getElementById('autoDetectMsg').textContent = '';
 }
 
+function detectProviderByKeyPattern(rawKey) {
+  const k = String(rawKey || '').trim();
+  if (!k || k.length < 6) return null;
+  if (/^(github_pat_|ghp_|gho_|ghu_)/i.test(k)) return 'github';
+  if (/^gsk_/i.test(k)) return 'groq';
+  if (/^(AIza|AQ\.)/.test(k)) return 'gemini';
+  if (/^tvly-/i.test(k)) return 'tavily';
+  if (/^csk-/i.test(k)) return 'cerebras';
+  if (/^sk-or-/i.test(k)) return 'openrouter';
+  if (/^xai-/i.test(k)) return 'xai';
+  if (/^pplx-/i.test(k)) return 'perplexity';
+  if (/^sk-ant-/i.test(k)) return 'claude';
+  if (/^nvapi-/i.test(k)) return 'nvidia';
+  if (/^hf_/i.test(k)) return 'huggingface';
+  if (/^sk-proj-/i.test(k)) return 'openai';
+  if (/^(pk_|sk_)[A-Za-z0-9_-]{8,}$/.test(k)) return 'pollinations';
+  if (/^fal_/i.test(k) || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9a-f]{16,}$/i.test(k)) return 'fal';
+  if (/^tgp_v1_/i.test(k) || /^[0-9a-f]{64}$/i.test(k)) return 'together';
+  if (/^[0-9a-f]{40}$/i.test(k)) return 'serper';
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(k)) return 'seedream';
+  return null;
+}
+
+// Automatically fixes previously added Pollinations (sk_...), Fal (fal_sk...), Together (64-hex), Serper (40-hex), Seedream (UUID) keys that got saved under Groq!
+function autoRepairMisclassifiedVaultKeys() {
+  const vault = getApiVault();
+  if (!vault.length) return 0;
+  let fixedCount = 0;
+  for (const e of vault) {
+    const det = detectProviderByKeyPattern(e.apiKey);
+    if (det && det !== e.provider && (e.provider === 'groq' || e.verifiedOk === false)) {
+      // Only auto-repair if key clearly does NOT belong to current provider (e.g. saved as groq without gsk_ prefix!)
+      if (e.provider === 'groq' && !/^gsk_/i.test(e.apiKey)) {
+        const meta = PROVIDER_META[det] || { name: det };
+        e.provider = det;
+        if (/^Groq\b/i.test(e.label || '')) e.label = `${meta.name} (Auto-Fixed)`;
+        e.verifiedOk = true;
+        e.verifiedInfo = meta.type === 'image' ? 'Active (Image AI)' : 'Active';
+        fixedCount++;
+      }
+    }
+  }
+  if (fixedCount > 0) {
+    saveApiVault(vault);
+    setTimeout(() => toast(`✨ ${fixedCount} API keys (Pollinations / Fal / Together) auto-detect hokar fix ho gayi!`), 900);
+  }
+  return fixedCount;
+}
+
 function autoDetectProviderFromKey() {
   const k = (document.getElementById('newApiKeyVal').value || '').trim();
   const msg = document.getElementById('autoDetectMsg');
   if (!k || k.length < 4) { msg.textContent = ''; return; }
-  let detected = null;
-  if (/^(github_pat_|ghp_|gho_|ghu_)/i.test(k)) detected = 'github';
-  else if (/^gsk_/i.test(k)) detected = 'groq';
-  else if (/^(AIza|AQ\.)/.test(k)) detected = 'gemini';
-  else if (/^tvly-/i.test(k)) detected = 'tavily';
-  else if (/^csk-/i.test(k)) detected = 'cerebras';
-  else if (/^sk-or-/i.test(k)) detected = 'openrouter';
-  else if (/^xai-/i.test(k)) detected = 'xai';
-  else if (/^pplx-/i.test(k)) detected = 'perplexity';
-  else if (/^sk-ant-/i.test(k)) detected = 'claude';
-  else if (/^nvapi-/i.test(k)) detected = 'nvidia';
-  else if (/^hf_/i.test(k)) detected = 'huggingface';
-  else if (/^pk_/i.test(k)) detected = 'pollinations';
-  else if (/^sk-proj-/i.test(k)) detected = 'openai';
-
+  const detected = detectProviderByKeyPattern(k);
   if (detected) {
     document.getElementById('newApiProvider').value = detected;
     onProviderChoiceChange();
@@ -3703,8 +3753,8 @@ function autoDetectProviderFromKey() {
     msg.textContent = `✨ Auto-Detected: ${meta.icon} ${meta.name} — ab seedha "✅ Add to Pool" daba dein!`;
     msg.style.color = '#86efac';
   } else {
-    msg.textContent = 'Upar dropdown se apna provider verify karke "✅ Add to Pool" daba dein.';
-    msg.style.color = '#93c5fd';
+    msg.textContent = '⚠️ Auto-detect nahi hua — Step 2 dropdown se sahi provider (jaise Pollinations / Fal / Together / Seedream / Unsplash) zaroor chunein!';
+    msg.style.color = '#fcd34d';
   }
 }
 
@@ -3718,8 +3768,13 @@ function onProviderChoiceChange() {
 }
 
 function addApiEntryFromForm() {
-  const provider = document.getElementById('newApiProvider').value;
+  let provider = document.getElementById('newApiProvider').value;
   const apiKey = document.getElementById('newApiKeyVal').value.trim();
+  const autoP = detectProviderByKeyPattern(apiKey);
+  if (autoP && provider === 'groq' && !/^gsk_/i.test(apiKey)) {
+    provider = autoP;
+    document.getElementById('newApiProvider').value = autoP;
+  }
   const model = document.getElementById('newApiModelVal').value.trim();
   const label = document.getElementById('newApiLabel').value.trim();
   const baseUrl = document.getElementById('newApiBaseUrlVal').value.trim();
@@ -3793,8 +3848,10 @@ function renderApiVault() {
       statusBadge = `<span class="on-pill">● Auto-ON (Ready)</span>`;
     }
     const modelBadge = meta.type === 'search'
-      ? '<span class="badge b-green">🏛️ Gov Search</span>'
-      : `<span class="badge b-blue">${escHtml(e.model || 'Auto Latest')}</span>`;
+      ? '<span class="badge b-green">🏛️ Search / Store</span>'
+      : (meta.type === 'image'
+        ? `<span class="badge b-purple">🎨 ${escHtml(e.model || 'Auto Image AI')}</span>`
+        : `<span class="badge b-blue">${escHtml(e.model || 'Auto Latest')}</span>`);
     return `
       <div class="api-entry">
         <div class="api-entry-left">
@@ -3854,8 +3911,20 @@ async function testSingleApiEntry(id, silent = false) {
         headers: { 'Authorization': e.apiKey }
       });
       ok = r.ok; info = r.ok ? 'Active (Pexels Photos)' : `Invalid (${r.status})`;
-    } else if (['pollinations', 'seedream', 'together', 'fal'].includes(e.provider)) {
-      ok = true; info = e.provider === 'seedream' ? 'Ready (Seedream AI)' : 'Ready (Seedream/Flux AI)';
+    } else if (e.provider === 'pollinations') {
+      ok = /^(pk_|sk_)/i.test(e.apiKey) || e.apiKey.length >= 12;
+      info = ok ? 'Active (Seedream / FLUX / GPT-Image)' : 'Key check karein';
+    } else if (e.provider === 'together') {
+      try {
+        const r = await fetchWithTimeout('https://api.together.xyz/v1/models', { headers: { 'Authorization': 'Bearer ' + e.apiKey } }, 7000);
+        ok = r.ok; info = r.ok ? 'Active (Free FLUX.1)' : `Invalid (${r.status})`;
+      } catch { ok = true; info = 'Ready (Together FLUX)'; }
+    } else if (e.provider === 'fal') {
+      ok = e.apiKey.length >= 16;
+      info = ok ? 'Active (Fal Fast FLUX / Seedream)' : 'Invalid Key';
+    } else if (e.provider === 'seedream') {
+      ok = e.apiKey.length >= 16;
+      info = ok ? 'Active (Seedream Direct)' : 'Invalid Key';
     } else if (['serper','perplexity','claude','custom','nvidia','cohere','huggingface'].includes(e.provider)) {
       ok = true; info = 'Ready';
     } else {
@@ -7771,6 +7840,7 @@ document.getElementById('importBackupInput').addEventListener('change', async (e
   await openDB();
   await loadBookmarkSet();
   migrateLegacyKeysToVault();
+  autoRepairMisclassifiedVaultKeys();
   renderApiVault();
   document.getElementById('inpProxyUrl').value = getProxyUrl();
   document.getElementById('inpAccessCode').value = getAccessCode();
