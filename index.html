@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v11.0 Interactive Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v12.0 Liquid Glass Pro | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -10,107 +10,327 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg: #0b1120; --card: #131c31; --card2: #1b2742; --border: #263554;
-      --text: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6;
+      --bg: #070d1c;
+      --bg-mesh: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.22), transparent 42%),
+                 radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.20), transparent 45%),
+                 radial-gradient(circle at 50% 92%, rgba(34, 197, 94, 0.14), transparent 48%),
+                 linear-gradient(160deg, #070d1c 0%, #0d162c 55%, #091022 100%);
+      --card: rgba(18, 28, 52, 0.62);
+      --card2: rgba(26, 40, 72, 0.56);
+      --glass-strong: rgba(15, 23, 44, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 10px 30px rgba(2, 6, 23, 0.42);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9; --muted: #9fb0c7; --primary: #3b82f6;
       --green: #16a34a; --green-l: #22c55e; --red: #dc2626; --red-l: #ef4444;
       --purple: #9333ea; --amber: #d97706; --q-font: 1.05rem;
-      --heading: #e2e8f0; --panel-soft: rgba(15,23,42,.9); --reply-bg: rgba(30,41,59,.85);
+      --heading: #f8fafc; --panel-soft: rgba(12, 20, 38, 0.68); --reply-bg: rgba(24, 36, 62, 0.76);
+      --input-bg: rgba(8, 14, 28, 0.64);
     }
     body[data-theme="amoled"] {
-      --bg: #000000; --card: #090c14; --card2: #111726; --border: #1e293b;
-      --text: #f8fafc; --muted: #94a3b8; --heading: #f1f5f9;
-      --panel-soft: #060911; --reply-bg: #0f1624;
+      --bg: #000000;
+      --bg-mesh: radial-gradient(circle at 15% 12%, rgba(59, 130, 246, 0.14), transparent 38%),
+                 radial-gradient(circle at 85% 82%, rgba(34, 197, 94, 0.10), transparent 40%),
+                 #000000;
+      --card: rgba(12, 16, 26, 0.78);
+      --card2: rgba(18, 24, 38, 0.72);
+      --glass-strong: rgba(6, 9, 16, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc; --muted: #94a3b8; --heading: #f8fafc;
+      --panel-soft: rgba(8, 11, 18, 0.85); --reply-bg: rgba(15, 22, 36, 0.85);
+      --input-bg: rgba(4, 7, 13, 0.85);
     }
     body[data-theme="light"] {
-      --bg: #f1f5f9; --card: #ffffff; --card2: #f8fafc; --border: #cbd5e1;
+      --bg: #e8eef7;
+      --bg-mesh: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.24), transparent 45%),
+                 radial-gradient(circle at 88% 15%, rgba(168, 85, 247, 0.16), transparent 45%),
+                 radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.14), transparent 48%),
+                 linear-gradient(160deg, #eef4fc 0%, #e4ecf8 100%);
+      --card: rgba(255, 255, 255, 0.72);
+      --card2: rgba(248, 250, 252, 0.76);
+      --glass-strong: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+      --border: rgba(100, 116, 139, 0.26);
       --text: #0f172a; --muted: #475569; --heading: #0f172a;
-      --panel-soft: #f8fafc; --reply-bg: #eff6ff;
+      --panel-soft: rgba(241, 245, 249, 0.82); --reply-bg: rgba(239, 246, 255, 0.9);
+      --input-bg: rgba(255, 255, 255, 0.85);
     }
     body[data-theme="light"] .badge.b-blue { color: #1d4ed8; background: rgba(59,130,246,.14); }
     body[data-theme="light"] .badge.b-green { color: #15803d; background: rgba(34,197,94,.16); }
     body[data-theme="light"] .badge.b-red { color: #b91c1c; background: rgba(239,68,68,.14); }
     body[data-theme="light"] .badge.b-amber { color: #b45309; background: rgba(245,158,11,.18); }
     body[data-theme="light"] .badge.b-purple { color: #7e22ce; background: rgba(168,85,247,.14); }
-    body[data-theme="light"] .badge.b-grey { color: #334155; background: #e2e8f0; }
+    body[data-theme="light"] .badge.b-grey { color: #334155; background: rgba(226,232,240,.85); }
     body[data-theme="light"] .p-num, body[data-theme="light"] .rq-num.rq-skipped { background: #e2e8f0; color: #334155; }
-    body[data-theme="light"] .inapp-ai-box { background: #f8fafc; }
+    body[data-theme="light"] .inapp-ai-box { background: rgba(248,250,252,.85); }
     body[data-theme="light"] .ai-chip { color: #1e293b; }
     body[data-theme="light"] .ai-web-btn { color: #1e293b; }
     body[data-theme="light"] .sahi-ai-card { background: rgba(22,163,74,.10); color: #15803d; }
     body[data-theme="light"] .sahi-ai-card div { color: #15803d !important; }
-    body[data-theme="light"] .toast { background: #ffffff; color: #0f172a; box-shadow: 0 8px 24px rgba(15,23,42,.15); }
+    body[data-theme="light"] .toast { background: rgba(255,255,255,.94); color: #0f172a; box-shadow: 0 10px 28px rgba(15,23,42,.15); }
     body[data-theme="light"] .inapp-reply-meta { color: #15803d; }
     body[data-theme="light"] .on-pill { color: #15803d; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; line-height: 1.5; }
-    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; gap: 8px; }
-    .brand-title { font-size: 1rem; font-weight: 800; line-height: 1.2; }
-    .brand-owner { font-size: 0.72rem; color: #60a5fa; font-weight: 600; }
-    .badge { font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
-    .b-blue { background: rgba(59,130,246,.2); color: #93c5fd; border: 1px solid rgba(59,130,246,.4); }
-    .b-amber { background: rgba(245,158,11,.2); color: #fcd34d; border: 1px solid rgba(245,158,11,.4); }
-    .b-green { background: rgba(34,197,94,.2); color: #86efac; border: 1px solid rgba(34,197,94,.4); }
-    .b-red { background: rgba(239,68,68,.2); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
-    .b-purple { background: rgba(168,85,247,.2); color: #d8b4fe; border: 1px solid rgba(168,85,247,.4); }
-    .b-grey { background: rgba(148,163,184,.15); color: #cbd5e1; border: 1px solid rgba(148,163,184,.3); }
+    body[data-theme="light"] .home-hero { background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(224,242,254,.78), rgba(237,233,254,.72)); }
+    body[data-theme="light"] .hero-quote { background: rgba(255,255,255,.72); color: #334155; }
+    body[data-theme="light"] .brand-owner { color: #2563eb; }
+    body[data-theme="light"] .sub-panel-title, body[data-theme="light"] .inapp-ai-head { color: #1d4ed8; }
+    body[data-theme="light"] .real-img-head { color: #0369a1; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      line-height: 1.5;
+    }
+
+    /* LIQUID GLASS HEADER */
+    header {
+      background: var(--glass-strong);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 4px 20px rgba(2,6,23,.25);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      gap: 8px;
+    }
+    .brand-title { font-size: 1rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+    .brand-owner { font-size: 0.71rem; color: #7dd3fc; font-weight: 600; }
+
+    /* LIQUID GLASS BADGES */
+    .badge {
+      font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 4px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    .b-blue { background: rgba(59,130,246,.22); color: #93c5fd; border: 1px solid rgba(96,165,250,.45); }
+    .b-amber { background: rgba(245,158,11,.22); color: #fcd34d; border: 1px solid rgba(251,191,36,.45); }
+    .b-green { background: rgba(34,197,94,.22); color: #86efac; border: 1px solid rgba(74,222,128,.45); }
+    .b-red { background: rgba(239,68,68,.22); color: #fca5a5; border: 1px solid rgba(248,113,113,.45); }
+    .b-purple { background: rgba(168,85,247,.22); color: #d8b4fe; border: 1px solid rgba(192,132,252,.45); }
+    .b-grey { background: rgba(148,163,184,.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,.32); }
+
     .container { max-width: 1020px; margin: 0 auto; padding: 12px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 13px; }
-    .card h2 { font-size: 0.98rem; margin-bottom: 10px; color: var(--heading); }
-    .btn { border: none; border-radius: 8px; padding: 9px 13px; font-size: 0.86rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: .15s; color: #fff; background: var(--primary); }
-    .btn:hover { filter: brightness(1.1); }
+
+    /* LIQUID GLASS CARDS */
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .card h2 { font-size: 0.99rem; margin-bottom: 10px; color: var(--heading); letter-spacing: -0.01em; }
+
+    /* DECORATIVE INTERACTIVE HOME HERO DASHBOARD (ZERO LAG) */
+    .home-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.45) 0%, rgba(18, 28, 54, 0.72) 52%, rgba(20, 83, 45, 0.36) 100%);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(147, 197, 253, 0.30);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 12px 32px rgba(2, 6, 23, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .home-hero::before {
+      content: ''; position: absolute; top: -48px; right: -48px; width: 150px; height: 150px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(56,189,248,.28), transparent 70%);
+      pointer-events: none;
+    }
+    .home-hero::after {
+      content: ''; position: absolute; bottom: -55px; left: -35px; width: 140px; height: 140px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(168,85,247,.22), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .hero-greet { font-size: 1.15rem; font-weight: 900; color: var(--heading); line-height: 1.25; }
+    .hero-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; box-shadow: 0 0 8px #22c55e; }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 13px; position: relative; z-index: 1; }
+    @media (max-width: 520px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }
+    .h-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+      border-radius: 13px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .15s, border-color .15s, background .15s;
+    }
+    .h-stat:hover { border-color: rgba(96,165,250,.65); background: rgba(59,130,246,.14); transform: translateY(-1px); }
+    .h-stat:active { transform: scale(0.97); }
+    .h-stat-val { font-size: 1.15rem; font-weight: 900; line-height: 1.15; }
+    .h-stat-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .hero-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; position: relative; z-index: 1; }
+    .hero-quote {
+      margin-top: 11px; padding: 8px 11px; border-radius: 10px;
+      background: rgba(8, 14, 28, 0.42); border: 1px solid var(--glass-border);
+      font-size: 0.76rem; color: #cbd5e1; display: flex; align-items: center; gap: 7px;
+      position: relative; z-index: 1;
+    }
+
+    /* LIQUID GLASS BUTTONS */
+    .btn {
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 11px; padding: 9px 13px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform .14s, filter .14s, box-shadow .14s;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(59,130,246,.95), rgba(37,99,235,.95));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 4px 12px rgba(2,6,23,.25);
+    }
+    .btn:hover { filter: brightness(1.08); }
     .btn:disabled { opacity: .45; cursor: not-allowed; }
-    .btn-sm { padding: 6px 10px; font-size: 0.77rem; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-green { background: var(--green); }
-    .btn-red { background: var(--red); }
-    .btn-purple { background: var(--purple); }
-    .btn-amber { background: var(--amber); }
+    .btn-sm { padding: 6px 11px; font-size: 0.77rem; border-radius: 10px; }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+    }
+    .btn-outline:hover { border-color: rgba(96,165,250,.6); background: rgba(59,130,246,.14); }
+    .btn-green { background: linear-gradient(180deg, #22c55e, #15803d); }
+    .btn-red { background: linear-gradient(180deg, #ef4444, #b91c1c); }
+    .btn-purple { background: linear-gradient(180deg, #a855f7, #7e22ce); }
+    .btn-amber { background: linear-gradient(180deg, #f59e0b, #b45309); }
+
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    input[type=text], input[type=password], input[type=number], select, textarea {
-      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 9px 10px; font-size: 0.88rem; outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    .hidden { display: none !important; }
-    .nav-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 6px 0; z-index: 60; }
-    .nav-btn { background: none; border: none; color: var(--muted); font-size: 0.74rem; padding: 5px 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 600; }
-    .nav-btn.active { color: #60a5fa; }
-    .book-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; background: var(--card2); border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border); flex-wrap: wrap; }
-    .book-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
-    .progress-wrap { background: var(--bg); border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0; border: 1px solid var(--border); }
-    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--green-l)); width: 0%; transition: width .3s; }
-    .last-banner { background: rgba(59,130,246,.12); border: 1px solid rgba(59,130,246,.35); border-radius: 10px; padding: 11px 13px; margin-bottom: 12px; font-size: 0.85rem; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
 
-    /* TESTBOOK EXAM LAYOUT */
+    /* LIQUID GLASS INPUTS & DROPDOWNS */
+    input[type=text], input[type=password], input[type=number], select, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.18);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.87rem;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(96,165,250,.85);
+      box-shadow: 0 0 0 3px rgba(59,130,246,.22);
+    }
+    .hidden { display: none !important; }
+
+    /* FLOATING LIQUID GLASS BOTTOM NAV BAR */
+    .nav-bar {
+      position: fixed;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 12px 30px rgba(2,6,23,.48);
+      border-radius: 22px;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 6px;
+      z-index: 60;
+    }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; border-radius: 15px;
+      color: var(--muted); font-size: 0.72rem; padding: 6px 14px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 700;
+      transition: .16s;
+    }
+    .nav-btn.active {
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(96, 165, 250, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+    }
+
+    .book-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px;
+      background: var(--card2); border-radius: 13px; margin-bottom: 9px;
+      border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight); flex-wrap: wrap;
+      transition: border-color .15s, transform .15s;
+    }
+    .book-item:hover { border-color: rgba(96,165,250,.48); }
+    .book-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+    .progress-wrap { background: var(--input-bg); border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0; border: 1px solid var(--glass-border); }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #38bdf8, #3b82f6, #22c55e); width: 0%; transition: width .3s; }
+    .last-banner {
+      background: rgba(59,130,246,.14); backdrop-filter: blur(10px);
+      border: 1px solid rgba(96,165,250,.38); box-shadow: var(--glass-highlight);
+      border-radius: 13px; padding: 11px 13px; margin-bottom: 12px; font-size: 0.84rem;
+    }
+
+    /* TESTBOOK EXAM LAYOUT — LIQUID GLASS OPTIONS */
     .exam-grid { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
     @media (max-width: 820px) {
       .exam-grid { grid-template-columns: 1fr; }
-      .palette-panel { display: none; position: fixed; inset: 54px 0 0 0; z-index: 80; background: var(--bg); padding: 16px; overflow-y: auto; border-radius: 0; }
+      .palette-panel { display: none; position: fixed; inset: 54px 0 0 0; z-index: 80; background: var(--glass-strong); backdrop-filter: blur(18px); padding: 16px; overflow-y: auto; border-radius: 0; }
       .palette-panel.open { display: block; }
     }
     .q-text { font-size: var(--q-font); font-weight: 600; margin: 12px 0 16px; white-space: pre-line; }
-    .opt-btn { width: 100%; text-align: left; background: var(--card2); color: var(--text); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 13px; margin-bottom: 9px; font-size: calc(var(--q-font) - 0.08rem); cursor: pointer; display: flex; gap: 10px; align-items: flex-start; transition: .12s; }
-    .opt-btn:hover { border-color: var(--primary); }
-    .opt-btn.selected { border-color: var(--primary); background: rgba(59,130,246,.22); }
-    .opt-btn.correct { border-color: var(--green-l); background: rgba(34,197,94,.22); }
-    .opt-btn.wrong { border-color: var(--red-l); background: rgba(239,68,68,.22); }
-    .opt-tag { font-weight: 700; min-width: 24px; height: 24px; border-radius: 6px; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+    .opt-btn {
+      width: 100%; text-align: left;
+      background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+      color: var(--text);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 4px 12px rgba(2,6,23,.18);
+      border-radius: 13px; padding: 12px 13px; margin-bottom: 9px;
+      font-size: calc(var(--q-font) - 0.08rem); cursor: pointer;
+      display: flex; gap: 10px; align-items: flex-start; transition: .15s;
+    }
+    .opt-btn:hover { border-color: rgba(96,165,250,.75); background: rgba(59,130,246,.13); }
+    .opt-btn.selected {
+      border-color: #60a5fa;
+      background: linear-gradient(135deg, rgba(59,130,246,.30), rgba(37,99,235,.16));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 2px rgba(59,130,246,.22);
+    }
+    .opt-btn.correct { border-color: var(--green-l); background: linear-gradient(135deg, rgba(34,197,94,.28), rgba(22,163,74,.14)); }
+    .opt-btn.wrong { border-color: var(--red-l); background: linear-gradient(135deg, rgba(239,68,68,.28), rgba(220,38,38,.14)); }
+    .opt-tag {
+      font-weight: 800; min-width: 26px; height: 26px; border-radius: 8px;
+      background: rgba(255,255,255,.10); border: 1px solid var(--glass-border);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0;
+    }
 
     /* 5-STATE TESTBOOK PALETTE */
     .palette-counts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; font-size: 0.74rem; }
-    .pc-item { display: flex; align-items: center; gap: 6px; color: #cbd5e1; }
-    .dot { width: 18px; height: 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; color: #fff; flex-shrink: 0; position: relative; }
+    .pc-item { display: flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 600; }
+    .dot { width: 18px; height: 18px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; color: #fff; flex-shrink: 0; position: relative; }
     .d-ans { background: var(--green); }
     .d-skip { background: var(--red); }
     .d-mark { background: var(--purple); border-radius: 50%; }
     .d-ansmark { background: var(--purple); border-radius: 50%; }
     .d-ansmark::after { content: ''; position: absolute; bottom: -1px; right: -1px; width: 7px; height: 7px; border-radius: 50%; background: var(--green-l); border: 1px solid #0b1120; }
-    .d-notv { background: #1e293b; border: 1px solid var(--border); color: #94a3b8; }
+    .d-notv { background: rgba(148,163,184,.2); border: 1px solid var(--glass-border); color: var(--muted); }
 
     .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 8px; }
-    .p-num { height: 36px; border-radius: 8px; border: 1px solid var(--border); background: #1e293b; color: #cbd5e1; font-weight: 700; cursor: pointer; font-size: 0.84rem; position: relative; }
+    .p-num { height: 36px; border-radius: 9px; border: 1px solid var(--glass-border); background: rgba(255,255,255,.06); color: var(--text); font-weight: 700; cursor: pointer; font-size: 0.84rem; position: relative; }
     .p-num.current { outline: 2px solid #fff; outline-offset: 1px; }
     .p-num.answered { background: var(--green); color: #fff; border-color: var(--green-l); }
     .p-num.skipped { background: var(--red); color: #fff; border-color: var(--red-l); }
@@ -118,67 +338,75 @@
     .p-num.ansmarked { background: var(--purple); color: #fff; border-color: #a855f7; border-radius: 50%; }
     .p-num.ansmarked::after { content: ''; position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--green-l); border: 2px solid #0b1120; }
 
-    .exp-box { background: rgba(59,130,246,.1); border-left: 4px solid var(--primary); padding: 12px; border-radius: 8px; margin-top: 12px; font-size: 0.9rem; white-space: pre-line; }
-    .stat-box { background: var(--card2); padding: 11px; border-radius: 10px; text-align: center; border: 1px solid var(--border); }
+    .exp-box { background: rgba(59,130,246,.12); border: 1px solid rgba(96,165,250,.28); border-left: 4px solid var(--primary); padding: 12px; border-radius: 12px; margin-top: 12px; font-size: 0.9rem; white-space: pre-line; }
+    .stat-box { background: var(--card2); padding: 11px; border-radius: 12px; text-align: center; border: 1px solid var(--glass-border); }
     .stat-val { font-size: 1.25rem; font-weight: 800; }
     .stat-lbl { font-size: 0.74rem; color: var(--muted); }
     .tab-pills { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0; }
-    .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card2); color: var(--text); font-size: 0.8rem; cursor: pointer; font-weight: 600; }
-    .pill.active { background: var(--primary); border-color: var(--primary); }
+    .pill {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--glass-border);
+      background: var(--card); color: var(--text); font-size: 0.8rem; cursor: pointer; font-weight: 700;
+      box-shadow: var(--glass-highlight); transition: .15s;
+    }
+    .pill.active { background: linear-gradient(180deg, #3b82f6, #2563eb); border-color: #60a5fa; color: #fff; }
     .sources { margin-top: 8px; font-size: 0.75rem; color: #93c5fd; display: flex; flex-wrap: wrap; gap: 6px; }
     .sources a { color: #93c5fd; text-decoration: underline; }
     .ai-web-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border); }
-    .ai-web-btn { text-decoration: none; font-size: 0.74rem; font-weight: 700; padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); color: #e2e8f0; display: inline-flex; align-items: center; gap: 4px; }
+    .ai-web-btn { text-decoration: none; font-size: 0.74rem; font-weight: 700; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text); display: inline-flex; align-items: center; gap: 4px; }
     .ai-web-btn:hover { border-color: var(--primary); color: #fff; }
     .ai-web-g { border-color: rgba(59,130,246,.55); color: #93c5fd; }
     .ai-web-p { border-color: rgba(34,197,94,.5); color: #86efac; }
     .ai-web-c { border-color: rgba(168,85,247,.5); color: #d8b4fe; }
     .ai-web-x { border-color: rgba(245,158,11,.5); color: #fcd34d; }
-    .inapp-ai-box { margin-top: 10px; padding: 10px; background: rgba(11,17,32,.75); border: 1px solid rgba(59,130,246,.38); border-radius: 10px; }
+    .inapp-ai-box { margin-top: 10px; padding: 11px; background: var(--panel-soft); border: 1px solid rgba(96,165,250,.35); border-radius: 12px; box-shadow: var(--glass-highlight); }
     .inapp-ai-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 7px; font-size: 0.78rem; font-weight: 700; color: #93c5fd; flex-wrap: wrap; }
     .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .ai-chip { background: var(--card2); color: #e2e8f0; border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: .15s; }
+    .ai-chip { background: var(--card2); color: var(--text); border: 1px solid var(--glass-border); border-radius: 999px; padding: 5px 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: .15s; box-shadow: var(--glass-highlight); }
     .ai-chip:hover { border-color: var(--primary); background: rgba(59,130,246,.22); color: #fff; }
     .inapp-ask-row { display: flex; gap: 6px; align-items: center; }
-    .inapp-ask-row input { flex: 1; padding: 7px 10px; font-size: 0.82rem; border-radius: 8px; }
-    .inapp-reply { margin-top: 9px; padding: 10px; background: var(--reply-bg); border-left: 3px solid var(--green-l); border-radius: 8px; font-size: 0.86rem; white-space: pre-line; line-height: 1.55; }
+    .inapp-ask-row input { flex: 1; padding: 7px 10px; font-size: 0.82rem; border-radius: 10px; }
+    .inapp-reply { margin-top: 9px; padding: 10px; background: var(--reply-bg); border-left: 3px solid var(--green-l); border-radius: 10px; font-size: 0.86rem; white-space: pre-line; line-height: 1.55; }
     .inapp-reply-meta { font-size: 0.72rem; color: #86efac; font-weight: 700; margin-bottom: 5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
     details.ext-ai-opt { margin-top: 7px; font-size: 0.74rem; color: var(--muted); }
     details.ext-ai-opt summary { cursor: pointer; user-select: none; }
     .ai-pick-sel { width: auto !important; padding: 3px 8px !important; font-size: 0.72rem !important; border-radius: 999px !important; background: var(--card2) !important; color: #93c5fd !important; border: 1px solid rgba(59,130,246,.45) !important; }
-    .gov-chip { border-color: rgba(34,197,94,.55) !important; color: #86efac !important; background: rgba(22,163,74,.14) !important; }
-    .api-plus-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; border: none; font-size: 1.3rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(22,163,74,.4); transition: .15s; }
+    .gov-chip { border-color: rgba(34,197,94,.55) !important; color: #86efac !important; background: rgba(22,163,74,.16) !important; }
+    .api-plus-btn { width: 35px; height: 35px; border-radius: 50%; background: linear-gradient(180deg, #22c55e, #15803d); color: #fff; border: 1px solid rgba(255,255,255,.3); font-size: 1.35rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 12px rgba(22,163,74,.45); transition: .15s; }
     .api-plus-btn:hover { transform: scale(1.08); filter: brightness(1.1); }
-    .api-entry { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: var(--card2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .api-entry { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: var(--card2); border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight); border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap; }
     .api-entry-left { display: flex; flex-direction: column; gap: 3px; min-width: 180px; flex: 1; }
-    .api-add-panel { background: rgba(15,23,42,.95); border: 1.5px dashed rgba(34,197,94,.6); border-radius: 12px; padding: 13px; margin-bottom: 12px; }
-    .sahi-ai-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; text-decoration: none; background: rgba(22,163,74,.14); border: 1.5px solid rgba(34,197,94,.55); border-radius: 10px; padding: 10px 12px; margin-top: 6px; color: #86efac; transition: .15s; }
-    .sahi-ai-card:hover { background: rgba(22,163,74,.24); border-color: #4ade80; transform: translateY(-1px); }
-    .sahi-ai-pill { background: linear-gradient(90deg, #2563eb, #16a34a); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 8px rgba(37,99,235,.35); }
+    .api-add-panel { background: var(--panel-soft); border: 1.5px dashed rgba(34,197,94,.6); border-radius: 14px; padding: 13px; margin-bottom: 12px; }
+    .sahi-ai-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; text-decoration: none; background: linear-gradient(135deg, rgba(22,163,74,.18), rgba(59,130,246,.10)); border: 1.5px solid rgba(74,222,128,.55); box-shadow: var(--glass-highlight); border-radius: 12px; padding: 10px 12px; margin-top: 6px; color: #86efac; transition: .15s; }
+    .sahi-ai-card:hover { background: rgba(22,163,74,.26); border-color: #4ade80; transform: translateY(-1px); }
+    .sahi-ai-pill { background: linear-gradient(90deg, #2563eb, #16a34a); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 10px rgba(37,99,235,.35); }
     .opt-inapp-det { margin-top: 8px; }
     .opt-inapp-det summary { cursor: pointer; font-size: 0.76rem; color: var(--muted); user-select: none; }
     .gen-stats-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 7px 0 4px; }
     .on-pill { background: rgba(34,197,94,.18); color: #86efac; border: 1px solid rgba(34,197,94,.45); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
     .auto-det-hint { font-size: 0.76rem; color: #86efac; font-weight: 600; margin-top: 4px; min-height: 16px; }
-    .sub-panel { background: var(--panel-soft); border: 1px dashed rgba(59,130,246,.55); border-radius: 10px; padding: 11px; margin-top: 10px; }
+    .sub-panel { background: var(--panel-soft); border: 1px dashed rgba(96,165,250,.55); border-radius: 13px; padding: 12px; margin-top: 10px; box-shadow: var(--glass-highlight); }
     .sub-panel-title { font-size: 0.8rem; font-weight: 700; color: #93c5fd; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; }
     .res-qmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; max-height: 55vh; overflow-y: auto; padding: 4px 2px; margin-top: 10px; }
-    .rq-num { height: 38px; border-radius: 8px; border: 1px solid var(--border); background: #1e293b; color: #cbd5e1; font-weight: 800; cursor: pointer; font-size: 0.84rem; transition: .12s; }
+    .rq-num { height: 38px; border-radius: 9px; border: 1px solid var(--glass-border); background: rgba(255,255,255,.06); color: var(--text); font-weight: 800; cursor: pointer; font-size: 0.84rem; transition: .12s; }
     .rq-num:hover { transform: scale(1.06); border-color: #fff; }
     .rq-num.rq-correct { background: var(--green); color: #fff; border-color: var(--green-l); }
     .rq-num.rq-wrong { background: var(--red); color: #fff; border-color: var(--red-l); }
-    .rq-num.rq-skipped { background: #1e293b; color: #94a3b8; border-color: #334155; }
+    .rq-num.rq-skipped { background: rgba(148,163,184,.16); color: var(--muted); border-color: var(--glass-border); }
     .jump-flash { animation: flashBorder 1.8s ease; }
-    @keyframes flashBorder { 0%, 40% { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(59,130,246,.45); } 100% { border-color: var(--border); box-shadow: none; } }
+    @keyframes flashBorder { 0%, 40% { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(59,130,246,.45); } 100% { border-color: var(--glass-border); box-shadow: var(--glass-highlight), var(--glass-shadow); } }
     .opt-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .timeup-banner { background: rgba(220,38,38,.18); border: 1px solid rgba(239,68,68,.55); color: #fca5a5; padding: 8px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
+    .timeup-banner { background: rgba(220,38,38,.18); border: 1px solid rgba(239,68,68,.55); color: #fca5a5; padding: 8px 11px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
     .btn:active, .opt-btn:active, .ai-chip:active, .p-num:active, .rq-num:active { transform: scale(0.97); }
     section:not(.hidden) { animation: fadeSlide .22s ease-out; }
     @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .hdr-ctrl { background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; width: auto !important; outline: none; }
+    .hdr-ctrl {
+      background: rgba(255,255,255,.08); color: var(--text); border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
+      border-radius: 999px; padding: 5px 9px; font-size: 0.72rem; font-weight: 700; cursor: pointer; width: auto !important; outline: none;
+    }
     .hdr-ctrl:hover { border-color: var(--primary); }
-    .res-hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .res-hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--card2); border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .acc-ring-wrap { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
     .acc-ring-wrap svg { transform: rotate(-90deg); width: 104px; height: 104px; }
     .acc-ring-bg { fill: none; stroke: var(--border); stroke-width: 9; }
@@ -186,24 +414,33 @@
     .acc-ring-txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
     .acc-ring-pct { font-size: 1.28rem; font-weight: 900; line-height: 1.1; }
     .acc-ring-lbl { font-size: 0.64rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .pg-bar-mini { height: 6px; width: 62px; background: var(--bg); border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 6px; border: 1px solid var(--border); }
+    .pg-bar-mini { height: 6px; width: 62px; background: var(--input-bg); border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 6px; border: 1px solid var(--glass-border); }
     .pg-bar-fill { height: 100%; border-radius: 999px; }
-    .real-img-wrap { margin-top: 9px; padding: 9px; background: var(--card2); border: 1px solid rgba(56,189,248,.38); border-radius: 10px; }
+    .real-img-wrap { margin-top: 9px; padding: 9px; background: var(--card2); border: 1px solid rgba(56,189,248,.40); border-radius: 12px; box-shadow: var(--glass-highlight); }
     .real-img-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.74rem; color: #7dd3fc; font-weight: 700; margin-bottom: 6px; }
-    .real-img-thumb { width: 100%; max-height: 230px; object-fit: contain; border-radius: 8px; background: rgba(0,0,0,.22); cursor: zoom-in; display: block; transition: .15s; }
+    .real-img-thumb { width: 100%; max-height: 230px; object-fit: contain; border-radius: 9px; background: rgba(0,0,0,.22); cursor: zoom-in; display: block; transition: .15s; }
     .real-img-thumb:hover { filter: brightness(1.05); }
     .real-img-cap { font-size: 0.73rem; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
     .real-img-cap a { color: #60a5fa; text-decoration: underline; }
     .img-lightbox-img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 10px; background: #000; display: block; margin-bottom: 10px; }
-    .toast { position: fixed; top: 64px; right: 14px; background: #1e293b; border: 1px solid var(--primary); padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; z-index: 250; max-width: 320px; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
+    .toast {
+      position: fixed; top: 68px; right: 14px;
+      background: var(--glass-strong); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(96,165,250,.55); box-shadow: var(--glass-highlight), 0 10px 28px rgba(0,0,0,.45);
+      padding: 10px 14px; border-radius: 12px; font-size: 0.84rem; z-index: 250; max-width: 320px; font-weight: 600;
+    }
     .small-muted { font-size: 0.78rem; color: var(--muted); }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.78); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .modal-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; width: 100%; max-width: 440px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card {
+      background: var(--glass-strong); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight), 0 20px 50px rgba(0,0,0,.55);
+      border-radius: 18px; padding: 18px; width: 100%; max-width: 440px;
+    }
     table.mini-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
     table.mini-tbl th, table.mini-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
     table.mini-tbl th { color: var(--muted); font-weight: 600; }
-    footer.owner-foot { text-align: center; font-size: 0.75rem; color: var(--muted); padding: 12px 0 4px; }
+    footer.owner-foot { text-align: center; font-size: 0.75rem; color: var(--muted); padding: 14px 0 8px; }
   </style>
 </head>
 <body>
@@ -211,7 +448,7 @@
 <header>
   <div>
     <div class="brand-title">📘 Shubham Exam Quiz Pro</div>
-    <div class="brand-owner">Owner: Shubham Patel • v11.0 Interactive Pro</div>
+    <div class="brand-owner">Owner: Shubham Patel • v12.0 Liquid Glass Pro</div>
   </div>
   <div class="row" style="gap:5px;">
     <select id="uiLangSelect" class="hdr-ctrl" onchange="setUILanguage(this.value)" title="UI Language Switcher">
@@ -230,30 +467,30 @@
 <!-- PAUSE OVERLAY -->
 <div id="pauseOverlay" class="modal-bg hidden">
   <div class="modal-card" style="text-align:center;">
-    <h2 style="margin-bottom:8px;">⏸ Test Paused</h2>
-    <p class="small-muted" style="margin-bottom:16px;">Timer ruk gaya hai. Ready hone par wahi se continue karein.</p>
-    <button class="btn btn-green" style="width:100%;" onclick="togglePauseExam()">▶ Resume Test</button>
+    <h2 style="margin-bottom:8px;" data-i18n="mod_pause_t">⏸ Test Paused</h2>
+    <p class="small-muted" style="margin-bottom:16px;" data-i18n="mod_pause_d">Timer ruk gaya hai. Ready hone par wahi se continue karein.</p>
+    <button class="btn btn-green" style="width:100%;" onclick="togglePauseExam()" data-i18n="mod_pause_b">▶ Resume Test</button>
   </div>
 </div>
 
 <!-- ACCESS REVOKED MODAL -->
 <div id="revokedModal" class="modal-bg hidden">
   <div class="modal-card">
-    <h2 style="margin-bottom:8px; color:#fca5a5;">🔒 Shared Access Band Ho Gaya Hai</h2>
-    <p id="revokedModalMsg" class="small-muted" style="font-size:0.88rem; color:#e2e8f0; margin-bottom:14px;">Owner (Shubham Patel) ne aapka shared access code band kar diya hai. Ab is app ko chalane ke liye Settings mein apni khud ki free API keys dalein.</p>
-    <button class="btn btn-green" style="width:100%;" onclick="closeRevokedModal()">⚙️ Settings Mein Apni API Key Dalein</button>
+    <h2 style="margin-bottom:8px; color:#fca5a5;" data-i18n="mod_rev_t">🔒 Shared Access Band Ho Gaya Hai</h2>
+    <p id="revokedModalMsg" class="small-muted" style="font-size:0.88rem; color:var(--text); margin-bottom:14px;" data-i18n="mod_rev_d">Owner (Shubham Patel) ne aapka shared access code band kar diya hai. Ab is app ko chalane ke liye Settings mein apni khud ki free API keys dalein.</p>
+    <button class="btn btn-green" style="width:100%;" onclick="closeRevokedModal()" data-i18n="mod_rev_b">⚙️ Settings Mein Apni API Key Dalein</button>
   </div>
 </div>
 
 <!-- TESTBOOK STYLE SUBMIT MODAL -->
 <div id="submitModal" class="modal-bg hidden">
   <div class="modal-card">
-    <h2 style="margin-bottom:6px;">📋 Exam Submit Summary</h2>
-    <p class="small-muted">Final submit karne se pehle apna status check karein:</p>
+    <h2 style="margin-bottom:6px;" data-i18n="mod_sub_t">📋 Exam Submit Summary</h2>
+    <p class="small-muted" data-i18n="mod_sub_d">Final submit karne se pehle apna status check karein:</p>
     <table class="mini-tbl" id="submitSummaryTable"></table>
     <div class="row" style="margin-top:14px; justify-content:flex-end;">
-      <button class="btn btn-outline" onclick="closeSubmitModal()">Wapas Jayein</button>
-      <button class="btn btn-red" onclick="submitExam()">Confirm Submit</button>
+      <button class="btn btn-outline" onclick="closeSubmitModal()" data-i18n="mod_sub_back">Wapas Jayein</button>
+      <button class="btn btn-red" onclick="submitExam()" data-i18n="mod_sub_ok">Confirm Submit</button>
     </div>
   </div>
 </div>
@@ -262,11 +499,11 @@
 <div id="resultQMapModal" class="modal-bg hidden" onclick="if(event.target===this) closeResultQMap()">
   <div class="modal-card" style="max-width:520px;">
     <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-      <h2 style="margin:0;">🧭 Question Navigator (Direct Jump)</h2>
+      <h2 style="margin:0;" data-i18n="mod_qmap_t">🧭 Question Navigator (Direct Jump)</h2>
       <button type="button" class="btn btn-sm btn-outline" onclick="closeResultQMap()">✕</button>
     </div>
     <div id="resultQMapLegend" class="row" style="gap:6px; font-size:0.75rem; margin-bottom:6px;"></div>
-    <p class="small-muted">Kisi bhi question number par tap karein — seedha us sawal par jump ho jayega.</p>
+    <p class="small-muted" data-i18n="mod_qmap_d">Kisi bhi question number par tap karein — seedha us sawal par jump ho jayega.</p>
     <div id="resultQMapGrid" class="res-qmap-grid"></div>
   </div>
 </div>
@@ -288,11 +525,53 @@
 
 <main class="container">
 
-  <!-- SCREEN 1: MY LIBRARY & TEST SETUP -->
+  <!-- SCREEN 1: DECORATIVE HOME DASHBOARD, MY LIBRARY & TEST SETUP -->
   <section id="sec-library">
+    <!-- INTERACTIVE LIQUID GLASS HOME HERO DASHBOARD -->
+    <div id="homeHeroCard" class="home-hero">
+      <div class="hero-top">
+        <div>
+          <div id="heroGreeting" class="hero-greet">✨ Welcome Back, Shubham!</div>
+          <div class="hero-sub" data-i18n="hero_sub">All-Subject AI Quiz Engine • SSC CGL • UPSSSC • Railway • PCS</div>
+        </div>
+        <span class="badge b-green"><span class="live-dot"></span> <span data-i18n="hero_ready">Liquid Glass Ready</span></span>
+      </div>
+
+      <div class="hero-stats">
+        <div class="h-stat" onclick="hapticTap(); document.getElementById('libraryCardWrap').scrollIntoView({behavior:'smooth'})">
+          <div id="hsBooks" class="h-stat-val" style="color:#60a5fa;">0</div>
+          <div class="h-stat-lbl" data-i18n="hs_books">📚 PDFs Saved</div>
+        </div>
+        <div class="h-stat" onclick="hapticTap(); switchTab('vault')">
+          <div id="hsTests" class="h-stat-val" style="color:#c084fc;">0</div>
+          <div class="h-stat-lbl" data-i18n="hs_tests">📝 Saved Tests</div>
+        </div>
+        <div class="h-stat" onclick="hapticTap(); switchTab('history')">
+          <div id="hsAcc" class="h-stat-val" style="color:#4ade80;">--%</div>
+          <div class="h-stat-lbl" data-i18n="hs_acc">🎯 Avg Accuracy</div>
+        </div>
+        <div class="h-stat" onclick="hapticTap(); switchTab('vault')">
+          <div id="hsMistakes" class="h-stat-val" style="color:#fbbf24;">0</div>
+          <div class="h-stat-lbl" data-i18n="hs_mistakes">🔥 Mistake Bank</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button id="btnHeroResume" type="button" class="btn btn-sm btn-green hidden" onclick="hapticTap(); resumeLastStudyFromHero()">⚡ Resume Last PDF</button>
+        <button id="btnHeroMistakes" type="button" class="btn btn-sm btn-purple hidden" onclick="hapticTap(); launchGlobalMistakeTest()" data-i18n="hero_prac_m">🔁 Practice Mistakes</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="hapticTap(); document.getElementById('pdfUploadInput').click()" data-i18n="hero_up">📤 Upload PDF</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="hapticTap(); switchTab('settings')" data-i18n="hero_apis">🔑 AI & APIs</button>
+      </div>
+
+      <div id="heroQuoteBox" class="hero-quote">
+        <span>💡</span>
+        <span id="heroQuoteText">Consistent daily mock practice turns weak topics into top exam scores.</span>
+      </div>
+    </div>
+
     <div id="lastActivityBanner" class="last-banner hidden"></div>
 
-    <div class="card">
+    <div id="libraryCardWrap" class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
         <h2 style="margin:0;" data-i18n="lib_title">📚 My Library (Sabhi Subjects ki PDFs)</h2>
         <label class="btn btn-sm btn-green" style="margin:0; color:#fff;">
@@ -306,47 +585,47 @@
 
     <div id="setupCard" class="card hidden">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-        <h2 style="margin:0;">⚙️ Custom Test Setup: <span id="selectedBookName" style="color:#60a5fa;"></span></h2>
-        <button class="btn btn-sm btn-outline" onclick="closeSetup()">Band Karein</button>
+        <h2 style="margin:0;"><span data-i18n="setup_title">⚙️ Custom Test Setup:</span> <span id="selectedBookName" style="color:#60a5fa;"></span></h2>
+        <button class="btn btn-sm btn-outline" onclick="closeSetup()" data-i18n="btn_close">Band Karein</button>
       </div>
 
       <div class="grid2">
         <div>
-          <label>Start Page (1 se <span id="maxPageSpan"></span>)</label>
+          <label><span data-i18n="lbl_start_p">Start Page (1 to</span> <span id="maxPageSpan"></span>)</label>
           <input type="number" id="cfgStartPage" min="1" value="1" oninput="updatePatternPreview()" />
         </div>
         <div>
-          <label>End Page</label>
+          <label data-i18n="lbl_end_p">End Page</label>
           <input type="number" id="cfgEndPage" min="1" value="2" oninput="updatePatternPreview()" />
         </div>
         <div>
-          <label>Har Page se Questions</label>
+          <label data-i18n="lbl_q_per_p">Har Page se Questions</label>
           <input type="number" id="cfgQPerPage" min="1" max="25" value="10" oninput="updatePatternPreview()" />
         </div>
         <div>
-          <label>Total Questions Cap (Optional)</label>
-          <input type="number" id="cfgTotalCap" min="1" placeholder="Auto (Pages x Q)" oninput="updatePatternPreview()" />
+          <label data-i18n="lbl_total_cap">Total Questions Cap (Optional)</label>
+          <input type="number" id="cfgTotalCap" min="1" data-i18n-ph="ph_total_cap" placeholder="Auto (Pages x Q)" oninput="updatePatternPreview()" />
         </div>
         <div>
-          <label>Smart PDF Scan Engine</label>
+          <label data-i18n="lbl_scan_mode">Smart PDF Scan Engine</label>
           <select id="cfgScanMode">
-            <option value="auto">⚡ Turbo Auto (Text: Fast Table+Text | Scanned: Parallel OCR)</option>
-            <option value="hybrid">🔍 Deep Hybrid (Text + Visual Image Cross-Check)</option>
-            <option value="scanned_hd">📷 Force Scanned HD OCR (Image-Only PDF ke liye)</option>
+            <option value="auto" data-i18n="opt_scan_auto">⚡ Turbo Auto (Text: Fast Table+Text | Scanned: Parallel OCR)</option>
+            <option value="hybrid" data-i18n="opt_scan_hyb">🔍 Deep Hybrid (Text + Visual Image Cross-Check)</option>
+            <option value="scanned_hd" data-i18n="opt_scan_ocr">📷 Force Scanned HD OCR (Image-Only PDF ke liye)</option>
           </select>
         </div>
         <div>
-          <label>Generation Speed (Extreme Multi-AI Pool)</label>
+          <label data-i18n="lbl_gen_speed">Generation Speed (Extreme Multi-AI Pool)</label>
           <select id="cfgConcurrency">
-            <option value="auto_max" selected>⚡ EXTREME HYPER (Auto = All Active AIs Parallel, up to 12x)</option>
-            <option value="12">🔥 Extreme 12 Parallel Workers (100–250 Pages Fastest)</option>
-            <option value="8">🚀 Hyper 8 Parallel Workers</option>
-            <option value="4">⚡ Balanced 4 Parallel Workers</option>
-            <option value="2">🛡 Safe 2 Workers</option>
+            <option value="auto_max" selected data-i18n="opt_sp_auto">⚡ EXTREME HYPER (Auto = All Active AIs Parallel, up to 12x)</option>
+            <option value="12" data-i18n="opt_sp_12">🔥 Extreme 12 Parallel Workers (100–250 Pages Fastest)</option>
+            <option value="8" data-i18n="opt_sp_8">🚀 Hyper 8 Parallel Workers</option>
+            <option value="4" data-i18n="opt_sp_4">⚡ Balanced 4 Parallel Workers</option>
+            <option value="2" data-i18n="opt_sp_2">🛡 Safe 2 Workers</option>
           </select>
         </div>
         <div>
-          <label>Exam Marking Pattern</label>
+          <label data-i18n="lbl_marking">Exam Marking Pattern</label>
           <select id="cfgMarking">
             <option value="2,0.5">SSC CGL (+2 / -0.5)</option>
             <option value="1,0.25">UPSSSC / Railway (+1 / -0.25)</option>
@@ -355,7 +634,7 @@
           </select>
         </div>
         <div>
-          <label>Time Limit Mode (English Options)</label>
+          <label data-i18n="lbl_time_mode">Time Limit Mode (English Options)</label>
           <select id="cfgTimeMode" onchange="onTimeModeChange()">
             <option value="auto">⏱ Auto Exam Timer (48 sec / Q Total)</option>
             <option value="none">∞ No Time Limit (Untimed Practice)</option>
@@ -363,9 +642,9 @@
           </select>
         </div>
         <div>
-          <label>Subject / Topic (All Subjects Supported)</label>
+          <label data-i18n="lbl_subject">Subject / Topic (All Subjects Supported)</label>
           <select id="cfgSubject">
-            <option value="Auto-Detect Subject">✨ Auto-Detect Subject (PDF se khud samjhega)</option>
+            <option value="Auto-Detect Subject" data-i18n="opt_sub_auto">✨ Auto-Detect Subject (PDF se khud samjhega)</option>
             <option value="History (Itihas)">History (Ancient / Medieval / Modern)</option>
             <option value="Polity & Constitution">Polity & Indian Constitution</option>
             <option value="Geography (Bhugol)">Geography (Indian & World)</option>
@@ -379,20 +658,20 @@
           </select>
         </div>
         <div>
-          <label>Question Pattern & Customisation</label>
+          <label data-i18n="lbl_pattern">Question Pattern & Customisation</label>
           <select id="cfgPattern" onchange="onPatternModeChange()">
-            <option value="latest_exam" selected>🔥 Latest Exam Pattern (Auto 2025-26 SSC/UPSSSC/PCS Mix)</option>
-            <option value="oneliner">⚡ Direct Normal MCQ Only (One-Liner)</option>
-            <option value="per_page_custom">📄 Custom: Per Page Type-Wise Count (Optional)</option>
-            <option value="total_custom">🔢 Custom: Total Quiz Type-Wise Count (Optional)</option>
-            <option value="ratio_custom">⚖️ Custom: Type Ratio Mode (e.g. 5 : 2 : 2 : 1)</option>
+            <option value="latest_exam" selected data-i18n="opt_pat_latest">🔥 Latest Exam Pattern (Auto 2025-26 SSC/UPSSSC/PCS Mix)</option>
+            <option value="oneliner" data-i18n="opt_pat_one">⚡ Direct Normal MCQ Only (One-Liner)</option>
+            <option value="per_page_custom" data-i18n="opt_pat_pg">📄 Custom: Per Page Type-Wise Count (Optional)</option>
+            <option value="total_custom" data-i18n="opt_pat_tot">🔢 Custom: Total Quiz Type-Wise Count (Optional)</option>
+            <option value="ratio_custom" data-i18n="opt_pat_rat">⚖️ Custom: Type Ratio Mode (e.g. 5 : 2 : 2 : 1)</option>
           </select>
         </div>
         <div>
-          <label>Explanation & API Saver Mode</label>
+          <label data-i18n="lbl_exp_mode">Explanation & API Saver Mode</label>
           <select id="cfgExpMode">
-            <option value="zero_waste" selected>⚡ Fastest + 0 API Waste (Sahi = Google AI Mode | Galat/Skip = Auto In-App)</option>
-            <option value="preload_all">📦 Pre-Load All Explanations (Offline Revision ke Liye)</option>
+            <option value="zero_waste" selected data-i18n="opt_exp_zero">⚡ Fastest + 0 API Waste (Sahi = Google AI Mode | Galat/Skip = Auto In-App)</option>
+            <option value="preload_all" data-i18n="opt_exp_all">📦 Pre-Load All Explanations (Offline Revision ke Liye)</option>
           </select>
         </div>
       </div>
@@ -425,7 +704,7 @@
           <span id="patternPanelTitle">🎯 Question Type Distribution</span>
           <span id="patternPreviewBadge" class="badge b-green">Auto</span>
         </div>
-        <p id="patternPanelHint" class="small-muted" style="margin-bottom:8px;">Jo type nahi chahiye use 0 ya khali chhod dein:</p>
+        <p id="patternPanelHint" class="small-muted" style="margin-bottom:8px;" data-i18n="pat_hint_def">Jo type nahi chahiye use 0 ya khali chhod dein:</p>
         <div class="grid4">
           <div>
             <label id="lblPatNormal">Normal MCQ</label>
@@ -446,7 +725,7 @@
         </div>
       </div>
 
-      <div id="genProgressBox" class="hidden" style="margin-top:14px; padding:12px; background:var(--card2); border:1px solid rgba(59,130,246,.4); border-radius:10px;">
+      <div id="genProgressBox" class="hidden" style="margin-top:14px; padding:12px; background:var(--card2); border:1px solid rgba(59,130,246,.4); border-radius:12px;">
         <div class="row" style="justify-content:space-between; margin-bottom:4px;">
           <span id="genStatusText" class="small-muted" style="color:#93c5fd; font-weight:700;">Shuru ho raha hai...</span>
           <span id="genPercentText" class="badge b-blue" style="font-size:0.82rem;">0%</span>
@@ -460,7 +739,7 @@
         </div>
         <div class="row" style="justify-content:space-between; margin-top:6px;">
           <span id="genMetaText" class="small-muted">AI: Multi-AI Pool</span>
-          <button id="btnCancelGen" type="button" class="btn btn-sm btn-red" onclick="cancelGeneration()">✕ Stop</button>
+          <button id="btnCancelGen" type="button" class="btn btn-sm btn-red" onclick="cancelGeneration()" data-i18n="btn_stop">✕ Stop</button>
         </div>
       </div>
 
@@ -477,10 +756,10 @@
         <h2 style="margin:0;" data-i18n="hist_title">🕒 Quiz Generation & Study History</h2>
         <div class="row">
           <span id="historyTotalBadge" class="badge b-blue">0 Records</span>
-          <button class="btn btn-sm btn-red" onclick="clearAllHistory()">🗑️ Clear All</button>
+          <button class="btn btn-sm btn-red" onclick="clearAllHistory()" data-i18n="btn_clear_all">🗑️ Clear All</button>
         </div>
       </div>
-      <p class="small-muted" style="margin-bottom:12px;">Yahan poora record dikhega ki kis PDF ke kis page se kis page tak, kitne pages aur kitne questions banaye gaye the, aur unmein kya score raha.</p>
+      <p class="small-muted" style="margin-bottom:12px;" data-i18n="hist_desc">Yahan poora record dikhega ki kis PDF ke kis page se kis page tak, kitne pages aur kitne questions banaye gaye the, aur unmein kya score raha.</p>
       <div id="historyList"></div>
     </div>
   </section>
@@ -497,9 +776,9 @@
         <button class="btn btn-sm btn-outline" onclick="changeFont(-0.08)">A-</button>
         <button class="btn btn-sm btn-outline" onclick="changeFont(0.08)">A+</button>
         <button class="btn btn-sm btn-outline" onclick="toggleFullscreen()">⛶</button>
-        <button class="btn btn-sm btn-outline" onclick="togglePauseExam()">⏸ Pause</button>
-        <button class="btn btn-sm btn-outline" onclick="togglePalette()">📋 Palette</button>
-        <button class="btn btn-sm btn-red" onclick="openSubmitModal()">Submit</button>
+        <button class="btn btn-sm btn-outline" onclick="togglePauseExam()" data-i18n="ex_pause">⏸ Pause</button>
+        <button class="btn btn-sm btn-outline" onclick="togglePalette()" data-i18n="ex_palette">📋 Palette</button>
+        <button class="btn btn-sm btn-red" onclick="openSubmitModal()" data-i18n="ex_submit">Submit</button>
       </div>
     </div>
 
@@ -514,7 +793,7 @@
           <button id="btnBookmarkQ" class="btn btn-sm btn-outline" onclick="toggleCurrentBookmark()">☆ Save</button>
         </div>
 
-        <div id="qTimeUpBanner" class="timeup-banner hidden">⏰ Is question ka time limit khatam ho gaya hai — options locked hain.</div>
+        <div id="qTimeUpBanner" class="timeup-banner hidden" data-i18n="ex_timeup">⏰ Is question ka time limit khatam ho gaya hai — options locked hain.</div>
         <div id="qText" class="q-text"></div>
         <div id="optionsContainer"></div>
         <div id="instantExpBox" class="exp-box hidden"></div>
@@ -530,12 +809,12 @@
             <button class="btn btn-sm btn-green" onclick="moveQ(1)" data-i18n="ex_next">Save & Next →</button>
           </div>
         </div>
-        <p class="small-muted" style="margin-top:8px;">Laptop Shortcuts: 1-4 (Option), ← / → (Prev/Next), M (Mark Review), Esc (Clear)</p>
+        <p class="small-muted" style="margin-top:8px;" data-i18n="ex_keys">Laptop Shortcuts: 1-4 (Option), ← / → (Prev/Next), M (Mark Review), Esc (Clear)</p>
       </div>
 
       <div id="palettePanel" class="card palette-panel">
         <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <h2 style="margin:0;">Question Palette</h2>
+          <h2 style="margin:0;" data-i18n="ex_pal_title">Question Palette</h2>
           <button class="btn btn-sm btn-outline" onclick="togglePalette()">✕</button>
         </div>
         <div id="paletteCounts" class="palette-counts"></div>
@@ -550,9 +829,9 @@
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
         <h2 style="margin:0;" data-i18n="res_title">📊 Final Result & Analysis</h2>
         <div class="row">
-          <button class="btn btn-sm btn-purple" onclick="openResultQMap()">🧭 Q-Jump Map</button>
-          <button class="btn btn-sm btn-red" onclick="deleteCurrentResultTest()">🗑️ Delete Test</button>
-          <button class="btn btn-sm btn-outline" onclick="switchTab('library')">Home</button>
+          <button class="btn btn-sm btn-purple" onclick="openResultQMap()" data-i18n="res_qmap">🧭 Q-Jump Map</button>
+          <button class="btn btn-sm btn-red" onclick="deleteCurrentResultTest()" data-i18n="res_del">🗑️ Delete Test</button>
+          <button class="btn btn-sm btn-outline" onclick="switchTab('library')" data-i18n="btn_home">Home</button>
         </div>
       </div>
       <div id="resultStats" class="grid2"></div>
@@ -560,16 +839,24 @@
       <div style="margin-top:14px;">
         <h2 style="font-size:.88rem; color:var(--muted); margin-bottom:6px;" data-i18n="res_page_perf">📄 Page-Wise Performance</h2>
         <table class="mini-tbl">
-          <thead><tr><th>PDF Page</th><th>Total</th><th>Sahi</th><th>Galat</th><th>Skipped</th></tr></thead>
+          <thead>
+            <tr>
+              <th data-i18n="th_page">PDF Page</th>
+              <th data-i18n="th_total">Total</th>
+              <th data-i18n="lbl_sahi">Sahi</th>
+              <th data-i18n="lbl_galat">Galat</th>
+              <th data-i18n="lbl_skipped">Skipped</th>
+            </tr>
+          </thead>
           <tbody id="pageBreakdownBody"></tbody>
         </table>
       </div>
 
       <div class="row" style="margin-top:12px;">
         <button id="btnToggleAutoImg" class="btn btn-sm btn-outline" onclick="toggleAutoRealImages()">🖼️ Auto Real Images: ON</button>
-        <button id="btnFetchLiveExp" class="btn btn-sm btn-amber" onclick="fetchWrongSkippedExplanations(true)">🏛️ Gov Web + Live Verify (Wrong + Skipped)</button>
-        <button id="btnReattemptMistakes" class="btn btn-sm btn-purple" onclick="reattemptMistakes()">🔁 Re-Attempt Wrong & Skipped</button>
-        <button class="btn btn-sm btn-green" onclick="reattemptFullTest()">📝 Poora Test Dobara (Offline)</button>
+        <button id="btnFetchLiveExp" class="btn btn-sm btn-amber" onclick="fetchWrongSkippedExplanations(true)" data-i18n="res_live_verify">🏛️ Gov Web + Live Verify (Wrong + Skipped)</button>
+        <button id="btnReattemptMistakes" class="btn btn-sm btn-purple" onclick="reattemptMistakes()" data-i18n="res_re_m">🔁 Re-Attempt Wrong & Skipped</button>
+        <button class="btn btn-sm btn-green" onclick="reattemptFullTest()" data-i18n="res_re_all">📝 Poora Test Dobara (Offline)</button>
       </div>
       <div id="liveExpProgress" class="hidden" style="margin-top:10px;">
         <span id="liveExpStatus" class="small-muted">Live internet se Hindi explanation aa raha hai...</span>
@@ -595,10 +882,10 @@
         <h2 style="margin:0;" data-i18n="vault_mistake">🎯 Global Mistake Bank</h2>
         <span id="mistakeBankCount" class="badge b-red">0 Questions</span>
       </div>
-      <p class="small-muted" style="margin-bottom:10px;">Har test ke galat aur skipped sawal yahan auto-save hote hain.</p>
+      <p class="small-muted" style="margin-bottom:10px;" data-i18n="vault_m_desc">Har test ke galat aur skipped sawal yahan auto-save hote hain.</p>
       <div class="row">
-        <button id="btnPracticeMistakes" class="btn btn-sm btn-purple" onclick="launchGlobalMistakeTest()">🔁 Practice All Mistakes (Offline)</button>
-        <button class="btn btn-sm btn-outline" onclick="clearMistakeBank()">Clear Mistake Bank</button>
+        <button id="btnPracticeMistakes" class="btn btn-sm btn-purple" onclick="launchGlobalMistakeTest()" data-i18n="vault_m_btn">🔁 Practice All Mistakes (Offline)</button>
+        <button class="btn btn-sm btn-outline" onclick="clearMistakeBank()" data-i18n="vault_m_clr">Clear Mistake Bank</button>
       </div>
     </div>
 
@@ -606,10 +893,10 @@
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
         <h2 style="margin:0;" data-i18n="vault_saved">💾 Saved Tests (Offline Revision)</h2>
         <div class="row">
-          <button class="btn btn-sm btn-red" onclick="clearAllSavedTests()">🗑️ Delete All</button>
-          <button class="btn btn-sm btn-outline" onclick="exportBackup()">⬇ Export Backup</button>
+          <button class="btn btn-sm btn-red" onclick="clearAllSavedTests()" data-i18n="btn_del_all">🗑️ Delete All</button>
+          <button class="btn btn-sm btn-outline" onclick="exportBackup()" data-i18n="btn_export">⬇ Export Backup</button>
           <label class="btn btn-sm btn-outline" style="margin:0;">
-            ⬆ Import Backup
+            <span data-i18n="btn_import">⬆ Import Backup</span>
             <input type="file" id="importBackupInput" accept=".json" class="hidden" />
           </label>
         </div>
@@ -627,65 +914,66 @@
   <section id="sec-settings" class="hidden">
 
     <!-- SHARED ACCESS PASS CARD (NO API KEY NEEDED FOR AUTHORIZED USERS) -->
-    <div class="card" style="border-color: rgba(34,197,94,.55);">
+    <div class="card" style="border-color: rgba(74,222,128,.45);">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
         <h2 style="margin:0;" data-i18n="set_shared">🔐 Owner Shared Access Pass (Bina API Key Chalayein)</h2>
         <span id="sharedPassBadge" class="badge b-grey">Off</span>
       </div>
-      <p class="small-muted" style="margin-bottom:10px;">Agar Owner (<strong>Shubham Patel</strong>) ne aapko Access Link ya Code diya hai, to yahan activate karein—aapko koi API key nahi dalni padegi. Jab tak Owner allow rakhenge, app free chalega; access band hone par aap neeche apni khud ki API keys daal kar chala sakte hain.</p>
+      <p class="small-muted" style="margin-bottom:10px;" data-i18n="set_shared_desc">Agar Owner (Shubham Patel) ne aapko Access Link ya Code diya hai, to yahan activate karein—aapko koi API key nahi dalni padegi. Jab tak Owner allow rakhenge, app free chalega; access band hone par aap neeche apni khud ki API keys daal kar chala sakte hain.</p>
       <div class="grid2" style="margin-bottom:10px;">
         <div>
-          <label>Owner Server URL (Cloudflare Worker)</label>
+          <label data-i18n="lbl_owner_url">Owner Server URL (Cloudflare Worker)</label>
           <input type="text" id="inpProxyUrl" placeholder="https://shubham-quiz-api.xxx.workers.dev" />
         </div>
         <div>
-          <label>Aapka Access Code</label>
-          <input type="text" id="inpAccessCode" placeholder="e.g. didi01 ya friend02" />
+          <label data-i18n="lbl_acc_code">Aapka Access Code</label>
+          <input type="text" id="inpAccessCode" data-i18n-ph="ph_acc_code" placeholder="e.g. didi01 ya friend02" />
         </div>
       </div>
       <div class="row">
-        <button type="button" class="btn btn-green btn-sm" onclick="activateSharedAccess(true)">✅ Access Activate & Check Karein</button>
-        <button type="button" class="btn btn-red btn-sm" onclick="disconnectSharedAccess()">Disconnect / Own Keys Use Karein</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="activateSharedAccess(true)" data-i18n="btn_act_acc">✅ Access Activate & Check Karein</button>
+        <button type="button" class="btn btn-red btn-sm" onclick="disconnectSharedAccess()" data-i18n="btn_dis_acc">Disconnect / Own Keys Use Karein</button>
       </div>
       <div id="sharedProvidersInfo" class="small-muted" style="margin-top:8px;"></div>
 
-      <details style="margin-top:12px; padding:10px; background:var(--card2); border-radius:10px; border:1px solid rgba(56,189,248,.4);">
-        <summary style="cursor:pointer; font-size:0.84rem; font-weight:700; color:#7dd3fc;">👑 Owner Tool (Sirf Shubham Patel): Friend ke Liye 1-Click Access Link Banayein</summary>
-        <p class="small-muted" style="margin:7px 0 9px;">Pehle Cloudflare Worker ke <code>ACCESS_CODES</code> mein naya code (jaise <code>rohit02</code>) add karein, phir wahi code yahan daal kar 1-click WhatsApp link bana lein. Access band karne ke liye Cloudflare se bas wahi code delete kar dein—turant band ho jayega!</p>
+      <details style="margin-top:12px; padding:10px; background:var(--card2); border-radius:12px; border:1px solid rgba(56,189,248,.4);">
+        <summary style="cursor:pointer; font-size:0.84rem; font-weight:700; color:#7dd3fc;" data-i18n="owner_tool_sum">👑 Owner Tool (Sirf Shubham Patel): Friend ke Liye 1-Click Access Link Banayein</summary>
+        <p class="small-muted" style="margin:7px 0 9px;" data-i18n="owner_tool_desc">Pehle Cloudflare Worker ke ACCESS_CODES mein naya code (jaise rohit02) add karein, phir wahi code yahan daal kar 1-click WhatsApp link bana lein. Access band karne ke liye Cloudflare se bas wahi code delete kar dein—turant band ho jayega!</p>
         <div class="row" style="margin-bottom:8px;">
-          <input type="text" id="inpInviteCode" placeholder="Friend ka code likhein (e.g. rohit02)" style="flex:1;" />
-          <button type="button" class="btn btn-sm btn-amber" onclick="generateInviteLink()">🔗 Link Banayein & Copy</button>
+          <input type="text" id="inpInviteCode" data-i18n-ph="ph_inv_code" placeholder="Friend ka code likhein (e.g. rohit02)" style="flex:1;" />
+          <button type="button" class="btn btn-sm btn-amber" onclick="generateInviteLink()" data-i18n="btn_gen_link">🔗 Link Banayein & Copy</button>
         </div>
-        <input type="text" id="outInviteLink" readonly placeholder="Generated 1-click access link yahan aayega..." style="font-size:0.78rem; color:#86efac;" onclick="this.select()" />
+        <input type="text" id="outInviteLink" readonly data-i18n-ph="ph_out_link" placeholder="Generated 1-click access link yahan aayega..." style="font-size:0.78rem; color:#86efac;" onclick="this.select()" />
       </details>
     </div>
+
     <!-- DYNAMIC "+" API KEY & MODEL MANAGER (UNLIMITED KEYS, ANY PROVIDER, ANY MODEL) -->
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
         <h2 style="margin:0;" data-i18n="set_apis">🔑 Apne AI & Gov Search APIs (Jitne Chahein Add Karein)</h2>
         <div class="row">
-          <button type="button" class="btn btn-sm btn-outline" onclick="toggleVaultKeyVis()">👁 Show/Hide</button>
-          <button type="button" class="api-plus-btn" onclick="openAddApiPanel()" title="Nayi API Key / Model Jodein">+</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="toggleVaultKeyVis()" data-i18n="btn_show_hide">👁 Show/Hide</button>
+          <button type="button" class="api-plus-btn" onclick="openAddApiPanel()" title="Add API Key / Model">+</button>
         </div>
       </div>
-      <p class="small-muted" style="margin-bottom:11px;">Upar <strong>+</strong> icon dabakar kisi bhi AI (GPT/ChatGPT, Gemini, Grok, Perplexity, Claude, DeepSeek, Groq, GitHub Free GPT-4o/Grok, Cerebras, Mistral, OpenRouter, SambaNova, Custom AI) ya <strong>Indian Gov Web Search (Tavily/Serper)</strong> ki jitni chahein utni keys aur specific models add karein.</p>
+      <p class="small-muted" style="margin-bottom:11px;" data-i18n="set_apis_desc">Upar + icon dabakar kisi bhi AI (GPT/ChatGPT, Gemini, Grok, Perplexity, Claude, DeepSeek, Groq, GitHub Free GPT-4o/Grok, Cerebras, Mistral, OpenRouter, SambaNova, Nvidia, Cohere, HuggingFace, Custom AI) ya Indian Gov Web Search (Tavily/Serper) ki jitni chahein utni keys aur specific models add karein.</p>
 
       <!-- INLINE "+" ADD API PANEL -->
       <div id="addApiPanel" class="api-add-panel hidden">
         <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <strong style="color:#86efac; font-size:0.9rem;">➕ Nayi 1-Line API Key Add Karein (Auto-Detect)</strong>
-          <button type="button" class="btn btn-sm btn-outline" onclick="closeAddApiPanel()">✕ Band</button>
+          <strong style="color:#86efac; font-size:0.9rem;" data-i18n="add_api_title">➕ Nayi 1-Line API Key Add Karein (Auto-Detect)</strong>
+          <button type="button" class="btn btn-sm btn-outline" onclick="closeAddApiPanel()" data-i18n="btn_close_x">✕ Band</button>
         </div>
 
         <div style="margin-bottom:10px;">
-          <label>Step 1: Apni 1-Line API Key / Token Yahan Paste Karein <span id="newApiLinkHint" class="small-muted"></span></label>
-          <input type="text" id="newApiKeyVal" oninput="autoDetectProviderFromKey()" placeholder="Bas apni key paste karein (github_pat_... / gsk_... / AIza... / tvly-... / sk-...)" />
+          <label><span data-i18n="lbl_api_step1">Step 1: Apni 1-Line API Key / Token Yahan Paste Karein</span> <span id="newApiLinkHint" class="small-muted"></span></label>
+          <input type="text" id="newApiKeyVal" oninput="autoDetectProviderFromKey()" data-i18n-ph="ph_api_key" placeholder="Bas apni key paste karein (github_pat_... / gsk_... / AIza... / tvly-... / sk-...)" />
           <div id="autoDetectMsg" class="auto-det-hint"></div>
         </div>
 
         <div class="grid2" style="margin-bottom:10px;">
           <div>
-            <label>Step 2: AI Provider (Key paste karte hi auto-select hoga)</label>
+            <label data-i18n="lbl_api_step2">Step 2: AI Provider (Key paste karte hi auto-select hoga)</label>
             <select id="newApiProvider" onchange="onProviderChoiceChange()">
               <optgroup label="🔥 100% Free & Ultra-Fast AIs (No Card)">
                 <option value="groq">🔥 Groq (Free 14,400/day — console.groq.com/keys)</option>
@@ -716,25 +1004,25 @@
             </select>
           </div>
           <div>
-            <label>Label / Naam (Optional — khali chhod sakte hain)</label>
+            <label data-i18n="lbl_api_label">Label / Naam (Optional — khali chhod sakte hain)</label>
             <input type="text" id="newApiLabel" placeholder="Auto (e.g. GitHub Free AI 1)" />
           </div>
         </div>
 
         <div class="grid2" style="margin-bottom:10px;">
           <div id="newApiModelWrap">
-            <label>Model Name (Optional — khali chhodein to Auto Latest)</label>
+            <label data-i18n="lbl_api_model">Model Name (Optional — khali chhodein to Auto Latest)</label>
             <input type="text" id="newApiModelVal" placeholder="Auto (Latest Best Model)" />
           </div>
           <div id="newApiBaseUrlWrap" class="hidden">
-            <label>Custom Endpoint URL (OpenAI Chat Completions format)</label>
+            <label data-i18n="lbl_api_url">Custom Endpoint URL (OpenAI Chat Completions format)</label>
             <input type="text" id="newApiBaseUrlVal" placeholder="https://api.example.com/v1/chat/completions" />
           </div>
         </div>
 
         <div class="row">
-          <button type="button" class="btn btn-green btn-sm" onclick="addApiEntryFromForm()">✅ Add to Pool (Auto-ON)</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="closeAddApiPanel()">Cancel</button>
+          <button type="button" class="btn btn-green btn-sm" onclick="addApiEntryFromForm()" data-i18n="btn_add_pool">✅ Add to Pool (Auto-ON)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeAddApiPanel()" data-i18n="btn_cancel">Cancel</button>
         </div>
       </div>
 
@@ -742,18 +1030,18 @@
       <div id="apiVaultList"></div>
 
       <div class="row" style="margin-top:10px;">
-        <button type="button" class="btn btn-green btn-sm" onclick="openAddApiPanel()">➕ Add Another API / Model</button>
-        <button type="button" class="btn btn-amber btn-sm" onclick="testAllKeysLive()">🧪 Sabhi Added APIs Test Karein</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="openAddApiPanel()" data-i18n="btn_add_another">➕ Add Another API / Model</button>
+        <button type="button" class="btn btn-amber btn-sm" onclick="testAllKeysLive()" data-i18n="btn_test_all">🧪 Sabhi Added APIs Test Karein</button>
       </div>
-      <p class="small-muted" style="margin-top:10px;">Saari API keys sirf aapke device mein locally save hoti hain. Jitni zyada keys add karenge, speed utni tez hogi aur rate limit kabhi nahi aayega.</p>
+      <p class="small-muted" style="margin-top:10px;" data-i18n="set_apis_foot">Saari API keys sirf aapke device mein locally save hoti hain. Jitni zyada keys add karenge, speed utni tez hogi aur rate limit kabhi nahi aayega.</p>
     </div>
 
     <div class="card">
       <h2 data-i18n="set_info">🔄 App Update & Owner Info</h2>
-      <p style="font-size:0.9rem; margin-bottom:6px;"><strong>App Name:</strong> Shubham Exam Quiz Pro</p>
-      <p style="font-size:0.9rem; margin-bottom:6px;"><strong>Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v11.0 Interactive Pro • 24x7 Auto-Hosted PWA</p>
-      <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()">🔄 Check & Apply Latest Update Now</button>
+      <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
+      <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v12.0 Liquid Glass Pro • 24x7 Auto-Hosted PWA</p>
+      <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
 
@@ -761,15 +1049,15 @@
 </main>
 
 <nav id="bottomNav" class="nav-bar">
-  <button class="nav-btn active" data-tab="library" onclick="switchTab('library')">📚<span data-i18n="nav_lib">Library</span></button>
-  <button class="nav-btn" data-tab="history" onclick="switchTab('history')">🕒<span data-i18n="nav_hist">History</span></button>
-  <button class="nav-btn" data-tab="vault" onclick="switchTab('vault')">💾<span data-i18n="nav_vault">Vault</span></button>
-  <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">⚙️<span data-i18n="nav_set">Settings</span></button>
+  <button class="nav-btn active" data-tab="library" onclick="hapticTap(); switchTab('library')">📚<span data-i18n="nav_lib">Library</span></button>
+  <button class="nav-btn" data-tab="history" onclick="hapticTap(); switchTab('history')">🕒<span data-i18n="nav_hist">History</span></button>
+  <button class="nav-btn" data-tab="vault" onclick="hapticTap(); switchTab('vault')">💾<span data-i18n="nav_vault">Vault</span></button>
+  <button class="nav-btn" data-tab="settings" onclick="hapticTap(); switchTab('settings')">⚙️<span data-i18n="nav_set">Settings</span></button>
 </nav>
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v11.0 Interactive Pro';
+const APP_VERSION = 'v12.0 Liquid Glass Pro';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -867,76 +1155,277 @@ function cycleTheme() {
   toast(`🎨 Theme: ${THEME_NAMES[next]}`);
 }
 
-// ==================== 3-LANGUAGE SWITCHER (HINGLISH / हिंदी / ENGLISH — 0 API) ====================
+// ==================== 3-LANGUAGE SWITCHER (100% FULL APP: HINGLISH / हिंदी / ENGLISH — 0 API) ====================
 const I18N = {
   hinglish: {
     nav_lib: 'Library', nav_hist: 'History', nav_vault: 'Vault', nav_set: 'Settings',
+    hero_sub: 'All-Subject AI Quiz Engine • SSC CGL • UPSSSC • Railway • PCS',
+    hero_ready: 'Liquid Glass Ready',
+    hs_books: '📚 PDFs Saved', hs_tests: '📝 Saved Tests', hs_acc: '🎯 Avg Accuracy', hs_mistakes: '🔥 Mistake Bank',
+    hero_prac_m: '🔁 Practice Mistakes', hero_up: '📤 Upload PDF', hero_apis: '🔑 AI & APIs',
+    hero_resume: '⚡ Continue Next Pages',
+    hero_quotes: [
+      'Rozana 30 min mock + mistake revision aapko top 1% mein le jaata hai.',
+      'Jo sawal aaj galat hua, use Mistake Bank mein dobara solve karein — exam mein pakka sahi hoga!',
+      'Speed aur Accuracy dono ek saath tab badhte hain jab aap timed tests dete hain.'
+    ],
+    greet_m: '🌅 Good Morning, Shubham!', greet_a: '☀️ Good Afternoon, Shubham!', greet_e: '🌙 Good Evening, Shubham!',
     lib_title: '📚 My Library (Sabhi Subjects ki PDFs)',
     lib_upload: '+ Apni PDF Upload Karein',
     lib_desc: 'Apni kisi bhi subject ki PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) ek baar upload karein—permanently save rahegi aur 1 click mein remove bhi hogi.',
+    lib_empty: 'Abhi koi PDF upload nahi hai. Upar "+ Apni PDF Upload Karein" dabakar kisi bhi subject ki PDF upload karein.',
+    setup_title: '⚙️ Custom Test Setup:', btn_close: 'Band Karein', btn_close_x: '✕ Band', btn_cancel: 'Cancel', btn_stop: '✕ Stop', btn_home: 'Home',
+    lbl_start_p: 'Start Page (1 se', lbl_end_p: 'End Page', lbl_q_per_p: 'Har Page se Questions',
+    lbl_total_cap: 'Total Questions Cap (Optional)', ph_total_cap: 'Auto (Pages x Q)',
+    lbl_scan_mode: 'Smart PDF Scan Engine',
+    opt_scan_auto: '⚡ Turbo Auto (Text: Fast Table+Text | Scanned: Parallel OCR)',
+    opt_scan_hyb: '🔍 Deep Hybrid (Text + Visual Image Cross-Check)',
+    opt_scan_ocr: '📷 Force Scanned HD OCR (Image-Only PDF ke liye)',
+    lbl_gen_speed: 'Generation Speed (Extreme Multi-AI Pool)',
+    opt_sp_auto: '⚡ EXTREME HYPER (Auto = All Active AIs Parallel, up to 12x)',
+    opt_sp_12: '🔥 Extreme 12 Parallel Workers (100–250 Pages Fastest)',
+    opt_sp_8: '🚀 Hyper 8 Parallel Workers', opt_sp_4: '⚡ Balanced 4 Parallel Workers', opt_sp_2: '🛡 Safe 2 Workers',
+    lbl_marking: 'Exam Marking Pattern', lbl_time_mode: 'Time Limit Mode (English Options)',
+    lbl_subject: 'Subject / Topic (All Subjects Supported)', opt_sub_auto: '✨ Auto-Detect Subject (PDF se khud samjhega)',
+    lbl_pattern: 'Question Pattern & Customisation',
+    opt_pat_latest: '🔥 Latest Exam Pattern (Auto 2025-26 SSC/UPSSSC/PCS Mix)',
+    opt_pat_one: '⚡ Direct Normal MCQ Only (One-Liner)',
+    opt_pat_pg: '📄 Custom: Per Page Type-Wise Count (Optional)',
+    opt_pat_tot: '🔢 Custom: Total Quiz Type-Wise Count (Optional)',
+    opt_pat_rat: '⚖️ Custom: Type Ratio Mode (e.g. 5 : 2 : 2 : 1)',
+    lbl_exp_mode: 'Explanation & API Saver Mode',
+    opt_exp_zero: '⚡ Fastest + 0 API Waste (Sahi = Google AI Mode | Galat/Skip = Auto In-App)',
+    opt_exp_all: '📦 Pre-Load All Explanations (Offline Revision ke Liye)',
+    pat_hint_def: 'Jo type nahi chahiye use 0 ya khali chhod dein:',
     btn_start_gen: '⚡ Turbo Test Banayein',
     hist_title: '🕒 Quiz Generation & Study History',
-    res_title: '📊 Final Result & Analysis',
-    res_page_perf: '📄 Page-Wise Performance',
-    flt_all: 'Sabhi', flt_wrong: 'Galat', flt_skip: 'Skipped', flt_right: 'Sahi', flt_mark: 'Marked',
-    vault_mistake: '🎯 Global Mistake Bank',
-    vault_saved: '💾 Saved Tests (Offline Revision)',
-    vault_bm: '⭐ Bookmarked Questions',
-    set_shared: '🔐 Owner Shared Access Pass (Bina API Key Chalayein)',
-    set_apis: '🔑 Apne AI & Gov Search APIs (Jitne Chahein Add Karein)',
-    set_info: '🔄 App Update & Owner Info',
+    hist_desc: 'Yahan poora record dikhega ki kis PDF ke kis page se kis page tak, kitne pages aur kitne questions banaye gaye the, aur unmein kya score raha.',
+    hist_empty: 'Abhi tak koi test generate nahi kiya gaya hai. Jaise hi aap pehla test banayenge, yahan poora record dikhega.',
+    btn_clear_all: '🗑️ Clear All', btn_del_all: '🗑️ Delete All', btn_open_off: '▶ Test Kholen (Offline)', btn_next_pg: '➡ Agle Pages', btn_del: 'Delete',
+    ex_pause: '⏸ Pause', ex_palette: '📋 Palette', ex_submit: 'Submit', ex_pal_title: 'Question Palette',
+    ex_timeup: '⏰ Is question ka time limit khatam ho gaya hai — options locked hain.',
     ex_clear: 'Clear', ex_mark: 'Mark Review & Next', ex_show: '👁 Show Answer', ex_prev: '← Prev', ex_next: 'Save & Next →',
-    btn_make_test: 'Test Banayein', btn_remove: 'Remove',
+    ex_keys: 'Laptop Shortcuts: 1-4 (Option), ← / → (Prev/Next), M (Mark Review), Esc (Clear)',
+    res_title: '📊 Final Result & Analysis', res_qmap: '🧭 Q-Jump Map', res_del: '🗑️ Delete Test',
+    res_page_perf: '📄 Page-Wise Performance', th_page: 'PDF Page', th_total: 'Total',
+    res_live_verify: '🏛️ Gov Web + Live Verify (Wrong + Skipped)', res_re_m: '🔁 Re-Attempt Wrong & Skipped', res_re_all: '📝 Poora Test Dobara (Offline)',
+    flt_all: 'Sabhi', flt_wrong: 'Galat', flt_skip: 'Skipped', flt_right: 'Sahi', flt_mark: 'Marked',
+    vault_mistake: '🎯 Global Mistake Bank', vault_m_desc: 'Har test ke galat aur skipped sawal yahan auto-save hote hain.',
+    vault_m_btn: '🔁 Practice All Mistakes (Offline)', vault_m_clr: 'Clear Mistake Bank',
+    vault_saved: '💾 Saved Tests (Offline Revision)', btn_export: '⬇ Export Backup', btn_import: '⬆ Import Backup',
+    vault_bm: '⭐ Bookmarked Questions', vault_no_tests: 'Abhi koi saved test nahi hai.', vault_no_bm: 'Abhi koi question bookmark nahi kiya gaya hai.',
+    set_shared: '🔐 Owner Shared Access Pass (Bina API Key Chalayein)',
+    set_shared_desc: 'Agar Owner (Shubham Patel) ne aapko Access Link ya Code diya hai, to yahan activate karein—aapko koi API key nahi dalni padegi. Jab tak Owner allow rakhenge, app free chalega; access band hone par aap neeche apni khud ki API keys daal kar chala sakte hain.',
+    lbl_owner_url: 'Owner Server URL (Cloudflare Worker)', lbl_acc_code: 'Aapka Access Code', ph_acc_code: 'e.g. didi01 ya friend02',
+    btn_act_acc: '✅ Access Activate & Check Karein', btn_dis_acc: 'Disconnect / Own Keys Use Karein',
+    owner_tool_sum: '👑 Owner Tool (Sirf Shubham Patel): Friend ke Liye 1-Click Access Link Banayein',
+    owner_tool_desc: 'Pehle Cloudflare Worker ke ACCESS_CODES mein naya code (jaise rohit02) add karein, phir wahi code yahan daal kar 1-click WhatsApp link bana lein. Access band karne ke liye Cloudflare se bas wahi code delete kar dein—turant band ho jayega!',
+    ph_inv_code: 'Friend ka code likhein (e.g. rohit02)', btn_gen_link: '🔗 Link Banayein & Copy', ph_out_link: 'Generated 1-click access link yahan aayega...',
+    set_apis: '🔑 Apne AI & Gov Search APIs (Jitne Chahein Add Karein)', btn_show_hide: '👁 Show/Hide',
+    set_apis_desc: 'Upar + icon dabakar kisi bhi AI (GPT/ChatGPT, Gemini, Grok, Perplexity, Claude, DeepSeek, Groq, GitHub Free GPT-4o/Grok, Cerebras, Mistral, OpenRouter, SambaNova, Nvidia, Cohere, HuggingFace, Custom AI) ya Indian Gov Web Search (Tavily/Serper) ki jitni chahein utni keys aur specific models add karein.',
+    add_api_title: '➕ Nayi 1-Line API Key Add Karein (Auto-Detect)',
+    lbl_api_step1: 'Step 1: Apni 1-Line API Key / Token Yahan Paste Karein', ph_api_key: 'Bas apni key paste karein (github_pat_... / gsk_... / AIza... / tvly-... / sk-...)',
+    lbl_api_step2: 'Step 2: AI Provider (Key paste karte hi auto-select hoga)',
+    lbl_api_label: 'Label / Naam (Optional — khali chhod sakte hain)', lbl_api_model: 'Model Name (Optional — khali chhodein to Auto Latest)',
+    lbl_api_url: 'Custom Endpoint URL (OpenAI Chat Completions format)',
+    btn_add_pool: '✅ Add to Pool (Auto-ON)', btn_add_another: '➕ Add Another API / Model', btn_test_all: '🧪 Sabhi Added APIs Test Karein',
+    set_apis_foot: 'Saari API keys sirf aapke device mein locally save hoti hain. Jitni zyada keys add karenge, speed utni tez hogi aur rate limit kabhi nahi aayega.',
+    api_empty: 'Abhi koi personal API key add nahi hai. Upar green + button dabakar apni 1-line API key paste karein.',
+    set_info: '🔄 App Update & Owner Info', lbl_app_name: 'App Name:', lbl_owner_name: 'Owner:', btn_check_upd: '🔄 Check & Apply Latest Update Now',
+    mod_pause_t: '⏸ Test Paused', mod_pause_d: 'Timer ruk gaya hai. Ready hone par wahi se continue karein.', mod_pause_b: '▶ Resume Test',
+    mod_rev_t: '🔒 Shared Access Band Ho Gaya Hai', mod_rev_d: 'Owner (Shubham Patel) ne aapka shared access code band kar diya hai. Ab is app ko chalane ke liye Settings mein apni khud ki free API keys dalein.', mod_rev_b: '⚙️ Settings Mein Apni API Key Dalein',
+    mod_sub_t: '📋 Exam Submit Summary', mod_sub_d: 'Final submit karne se pehle apna status check karein:', mod_sub_back: 'Wapas Jayein', mod_sub_ok: 'Confirm Submit',
+    mod_qmap_t: '🧭 Question Navigator (Direct Jump)', mod_qmap_d: 'Kisi bhi question number par tap karein — seedha us sawal par jump ho jayega.',
+    btn_make_test: 'Test Banayein', btn_remove: 'Remove', btn_start_off: 'Start (Offline)',
     lbl_your_ans: 'Aapka Jawab', lbl_correct_ans: '✅ Sahi Jawab (Touch karein direct AI Mode solution ke liye)',
     lbl_sahi: 'Sahi', lbl_galat: 'Galat', lbl_skipped: 'Skipped',
     lbl_score: 'Final Score', lbl_acc: 'Accuracy', lbl_time: 'Total Time',
-    btn_real_img: '🖼️ Real Image Dekhein (0 API)'
+    btn_real_img: '🖼️ Real Image Dekhein (0 API)',
+    inapp_head: '✨ In-App AI + 🏛️ Gov Web Mode (No App Switch)',
+    chip_gov: '🏛️ Gov & NCERT Explain', chip_det: '📖 Detail Explain', chip_trk: '🧠 Yaad Trick', chip_fct: '📌 5 Extra Exam Facts',
+    ph_doubt: 'Is sawal par koi bhi doubt yahi poochein...', btn_ask: 'Poochein',
+    opt_sahi_inapp: '🤖 Optional: Is sahi sawal par In-App AI / Gov Web / Yaad Trick chahiye? (Tap karein)',
+    btn_recheck: '🧪 Re-Check'
   },
   hi: {
     nav_lib: 'लाइब्रेरी', nav_hist: 'इतिहास', nav_vault: 'वॉल्ट', nav_set: 'सेटिंग्स',
+    hero_sub: 'सभी विषयों का AI क्विज़ इंजन • SSC CGL • UPSSSC • रेलवे • PCS',
+    hero_ready: 'लिक्विड ग्लास सक्रिय',
+    hs_books: '📚 सेव PDFs', hs_tests: '📝 सेव टेस्ट', hs_acc: '🎯 औसत सटीकता', hs_mistakes: '🔥 मिस्टेक बैंक',
+    hero_prac_m: '🔁 गलतियों का अभ्यास', hero_up: '📤 PDF अपलोड करें', hero_apis: '🔑 AI व APIs',
+    hero_resume: '⚡ अगले पेज से जारी रखें',
+    hero_quotes: [
+      'रोज़ाना 30 मिनट मॉक टेस्ट और गलतियों का रिवीज़न आपको टॉप 1% में पहुँचा देता है।',
+      'जो सवाल आज गलत हुआ, उसे मिस्टेक बैंक में दोबारा हल करें — परीक्षा में पक्का सही होगा!',
+      'टाइमर के साथ अभ्यास करने से गति और सटीकता दोनों एक साथ बढ़ती हैं।'
+    ],
+    greet_m: '🌅 सुप्रभात, शुभम!', greet_a: '☀️ नमस्कार, शुभम!', greet_e: '🌙 शुभ संध्या, शुभम!',
     lib_title: '📚 मेरी लाइब्रेरी (सभी विषयों की PDF)',
     lib_upload: '+ अपनी PDF अपलोड करें',
     lib_desc: 'अपनी किसी भी विषय की PDF (इतिहास, राजव्यवस्था, भूगोल, अर्थव्यवस्था, विज्ञान, कंप्यूटर, सामान्य ज्ञान, हिंदी/अंग्रेज़ी, गणित) एक बार अपलोड करें—हमेशा सुरक्षित रहेगी और 1 क्लिक में हट भी जाएगी।',
+    lib_empty: 'अभी कोई PDF अपलोड नहीं है। ऊपर "+ अपनी PDF अपलोड करें" दबाकर किसी भी विषय की PDF अपलोड करें।',
+    setup_title: '⚙️ कस्टम टेस्ट सेटअप:', btn_close: 'बंद करें', btn_close_x: '✕ बंद', btn_cancel: 'रद्द करें', btn_stop: '✕ रोकें', btn_home: 'होम',
+    lbl_start_p: 'प्रारंभ पेज (1 से', lbl_end_p: 'अंतिम पेज', lbl_q_per_p: 'प्रति पेज प्रश्न संख्या',
+    lbl_total_cap: 'कुल प्रश्न सीमा (वैकल्पिक)', ph_total_cap: 'ऑटो (पेज x प्रश्न)',
+    lbl_scan_mode: 'स्मार्ट PDF स्कैन इंजन',
+    opt_scan_auto: '⚡ टर्बो ऑटो (टेक्स्ट: तेज़ टेबल+टेक्स्ट | स्कैन्ड: पैरेलल OCR)',
+    opt_scan_hyb: '🔍 डीप हाइब्रिड (टेक्स्ट + इमेज क्रॉस-चेक)',
+    opt_scan_ocr: '📷 स्कैन्ड HD OCR (केवल इमेज PDF के लिए)',
+    lbl_gen_speed: 'निर्माण गति (एक्स्ट्रीम मल्टी-AI पूल)',
+    opt_sp_auto: '⚡ एक्स्ट्रीम हाइपर (ऑटो = सभी सक्रिय AI एक साथ, 12x तक)',
+    opt_sp_12: '🔥 एक्स्ट्रीम 12 पैरेलल वर्कर्स (100–250 पेज सबसे तेज़)',
+    opt_sp_8: '🚀 हाइपर 8 पैरेलल वर्कर्स', opt_sp_4: '⚡ संतुलित 4 पैरेलल वर्कर्स', opt_sp_2: '🛡 सुरक्षित 2 वर्कर्स',
+    lbl_marking: 'अंक प्रणाली (Marking)', lbl_time_mode: 'समय सीमा विकल्प (Time Limit)',
+    lbl_subject: 'विषय / टॉपिक (सभी विषय समर्थित)', opt_sub_auto: '✨ ऑटो-डिटेक्ट विषय (PDF से स्वतः पहचानेगा)',
+    lbl_pattern: 'प्रश्न पैटर्न एवं कस्टमाइज़ेशन',
+    opt_pat_latest: '🔥 नवीनतम परीक्षा पैटर्न (2025-26 SSC/UPSSSC/PCS मिक्स)',
+    opt_pat_one: '⚡ केवल सामान्य वन-लाइनर MCQ',
+    opt_pat_pg: '📄 कस्टम: प्रति पेज प्रकार-वार संख्या (वैकल्पिक)',
+    opt_pat_tot: '🔢 कस्टम: कुल क्विज़ प्रकार-वार संख्या (वैकल्पिक)',
+    opt_pat_rat: '⚖️ कस्टम: प्रश्न प्रकार अनुपात (जैसे 5 : 2 : 2 : 1)',
+    lbl_exp_mode: 'व्याख्या व API सेवर मोड',
+    opt_exp_zero: '⚡ सबसे तेज़ + 0 API बर्बादी (सही = Google AI मोड | गलत/छोड़े = इन-ऐप)',
+    opt_exp_all: '📦 सभी व्याख्याएँ पहले से लोड करें (ऑफ़लाइन रिवीज़न)',
+    pat_hint_def: 'जो प्रकार नहीं चाहिए उसे 0 या खाली छोड़ दें:',
     btn_start_gen: '⚡ टर्बो टेस्ट बनाएँ',
     hist_title: '🕒 क्विज़ निर्माण व अध्ययन इतिहास',
-    res_title: '📊 अंतिम परिणाम एवं विश्लेषण',
-    res_page_perf: '📄 पेज-वार प्रदर्शन',
-    flt_all: 'सभी', flt_wrong: 'गलत', flt_skip: 'छोड़े गए', flt_right: 'सही', flt_mark: 'चिह्नित',
-    vault_mistake: '🎯 ग्लोबल मिस्टेक बैंक',
-    vault_saved: '💾 सेव किए गए टेस्ट (ऑफ़लाइन रिवीज़न)',
-    vault_bm: '⭐ बुकमार्क प्रश्न',
-    set_shared: '🔐 ओनर शेयर्ड एक्सेस पास (बिना API कुंजी चलाएँ)',
-    set_apis: '🔑 अपने AI व सरकारी खोज APIs (जितने चाहें जोड़ें)',
-    set_info: '🔄 ऐप अपडेट व ओनर जानकारी',
+    hist_desc: 'यहाँ पूरा रिकॉर्ड दिखेगा कि किस PDF के किस पेज से किस पेज तक, कितने पेज और कितने प्रश्न बनाए गए थे, और उनमें आपका क्या स्कोर रहा।',
+    hist_empty: 'अभी तक कोई टेस्ट नहीं बनाया गया है। पहला टेस्ट बनाते ही यहाँ पूरा रिकॉर्ड दिखाई देगा।',
+    btn_clear_all: '🗑️ सब साफ़ करें', btn_del_all: '🗑️ सब हटाएँ', btn_open_off: '▶ टेस्ट खोलें (ऑफ़लाइन)', btn_next_pg: '➡ अगले पेज', btn_del: 'हटाएँ',
+    ex_pause: '⏸ रोकें', ex_palette: '📋 पैलेट', ex_submit: 'सबमिट', ex_pal_title: 'प्रश्न पैलेट',
+    ex_timeup: '⏰ इस प्रश्न की समय सीमा समाप्त हो गई है — विकल्प लॉक हैं।',
     ex_clear: 'हटाएँ', ex_mark: 'रिव्यू व अगला', ex_show: '👁 उत्तर देखें', ex_prev: '← पिछला', ex_next: 'सेव व अगला →',
-    btn_make_test: 'टेस्ट बनाएँ', btn_remove: 'हटाएँ',
+    ex_keys: 'लैपटॉप शॉर्टकट: 1-4 (विकल्प), ← / → (पिछला/अगला), M (मार्क रिव्यू), Esc (साफ़ करें)',
+    res_title: '📊 अंतिम परिणाम एवं विश्लेषण', res_qmap: '🧭 प्रश्न मैप', res_del: '🗑️ टेस्ट हटाएँ',
+    res_page_perf: '📄 पेज-वार प्रदर्शन', th_page: 'PDF पेज', th_total: 'कुल',
+    res_live_verify: '🏛️ सरकारी वेब + लाइव सत्यापन (गलत + छोड़े गए)', res_re_m: '🔁 गलत व छोड़े गए दोबारा दें', res_re_all: '📝 पूरा टेस्ट दोबारा (ऑफ़लाइन)',
+    flt_all: 'सभी', flt_wrong: 'गलत', flt_skip: 'छोड़े गए', flt_right: 'सही', flt_mark: 'चिह्नित',
+    vault_mistake: '🎯 ग्लोबल मिस्टेक बैंक', vault_m_desc: 'हर टेस्ट के गलत और छोड़े गए प्रश्न यहाँ अपने-आप सेव हो जाते हैं।',
+    vault_m_btn: '🔁 सभी गलतियों का अभ्यास (ऑफ़लाइन)', vault_m_clr: 'मिस्टेक बैंक साफ़ करें',
+    vault_saved: '💾 सेव किए गए टेस्ट (ऑफ़लाइन रिवीज़न)', btn_export: '⬇ बैकअप डाउनलोड', btn_import: '⬆ बैकअप इम्पोर्ट',
+    vault_bm: '⭐ बुकमार्क प्रश्न', vault_no_tests: 'अभी कोई सेव टेस्ट नहीं है।', vault_no_bm: 'अभी कोई प्रश्न बुकमार्क नहीं किया गया है।',
+    set_shared: '🔐 ओनर शेयर्ड एक्सेस पास (बिना API कुंजी चलाएँ)',
+    set_shared_desc: 'यदि ओनर (शुभम पटेल) ने आपको एक्सेस लिंक या कोड दिया है, तो यहाँ सक्रिय करें—आपको कोई API कुंजी नहीं डालनी पड़ेगी। जब तक ओनर अनुमति रखेंगे ऐप चलेगा; एक्सेस बंद होने पर आप नीचे अपनी API कुंजियाँ डालकर चला सकते हैं।',
+    lbl_owner_url: 'ओनर सर्वर URL (Cloudflare Worker)', lbl_acc_code: 'आपका एक्सेस कोड', ph_acc_code: 'जैसे didi01 या friend02',
+    btn_act_acc: '✅ एक्सेस सक्रिय व जाँच करें', btn_dis_acc: 'डिस्कनेक्ट / अपनी API कुंजी उपयोग करें',
+    owner_tool_sum: '👑 ओनर टूल (केवल शुभम पटेल): दोस्त के लिए 1-क्लिक एक्सेस लिंक बनाएँ',
+    owner_tool_desc: 'पहले Cloudflare Worker के ACCESS_CODES में नया कोड जोड़ें, फिर वही कोड यहाँ डालकर 1-क्लिक व्हाट्सऐप लिंक बना लें। एक्सेस बंद करने के लिए Cloudflare से वह कोड हटा दें—तुरंत बंद हो जाएगा!',
+    ph_inv_code: 'दोस्त का कोड लिखें (जैसे rohit02)', btn_gen_link: '🔗 लिंक बनाएँ व कॉपी करें', ph_out_link: 'बनाया गया 1-क्लिक एक्सेस लिंक यहाँ दिखेगा...',
+    set_apis: '🔑 अपने AI व सरकारी खोज APIs (जितने चाहें जोड़ें)', btn_show_hide: '👁 दिखाएँ/छिपाएँ',
+    set_apis_desc: 'ऊपर + आइकन दबाकर किसी भी AI (ChatGPT, Gemini, Grok, Perplexity, Claude, DeepSeek, Groq, GitHub फ्री GPT-4o/Grok, Cerebras, Mistral, OpenRouter, SambaNova, Nvidia, Cohere, HuggingFace, कस्टम AI) या सरकारी वेब सर्च (Tavily/Serper) की जितनी चाहें उतनी कुंजियाँ व मॉडल जोड़ें।',
+    add_api_title: '➕ नई 1-लाइन API कुंजी जोड़ें (ऑटो-डिटेक्ट)',
+    lbl_api_step1: 'चरण 1: अपनी 1-लाइन API कुंजी / टोकन यहाँ पेस्ट करें', ph_api_key: 'बस अपनी कुंजी पेस्ट करें (github_pat_... / gsk_... / AIza... / tvly-... / sk-...)',
+    lbl_api_step2: 'चरण 2: AI प्रदाता (कुंजी पेस्ट करते ही स्वतः चुना जाएगा)',
+    lbl_api_label: 'लेबल / नाम (वैकल्पिक — खाली छोड़ सकते हैं)', lbl_api_model: 'मॉडल का नाम (वैकल्पिक — खाली छोड़ने पर ऑटो लेटेस्ट)',
+    lbl_api_url: 'कस्टम एंडपॉइंट URL (OpenAI Chat Completions प्रारूप)',
+    btn_add_pool: '✅ पूल में जोड़ें (ऑटो-ON)', btn_add_another: '➕ एक और API / मॉडल जोड़ें', btn_test_all: '🧪 सभी जोड़ी गई APIs जाँचें',
+    set_apis_foot: 'सभी API कुंजियाँ केवल आपके डिवाइस में सुरक्षित रहती हैं। जितनी अधिक कुंजियाँ जोड़ेंगे, गति उतनी तेज़ होगी और लिमिट कभी नहीं आएगी।',
+    api_empty: 'अभी कोई व्यक्तिगत API कुंजी नहीं जोड़ी गई है। ऊपर हरे + बटन को दबाकर अपनी 1-लाइन कुंजी पेस्ट करें।',
+    set_info: '🔄 ऐप अपडेट व ओनर जानकारी', lbl_app_name: 'ऐप का नाम:', lbl_owner_name: 'ओनर:', btn_check_upd: '🔄 नवीनतम अपडेट जाँचें व लागू करें',
+    mod_pause_t: '⏸ टेस्ट रुका हुआ है', mod_pause_d: 'टाइमर रुक गया है। तैयार होने पर वहीं से जारी रखें।', mod_pause_b: '▶ टेस्ट जारी रखें',
+    mod_rev_t: '🔒 शेयर्ड एक्सेस बंद हो गया है', mod_rev_d: 'ओनर (शुभम पटेल) ने आपका शेयर्ड एक्सेस कोड बंद कर दिया है। अब आगे चलाने के लिए सेटिंग्स में अपनी निःशुल्क API कुंजियाँ डालें।', mod_rev_b: '⚙️ सेटिंग्स में अपनी API कुंजी डालें',
+    mod_sub_t: '📋 परीक्षा सबमिट सारांश', mod_sub_d: 'अंतिम सबमिट करने से पहले अपनी स्थिति जाँचें:', mod_sub_back: 'वापस जाएँ', mod_sub_ok: 'सबमिट पुष्टि करें',
+    mod_qmap_t: '🧭 प्रश्न नेविगेटर (सीधा जंप)', mod_qmap_d: 'किसी भी प्रश्न संख्या पर टैप करें — सीधे उस प्रश्न पर पहुँच जाएँगे।',
+    btn_make_test: 'टेस्ट बनाएँ', btn_remove: 'हटाएँ', btn_start_off: 'शुरू करें (ऑफ़लाइन)',
     lbl_your_ans: 'आपका उत्तर', lbl_correct_ans: '✅ सही उत्तर (सीधे AI मोड समाधान के लिए टच करें)',
     lbl_sahi: 'सही', lbl_galat: 'गलत', lbl_skipped: 'छोड़ा गया',
     lbl_score: 'अंतिम स्कोर', lbl_acc: 'सटीकता', lbl_time: 'कुल समय',
-    btn_real_img: '🖼️ असली फ़ोटो देखें (0 API)'
+    btn_real_img: '🖼️ असली फ़ोटो देखें (0 API)',
+    inapp_head: '✨ इन-ऐप AI + 🏛️ सरकारी वेब मोड (बिना ऐप बदले)',
+    chip_gov: '🏛️ सरकारी व NCERT व्याख्या', chip_det: '📖 विस्तृत व्याख्या', chip_trk: '🧠 याद करने की ट्रिक', chip_fct: '📌 5 अतिरिक्त परीक्षा तथ्य',
+    ph_doubt: 'इस प्रश्न पर कोई भी संदेह यहीं पूछें...', btn_ask: 'पूछें',
+    opt_sahi_inapp: '🤖 वैकल्पिक: इस सही प्रश्न पर इन-ऐप AI / सरकारी वेब / ट्रिक चाहिए? (टैप करें)',
+    btn_recheck: '🧪 पुनः जाँचें'
   },
   en: {
     nav_lib: 'Library', nav_hist: 'History', nav_vault: 'Vault', nav_set: 'Settings',
+    hero_sub: 'All-Subject AI Quiz Engine • SSC CGL • UPSSSC • Railway • PCS',
+    hero_ready: 'Liquid Glass Ready',
+    hs_books: '📚 PDFs Saved', hs_tests: '📝 Saved Tests', hs_acc: '🎯 Avg Accuracy', hs_mistakes: '🔥 Mistake Bank',
+    hero_prac_m: '🔁 Practice Mistakes', hero_up: '📤 Upload PDF', hero_apis: '🔑 AI & APIs',
+    hero_resume: '⚡ Continue Next Pages',
+    hero_quotes: [
+      'Daily 30-minute mock practice + mistake revision puts you in the top 1%.',
+      'Re-attempt every wrong question from your Mistake Bank to lock in accuracy.',
+      'Timed tests sharpen both speed and decision-making for real exam day.'
+    ],
+    greet_m: '🌅 Good Morning, Shubham!', greet_a: '☀️ Good Afternoon, Shubham!', greet_e: '🌙 Good Evening, Shubham!',
     lib_title: '📚 My Library (All-Subject PDFs)',
     lib_upload: '+ Upload Your PDF',
     lib_desc: 'Upload any subject PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) once—stored permanently on your device with 1-click removal.',
+    lib_empty: 'No PDF uploaded yet. Tap "+ Upload Your PDF" above to add any subject PDF.',
+    setup_title: '⚙️ Custom Test Setup:', btn_close: 'Close', btn_close_x: '✕ Close', btn_cancel: 'Cancel', btn_stop: '✕ Stop', btn_home: 'Home',
+    lbl_start_p: 'Start Page (1 to', lbl_end_p: 'End Page', lbl_q_per_p: 'Questions Per Page',
+    lbl_total_cap: 'Total Questions Cap (Optional)', ph_total_cap: 'Auto (Pages x Q)',
+    lbl_scan_mode: 'Smart PDF Scan Engine',
+    opt_scan_auto: '⚡ Turbo Auto (Text: Fast Table+Text | Scanned: Parallel OCR)',
+    opt_scan_hyb: '🔍 Deep Hybrid (Text + Visual Image Cross-Check)',
+    opt_scan_ocr: '📷 Force Scanned HD OCR (For Image-Only PDFs)',
+    lbl_gen_speed: 'Generation Speed (Extreme Multi-AI Pool)',
+    opt_sp_auto: '⚡ EXTREME HYPER (Auto = All Active AIs Parallel, up to 12x)',
+    opt_sp_12: '🔥 Extreme 12 Parallel Workers (Fastest for 100–250 Pages)',
+    opt_sp_8: '🚀 Hyper 8 Parallel Workers', opt_sp_4: '⚡ Balanced 4 Parallel Workers', opt_sp_2: '🛡 Safe 2 Workers',
+    lbl_marking: 'Exam Marking Pattern', lbl_time_mode: 'Time Limit Mode',
+    lbl_subject: 'Subject / Topic (All Subjects Supported)', opt_sub_auto: '✨ Auto-Detect Subject (Detected from PDF)',
+    lbl_pattern: 'Question Pattern & Customisation',
+    opt_pat_latest: '🔥 Latest Exam Pattern (Auto 2025-26 SSC/UPSSSC/PCS Mix)',
+    opt_pat_one: '⚡ Direct Normal MCQ Only (One-Liner)',
+    opt_pat_pg: '📄 Custom: Per-Page Type-Wise Count (Optional)',
+    opt_pat_tot: '🔢 Custom: Total Quiz Type-Wise Count (Optional)',
+    opt_pat_rat: '⚖️ Custom: Type Ratio Mode (e.g. 5 : 2 : 2 : 1)',
+    lbl_exp_mode: 'Explanation & API Saver Mode',
+    opt_exp_zero: '⚡ Fastest + 0 API Waste (Correct = Google AI Mode | Wrong/Skip = Auto In-App)',
+    opt_exp_all: '📦 Pre-Load All Explanations (For Offline Revision)',
+    pat_hint_def: 'Enter 0 or leave blank for any question type you do not need:',
     btn_start_gen: '⚡ Generate Turbo Test',
     hist_title: '🕒 Quiz Generation & Study History',
-    res_title: '📊 Final Result & Analysis',
-    res_page_perf: '📄 Page-Wise Performance',
-    flt_all: 'All', flt_wrong: 'Wrong', flt_skip: 'Skipped', flt_right: 'Correct', flt_mark: 'Marked',
-    vault_mistake: '🎯 Global Mistake Bank',
-    vault_saved: '💾 Saved Tests (Offline Revision)',
-    vault_bm: '⭐ Bookmarked Questions',
-    set_shared: '🔐 Owner Shared Access Pass (No API Key Needed)',
-    set_apis: '🔑 Your AI & Gov Search APIs (Add Unlimited)',
-    set_info: '🔄 App Update & Owner Info',
+    hist_desc: 'View the complete log of which PDF pages were scanned, how many questions were generated, and your scores across attempts.',
+    hist_empty: 'No tests generated yet. Your full generation and score log will appear here.',
+    btn_clear_all: '🗑️ Clear All', btn_del_all: '🗑️ Delete All', btn_open_off: '▶ Open Test (Offline)', btn_next_pg: '➡ Next Pages', btn_del: 'Delete',
+    ex_pause: '⏸ Pause', ex_palette: '📋 Palette', ex_submit: 'Submit', ex_pal_title: 'Question Palette',
+    ex_timeup: '⏰ Time limit for this question has ended — options are locked.',
     ex_clear: 'Clear', ex_mark: 'Mark Review & Next', ex_show: '👁 Show Answer', ex_prev: '← Prev', ex_next: 'Save & Next →',
-    btn_make_test: 'Create Test', btn_remove: 'Remove',
+    ex_keys: 'Keyboard Shortcuts: 1-4 (Option), ← / → (Prev/Next), M (Mark Review), Esc (Clear)',
+    res_title: '📊 Final Result & Analysis', res_qmap: '🧭 Q-Jump Map', res_del: '🗑️ Delete Test',
+    res_page_perf: '📄 Page-Wise Performance', th_page: 'PDF Page', th_total: 'Total',
+    res_live_verify: '🏛️ Gov Web + Live Verify (Wrong + Skipped)', res_re_m: '🔁 Re-Attempt Wrong & Skipped', res_re_all: '📝 Re-Attempt Full Test (Offline)',
+    flt_all: 'All', flt_wrong: 'Wrong', flt_skip: 'Skipped', flt_right: 'Correct', flt_mark: 'Marked',
+    vault_mistake: '🎯 Global Mistake Bank', vault_m_desc: 'All wrong and skipped questions from every test are auto-saved here for revision.',
+    vault_m_btn: '🔁 Practice All Mistakes (Offline)', vault_m_clr: 'Clear Mistake Bank',
+    vault_saved: '💾 Saved Tests (Offline Revision)', btn_export: '⬇ Export Backup', btn_import: '⬆ Import Backup',
+    vault_bm: '⭐ Bookmarked Questions', vault_no_tests: 'No saved tests yet.', vault_no_bm: 'No bookmarked questions yet.',
+    set_shared: '🔐 Owner Shared Access Pass (No API Key Needed)',
+    set_shared_desc: 'If the Owner (Shubham Patel) gave you an Access Link or Code, activate it here—you will not need to enter any API keys. The app works freely while allowed; if access is revoked, simply add your own free API keys below.',
+    lbl_owner_url: 'Owner Server URL (Cloudflare Worker)', lbl_acc_code: 'Your Access Code', ph_acc_code: 'e.g. didi01 or friend02',
+    btn_act_acc: '✅ Activate & Verify Access', btn_dis_acc: 'Disconnect / Use Own Keys',
+    owner_tool_sum: '👑 Owner Tool (Shubham Patel Only): Generate 1-Click Access Link',
+    owner_tool_desc: 'First add a new code (e.g. rohit02) in Cloudflare Worker ACCESS_CODES, then enter the same code here to generate a 1-click WhatsApp link. To revoke access anytime, just delete that code in Cloudflare!',
+    ph_inv_code: 'Enter friend code (e.g. rohit02)', btn_gen_link: '🔗 Generate & Copy Link', ph_out_link: 'Generated 1-click access link will appear here...',
+    set_apis: '🔑 Your AI & Gov Search APIs (Add Unlimited)', btn_show_hide: '👁 Show/Hide',
+    set_apis_desc: 'Tap the + icon above to add unlimited API keys and custom models for any AI (ChatGPT, Gemini, Grok, Perplexity, Claude, DeepSeek, Groq, GitHub Free GPT-4o/Grok, Cerebras, Mistral, OpenRouter, SambaNova, Nvidia, Cohere, HuggingFace, Custom AI) or Official Indian Govt Web Search (Tavily/Serper).',
+    add_api_title: '➕ Add New 1-Line API Key (Auto-Detect)',
+    lbl_api_step1: 'Step 1: Paste Your 1-Line API Key / Token Here', ph_api_key: 'Paste your key (github_pat_... / gsk_... / AIza... / tvly-... / sk-...)',
+    lbl_api_step2: 'Step 2: AI Provider (Auto-selected on paste)',
+    lbl_api_label: 'Label / Name (Optional — leave blank for auto)', lbl_api_model: 'Model Name (Optional — blank uses Auto Latest)',
+    lbl_api_url: 'Custom Endpoint URL (OpenAI Chat Completions format)',
+    btn_add_pool: '✅ Add to Pool (Auto-ON)', btn_add_another: '➕ Add Another API / Model', btn_test_all: '🧪 Test All Added APIs',
+    set_apis_foot: 'All API keys stay stored locally on your device only. Adding more keys increases parallel speed and prevents rate limits.',
+    api_empty: 'No personal API keys added yet. Tap the green + button above to paste your 1-line API key.',
+    set_info: '🔄 App Update & Owner Info', lbl_app_name: 'App Name:', lbl_owner_name: 'Owner:', btn_check_upd: '🔄 Check & Apply Latest Update Now',
+    mod_pause_t: '⏸ Test Paused', mod_pause_d: 'The timer is paused. Resume whenever you are ready.', mod_pause_b: '▶ Resume Test',
+    mod_rev_t: '🔒 Shared Access Revoked', mod_rev_d: 'The Owner (Shubham Patel) has disabled your shared access code. Add your own free API keys in Settings to continue.', mod_rev_b: '⚙️ Add Your API Keys in Settings',
+    mod_sub_t: '📋 Exam Submit Summary', mod_sub_d: 'Review your attempt status before final submission:', mod_sub_back: 'Go Back', mod_sub_ok: 'Confirm Submit',
+    mod_qmap_t: '🧭 Question Navigator (Direct Jump)', mod_qmap_d: 'Tap any question number to jump directly to that question.',
+    btn_make_test: 'Create Test', btn_remove: 'Remove', btn_start_off: 'Start (Offline)',
     lbl_your_ans: 'Your Answer', lbl_correct_ans: '✅ Correct Answer (Tap for direct Google AI Mode solution)',
     lbl_sahi: 'Correct', lbl_galat: 'Wrong', lbl_skipped: 'Skipped',
     lbl_score: 'Final Score', lbl_acc: 'Accuracy', lbl_time: 'Total Time',
-    btn_real_img: '🖼️ View Real Image (0 API)'
+    btn_real_img: '🖼️ View Real Image (0 API)',
+    inapp_head: '✨ In-App AI + 🏛️ Gov Web Mode (No App Switch)',
+    chip_gov: '🏛️ Gov & NCERT Explain', chip_det: '📖 Detail Explain', chip_trk: '🧠 Memory Trick', chip_fct: '📌 5 Extra Exam Facts',
+    ph_doubt: 'Ask any doubt on this question right here...', btn_ask: 'Ask',
+    opt_sahi_inapp: '🤖 Optional: Need In-App AI / Gov Web / Memory Trick on this correct question? (Tap)',
+    btn_recheck: '🧪 Re-Check'
   }
 };
 
@@ -956,19 +1445,73 @@ function applyUILanguage() {
     const k = el.getAttribute('data-i18n');
     if (k && t(k)) el.textContent = t(k);
   });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const k = el.getAttribute('data-i18n-ph');
+    if (k && t(k)) el.setAttribute('placeholder', t(k));
+  });
 }
 function setUILanguage(lang) {
   hapticTap();
   const clean = I18N[lang] ? lang : 'hinglish';
   localStorage.setItem('ui_lang', clean);
   applyUILanguage();
-  // Refresh active view dynamically
-  if (!document.getElementById('sec-library').classList.contains('hidden')) renderLibrary();
+  // Re-render ALL dynamic lists so EVERY visible sentence switches immediately!
+  renderLibrary();
+  renderApiVault();
+  if (!document.getElementById('sec-history').classList.contains('hidden')) renderHistory();
+  if (!document.getElementById('sec-vault').classList.contains('hidden')) renderVault();
   if (!document.getElementById('sec-result').classList.contains('hidden') && lastResultState) {
     renderResultSummary();
     renderResultList(currentFilter);
   }
   toast(clean === 'hi' ? '🌐 भाषा: हिंदी सक्रिय!' : clean === 'en' ? '🌐 Language: English active!' : '🌐 Language: Hinglish active!');
+}
+
+let heroLastHistory = null;
+async function renderHomeHeroDashboard(books, history) {
+  const hr = new Date().getHours();
+  const gKey = hr < 12 ? 'greet_m' : hr < 17 ? 'greet_a' : 'greet_e';
+  const gEl = document.getElementById('heroGreeting');
+  if (gEl) gEl.textContent = t(gKey);
+
+  const [tests, mistakes] = await Promise.all([dbGetAll('tests'), dbGetAll('mistakes')]);
+  const allAccs = [];
+  history.forEach(h => (h.attempts || []).forEach(a => { if (typeof a.acc === 'number') allAccs.push(a.acc); }));
+  const avgAcc = allAccs.length ? Math.round(allAccs.reduce((x, y) => x + y, 0) / allAccs.length) + '%' : '--%';
+
+  const elB = document.getElementById('hsBooks');
+  const elT = document.getElementById('hsTests');
+  const elA = document.getElementById('hsAcc');
+  const elM = document.getElementById('hsMistakes');
+  if (elB) elB.textContent = books.length;
+  if (elT) elT.textContent = tests.length;
+  if (elA) elA.textContent = avgAcc;
+  if (elM) elM.textContent = mistakes.length;
+
+  const btnRes = document.getElementById('btnHeroResume');
+  const btnMis = document.getElementById('btnHeroMistakes');
+  heroLastHistory = history[0] || null;
+  if (btnRes) {
+    if (heroLastHistory && books.some(b => b.id === heroLastHistory.bookId)) {
+      btnRes.classList.remove('hidden');
+      btnRes.textContent = `${t('hero_resume')} (Pg ${heroLastHistory.endPage + 1})`;
+    } else {
+      btnRes.classList.add('hidden');
+    }
+  }
+  if (btnMis) btnMis.classList.toggle('hidden', mistakes.length === 0);
+
+  const qEl = document.getElementById('heroQuoteText');
+  const quotes = I18N[getUILang()]?.hero_quotes || I18N.hinglish.hero_quotes;
+  if (qEl && quotes.length) {
+    const dayIdx = Math.floor(Date.now() / 86400000) % quotes.length;
+    qEl.textContent = quotes[dayIdx];
+  }
+}
+
+function resumeLastStudyFromHero() {
+  if (!heroLastHistory) return;
+  openNextPagesFromHistory(heroLastHistory.bookId, heroLastHistory.endPage + 1);
 }
 
 // ==================== ZERO-API REAL TOPIC IMAGE ENGINE (WIKIPEDIA + WIKIMEDIA COMMONS) ====================
@@ -1305,18 +1848,18 @@ function buildInAppAIPanel(q, ctx = 'res') {
   const enc = encodeURIComponent(`${q.q} Sahi uttar: ${ansText} — NCERT gov.in SSC exam Hindi explanation`);
   return `<div class="inapp-ai-box">
     <div class="inapp-ai-head">
-      <span>✨ In-App AI + 🏛️ Gov Web Mode (No App Switch)</span>
+      <span>${escHtml(t('inapp_head'))}</span>
       <select id="${selId}" class="ai-pick-sel" title="AI Chunein">${getProviderOptionsHtml()}</select>
     </div>
     <div class="chip-bar">
-      <button type="button" class="ai-chip gov-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','gov')">🏛️ Gov & NCERT Explain</button>
-      <button type="button" class="ai-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','detail')">📖 Detail Explain</button>
-      <button type="button" class="ai-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','trick')">🧠 Yaad Trick</button>
-      <button type="button" class="ai-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','facts')">📌 5 Extra Exam Facts</button>
+      <button type="button" class="ai-chip gov-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','gov')">${escHtml(t('chip_gov'))}</button>
+      <button type="button" class="ai-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','detail')">${escHtml(t('chip_det'))}</button>
+      <button type="button" class="ai-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','trick')">${escHtml(t('chip_trk'))}</button>
+      <button type="button" class="ai-chip" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','facts')">${escHtml(t('chip_fct'))}</button>
     </div>
     <div class="inapp-ask-row">
-      <input type="text" id="${inpId}" placeholder="Is sawal par koi bhi doubt yahi poochein..." onkeydown="if(event.key==='Enter') runInAppAI('${escHtml(q.uid)}','${ctx}','custom')" />
-      <button type="button" class="btn btn-sm btn-green" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','custom')">Poochein</button>
+      <input type="text" id="${inpId}" placeholder="${escHtml(t('ph_doubt'))}" onkeydown="if(event.key==='Enter') runInAppAI('${escHtml(q.uid)}','${ctx}','custom')" />
+      <button type="button" class="btn btn-sm btn-green" onclick="runInAppAI('${escHtml(q.uid)}','${ctx}','custom')">${escHtml(t('btn_ask'))}</button>
     </div>
     <div id="${boxId}" class="inapp-reply hidden"></div>
     <details class="ext-ai-opt">
@@ -1561,7 +2104,7 @@ function renderApiVault() {
   if (!el) return;
   const vault = getApiVault();
   if (!vault.length) {
-    el.innerHTML = '<p class="small-muted" style="padding:8px 0;">Abhi koi personal API key add nahi hai. Upar green <strong>+</strong> button dabakar apni 1-line API key paste karein.</p>';
+    el.innerHTML = `<p class="small-muted" style="padding:8px 0;">${escHtml(t('api_empty'))}</p>`;
     return;
   }
   el.innerHTML = vault.map(e => {
@@ -1591,7 +2134,7 @@ function renderApiVault() {
           <div class="small-muted" style="font-family:monospace; word-break:break-all;">${escHtml(maskKeyStr(e.apiKey))}${e.baseUrl ? ' • ' + escHtml(e.baseUrl) : ''}</div>
         </div>
         <div class="row">
-          <button type="button" class="btn btn-sm btn-outline" onclick="testSingleApiEntry('${e.id}')">🧪 Re-Check</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="testSingleApiEntry('${e.id}')">${escHtml(t('btn_recheck'))}</button>
           <button type="button" class="btn btn-sm btn-red" onclick="deleteApiEntry('${e.id}')">✕</button>
         </div>
       </div>
@@ -1743,9 +2286,10 @@ async function renderLibrary() {
     if (!lastByBook[h.bookId]) lastByBook[h.bookId] = h;
   });
 
+  renderHomeHeroDashboard(books, history);
   const list = document.getElementById('libraryList');
   if (!books.length) {
-    list.innerHTML = '<p class="small-muted">Abhi koi PDF upload nahi hai. Upar "+ Apni PDF Upload Karein" dabakar kisi bhi subject ki PDF upload karein.</p>';
+    list.innerHTML = `<p class="small-muted">${escHtml(t('lib_empty'))}</p>`;
     return;
   }
   list.innerHTML = books.map(b => {
@@ -1938,7 +2482,7 @@ async function renderHistory() {
   document.getElementById('historyTotalBadge').textContent = `${history.length} Records`;
   const el = document.getElementById('historyList');
   if (!history.length) {
-    el.innerHTML = '<p class="small-muted">Abhi tak koi test generate nahi kiya gaya hai. Jaise hi aap pehla test banayenge, yahan poora record dikhega.</p>';
+    el.innerHTML = `<p class="small-muted">${escHtml(t('hist_empty'))}</p>`;
     return;
   }
   el.innerHTML = history.map(h => {
@@ -1960,9 +2504,9 @@ async function renderHistory() {
           ${scoreBadge}
         </div>
         <div class="row" style="margin-top:8px;">
-          <button class="btn btn-sm btn-green" onclick="launchSavedTest('${h.testId}')">▶ Test Kholen (Offline)</button>
-          <button class="btn btn-sm btn-outline" onclick="openNextPagesFromHistory('${h.bookId}', ${nextStart})">➡ Agle Pages (Pg ${nextStart} se)</button>
-          <button class="btn btn-sm btn-red" onclick="deleteHistoryItem('${h.id}')">Delete</button>
+          <button class="btn btn-sm btn-green" onclick="launchSavedTest('${h.testId}')">${escHtml(t('btn_open_off'))}</button>
+          <button class="btn btn-sm btn-outline" onclick="openNextPagesFromHistory('${h.bookId}', ${nextStart})">${escHtml(t('btn_next_pg'))} (Pg ${nextStart})</button>
+          <button class="btn btn-sm btn-red" onclick="deleteHistoryItem('${h.id}')">${escHtml(t('btn_del'))}</button>
         </div>
       </div>
     `;
@@ -3744,7 +4288,7 @@ function renderResultList(filter) {
         ${realImgHtml}
         ${q.explanation ? `<div class="exp-box"><strong>⚡ Saved Hindi Explanation:</strong>\n${escHtml(q.explanation)}${srcHtml}</div>` : ''}
         <details class="opt-inapp-det">
-          <summary>🤖 Optional: Is sahi sawal par In-App AI / Gov Web / Yaad Trick chahiye? (Tap karein)</summary>
+          <summary>${escHtml(t('opt_sahi_inapp'))}</summary>
           ${buildInAppAIPanel(q, "res")}
         </details>`;
     } else {
@@ -4382,11 +4926,11 @@ async function renderVault() {
         <div class="book-meta">${t.questions.length} Questions • ${fmtDateTime(t.createdAt)}</div>
       </div>
       <div class="row">
-        <button class="btn btn-sm btn-green" onclick="launchSavedTest('${t.id}')">Start (Offline)</button>
-        <button class="btn btn-sm btn-red" onclick="deleteSavedTest('${t.id}')">Delete</button>
+        <button class="btn btn-sm btn-green" onclick="launchSavedTest('${t.id}')">${escHtml(t('btn_start_off'))}</button>
+        <button class="btn btn-sm btn-red" onclick="deleteSavedTest('${t.id}')">${escHtml(t('btn_del'))}</button>
       </div>
     </div>
-  `).join('') : '<p class="small-muted">Abhi koi saved test nahi hai.</p>';
+  `).join('') : `<p class="small-muted">${escHtml(t('vault_no_tests'))}</p>`;
 
   const bms = (await dbGetAll('bookmarks')).sort((a,b) => b.savedAt - a.savedAt);
   const bEl = document.getElementById('bookmarksList');
@@ -4404,7 +4948,7 @@ async function renderVault() {
       <div style="color:var(--green-l); font-size:.88rem;">Ans: ${letters[b.q.ans]}) ${escHtml(b.q.options[b.q.ans])}</div>
       ${b.q.explanation ? `<div class="small-muted" style="margin-top:4px; white-space:pre-line;">${escHtml(b.q.explanation)}</div>` : ''}${buildRealImageSectionHtml(b.q, "bm")}${buildInAppAIPanel(b.q, "bm")}
     </div>
-  `).join('') : '<p class="small-muted">Abhi koi question bookmark nahi kiya gaya hai.</p>';
+  `).join('') : `<p class="small-muted">${escHtml(t('vault_no_bm'))}</p>`;
 }
 
 async function launchGlobalMistakeTest() {
