@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v17.3 Auto-Vision & Live-Model Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v17.6 People & Owner Split Pro | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -759,7 +759,7 @@
     </div>
     <div>
       <div class="brand-title">Shubham Exam Quiz Pro</div>
-      <div class="brand-owner">Owner: Shubham Patel • v17.3 Auto-Vision & Live-Model Pro</div>
+      <div class="brand-owner">Owner: Shubham Patel • v17.6 People & Owner Split Pro</div>
     </div>
   </div>
   <div class="row" style="gap:6px;">
@@ -1418,21 +1418,21 @@
   <!-- SCREEN 6: SETTINGS & ALL-TOP-AI + GOV WEB SOURCES -->
   <section id="sec-settings" class="hidden">
 
-    <!-- SHARED ACCESS PASS CARD (NO API KEY NEEDED FOR AUTHORIZED USERS) -->
+    <!-- SHARED ACCESS PASS CARD (PEOPLE VERSION — SERVER URL NOT PRE-FILLED) -->
     <div class="card" style="border-color: rgba(74,222,128,.45);">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
         <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span data-i18n="set_shared">Owner Shared Access Pass (Bina API Key Chalayein)</span></h2>
         <span id="sharedPassBadge" class="badge b-grey">Off</span>
       </div>
-      <p class="small-muted" style="margin-bottom:10px;" data-i18n="set_shared_desc">Agar Owner (Shubham Patel) ne aapko Access Link ya Code diya hai, to yahan activate karein—aapko koi API key nahi dalni padegi. Jab tak Owner allow rakhenge, app free chalega; access band hone par aap neeche apni khud ki API keys daal kar chala sakte hain.</p>
+      <p class="small-muted" style="margin-bottom:10px;" data-i18n="set_shared_desc">Agar Owner (Shubham Patel) ne aapko 1-Click Access Link bheja hai to wo kholte hi apne aap activate ho jayega. Manual login ke liye Server Link aur Access Code dono dalna zaroori hai.</p>
       <div class="grid2" style="margin-bottom:10px;">
         <div>
-          <label data-i18n="lbl_owner_url">Owner Server URL (Cloudflare Worker)</label>
-          <input type="text" id="inpProxyUrl" placeholder="https://shubham-quiz-api.xxx.workers.dev" />
+          <label data-i18n="lbl_owner_url">Owner Server Link (URL)</label>
+          <input type="password" id="inpProxyUrl" autocomplete="off" placeholder="https://your-server.workers.dev" />
         </div>
         <div>
           <label data-i18n="lbl_acc_code">Aapka Access Code</label>
-          <input type="text" id="inpAccessCode" data-i18n-ph="ph_acc_code" placeholder="e.g. didi01 ya friend02" />
+          <input type="text" id="inpAccessCode" data-i18n-ph="ph_acc_code" placeholder="e.g. f1 ya didi01" />
         </div>
       </div>
       <div class="row">
@@ -1442,10 +1442,10 @@
       <div id="sharedProvidersInfo" class="small-muted" style="margin-top:8px;"></div>
 
       <details style="margin-top:12px; padding:10px; background:var(--card2); border-radius:12px; border:1px solid rgba(56,189,248,.4);">
-        <summary style="cursor:pointer; font-size:0.84rem; font-weight:700; color:#7dd3fc;" data-i18n="owner_tool_sum">👑 Owner Tool (Sirf Shubham Patel): Friend ke Liye 1-Click Access Link Banayein</summary>
-        <p class="small-muted" style="margin:7px 0 9px;" data-i18n="owner_tool_desc">Pehle Cloudflare Worker ke ACCESS_CODES mein naya code (jaise rohit02) add karein, phir wahi code yahan daal kar 1-click WhatsApp link bana lein. Access band karne ke liye Cloudflare se bas wahi code delete kar dein—turant band ho jayega!</p>
+        <summary style="cursor:pointer; font-size:0.84rem; font-weight:700; color:#7dd3fc;" data-i18n="owner_tool_sum">🔗 Share Link Banayein (Server Link + Code Zaroori)</summary>
+        <p class="small-muted" style="margin:7px 0 9px;" data-i18n="owner_tool_desc">Yahan se link banane ke liye upar Server Link aur neeche Code dono dalna padega. (Owner ke liye alag owner.html page par Server Link pehle se set rehta hai.)</p>
         <div class="row" style="margin-bottom:8px;">
-          <input type="text" id="inpInviteCode" data-i18n-ph="ph_inv_code" placeholder="Friend ka code likhein (e.g. rohit02)" style="flex:1;" />
+          <input type="text" id="inpInviteCode" data-i18n-ph="ph_inv_code" placeholder="Friend ka code likhein (e.g. f1)" style="flex:1;" />
           <button type="button" class="btn btn-sm btn-amber" onclick="generateInviteLink()" data-i18n="btn_gen_link">🔗 Link Banayein & Copy</button>
         </div>
         <div class="row" style="gap:6px;">
@@ -1556,7 +1556,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v17.3 Auto-Vision & Live-Model Pro • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v17.6 People & Owner Split Pro • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1589,7 +1589,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v17.3 Auto-Vision & Live-Model Pro';
+const APP_VERSION = 'v17.6 People & Owner Split Pro';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -1768,11 +1768,11 @@ const I18N = {
     vault_saved: 'Saved Tests (Offline Revision)', btn_export: '⬇ Export Backup', btn_import: '⬆ Import Backup',
     vault_bm: 'Bookmarked Questions', vault_no_tests: 'Abhi koi saved test nahi hai.', vault_no_bm: 'Abhi koi question bookmark nahi kiya gaya hai.',
     set_shared: 'Owner Shared Access Pass (Bina API Key Chalayein)',
-    set_shared_desc: 'Agar Owner (Shubham Patel) ne aapko Access Link ya Code diya hai, to yahan activate karein—aapko koi API key nahi dalni padegi. Jab tak Owner allow rakhenge, app free chalega; access band hone par aap neeche apni khud ki API keys daal kar chala sakte hain.',
-    lbl_owner_url: 'Owner Server URL (Cloudflare Worker)', lbl_acc_code: 'Aapka Access Code', ph_acc_code: 'e.g. didi01 ya friend02',
+    set_shared_desc: 'Agar Owner (Shubham Patel) ne aapko sirf Access Code diya hai, to yahan code daal kar activate karein — koi Server URL ya API key nahi dalni padegi. (1-click link kholne par apne aap activate ho jata hai.)',
+    lbl_owner_url: 'Owner Server Link (URL)', lbl_acc_code: 'Aapka Access Code', ph_acc_code: 'Signed Pass (v2...) ya Code', lbl_pass_pin: '🔐 Extra Verification (Secret PIN / Owner Password)', ph_pass_pin: 'PIN ya Owner Secret (agar maanga jaye)', lbl_owner_sec: '🔐 Owner Master Password (Cloudflare ka OWNER_SECRET — Sirf Aapko Pata)', lbl_inv_code: 'Friend ka Code (Cloudflare ACCESS_CODES wala)', lbl_inv_pin: 'Optional: Extra Secret PIN / Jawab (Link kholne par maangega)', lbl_inv_exp: 'Link Validity / Expiry (Optional)',
     btn_act_acc: '✅ Access Activate & Check Karein', btn_dis_acc: 'Disconnect / Own Keys Use Karein',
-    owner_tool_sum: '👑 Owner Tool (Sirf Shubham Patel): Friend ke Liye 1-Click Access Link Banayein',
-    owner_tool_desc: 'Pehle Cloudflare Worker ke ACCESS_CODES mein naya code (jaise rohit02) add karein, phir wahi code yahan daal kar 1-click WhatsApp link bana lein. Access band karne ke liye Cloudflare se bas wahi code delete kar dein—turant band ho jayega!',
+    owner_tool_sum: '🔗 Share Link Banayein (Server Link + Code Zaroori)',
+    owner_tool_desc: 'Aapka Owner Server pehle se auto-connected hai — bas Cloudflare ACCESS_CODES wala code (jaise didi01) likhein aur 1-click short link bana lein. Access band karne ke liye Cloudflare se bas wahi code delete kar dein!',
     ph_inv_code: 'Friend ka code likhein (e.g. rohit02)', btn_gen_link: '🔗 Link Banayein & Copy', ph_out_link: 'Generated 1-click access link yahan aayega...',
     set_apis: 'Apne AI & Gov Search APIs (Jitne Chahein Add Karein)', btn_show_hide: '👁 Show/Hide',
     set_apis_desc: 'Upar + icon dabakar kisi bhi AI (GPT/ChatGPT, Gemini, Grok, Perplexity, Claude, DeepSeek, Groq, GitHub Free GPT-4o/Grok, Cerebras, Mistral, OpenRouter, SambaNova, Nvidia, Cohere, HuggingFace, Custom AI) ya Indian Gov Web Search (Tavily/Serper) ki jitni chahein utni keys aur specific models add karein.',
@@ -1876,9 +1876,9 @@ const I18N = {
     vault_bm: 'बुकमार्क प्रश्न', vault_no_tests: 'अभी कोई सेव टेस्ट नहीं है।', vault_no_bm: 'अभी कोई प्रश्न बुकमार्क नहीं किया गया है।',
     set_shared: 'ओनर शेयर्ड एक्सेस पास (बिना API कुंजी चलाएँ)',
     set_shared_desc: 'यदि ओनर (शुभम पटेल) ने आपको एक्सेस लिंक या कोड दिया है, तो यहाँ सक्रिय करें—आपको कोई API कुंजी नहीं डालनी पड़ेगी। जब तक ओनर अनुमति रखेंगे ऐप चलेगा; एक्सेस बंद होने पर आप नीचे अपनी API कुंजियाँ डालकर चला सकते हैं।',
-    lbl_owner_url: 'ओनर सर्वर URL (Cloudflare Worker)', lbl_acc_code: 'आपका एक्सेस कोड', ph_acc_code: 'जैसे didi01 या friend02',
+    lbl_owner_url: 'ओनर सर्वर लिंक (URL)', lbl_acc_code: 'आपका एक्सेस कोड', ph_acc_code: 'Signed Pass (v2...) या कोड', lbl_pass_pin: '🔐 अतिरिक्त सत्यापन (Secret PIN / Owner Password)', ph_pass_pin: 'PIN या ओनर पासवर्ड (यदि माँगा जाए)', lbl_owner_sec: '🔐 ओनर मास्टर पासवर्ड (Cloudflare का OWNER_SECRET)', lbl_inv_code: 'दोस्त का कोड (Cloudflare ACCESS_CODES वाला)', lbl_inv_pin: 'वैकल्पिक: सीक्रेट PIN / उत्तर (लिंक खोलने पर माँगेगा)', lbl_inv_exp: 'लिंक वैधता / समय सीमा (वैकल्पिक)',
     btn_act_acc: '✅ एक्सेस सक्रिय व जाँच करें', btn_dis_acc: 'डिस्कनेक्ट / अपनी API कुंजी उपयोग करें',
-    owner_tool_sum: '👑 ओनर टूल (केवल शुभम पटेल): दोस्त के लिए 1-क्लिक एक्सेस लिंक बनाएँ',
+    owner_tool_sum: '🔗 शेयर लिंक बनाएँ (सर्वर लिंक + कोड आवश्यक)',
     owner_tool_desc: 'पहले Cloudflare Worker के ACCESS_CODES में नया कोड जोड़ें, फिर वही कोड यहाँ डालकर 1-क्लिक व्हाट्सऐप लिंक बना लें। एक्सेस बंद करने के लिए Cloudflare से वह कोड हटा दें—तुरंत बंद हो जाएगा!',
     ph_inv_code: 'दोस्त का कोड लिखें (जैसे rohit02)', btn_gen_link: '🔗 लिंक बनाएँ व कॉपी करें', ph_out_link: 'बनाया गया 1-क्लिक एक्सेस लिंक यहाँ दिखेगा...',
     set_apis: 'अपने AI व सरकारी खोज APIs (जितने चाहें जोड़ें)', btn_show_hide: '👁 दिखाएँ/छिपाएँ',
@@ -1983,9 +1983,9 @@ const I18N = {
     vault_bm: 'Bookmarked Questions', vault_no_tests: 'No saved tests yet.', vault_no_bm: 'No bookmarked questions yet.',
     set_shared: 'Owner Shared Access Pass (No API Key Needed)',
     set_shared_desc: 'If the Owner (Shubham Patel) gave you an Access Link or Code, activate it here—you will not need to enter any API keys. The app works freely while allowed; if access is revoked, simply add your own free API keys below.',
-    lbl_owner_url: 'Owner Server URL (Cloudflare Worker)', lbl_acc_code: 'Your Access Code', ph_acc_code: 'e.g. didi01 or friend02',
+    lbl_owner_url: 'Owner Server Link (URL)', lbl_acc_code: 'Your Access Code', ph_acc_code: 'Signed Pass (v2...) or Code', lbl_pass_pin: '🔐 Extra Verification (Secret PIN / Owner Password)', ph_pass_pin: 'PIN or Owner Secret (if required)', lbl_owner_sec: '🔐 Owner Master Password (Cloudflare OWNER_SECRET — Owner Only)', lbl_inv_code: 'Friend Code (from Cloudflare ACCESS_CODES)', lbl_inv_pin: 'Optional: Extra Secret PIN / Answer (Asked on Open)', lbl_inv_exp: 'Link Validity / Expiry (Optional)',
     btn_act_acc: '✅ Activate & Verify Access', btn_dis_acc: 'Disconnect / Use Own Keys',
-    owner_tool_sum: '👑 Owner Tool (Shubham Patel Only): Generate 1-Click Access Link',
+    owner_tool_sum: '🔗 Create Share Link (Server Link + Code Required)',
     owner_tool_desc: 'First add a new code (e.g. rohit02) in Cloudflare Worker ACCESS_CODES, then enter the same code here to generate a 1-click WhatsApp link. To revoke access anytime, just delete that code in Cloudflare!',
     ph_inv_code: 'Enter friend code (e.g. rohit02)', btn_gen_link: '🔗 Generate & Copy Link', ph_out_link: 'Generated 1-click access link will appear here...',
     set_apis: 'Your AI & Gov Search APIs (Add Unlimited)', btn_show_hide: '👁 Show/Hide',
@@ -3505,7 +3505,30 @@ function getSeedreamEntry() { return getVaultEntries('seedream')[0] || null; }
 function getTogetherEntry() { return getVaultEntries('together')[0] || null; }
 function getFalEntry() { return getVaultEntries('fal')[0] || null; }
 
-function getProxyUrl() { return (localStorage.getItem('shared_proxy_url') || '').trim().replace(/\/+$/, ''); }
+function sanitizeProxyUrl(raw) {
+  const s = String(raw || '').trim().replace(/\/+$/, '');
+  if (!s) return '';
+  if (/[\]\(\)\s]/.test(s) || !/^https?:\/\/[a-zA-Z0-9.-]+/.test(s)) return '';
+  return s;
+}
+function decodeProxyParam(pVal) {
+  const raw = String(pVal || '').trim();
+  if (!raw) return '';
+  if (/^https?:\/\//i.test(raw)) return sanitizeProxyUrl(raw);
+  try {
+    let b64 = raw.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    return sanitizeProxyUrl(atob(b64));
+  } catch { return ''; }
+}
+function encodeProxyParam(url) {
+  try {
+    return btoa(String(url || '').trim()).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch { return ''; }
+}
+function getProxyUrl() {
+  return sanitizeProxyUrl(localStorage.getItem('shared_proxy_url'));
+}
 function getAccessCode() { return (localStorage.getItem('shared_access_code') || '').trim(); }
 function isSharedModeActive() { return !!(getProxyUrl() && getAccessCode()); }
 let sharedProvidersList = [];
@@ -5119,12 +5142,15 @@ async function deleteHistoryItem(id) {
   renderHistory();
 }
 
-// ==================== OWNER SHARED ACCESS PROXY CLIENT & INSTANT REVOKE ====================
+// ==================== OWNER SHARED ACCESS CLIENT (CLEAN SIMPLE PEOPLE MODE) ====================
 function handleAccessRevoked(msg) {
   localStorage.removeItem('shared_access_code');
+  localStorage.removeItem('shared_proxy_url');
   sharedProvidersList = [];
   const inpCode = document.getElementById('inpAccessCode');
   if (inpCode) inpCode.value = '';
+  const inpUrl = document.getElementById('inpProxyUrl');
+  if (inpUrl) inpUrl.value = '';
   const infoEl = document.getElementById('sharedProvidersInfo');
   if (infoEl) infoEl.textContent = '❌ Shared Access band ho gaya hai. Ab neeche apni khud ki API keys dalein.';
   updateApiStatus();
@@ -5163,15 +5189,19 @@ async function callOwnerProxy(action, payload, opts = {}) {
   return data;
 }
 
-async function activateSharedAccess(showToast = true) {
-  const url = (document.getElementById('inpProxyUrl').value || '').trim().replace(/\/+$/, '');
-  const code = (document.getElementById('inpAccessCode').value || '').trim();
+async function activateSharedAccess(showToast = true, explicitUrl = null, explicitCode = null) {
+  const urlInp = document.getElementById('inpProxyUrl');
+  const codeInp = document.getElementById('inpAccessCode');
+  const url = sanitizeProxyUrl(explicitUrl !== null ? explicitUrl : (urlInp?.value || getProxyUrl()));
+  const code = String(explicitCode !== null ? explicitCode : (codeInp?.value || getAccessCode())).trim();
   const infoEl = document.getElementById('sharedProvidersInfo');
+
   if (!url || !code) {
-    if (showToast) toast('Owner Server URL aur Access Code dono dalein.');
+    if (showToast) toast('Owner Server Link (URL) aur Access Code dono dalein.');
     return false;
   }
   if (infoEl) { infoEl.textContent = '🔄 Access verify ho raha hai...'; infoEl.style.color = '#fcd34d'; }
+
   try {
     const r = await fetchWithTimeout(`${url}/status`, {
       method: 'GET',
@@ -5187,15 +5217,18 @@ async function activateSharedAccess(showToast = true) {
       return false;
     }
     if (!r.ok || !d.ok) throw new Error(d.error || 'Server connect nahi hua');
+
     localStorage.setItem('shared_proxy_url', url);
     localStorage.setItem('shared_access_code', code);
+    if (urlInp) urlInp.value = url;
+    if (codeInp) codeInp.value = code;
     sharedProvidersList = d.providers || [];
     updateApiStatus();
     if (infoEl) {
       infoEl.textContent = `✅ Shared Access Active (Owner: ${d.owner || APP_OWNER}) • Active AIs: ${sharedProvidersList.join(', ') || 'Ready'}`;
       infoEl.style.color = '#4ade80';
     }
-    if (showToast) toast('✅ Shared Access Activate ho gaya! Ab bina API key ke chalayein.');
+    if (showToast) toast('✅ Shared Access Activate ho gaya! Ab bina API key ke full app chalayein.');
     return true;
   } catch (err) {
     if (infoEl) { infoEl.textContent = '❌ Server verify nahi hua: ' + err.message; infoEl.style.color = '#f87171'; }
@@ -5206,32 +5239,36 @@ async function activateSharedAccess(showToast = true) {
 
 function disconnectSharedAccess() {
   localStorage.removeItem('shared_access_code');
+  localStorage.removeItem('shared_proxy_url');
   sharedProvidersList = [];
-  document.getElementById('inpAccessCode').value = '';
+  if (document.getElementById('inpAccessCode')) document.getElementById('inpAccessCode').value = '';
+  if (document.getElementById('inpProxyUrl')) document.getElementById('inpProxyUrl').value = '';
   document.getElementById('sharedProvidersInfo').textContent = 'Shared Pass disconnect ho gaya. Ab aap apni khud ki API keys use kar sakte hain.';
   updateApiStatus();
   toast('Shared Access band kiya gaya. Own Keys mode active!');
 }
 
 function generateInviteLink() {
-  const url = (document.getElementById('inpProxyUrl').value || getProxyUrl()).trim().replace(/\/+$/, '');
-  const code = (document.getElementById('inpInviteCode').value || '').trim();
-  if (!url) { toast('Pehle upar Owner Server URL (Cloudflare Worker) dalein.'); return; }
-  if (!code) { toast('Friend ka code likhein (jaise rohit02).'); return; }
-  localStorage.setItem('shared_proxy_url', url);
+  const url = sanitizeProxyUrl(document.getElementById('inpProxyUrl')?.value || '');
+  const code = (document.getElementById('inpInviteCode')?.value || '').trim();
+  if (!url) { toast('Pehle upar Owner Server Link (URL) dalein! (Owner ke liye owner.html use karein)'); return; }
+  if (!code) { toast('Friend ka code likhein (jaise f1 ya didi01).'); return; }
   const base = location.origin + location.pathname;
-  const link = `${base}?proxy=${encodeURIComponent(url)}&code=${encodeURIComponent(code)}`;
+  const pEnc = encodeProxyParam(url);
+  const link = pEnc
+    ? `${base}?p=${encodeURIComponent(pEnc)}&code=${encodeURIComponent(code)}`
+    : `${base}?proxy=${encodeURIComponent(url)}&code=${encodeURIComponent(code)}`;
   const out = document.getElementById('outInviteLink');
   out.value = link;
   out.select();
   navigator.clipboard?.writeText(link).catch(() => {});
   const waBtn = document.getElementById('btnWhatsappInvite');
   if (waBtn) {
-    const waMsg = `Shubham Exam Quiz Pro (Direct Access Link — Bina API Key Chalayein):\n${link}`;
+    const waMsg = `Shubham Exam Quiz Pro (Direct Access Link — Bina API Key Full Use Karein):\n${link}`;
     waBtn.href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
     waBtn.classList.remove('hidden');
   }
-  toast('🔗 1-Click Access Link copy ho gaya! WhatsApp dabakar seedha bhej dein.');
+  toast('🔗 1-Click Access Link ready & copy ho gaya!');
 }
 
 // ==================== GEMINI ZERO-ERROR ENGINE (SELF-HEALING PAYLOAD + 3-KEY + GROQ) ====================
@@ -7902,14 +7939,12 @@ document.getElementById('importBackupInput').addEventListener('change', async (e
   document.getElementById('inpAccessCode').value = getAccessCode();
   document.getElementById('appVersionText').textContent = `Version: ${APP_VERSION} • 24x7 Auto-Hosted PWA (Owner Access Control)`;
 
-  // Auto-activate Magic Invite Link (?proxy=...&code=...)
+  // Auto-activate 1-Click Link (?p=<encodedServer>&code=f1 OR ?proxy=...&code=f1)
   const urlParams = new URLSearchParams(location.search);
-  const qProxy = (urlParams.get('proxy') || '').trim();
-  const qCode = (urlParams.get('code') || '').trim();
+  const qProxy = decodeProxyParam(urlParams.get('p') || urlParams.get('proxy') || '');
+  const qCode = (urlParams.get('code') || urlParams.get('pass') || '').trim();
   if (qProxy && qCode) {
-    document.getElementById('inpProxyUrl').value = qProxy;
-    document.getElementById('inpAccessCode').value = qCode;
-    await activateSharedAccess(true);
+    await activateSharedAccess(true, qProxy, qCode);
     try { history.replaceState({}, '', location.pathname); } catch {}
   } else if (isSharedModeActive()) {
     // Silent background verify on app open — if Owner revoked access, revoke immediately!
