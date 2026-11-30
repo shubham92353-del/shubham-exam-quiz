@@ -1,0 +1,550 @@
+// Shubham Exam Quiz Pro — Complete Owner Shared Access Server (Cloudflare Worker)
+// Owner: Shubham Patel | Full Proxy for Text AI, Vision OCR, Gov Search, Official/Store Photos & Fast AI Visuals
+// Zero API keys inside this file — all keys stay encrypted in Cloudflare "Variables and Secrets"!
+
+const OWNER_NAME = 'Shubham Patel';
+
+const GOV_DOMAINS = [
+  'ncert.nic.in', 'epathshala.nic.in', 'diksha.gov.in', 'egyankosh.ac.in', 'nios.ac.in',
+  'pib.gov.in', 'india.gov.in', 'indianculture.gov.in', 'asi.nic.in',
+  'legislative.gov.in', 'indiacode.nic.in', 'sci.gov.in', 'eci.gov.in',
+  'rbi.org.in', 'isro.gov.in', 'drdo.gov.in', 'up.gov.in'
+];
+
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, X-Access-Code',
+  'Access-Control-Max-Age': '86400'
+};
+
+function jsonRes(obj, status = 200) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { 'Content-Type': 'application/json', ...CORS_HEADERS }
+  });
+}
+
+function splitList(val) {
+  return String(val || '')
+    .split(/[\n,;\s]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
+function isCodeAuthorized(code, env) {
+  const clean = String(code || '').trim();
+  if (!clean) return false;
+  const allowed = splitList(env.ACCESS_CODES);
+  return allowed.includes(clean);
+}
+
+function getActiveProviderLabels(env) {
+  const list = [];
+  if (splitList(env.GROQ_KEYS).length) list.push('Groq');
+  if (splitList(env.GEMINI_KEYS).length) list.push('Gemini');
+  if (env.GITHUB_TOKEN) list.push('GitHub GPT-4o/Grok');
+  if (env.CEREBRAS_KEY) list.push('Cerebras');
+  if (env.OPENROUTER_KEY) list.push('OpenRouter');
+  if (env.OPENAI_KEY) list.push('ChatGPT');
+  if (env.XAI_KEY) list.push('Grok xAI');
+  if (env.PERPLEXITY_KEY) list.push('Perplexity');
+  if (env.CLAUDE_KEY) list.push('Claude');
+  if (env.TAVILY_KEY || env.SERPER_KEY) list.push('Gov Search');
+  if (env.POLLINATIONS_KEY || env.TOGETHER_KEY || env.SEEDREAM_KEY || env.FAL_KEY) list.push('AI Images');
+  if (env.UNSPLASH_KEY || env.PEXELS_KEY) list.push('Photo Stores');
+  return list;
+}
+
+function arrayBufferToBase64(buf) {
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+async function callOpenAICompat(endpoint, apiKey, model, systemPrompt, userPrompt, jsonMode = false, extraHeaders = {}) {
+  for (const useFmt of (jsonMode ? [true, false] : [false])) {
+    const body = {
+      model,
+      temperature: 0.25,
+      messages: [
+        { role: 'system', content: String(systemPrompt || '') },
+        { role: 'user', content: String(userPrompt || '') }
+      ]
+    };
+    if (useFmt) body.response_format = { type: 'json_object' };
+    const r = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + apiKey,
+        ...extraHeaders
+      },
+      body: JSON.stringify(body)
+    });
+    if (!r.ok) {
+      if (r.status === 400 && useFmt) continue;
+      throw new Error(`HTTP ${r.status}`);
+    }
+    const d = await r.json();
+    const text = d.choices?.[0]?.message?.content || '';
+    if (text) return { ok: true, text, sources: [], modelUsed: model };
+  }
+  throw new Error('Empty AI response');
+}
+
+async function callClaude(apiKey, systemPrompt, userPrompt) {
+  for (const model of ['claude-3-5-haiku-latest', 'claude-3-5-sonnet-latest']) {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01'
+      },
+      body: JSON.stringify({
+        model,
+        max_tokens: 4096,
+        system: String(systemPrompt || ''),
+        messages: [{ role: 'user', content: String(userPrompt || '') }]
+      })
+    });
+    if (!r.ok) continue;
+    const d = await r.json();
+    const text = (d.content || []).map(c => c.text || '').join('\n').trim();
+    if (text) return { ok: true, text, sources: [], modelUsed: 'Claude/' + model };
+  }
+  throw new Error('Claude unavailable');
+}
+
+async function callGeminiPool(parts, opts, env) {
+  const keys = splitList(env.GEMINI_KEYS);
+  if (!keys.length) throw new Error('Owner server par GEMINI_KEYS configured nahi hai.');
+  const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+  const startK = (Number(opts?.workerIdx) || 0) % keys.length;
+  let lastErr = 'Gemini busy';
+
+  for (const model of models) {
+    for (let i = 0; i < keys.length; i++) {
+      const apiKey = keys[(startK + i) % keys.length];
+      for (const minimal of [false, true]) {
+        const body = { contents: [{ parts }] };
+        if (!minimal) {
+          const genCfg = { temperature: opts?.useSearch ? 0.2 : 0.25 };
+          if (opts?.jsonMode && !opts?.useSearch) genCfg.responseMimeType = 'application/json';
+          body.generationConfig = genCfg;
+          if (opts?.useSearch) body.tools = [{ google_search: {} }];
+        }
+        const r = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+        );
+        if (!r.ok) {
+          const errD = await r.json().catch(() => ({}));
+          lastErr = errD.error?.message || `Gemini ${r.status}`;
+          if (r.status === 400 && !minimal) continue;
+          break;
+        }
+        const d = await r.json();
+        const cand = d.candidates?.[0];
+        const text = (cand?.content?.parts || []).map(p => p.text || '').join('\n').trim();
+        const chunks = cand?.groundingMetadata?.groundingChunks || [];
+        const sources = chunks.filter(c => c.web?.uri).map(c => ({ title: c.web.title || 'Web Source', uri: c.web.uri }));
+        if (text) return { ok: true, text, sources, modelUsed: model };
+      }
+    }
+  }
+  throw new Error(lastErr);
+}
+
+async function handleAiText(payload, env) {
+  const { systemPrompt = '', userPrompt = '', jsonMode = false, providerChoice = 'auto', preferGovSearch = false, workerIdx = 0 } = payload || {};
+  const groqKeys = splitList(env.GROQ_KEYS);
+  const slots = [];
+
+  if (env.CEREBRAS_KEY) {
+    slots.push({ tag: 'cerebras', fn: () => callOpenAICompat('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_KEY, 'llama-3.3-70b', systemPrompt, userPrompt, jsonMode) });
+  }
+  if (groqKeys.length) {
+    const gk = groqKeys[(Number(workerIdx) || 0) % groqKeys.length];
+    slots.push({ tag: 'groq', fn: () => callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', gk, 'llama-3.3-70b-versatile', systemPrompt, userPrompt, jsonMode) });
+    slots.push({ tag: 'groq', fn: () => callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', gk, 'llama-3.1-8b-instant', systemPrompt, userPrompt, jsonMode) });
+  }
+  if (env.GITHUB_TOKEN) {
+    slots.push({ tag: 'github_gpt4o', fn: () => callOpenAICompat('https://models.github.ai/inference/chat/completions', env.GITHUB_TOKEN, 'openai/gpt-4o-mini', systemPrompt, userPrompt, jsonMode) });
+    slots.push({ tag: 'github_grok', fn: () => callOpenAICompat('https://models.github.ai/inference/chat/completions', env.GITHUB_TOKEN, 'xai/grok-3-mini', systemPrompt, userPrompt, jsonMode) });
+  }
+  if (env.OPENROUTER_KEY) {
+    slots.push({ tag: 'openrouter', fn: () => callOpenAICompat('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_KEY, 'openrouter/free', systemPrompt, userPrompt, jsonMode, { 'X-Title': 'Shubham Exam Quiz Pro' }) });
+  }
+  if (env.OPENAI_KEY) {
+    slots.push({ tag: 'openai', fn: () => callOpenAICompat('https://api.openai.com/v1/chat/completions', env.OPENAI_KEY, 'gpt-4o-mini', systemPrompt, userPrompt, jsonMode) });
+  }
+  if (env.XAI_KEY) {
+    slots.push({ tag: 'xai', fn: () => callOpenAICompat('https://api.x.ai/v1/chat/completions', env.XAI_KEY, 'grok-3-mini', systemPrompt, userPrompt, jsonMode) });
+  }
+  if (env.PERPLEXITY_KEY) {
+    slots.push({ tag: 'perplexity', fn: () => callOpenAICompat('https://api.perplexity.ai/chat/completions', env.PERPLEXITY_KEY, 'sonar', systemPrompt, userPrompt, false) });
+  }
+  if (env.CLAUDE_KEY) {
+    slots.push({ tag: 'claude', fn: () => callClaude(env.CLAUDE_KEY, systemPrompt, userPrompt) });
+  }
+  if (splitList(env.GEMINI_KEYS).length) {
+    slots.push({ tag: 'gemini_live', fn: () => callGeminiPool([{ text: systemPrompt + '\n\n' + userPrompt }], { jsonMode, useSearch: preferGovSearch || providerChoice === 'gemini_live', workerIdx }, env) });
+  }
+
+  if (!slots.length) throw new Error('Owner server par koi AI key add nahi hai.');
+
+  const ordered = [
+    ...slots.filter(s => s.tag === providerChoice),
+    ...slots.filter(s => s.tag !== providerChoice)
+  ];
+
+  let lastErr = 'All owner AI slots busy';
+  for (const s of ordered) {
+    try {
+      return await s.fn();
+    } catch (e) {
+      lastErr = e.message;
+    }
+  }
+  throw new Error(lastErr);
+}
+
+async function handleGovSearch(payload, env) {
+  const query = String(payload?.query || '').trim().slice(0, 140);
+  if (!query) return { ok: true, results: [] };
+  const results = [];
+
+  if (env.TAVILY_KEY) {
+    try {
+      const r = await fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: env.TAVILY_KEY, query, search_depth: 'basic', max_results: 3, include_domains: GOV_DOMAINS })
+      });
+      if (r.ok) {
+        const d = await r.json();
+        (d.results || []).forEach(x => {
+          if (x.url && x.content) results.push({ title: '🏛️ ' + (x.title || 'Gov Source'), uri: x.url, snippet: String(x.content).slice(0, 420) });
+        });
+      }
+    } catch {}
+  }
+
+  if (!results.length && env.SERPER_KEY) {
+    try {
+      const r = await fetch('https://google.serper.dev/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-API-KEY': env.SERPER_KEY },
+        body: JSON.stringify({ q: `(site:gov.in OR site:nic.in OR site:rbi.org.in) ${query}`, gl: 'in', num: 3 })
+      });
+      if (r.ok) {
+        const d = await r.json();
+        (d.organic || []).slice(0, 3).forEach(x => {
+          results.push({ title: '🏛️ ' + (x.title || 'Gov.in Source'), uri: x.link, snippet: String(x.snippet || '') });
+        });
+      }
+    } catch {}
+  }
+  return { ok: true, results };
+}
+
+// SERVER-SIDE OFFICIAL SITES + UNSPLASH / PEXELS / GETTY PHOTOS (ZERO KEY LEAK!)
+async function handleWebImages(payload, env) {
+  const query = String(payload?.query || '').trim().slice(0, 120);
+  const domain = String(payload?.domain || 'general');
+  if (!query) return { ok: true, hit: null };
+
+  // 1) Serper Google Images (prioritizes Official Gov Sites, Getty, Unsplash, skips Wikipedia)
+  if (env.SERPER_KEY) {
+    try {
+      const r = await fetch('https://google.serper.dev/images', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-API-KEY': env.SERPER_KEY },
+        body: JSON.stringify({ q: `${query} ${domain === 'general' ? '' : domain} India`, gl: 'in', num: 8 })
+      });
+      if (r.ok) {
+        const d = await r.json();
+        const raw = (d.images || []).filter(x => x.imageUrl && !/wikipedia\.org|wikimedia\.org/i.test(`${x.link || ''} ${x.imageUrl}`));
+        if (raw.length) {
+          const top = raw.slice(0, 4);
+          return {
+            ok: true,
+            hit: {
+              imgUrl: top[0].imageUrl,
+              photos: top.map(x => ({ imgUrl: x.imageUrl, caption: x.title || query, pageUrl: x.link || x.imageUrl })),
+              title: top[0].title || query,
+              pageUrl: top[0].link || top[0].imageUrl,
+              sourceName: '🏛️ Official / Web (Owner)'
+            }
+          };
+        }
+      }
+    } catch {}
+  }
+
+  // 2) Tavily Official Images
+  if (env.TAVILY_KEY) {
+    try {
+      const r = await fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          api_key: env.TAVILY_KEY,
+          query: `${query} official photograph`,
+          search_depth: 'basic',
+          max_results: 3,
+          include_images: true,
+          include_domains: [...GOV_DOMAINS, 'unsplash.com', 'gettyimages.in', 'britannica.com']
+        })
+      });
+      if (r.ok) {
+        const d = await r.json();
+        const imgs = (d.images || [])
+          .map(x => (typeof x === 'string' ? { url: x, desc: query } : { url: x.url, desc: x.description || query }))
+          .filter(x => x.url && !/wikipedia\.org|wikimedia\.org/i.test(x.url));
+        if (imgs.length) {
+          const pageUrl = d.results?.[0]?.url || imgs[0].url;
+          return {
+            ok: true,
+            hit: {
+              imgUrl: imgs[0].url,
+              photos: imgs.slice(0, 4).map(x => ({ imgUrl: x.url, caption: x.desc || query, pageUrl })),
+              title: imgs[0].desc || query,
+              pageUrl,
+              sourceName: '🏛️ Official Gov (Owner)'
+            }
+          };
+        }
+      }
+    } catch {}
+  }
+
+  // 3) Unsplash Store
+  if (env.UNSPLASH_KEY) {
+    try {
+      const r = await fetch(`https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=4&content_filter=high`, {
+        headers: { 'Authorization': 'Client-ID ' + env.UNSPLASH_KEY }
+      });
+      if (r.ok) {
+        const d = await r.json();
+        const photos = (d.results || []).map(x => ({
+          imgUrl: x.urls?.regular || x.urls?.small,
+          caption: x.alt_description || x.description || query,
+          pageUrl: x.links?.html || 'https://unsplash.com'
+        })).filter(x => x.imgUrl);
+        if (photos.length) {
+          return { ok: true, hit: { imgUrl: photos[0].imgUrl, photos, title: photos[0].caption, pageUrl: photos[0].pageUrl, sourceName: '📷 Unsplash (Owner)' } };
+        }
+      }
+    } catch {}
+  }
+
+  // 4) Pexels Store
+  if (env.PEXELS_KEY) {
+    try {
+      const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=4`, {
+        headers: { 'Authorization': env.PEXELS_KEY }
+      });
+      if (r.ok) {
+        const d = await r.json();
+        const photos = (d.photos || []).map(x => ({
+          imgUrl: x.src?.large || x.src?.medium,
+          caption: x.alt || query,
+          pageUrl: x.url || 'https://www.pexels.com'
+        })).filter(x => x.imgUrl);
+        if (photos.length) {
+          return { ok: true, hit: { imgUrl: photos[0].imgUrl, photos, title: photos[0].caption, pageUrl: photos[0].pageUrl, sourceName: '📸 Pexels (Owner)' } };
+        }
+      }
+    } catch {}
+  }
+
+  return { ok: true, hit: null };
+}
+
+// SERVER-SIDE FAST AI IMAGE GENERATION (POLLINATIONS / TOGETHER / FAL / SEEDREAM / OPENAI / GEMINI — ZERO KEY LEAK!)
+async function handleAiImage(payload, env) {
+  const prompt = String(payload?.prompt || '').trim().slice(0, 600);
+  const subject = String(payload?.subject || 'Topic').slice(0, 80);
+  const want = String(payload?.engine || 'auto').toLowerCase();
+  if (!prompt) return { ok: false, error: 'Prompt missing' };
+  const diagErrors = [];
+
+  const done = (imgUrl, tag, src) => ({
+    ok: true,
+    hit: {
+      imgUrl,
+      photos: [{ imgUrl, caption: `${subject} (${tag})` }],
+      title: subject,
+      sourceName: src,
+      isAiGenerated: true
+    }
+  });
+
+  async function tryPollinations(forceM = null) {
+    if (!env.POLLINATIONS_KEY) return null;
+    const models = forceM ? [forceM, 'flux'] : ['flux', 'zimage', 'seedream', 'gptimage'];
+    for (const m of Array.from(new Set(models))) {
+      try {
+        const u = `https://gen.pollinations.ai/image/${encodeURIComponent(prompt.slice(0, 320))}?model=${encodeURIComponent(m)}&width=768&height=512&nologo=true`;
+        const r = await fetch(u, { headers: { 'Authorization': 'Bearer ' + env.POLLINATIONS_KEY } });
+        if (r.ok && (r.headers.get('content-type') || '').startsWith('image/')) {
+          const mime = r.headers.get('content-type').split(';')[0];
+          const b64 = arrayBufferToBase64(await r.arrayBuffer());
+          return done(`data:${mime};base64,${b64}`, `Pollinations ${m}`, `🌸 AI (${m})`);
+        }
+        diagErrors.push(`Pol(${m}):${r.status}`);
+      } catch (e) { diagErrors.push(`Pol(${m}):err`); }
+    }
+    return null;
+  }
+
+  async function tryTogether() {
+    if (!env.TOGETHER_KEY) return null;
+    for (const m of ['black-forest-labs/FLUX.1-schnell-Free', 'black-forest-labs/FLUX.1-schnell']) {
+      try {
+        const r = await fetch('https://api.together.xyz/v1/images/generations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + env.TOGETHER_KEY },
+          body: JSON.stringify({ model: m, prompt, width: 1024, height: 768, steps: 4, response_format: 'b64_json' })
+        });
+        if (!r.ok) { diagErrors.push(`Together:${r.status}`); continue; }
+        const d = await r.json();
+        const url = d.data?.[0]?.url || (d.data?.[0]?.b64_json ? 'data:image/png;base64,' + d.data[0].b64_json : '');
+        if (url) return done(url, 'Together FLUX', '⚡ FLUX (Owner)');
+      } catch {}
+    }
+    return null;
+  }
+
+  async function tryFal(preferSeedream = false) {
+    if (!env.FAL_KEY) return null;
+    const models = preferSeedream
+      ? ['fal-ai/bytedance/seedream/v3/text-to-image', 'fal-ai/flux/schnell']
+      : ['fal-ai/flux/schnell', 'fal-ai/bytedance/seedream/v3/text-to-image'];
+    for (const m of models) {
+      try {
+        const r = await fetch(`https://fal.run/${m}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Key ' + env.FAL_KEY },
+          body: JSON.stringify({ prompt, image_size: 'landscape_4_3', num_images: 1 })
+        });
+        if (!r.ok) { diagErrors.push(`Fal:${r.status}`); continue; }
+        const d = await r.json();
+        if (d.images?.[0]?.url) return done(d.images[0].url, m.split('/').pop(), '🚀 Fal AI (Owner)');
+      } catch {}
+    }
+    return null;
+  }
+
+  async function tryOpenAI() {
+    if (!env.OPENAI_KEY) return null;
+    for (const model of ['gpt-image-1-mini', 'gpt-image-1', 'dall-e-3']) {
+      try {
+        const body = model.startsWith('gpt-image')
+          ? { model, prompt, size: '1024x1024', quality: 'medium' }
+          : { model, prompt, size: '1024x1024', response_format: 'url' };
+        const r = await fetch('https://api.openai.com/v1/images/generations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + env.OPENAI_KEY },
+          body: JSON.stringify(body)
+        });
+        if (!r.ok) { diagErrors.push(`OpenAI:${r.status}`); continue; }
+        const d = await r.json();
+        const url = d.data?.[0]?.url || (d.data?.[0]?.b64_json ? 'data:image/png;base64,' + d.data[0].b64_json : '');
+        if (url) return done(url, model, `🤖 ${model} (Owner)`);
+      } catch {}
+    }
+    return null;
+  }
+
+  async function tryGeminiImg() {
+    const keys = splitList(env.GEMINI_KEYS);
+    if (!keys.length) return null;
+    for (const key of keys.slice(0, 2)) {
+      for (const im of ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation']) {
+        try {
+          const r = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${im}:generateContent?key=${encodeURIComponent(key)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['IMAGE', 'TEXT'] } })
+            }
+          );
+          if (!r.ok) continue;
+          const d = await r.json();
+          const imgPart = (d.candidates?.[0]?.content?.parts || []).find(p => p.inlineData?.data || p.inline_data?.data);
+          if (imgPart) {
+            const idata = imgPart.inlineData || imgPart.inline_data;
+            const mime = idata.mimeType || idata.mime_type || 'image/png';
+            return done(`data:${mime};base64,${idata.data}`, 'Gemini Image', '🔵 Gemini AI (Owner)');
+          }
+        } catch {}
+      }
+    }
+    return null;
+  }
+
+  let pipe = [];
+  if (want === 'gptimage') pipe = [() => tryPollinations('gptimage'), tryOpenAI, tryGeminiImg];
+  else if (want === 'seedream') pipe = [() => tryPollinations('seedream'), () => tryFal(true), tryTogether, tryGeminiImg];
+  else if (want === 'flux') pipe = [tryTogether, () => tryPollinations('flux'), () => tryFal(false)];
+  else if (want === 'gemini') pipe = [tryGeminiImg, () => tryPollinations('flux'), tryTogether];
+  else pipe = [() => tryPollinations(null), tryTogether, () => tryFal(false), tryOpenAI, tryGeminiImg];
+
+  for (const fn of pipe) {
+    const res = await fn();
+    if (res) return res;
+  }
+  return { ok: true, hit: null, diagErrors };
+}
+
+export default {
+  async fetch(request, env) {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    const url = new URL(request.url);
+    const code = request.headers.get('X-Access-Code') || url.searchParams.get('code') || '';
+
+    if (!isCodeAuthorized(code, env)) {
+      return jsonRes({
+        ok: false,
+        error: 'ACCESS_REVOKED',
+        message: `Owner (${OWNER_NAME}) ne aapka shared access code band kar diya hai ya code galat hai. Ab Settings mein apni khud ki free API keys dalein.`
+      }, 403);
+    }
+
+    if (url.pathname === '/status' && request.method === 'GET') {
+      return jsonRes({
+        ok: true,
+        owner: OWNER_NAME,
+        providers: getActiveProviderLabels(env)
+      });
+    }
+
+    if (url.pathname === '/proxy' && request.method === 'POST') {
+      try {
+        const { action, payload } = await request.json();
+        if (action === 'ai_text') return jsonRes(await handleAiText(payload, env));
+        if (action === 'gemini_vision') return jsonRes(await callGeminiPool(payload?.parts || [], payload?.opts || {}, env));
+        if (action === 'gov_search') return jsonRes(await handleGovSearch(payload, env));
+        if (action === 'web_images') return jsonRes(await handleWebImages(payload, env));
+        if (action === 'ai_image') return jsonRes(await handleAiImage(payload, env));
+        return jsonRes({ ok: false, error: 'Unknown action: ' + action }, 400);
+      } catch (err) {
+        return jsonRes({ ok: false, error: err.message || 'Server error' }, 500);
+      }
+    }
+
+    return jsonRes({ ok: true, service: 'Shubham Exam Quiz Pro Shared Access Server', owner: OWNER_NAME });
+  }
+};

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v17.1 Peak Pro + Smart AI Visuals | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v17.2 Full Shared Pass Pro | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -759,7 +759,7 @@
     </div>
     <div>
       <div class="brand-title">Shubham Exam Quiz Pro</div>
-      <div class="brand-owner">Owner: Shubham Patel • v17.1 Peak Pro + Smart AI Visuals</div>
+      <div class="brand-owner">Owner: Shubham Patel • v17.2 Full Shared Pass Pro</div>
     </div>
   </div>
   <div class="row" style="gap:6px;">
@@ -1448,7 +1448,10 @@
           <input type="text" id="inpInviteCode" data-i18n-ph="ph_inv_code" placeholder="Friend ka code likhein (e.g. rohit02)" style="flex:1;" />
           <button type="button" class="btn btn-sm btn-amber" onclick="generateInviteLink()" data-i18n="btn_gen_link">🔗 Link Banayein & Copy</button>
         </div>
-        <input type="text" id="outInviteLink" readonly data-i18n-ph="ph_out_link" placeholder="Generated 1-click access link yahan aayega..." style="font-size:0.78rem; color:#86efac;" onclick="this.select()" />
+        <div class="row" style="gap:6px;">
+          <input type="text" id="outInviteLink" readonly data-i18n-ph="ph_out_link" placeholder="Generated 1-click access link yahan aayega..." style="flex:1; font-size:0.78rem; color:#86efac;" onclick="this.select()" />
+          <a id="btnWhatsappInvite" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-green hidden" style="text-decoration:none;">💬 WhatsApp</a>
+        </div>
       </details>
     </div>
 
@@ -1553,7 +1556,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v17.1 Peak Pro + Smart AI Visuals • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v17.2 Full Shared Pass Pro • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1586,7 +1589,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v17.1 Peak Pro + Smart AI Visuals';
+const APP_VERSION = 'v17.2 Full Shared Pass Pro';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -2875,6 +2878,22 @@ async function generateFastAIImageForQuestion(q, preferredEngine = 'auto') {
   const want = (preferredEngine || 'auto').toLowerCase();
   const diagErrors = [];
 
+  // Shared Pass Mode: generate AI visual directly via Owner's Cloudflare Worker (zero personal key needed!)
+  if (isSharedModeActive()) {
+    try {
+      const resp = await callOwnerProxy('ai_image', { prompt, subject: primarySubject, engine: want }, { timeoutMs: 32000 });
+      if (resp && resp.hit && resp.hit.imgUrl) {
+        resp.hit.pageUrl = getGoogleImagesUrl(q);
+        return resp.hit;
+      }
+      if (resp && resp.diagErrors) diagErrors.push(...resp.diagErrors);
+    } catch (e) {
+      if (String(e.message || '').includes('ACCESS_REVOKED')) return { imgUrl: null, diagErrors: ['Access Revoked'] };
+      diagErrors.push('OwnerImage: ' + e.message);
+    }
+    return { imgUrl: null, diagErrors };
+  }
+
   const wrap = (url, capTag, srcName) => ({
     imgUrl: url,
     photos: [{ imgUrl: url, caption: `${primarySubject} (${capTag})` }],
@@ -3274,15 +3293,24 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
       const topNote = cands[0]?.customNote || '';
       const topTag = cands[0]?.tag || 'Verified Visual';
 
-      // STEP 1 (PARALLEL RACE): Official Sites & Getty (Serper/Tavily) + Unsplash + Pexels + NASA (ZERO Wikipedia!)
-      const [serperHit, tavilyHit, unsplashHit, pexelsHit, nasaHit] = await Promise.all([
-        searchOfficialWebImagesViaSerper(bestSearchQuery, domain),
-        searchOfficialGovImagesViaTavily(bestSearchQuery, domain),
-        searchUnsplashApiPhotos(bestSearchQuery, domain),
-        searchPexelsApiPhotos(bestSearchQuery, domain),
-        searchNasaPhotos(bestSearchQuery)
-      ]);
-      let found = serperHit || tavilyHit || unsplashHit || pexelsHit || nasaHit;
+      // STEP 1 (PARALLEL RACE): Official Sites & Getty + Photo Stores + NASA (Uses Owner Shared Pass if active!)
+      let found = null;
+      if (isSharedModeActive()) {
+        const [ownerHit, nasaHit] = await Promise.all([
+          callOwnerProxy('web_images', { query: bestSearchQuery, domain }, { timeoutMs: 12000 }).then(r => r?.hit || null).catch(() => null),
+          searchNasaPhotos(bestSearchQuery)
+        ]);
+        found = ownerHit || nasaHit;
+      } else {
+        const [serperHit, tavilyHit, unsplashHit, pexelsHit, nasaHit] = await Promise.all([
+          searchOfficialWebImagesViaSerper(bestSearchQuery, domain),
+          searchOfficialGovImagesViaTavily(bestSearchQuery, domain),
+          searchUnsplashApiPhotos(bestSearchQuery, domain),
+          searchPexelsApiPhotos(bestSearchQuery, domain),
+          searchNasaPhotos(bestSearchQuery)
+        ]);
+        found = serperHit || tavilyHit || unsplashHit || pexelsHit || nasaHit;
+      }
 
       // STEP 2: Openverse 800M+ Museum/Flickr Store (strictly excludes Wikimedia/Wikipedia!)
       if (!found) {
@@ -5188,7 +5216,13 @@ function generateInviteLink() {
   out.value = link;
   out.select();
   navigator.clipboard?.writeText(link).catch(() => {});
-  toast('🔗 1-Click Access Link copy ho gaya! WhatsApp par bhej dein.');
+  const waBtn = document.getElementById('btnWhatsappInvite');
+  if (waBtn) {
+    const waMsg = `Shubham Exam Quiz Pro (Direct Access Link — Bina API Key Chalayein):\n${link}`;
+    waBtn.href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+    waBtn.classList.remove('hidden');
+  }
+  toast('🔗 1-Click Access Link copy ho gaya! WhatsApp dabakar seedha bhej dein.');
 }
 
 // ==================== GEMINI ZERO-ERROR ENGINE (SELF-HEALING PAYLOAD + 3-KEY + GROQ) ====================
