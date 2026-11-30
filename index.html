@@ -116,7 +116,7 @@
 <header>
   <div>
     <div class="brand-title">📘 Shubham Exam Quiz Pro</div>
-    <div class="brand-owner">Owner: Shubham Patel • v3.1</div>
+    <div class="brand-owner">Owner: Shubham Patel • v4.0 Turbo</div>
   </div>
   <div class="row">
     <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
@@ -191,9 +191,17 @@
         <div>
           <label>Smart PDF Scan Engine</label>
           <select id="cfgScanMode">
-            <option value="auto">Auto Smart Detect (Text: 4-Way Hybrid | Scanned: HD OCR)</option>
-            <option value="hybrid">Force Text 4-Way Hybrid Scan</option>
-            <option value="scanned_hd">Force Scanned HD OCR Vision (2.3x Contrast)</option>
+            <option value="auto">⚡ Turbo Auto (Text: Fast Table+Text | Scanned: Parallel OCR)</option>
+            <option value="hybrid">🔍 Deep Hybrid (Text + Visual Image Cross-Check)</option>
+            <option value="scanned_hd">📷 Force Scanned HD OCR (Image-Only PDF ke liye)</option>
+          </select>
+        </div>
+        <div>
+          <label>Generation Speed (Parallel Workers)</label>
+          <select id="cfgConcurrency">
+            <option value="3" selected>⚡ Turbo (3 Parallel Batches — Recommended)</option>
+            <option value="5">🚀 Ultra Max (5 Parallel Batches — 50+ Pages Best)</option>
+            <option value="1">🛡 Safe Mode (1 Batch — Free Limit Friendly)</option>
           </select>
         </div>
         <div>
@@ -219,15 +227,19 @@
       </div>
 
       <div id="genProgressBox" class="hidden" style="margin-top:14px;">
-        <div class="row" style="justify-content:space-between;">
-          <span id="genStatusText" class="small-muted">Shuru ho raha hai...</span>
-          <span id="genPercentText" class="small-muted">0%</span>
+        <div class="row" style="justify-content:space-between; margin-bottom:4px;">
+          <span id="genStatusText" class="small-muted" style="color:#93c5fd; font-weight:600;">Shuru ho raha hai...</span>
+          <span id="genPercentText" class="badge b-blue">0%</span>
         </div>
         <div class="progress-wrap"><div id="genProgressBar" class="progress-bar"></div></div>
+        <div class="row" style="justify-content:space-between; margin-top:4px;">
+          <span id="genMetaText" class="small-muted">⏱ 0s • Model: auto</span>
+          <button id="btnCancelGen" type="button" class="btn btn-sm btn-red" onclick="cancelGeneration()">✕ Stop</button>
+        </div>
       </div>
 
       <div class="row" style="margin-top:14px;">
-        <button id="btnStartGen" class="btn btn-green" onclick="generateTest()" style="flex:1;">🚀 Exam-Oriented Test Banayein</button>
+        <button id="btnStartGen" class="btn btn-green" onclick="generateTest()" style="flex:1;">⚡ Turbo Test Banayein</button>
       </div>
     </div>
   </section>
@@ -408,7 +420,7 @@
       <h2>🔄 App Update & Owner Info</h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong>App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong>Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v3.1 • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v4.0 Turbo • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -425,7 +437,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v3.1';
+const APP_VERSION = 'v4.0 Turbo';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -730,17 +742,20 @@ async function deleteHistoryItem(id) {
   renderHistory();
 }
 
-// ==================== GEMINI LIVE MODEL AUTO-DISCOVERY & CALLER ====================
+// ==================== GEMINI TURBO MODEL CALLER (ZERO-THINKING + PARALLEL + TIMEOUT) ====================
 let liveAvailableModels = [];
 let cachedWorkingModel = null;
+const noThinkingConfigModels = new Set();
+let activeGenAbort = null;
 
 function scoreFlashModel(id) {
   const low = id.toLowerCase();
   let score = 0;
-  if (low.includes('flash')) score += 1000;
-  if (low.includes('lite')) score -= 40;
-  if (low.includes('preview') || low.includes('exp')) score -= 15;
-  if (low.includes('pro')) score += 200;
+  if (low.includes('flash')) score += 1200;
+  if (low.includes('lite')) score -= 15;
+  if (low.includes('thinking')) score -= 600;
+  if (low.includes('preview') || low.includes('exp')) score -= 10;
+  if (low.includes('pro')) score += 100;
   const verMatch = low.match(/gemini-(\d+)(?:\.(\d+))?/);
   if (verMatch) {
     score += Number(verMatch[1]) * 100 + (verMatch[2] ? Number(verMatch[2]) * 10 : 0);
@@ -773,7 +788,7 @@ async function loadLiveModelsUI(showToast = false) {
   const savedChoice = localStorage.getItem('gemini_model') || 'auto';
   try {
     const models = await fetchLiveAvailableModels(true);
-    const opts = ['<option value="auto">Auto (Latest Working Gemini Flash — Recommended)</option>']
+    const opts = ['<option value="auto">Auto (Fastest Latest Gemini Flash — Recommended)</option>']
       .concat(models.map(m => `<option value="${escHtml(m.id)}">${escHtml(m.id)}</option>`));
     sel.innerHTML = opts.join('');
     if (savedChoice !== 'auto' && models.some(m => m.id === savedChoice)) {
@@ -782,8 +797,8 @@ async function loadLiveModelsUI(showToast = false) {
       sel.value = 'auto';
     }
     if (models.length) {
-      info.textContent = `✅ ${models.length} live models mile. Auto best model: ${models[0].id}`;
-      if (showToast) toast(`Live models loaded! Best: ${models[0].id}`);
+      info.textContent = `✅ ${models.length} live models mile. Auto fastest model: ${models[0].id}`;
+      if (showToast) toast(`Live models loaded! Fastest: ${models[0].id}`);
     } else {
       info.textContent = 'Live models list khali aayi — API key check karein.';
     }
@@ -800,64 +815,108 @@ async function resolveActiveModel(excludeSet) {
   const models = await fetchLiveAvailableModels(false);
   const pick = models.find(m => !excludeSet.has(m.id));
   if (pick) return pick.id;
-  throw new Error('Aapki API key par koi bhi working Gemini model nahi mila. Settings mein jaakar "Live Models Check Karein" dabayein.');
+  throw new Error('Aapki API key par koi working Gemini model nahi mila. Settings mein "Live Models Check Karein" dabayein.');
+}
+
+async function fetchWithTimeout(url, options, timeoutMs, externalSignal) {
+  const ctrl = new AbortController();
+  const onExtAbort = () => ctrl.abort(new Error('USER_CANCELLED'));
+  if (externalSignal) {
+    if (externalSignal.aborted) throw new Error('USER_CANCELLED');
+    externalSignal.addEventListener('abort', onExtAbort, { once: true });
+  }
+  const timer = setTimeout(() => ctrl.abort(new Error('TIMEOUT')), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: ctrl.signal });
+  } catch (err) {
+    if (externalSignal?.aborted) throw new Error('USER_CANCELLED');
+    if (ctrl.signal.aborted) throw new Error('TIMEOUT');
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    if (externalSignal) externalSignal.removeEventListener('abort', onExtAbort);
+  }
 }
 
 async function callGemini(parts, opts = {}) {
   const apiKey = getApiKey();
   if (!apiKey) throw new Error('Pehle Settings mein apni Free Gemini API Key save karein.');
 
-  const body = { contents: [{ parts }] };
-  if (opts.useSearch) {
-    body.tools = [{ google_search: {} }];
-    body.generationConfig = { temperature: 0.2 };
-  } else if (opts.jsonMode) {
-    body.generationConfig = { responseMimeType: 'application/json', temperature: 0.25 };
-  }
-
   const failedModels = new Set();
   let forcedNextModel = null;
+  const timeoutMs = opts.timeoutMs || 55000;
 
   for (let modelTry = 0; modelTry < 5; modelTry++) {
+    if (opts.signal?.aborted) throw new Error('USER_CANCELLED');
     const model = forcedNextModel || await resolveActiveModel(failedModels);
     forcedNextModel = null;
+    if (opts.onModel) opts.onModel(model);
+
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     let rateLimitedOut = false;
     for (let attempt = 1; attempt <= 3; attempt++) {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
+      if (opts.signal?.aborted) throw new Error('USER_CANCELLED');
+
+      const genCfg = { temperature: opts.useSearch ? 0.2 : 0.25 };
+      if (opts.jsonMode && !opts.useSearch) genCfg.responseMimeType = 'application/json';
+      // Zero thinking budget = 5x-10x faster response on Flash models (auto-strips if unsupported)
+      if (!noThinkingConfigModels.has(model) && opts.fastNoThink !== false) {
+        genCfg.thinkingConfig = { thinkingBudget: 0 };
+      }
+      const body = { contents: [{ parts }], generationConfig: genCfg };
+      if (opts.useSearch) body.tools = [{ google_search: {} }];
+
+      let res;
+      try {
+        res = await fetchWithTimeout(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        }, timeoutMs, opts.signal);
+      } catch (netErr) {
+        if (netErr.message === 'USER_CANCELLED') throw netErr;
+        if (attempt < 3) {
+          if (opts.onStatus) opts.onStatus(`Network slow/timeout (${model}), retry ${attempt+1}/3...`);
+          await sleep(1500);
+          continue;
+        }
+        throw new Error('Network timeout ho gaya. Internet check karke dobara try karein.');
+      }
+
       if (res.status === 429 || res.status === 503) {
-        const waitSec = attempt * 18;
-        if (opts.onStatus) opts.onStatus(`Free API limit pause (${model}): ${waitSec}s wait karke auto-resume hoga...`);
+        const waitSec = attempt * 10;
+        if (opts.onStatus) opts.onStatus(`API busy (${model}): ${waitSec}s wait karke auto-resume...`);
         await sleep(waitSec * 1000);
         if (attempt === 3) rateLimitedOut = true;
         continue;
       }
+
       const data = await res.json();
       if (!res.ok) {
         const errMsg = data.error?.message || ('API Error ' + res.status);
+        // Agar model thinkingBudget: 0 support nahi karta to turant bina thinkingConfig ke retry karein
+        if (res.status === 400 && /thinking|budget/i.test(errMsg) && !noThinkingConfigModels.has(model)) {
+          noThinkingConfigModels.add(model);
+          attempt--; // Retry immediately without counting as failure
+          continue;
+        }
         const isModelIssue = res.status === 404 || /no longer available|not found|deprecated|update your code to use models\//i.test(errMsg);
         if (isModelIssue) {
           failedModels.add(model);
           if (cachedWorkingModel === model) cachedWorkingModel = null;
-          // Agar Google ne error mein exact naya model suggest kiya hai to seedha wahi use karein
           const suggested = errMsg.match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
           if (suggested && suggested[1] && !failedModels.has(suggested[1])) {
             forcedNextModel = suggested[1];
             if (opts.onStatus) opts.onStatus(`Model auto-upgrade: ${model} → ${forcedNextModel}...`);
           } else {
-            if (opts.onStatus) opts.onStatus(`${model} unavailable, agla working Flash model dhoondh rahe hain...`);
+            if (opts.onStatus) opts.onStatus(`${model} unavailable, agla working Flash model try ho raha hai...`);
           }
-          break; // Try next model
+          break;
         }
         throw new Error(errMsg);
       }
 
-      // Success! Cache working model for rest of session
       cachedWorkingModel = model;
       const cand = data.candidates?.[0];
       const text = cand?.content?.parts?.map(p => p.text || '').join('\n') || '';
@@ -866,13 +925,13 @@ async function callGemini(parts, opts = {}) {
       return { text, sources, modelUsed: model };
     }
     if (rateLimitedOut) {
-      throw new Error('Free API rate limit hit ho rahi hai. 1 minute baad try karein ya kam pages (2-5 pages) select karein.');
+      throw new Error('Free API rate limit hit ho gayi. Speed "Safe Mode (1 Batch)" karein ya 1 min baad try karein.');
     }
   }
-  throw new Error('Koi working Gemini model connect nahi ho paya. Settings mein "Live Models Check Karein" dabakar model select karein.');
+  throw new Error('Koi working Gemini model connect nahi ho paya. Settings mein "Live Models Check Karein" dabayein.');
 }
 
-// ==================== SMART AUTO-DETECT MULTI-PASS PDF SCANNER ====================
+// ==================== TURBO AUTO-DETECT PARALLEL PDF SCANNER ====================
 function isGarbledLegacyHindiFont(text) {
   const devanagariCount = (text.match(/[\u0900-\u097F]/g) || []).length;
   if (devanagariCount >= 20) return false;
@@ -888,6 +947,7 @@ async function extractMultiLayerText(pdfDoc, pageNum) {
 
   const rawText = items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
 
+  // Coordinate-Sorted Table & Line Reconstruction (Preserves columns without slow image upload)
   const sorted = items.map(it => ({
     str: it.str.trim(),
     x: Math.round(it.transform[4]),
@@ -909,14 +969,14 @@ async function extractMultiLayerText(pdfDoc, pageNum) {
   if (curLine.length) lines.push(curLine.join(' | '));
   const structuredText = lines.join('\n');
 
-  let detectedType = 'text_hybrid';
+  let detectedType = 'text_fast';
   if (rawText.length < 45) detectedType = 'scanned';
   else if (isGarbledLegacyHindiFont(rawText)) detectedType = 'scanned_legacy';
 
-  return { rawText, structuredText, detectedType };
+  return { pageNum, rawText, structuredText, detectedType };
 }
 
-async function renderPageCanvasImage(pdfDoc, pageNum, scale, enhanceContrast) {
+async function renderPageCanvasImage(pdfDoc, pageNum, scale, quality, enhanceContrast) {
   const page = await pdfDoc.getPage(pageNum);
   const viewport = page.getViewport({ scale });
   const canvas = document.createElement('canvas');
@@ -928,9 +988,16 @@ async function renderPageCanvasImage(pdfDoc, pageNum, scale, enhanceContrast) {
   }
   await page.render({ canvasContext: ctx, viewport }).promise;
   if ('filter' in ctx) ctx.filter = 'none';
-  const b64 = canvas.toDataURL('image/jpeg', enhanceContrast ? 0.88 : 0.78).split(',')[1];
+  const b64 = canvas.toDataURL('image/jpeg', quality).split(',')[1];
   canvas.width = 0; canvas.height = 0;
   return b64;
+}
+
+function cancelGeneration() {
+  if (activeGenAbort) {
+    activeGenAbort.abort();
+    toast('Test generation roka ja raha hai...');
+  }
 }
 
 async function generateTest() {
@@ -942,6 +1009,7 @@ async function generateTest() {
   const qPerPage = parseInt(document.getElementById('cfgQPerPage').value, 10) || 10;
   const totalCap = parseInt(document.getElementById('cfgTotalCap').value, 10) || 0;
   const scanModePref = document.getElementById('cfgScanMode').value;
+  const concurrency = parseInt(document.getElementById('cfgConcurrency').value, 10) || 3;
   const [posM, negM] = document.getElementById('cfgMarking').value.split(',').map(Number);
   const pattern = document.getElementById('cfgPattern').value;
   const customMin = parseInt(document.getElementById('cfgMinutes').value, 10) || 0;
@@ -957,113 +1025,206 @@ async function generateTest() {
   const pBar = document.getElementById('genProgressBar');
   const pTxt = document.getElementById('genStatusText');
   const pPct = document.getElementById('genPercentText');
+  const pMeta = document.getElementById('genMetaText');
 
   btn.disabled = true;
   pBox.classList.remove('hidden');
+  activeGenAbort = new AbortController();
+  const signal = activeGenAbort.signal;
+
+  const tStart = Date.now();
+  let activeModelLabel = getModel();
+  let totalGeneratedSoFar = 0;
+  let elapsedTimer = setInterval(() => {
+    const sec = Math.floor((Date.now() - tStart) / 1000);
+    pMeta.textContent = `⏱ ${sec}s • Model: ${activeModelLabel} • Ready: ${totalGeneratedSoFar} Qs`;
+  }, 500);
 
   try {
-    const pdfDoc = await pdfjsLib.getDocument({ data: activeBook.data.slice(0) }).promise;
-    let allQuestions = [];
-    let hybridCount = 0, scannedCount = 0;
+    // PHASE 1: Ultra-fast local PDF page analysis + model pre-resolve (takes < 1s even for 50 pages!)
+    pTxt.textContent = `Phase 1: ${totalPagesToScan} pages locally scan ho rahe hain...`;
+    pBar.style.width = '5%';
+    pPct.textContent = '5%';
+
+    const [pdfDoc] = await Promise.all([
+      pdfjsLib.getDocument({ data: activeBook.data.slice(0) }).promise,
+      getModel() === 'auto' ? fetchLiveAvailableModels(false).catch(() => []) : Promise.resolve([])
+    ]);
+
+    const pageInfos = [];
+    for (let p = startP; p <= endP; p++) {
+      if (signal.aborted) throw new Error('USER_CANCELLED');
+      const info = await extractMultiLayerText(pdfDoc, p);
+      let mode = scanModePref;
+      if (scanModePref === 'auto') {
+        mode = (info.detectedType === 'text_fast') ? 'text_fast' : 'scanned_hd';
+      } else if (scanModePref === 'hybrid' && info.rawText.length < 25) {
+        mode = 'scanned_hd';
+      }
+      info.effectiveMode = mode;
+      pageInfos.push(info);
+    }
+
+    // PHASE 2: Group pages into optimal multi-page batches for MAXIMUM SPEED
     const perPageTarget = totalCap > 0 ? Math.max(1, Math.ceil(totalCap / totalPagesToScan)) : qPerPage;
+    // Target ~25-30 MCQs per API call for clean text (huge speedup: 50 pages -> ~10-17 fast calls!)
+    const maxTextPagesPerBatch = Math.max(1, Math.min(5, Math.floor(28 / Math.max(1, perPageTarget))));
+    const maxImgPagesPerBatch = Math.max(1, Math.min(2, Math.floor(20 / Math.max(1, perPageTarget))));
+
+    const batches = [];
+    let curBatch = [];
+    let curMode = null;
+    for (const pInfo of pageInfos) {
+      const limit = pInfo.effectiveMode === 'text_fast' ? maxTextPagesPerBatch : maxImgPagesPerBatch;
+      if (curBatch.length && (pInfo.effectiveMode !== curMode || curBatch.length >= limit)) {
+        batches.push({ mode: curMode, pages: curBatch });
+        curBatch = [];
+      }
+      curMode = pInfo.effectiveMode;
+      curBatch.push(pInfo);
+    }
+    if (curBatch.length) batches.push({ mode: curMode, pages: curBatch });
+
+    const textCount = pageInfos.filter(x => x.effectiveMode === 'text_fast').length;
+    const hybridCount = pageInfos.filter(x => x.effectiveMode === 'hybrid').length;
+    const scannedCount = pageInfos.filter(x => x.effectiveMode === 'scanned_hd').length;
 
     const patternInstr = pattern === 'mix'
-      ? 'Zyadatar direct factual one-day exam MCQs banayein, aur jahan table ya kai facts hon wahan 1-2 Sahi Milan (Match) ya Asatya/Satya Kathan wale sawal bhi dalein.'
-      : 'Sirf direct factual one-day exam level MCQs banayein.';
+      ? 'Mostly direct factual MCQs, plus 1-2 Sahi Milan/Kathan sawal agar table ho.'
+      : 'Sirf direct factual one-day exam MCQs.';
 
-    for (let i = 0; i < totalPagesToScan; i++) {
-      const pNum = startP + i;
-      const pct = Math.round((i / totalPagesToScan) * 100);
-      pBar.style.width = pct + '%';
-      pPct.textContent = pct + '%';
+    pBar.style.width = '12%';
+    pPct.textContent = '12%';
+    pTxt.textContent = `⚡ ${batches.length} Turbo Batches ready (${Math.min(concurrency, batches.length)}x Parallel Workers chal rahe hain)...`;
 
-      const textData = await extractMultiLayerText(pdfDoc, pNum);
-      let effectiveMode = scanModePref;
-      if (scanModePref === 'auto') {
-        effectiveMode = (textData.detectedType === 'text_hybrid') ? 'hybrid' : 'scanned_hd';
-      }
+    // PHASE 3: Parallel Worker Pool!
+    let completedBatches = 0;
+    let completedPages = 0;
+    const batchResults = new Array(batches.length);
+    const batchErrors = [];
+    let nextIdx = 0;
 
+    async function processBatch(bIdx) {
+      const b = batches[bIdx];
+      const pageListStr = b.pages.map(x => x.pageNum).join(', ');
+      const totalQForBatch = b.pages.length * perPageTarget;
       let parts = [];
-      if (effectiveMode === 'hybrid' && textData.rawText.length >= 25) {
-        hybridCount++;
-        pTxt.textContent = `Page ${pNum} (${i+1}/${totalPagesToScan}): Text PDF mila — 4-Way Hybrid Scan chal raha hai...`;
-        const visualImg = await renderPageCanvasImage(pdfDoc, pNum, 1.5, false);
-        const promptHybrid = `Aap SSC CGL, UPSSSC, Railway aur High Court one-day exams ke senior paper setter hain.
-Aapko Page ${pNum} ke 3 layers diye gaye hain—Layer 1 (Raw Unicode Text), Layer 2 (Coordinate-Sorted Table/Line Layout), aur Layer 3 (Page Visual Image).
-STEP 1 (4-Way Audit): Teeno layers ko cross-verify karein—tables, boxes, bold facts, dates aur Hindi shabdon mein koi bhi galti ya column mix na ho.
-STEP 2 (MCQ Creation): Coaching naam, watermark aur intro chhodkar sirf hard exam facts (dates, rulers, sites, books, battles, treaties, inscriptions, dynasties, terms) se EXACT ${perPageTarget} exam-oriented Hindi MCQs banayein.
+
+      if (b.mode === 'text_fast') {
+        // ZERO IMAGE OVERHEAD — Coordinate-Sorted Table+Text multi-page bundle
+        const combinedText = b.pages.map(p =>
+          `=== PAGE ${p.pageNum} ===\n${p.structuredText.slice(0, 4800)}`
+        ).join('\n\n');
+
+        const prompt = `SSC CGL/UPSSSC/Railway senior paper setter banein.
+Niche ${b.pages.length} pages (Pages: ${pageListStr}) ka structured table/notes text diya hai.
+HAR PAGE se EXACT ${perPageTarget} (Total ${totalQForBatch}) exam-oriented shuddh Hindi (Devanagari) MCQs banayein.
 Rules:
-1. Sabhi sawal aur 4 close confusing options shuddh Hindi (Devanagari) mein hon.
-2. ${patternInstr}
-3. "pyq": Page par exam + year likha ho to exact wahi likhein (e.g. "SSC CGL 2023"), ya 100% confirm prasiddh PYQ ho tabhi likhein, warna strictly "Important Fact" likhein.
-4. Sirf valid JSON array dein:
-[{"q":"Sawal Hindi mein","options":["Opt A","Opt B","Opt C","Opt D"],"ans":0,"pyq":"Important Fact"}]
+1. Coaching naam/watermark chhodkar sirf core exam facts (dates, rulers, sites, books, battles, treaties, inscriptions, dynasties, terms) se sawal banayein.
+2. ${patternInstr} 4 close exam-level options dein.
+3. "y" (PYQ): Page par exam+year likha ho ya 100% confirm prasiddh PYQ ho tabhi likhein (e.g. "SSC CGL 2023"), warna "Important Fact".
+4. Sirf compact JSON array return karein:
+[{"p":${b.pages[0].pageNum},"q":"Sawal Hindi mein","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]
+(p = exact page number, o = 4 options array, a = 0-3 correct index).
 
---- LAYER 2: STRUCTURED TABLE & LINE LAYOUT ---
-${textData.structuredText.slice(0, 6000)}
-
---- LAYER 1: RAW TEXT ---
-${textData.rawText.slice(0, 4000)}`;
-
-        parts = [
-          { text: promptHybrid },
-          { inline_data: { mime_type: 'image/jpeg', data: visualImg } }
-        ];
+${combinedText}`;
+        parts = [{ text: prompt }];
+      } else if (b.mode === 'hybrid') {
+        const combinedText = b.pages.map(p => `=== PAGE ${p.pageNum} ===\n${p.structuredText.slice(0, 3500)}`).join('\n\n');
+        const prompt = `SSC CGL/UPSSSC/Railway paper setter banein. Pages (${pageListStr}) ka structured text + visual images diye hain. Cross-verify karke HAR PAGE se EXACT ${perPageTarget} (Total ${totalQForBatch}) shuddh Hindi MCQs banayein. ${patternInstr}
+Sirf JSON array dein: [{"p":${b.pages[0].pageNum},"q":"Sawal","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]\n\n${combinedText}`;
+        parts = [{ text: prompt }];
+        for (const p of b.pages) {
+          const img = await renderPageCanvasImage(pdfDoc, p.pageNum, 1.25, 0.70, false);
+          parts.push({ inline_data: { mime_type: 'image/jpeg', data: img } });
+        }
       } else {
-        scannedCount++;
-        const reason = textData.detectedType === 'scanned_legacy' ? 'Legacy Hindi Font mila' : 'Scanned Image Page mila';
-        pTxt.textContent = `Page ${pNum} (${i+1}/${totalPagesToScan}): ${reason} — High-HD OCR Vision chal raha hai...`;
-        const hdImg = await renderPageCanvasImage(pdfDoc, pNum, 2.3, true);
-        const promptScanned = `Aap SSC CGL, UPSSSC, Railway aur High Court one-day exams ke senior paper setter aur expert Hindi OCR reader hain.
-Ye Page ${pNum} ek SCANNED IMAGE page hai (ismein selectable text nahi hai).
-STEP 1 (Deep Visual OCR): Is high-HD image ke har heading, bullet point, table column, date, margin note aur Hindi matra ko dhyan se padhein—kisi bhi shabd ya number ko guess mat karein.
-STEP 2 (MCQ Creation): Padhe gaye core exam facts se EXACT ${perPageTarget} exam-oriented Hindi MCQs banayein. Coaching naam ya watermark ignore karein.
-Rules:
-1. Sabhi sawal aur 4 close confusing options shuddh Hindi (Devanagari) mein hon.
-2. ${patternInstr}
-3. "pyq": Image mein exam + year likha ho to exact wahi likhein, ya 100% confirm prasiddh PYQ ho tabhi likhein, warna strictly "Important Fact" likhein.
-4. Sirf valid JSON array dein:
-[{"q":"Sawal Hindi mein","options":["Opt A","Opt B","Opt C","Opt D"],"ans":0,"pyq":"Important Fact"}]`;
-
-        parts = [
-          { text: promptScanned },
-          { inline_data: { mime_type: 'image/jpeg', data: hdImg } }
-        ];
+        // Scanned / Legacy Hindi Font — Fast Parallel Vision OCR
+        const prompt = `Expert Hindi OCR reader + SSC/UPSSSC paper setter banein. Ye ${b.pages.length} SCANNED PDF pages hain (order mein: Pages ${pageListStr}).
+Har image ke text, table, dates aur Hindi matra ko dhyan se padhkar HAR PAGE se EXACT ${perPageTarget} (Total ${totalQForBatch}) exam-oriented shuddh Hindi MCQs banayein. ${patternInstr}
+Coaching naam/watermark chhodein. Sirf JSON array dein:
+[{"p":${b.pages[0].pageNum},"q":"Sawal","o":["A","B","C","D"],"a":0,"y":"Important Fact"}]`;
+        parts = [{ text: prompt }];
+        for (const p of b.pages) {
+          const img = await renderPageCanvasImage(pdfDoc, p.pageNum, 1.55, 0.74, true);
+          parts.push({ inline_data: { mime_type: 'image/jpeg', data: img } });
+        }
       }
 
-      const resp = await callGemini(parts, { jsonMode: true, onStatus: s => { pTxt.textContent = s; } });
-      const parsed = extractJsonArray(resp.text);
+      const resp = await callGemini(parts, {
+        jsonMode: true,
+        fastNoThink: true,
+        signal,
+        onModel: m => { activeModelLabel = m; },
+        onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; }
+      });
 
+      const parsed = extractJsonArray(resp.text);
+      const mapped = [];
       parsed.forEach((item, idx) => {
-        if (item && item.q && Array.isArray(item.options) && item.options.length === 4) {
-          allQuestions.push({
-            uid: `q_${Date.now()}_${pNum}_${idx}`,
-            pageNo: pNum,
-            q: item.q,
-            options: item.options,
-            ans: normalizeAnsIndex(item.ans),
-            pyq: item.pyq || 'Important Fact',
+        const qText = item?.q || item?.question;
+        const optsArr = item?.o || item?.options;
+        if (qText && Array.isArray(optsArr) && optsArr.length === 4) {
+          const pVal = Number(item.p || item.pageNo) || b.pages[Math.min(b.pages.length - 1, Math.floor(idx / perPageTarget))].pageNum;
+          mapped.push({
+            uid: `q_${Date.now()}_${bIdx}_${idx}`,
+            pageNo: pVal,
+            q: qText,
+            options: optsArr,
+            ans: normalizeAnsIndex(item.a !== undefined ? item.a : item.ans),
+            pyq: item.y || item.pyq || 'Important Fact',
             explanation: '',
             sources: []
           });
         }
       });
 
-      if (i < totalPagesToScan - 1) await sleep(3500);
+      batchResults[bIdx] = mapped;
+      totalGeneratedSoFar += mapped.length;
+      completedBatches++;
+      completedPages += b.pages.length;
+      const pct = Math.min(98, 12 + Math.round((completedBatches / batches.length) * 86));
+      pBar.style.width = pct + '%';
+      pPct.textContent = pct + '%';
+      pTxt.textContent = `⚡ ${completedPages}/${totalPagesToScan} Pages done (${totalGeneratedSoFar} MCQs ready)...`;
     }
 
+    async function worker() {
+      while (true) {
+        if (signal.aborted) return;
+        const idx = nextIdx++;
+        if (idx >= batches.length) return;
+        try {
+          await processBatch(idx);
+        } catch (err) {
+          if (err.message === 'USER_CANCELLED') throw err;
+          batchErrors.push(`Pg ${batches[idx].pages[0].pageNum}-${batches[idx].pages[batches[idx].pages.length-1].pageNum}: ${err.message}`);
+        }
+      }
+    }
+
+    const workerCount = Math.min(concurrency, batches.length);
+    await Promise.all(Array.from({ length: workerCount }, () => worker()));
+
+    if (signal.aborted) throw new Error('USER_CANCELLED');
+
+    let allQuestions = batchResults.flat().filter(Boolean);
     if (totalCap > 0 && allQuestions.length > totalCap) {
       allQuestions = allQuestions.slice(0, totalCap);
     }
-    if (!allQuestions.length) throw new Error('Koi question generate nahi ho paya.');
+    if (!allQuestions.length) {
+      throw new Error(batchErrors[0] || 'Koi question generate nahi ho paya.');
+    }
 
     pBar.style.width = '100%';
     pPct.textContent = '100%';
+    const totalSec = ((Date.now() - tStart) / 1000).toFixed(1);
 
     const scanParts = [];
-    if (hybridCount > 0) scanParts.push(`Text 4-Way (${hybridCount}p)`);
-    if (scannedCount > 0) scanParts.push(`Scanned HD OCR (${scannedCount}p)`);
-    const scanSummary = scanParts.join(' + ') || 'Smart Scan';
+    if (textCount > 0) scanParts.push(`Turbo Text (${textCount}p)`);
+    if (hybridCount > 0) scanParts.push(`Deep Hybrid (${hybridCount}p)`);
+    if (scannedCount > 0) scanParts.push(`Parallel OCR (${scannedCount}p)`);
+    const scanSummary = scanParts.join(' + ') || 'Turbo Auto';
 
     const testId = 'test_' + Date.now();
     const testObj = {
@@ -1088,20 +1249,28 @@ Rules:
       totalPagesScanned: totalPagesToScan,
       qPerPageRequested: qPerPage,
       totalQuestionsGenerated: allQuestions.length,
-      scanSummary,
+      scanSummary: `${scanSummary} • ${totalSec}s`,
       createdAt: Date.now(),
       attempts: []
     };
     await dbPut('history', histRec);
 
-    toast(`${allQuestions.length} MCQs ready (${scanSummary})!`);
+    const warnNote = batchErrors.length ? ` (${batchErrors.length} batch skip hue)` : '';
+    toast(`⚡ ${allQuestions.length} MCQs sirf ${totalSec}s mein ready!${warnNote}`);
     startExam(testObj);
   } catch (err) {
-    toast('Error: ' + err.message);
-    pTxt.textContent = 'Error: ' + err.message;
+    if (err.message === 'USER_CANCELLED') {
+      pTxt.textContent = 'Generation rok diya gaya.';
+      toast('Test generation cancel ho gaya.');
+    } else {
+      toast('Error: ' + err.message);
+      pTxt.textContent = 'Error: ' + err.message;
+    }
   } finally {
+    clearInterval(elapsedTimer);
+    activeGenAbort = null;
     btn.disabled = false;
-    setTimeout(() => pBox.classList.add('hidden'), 1500);
+    setTimeout(() => pBox.classList.add('hidden'), 1800);
   }
 }
 
@@ -1552,31 +1721,46 @@ async function fetchWrongSkippedExplanations() {
   const txt = document.getElementById('liveExpStatus');
   box.classList.remove('hidden');
 
-  const batchSize = 5;
-  try {
-    for (let i = 0; i < targets.length; i += batchSize) {
-      const slice = targets.slice(i, i + batchSize).map(it => ({ index: it.i, q: it.q }));
-      txt.textContent = `Live internet se explanation aa raha hai (${Math.min(i + batchSize, targets.length)} / ${targets.length})...`;
-      bar.style.width = Math.round((i / targets.length) * 100) + '%';
+  const batchSize = 6;
+  const expBatches = [];
+  for (let i = 0; i < targets.length; i += batchSize) {
+    expBatches.push(targets.slice(i, i + batchSize).map(it => ({ index: it.i, q: it.q })));
+  }
 
-      const res = await fetchLiveExplanationBatch(slice);
-      for (const s of slice) {
-        if (res[s.index]) {
-          s.q.explanation = res[s.index].exp;
-          if (res[s.index].pyq) s.q.pyq = res[s.index].pyq;
-          s.q.sources = res[s.index].sources || [];
-          await dbPut('mistakes', { id: s.q.uid, q: s.q, savedAt: Date.now() });
+  let doneCount = 0;
+  let bPtr = 0;
+  try {
+    txt.textContent = `⚡ Live internet se ${targets.length} sawalon ka Hindi explanation aa raha hai (Parallel)...`;
+    bar.style.width = '10%';
+
+    async function expWorker() {
+      while (true) {
+        const bi = bPtr++;
+        if (bi >= expBatches.length) return;
+        const slice = expBatches[bi];
+        const res = await fetchLiveExplanationBatch(slice);
+        for (const s of slice) {
+          if (res[s.index]) {
+            s.q.explanation = res[s.index].exp;
+            if (res[s.index].pyq) s.q.pyq = res[s.index].pyq;
+            s.q.sources = res[s.index].sources || [];
+            await dbPut('mistakes', { id: s.q.uid, q: s.q, savedAt: Date.now() });
+          }
         }
+        doneCount += slice.length;
+        bar.style.width = Math.round((doneCount / targets.length) * 100) + '%';
+        txt.textContent = `⚡ Live explanation loaded (${doneCount} / ${targets.length})...`;
+        if (lastResultState.testObj.id !== 'global_mistakes') {
+          await dbPut('tests', lastResultState.testObj);
+        }
+        renderResultList(currentFilter);
       }
-      if (lastResultState.testObj.id !== 'global_mistakes') {
-        await dbPut('tests', lastResultState.testObj);
-      }
-      renderResultList(currentFilter);
-      if (i + batchSize < targets.length) await sleep(3000);
     }
+
+    await Promise.all(Array.from({ length: Math.min(2, expBatches.length) }, () => expWorker()));
     bar.style.width = '100%';
-    txt.textContent = 'Sabhi galat aur skipped sawalon ka live Hindi explanation ready hai!';
-    toast('Live Hindi explanations loaded!');
+    txt.textContent = '✅ Sabhi galat aur skipped sawalon ka live Hindi explanation ready hai!';
+    toast('⚡ Live Hindi explanations loaded!');
   } catch (err) {
     txt.textContent = 'Error: ' + err.message;
     toast('Explanation Error: ' + err.message);
