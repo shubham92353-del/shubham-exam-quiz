@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v14.0 Hyper-Smooth Liquid Glass | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v15.0 MCQ Sheet + Mega Images | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -599,6 +599,15 @@
     body[data-theme="light"] .real-img-note { color: #92400e; background: rgba(245,158,11,.14); }
     .img-ctl-btn { background: rgba(255,255,255,.12); border: 1px solid var(--glass-border-soft); color: var(--text); border-radius: 8px; padding: 2px 7px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
     .img-ctl-btn:hover { border-color: #93c5fd; }
+    .nav-bar { max-width: 610px; padding: 6px 5px; }
+    .nav-btn { padding: 5px 7px; font-size: 0.68rem; }
+    .nav-ico { width: 32px; height: 26px; }
+    .q-range-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 10px; }
+    .q-chip { background: var(--card2); border: 1px solid var(--glass-border-soft); color: var(--text); border-radius: 999px; padding: 4px 10px; font-size: 0.74rem; font-weight: 700; cursor: pointer; box-shadow: var(--glass-rim-sm); transition: .15s; }
+    .q-chip:hover { border-color: #93c5fd; background: rgba(59,130,246,.24); color: #fff; }
+    .img-ext-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .img-ext-pill { text-decoration: none; font-size: 0.71rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--glass-border-soft); background: var(--input-bg); color: var(--text); display: inline-flex; align-items: center; gap: 4px; }
+    .img-ext-pill:hover { border-color: #93c5fd; color: #fff; }
 
     table.mini-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
     table.mini-tbl th, table.mini-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
@@ -620,7 +629,7 @@
     </div>
     <div>
       <div class="brand-title">Shubham Exam Quiz Pro</div>
-      <div class="brand-owner">Owner: Shubham Patel • v14.0 Hyper-Smooth Liquid Glass</div>
+      <div class="brand-owner">Owner: Shubham Patel • v15.0 MCQ Sheet + Mega Images</div>
     </div>
   </div>
   <div class="row" style="gap:6px;">
@@ -696,7 +705,11 @@
     <img id="imgLightboxEl" class="img-lightbox-img" src="" alt="Topic Reference Image" />
     <div class="row" style="justify-content:space-between;">
       <a id="imgLightboxSource" href="#" target="_blank" rel="noopener" class="small-muted" style="color:#60a5fa; text-decoration:underline;">Wikipedia / Wikimedia Source</a>
-      <a id="imgLightboxGoogle" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-amber" style="text-decoration:none;">🔎 Google Images (0 API)</a>
+      <div class="row" style="gap:6px;">
+        <a id="imgLightboxUnsplash" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline" style="text-decoration:none;">📷 Unsplash</a>
+        <a id="imgLightboxGetty" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline" style="text-decoration:none;">🏛️ Getty</a>
+        <a id="imgLightboxGoogle" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-amber" style="text-decoration:none;">🔎 Google Images</a>
+      </div>
     </div>
   </div>
 </div>
@@ -757,6 +770,7 @@
         <button id="btnHeroResume" type="button" class="btn btn-sm btn-green hidden" onclick="hapticTap(); resumeLastStudyFromHero()">⚡ Resume Last PDF</button>
         <button id="btnHeroMistakes" type="button" class="btn btn-sm btn-purple hidden" onclick="hapticTap(); launchGlobalMistakeTest()" data-i18n="hero_prac_m">🔁 Practice Mistakes</button>
         <button type="button" class="btn btn-sm btn-outline" onclick="hapticTap(); document.getElementById('pdfUploadInput').click()" data-i18n="hero_up">📤 Upload PDF</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="hapticTap(); switchTab('sheets')" data-i18n="hero_sheets">📄 MCQ Sheets</button>
         <button type="button" class="btn btn-sm btn-outline" onclick="hapticTap(); switchTab('settings')" data-i18n="hero_apis">🔑 AI & APIs</button>
       </div>
 
@@ -942,6 +956,124 @@
 
       <div class="row" style="margin-top:14px;">
         <button id="btnStartGen" class="btn btn-green" onclick="generateTest()" style="flex:1;" data-i18n="btn_start_gen">⚡ Turbo Test Banayein</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 1B: PRE-MADE MCQ PRACTICE SHEETS (MATHS / REASONING / PYQ SHEETS — BY QUESTION NUMBER) -->
+  <section id="sec-sheets" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+        <h2 style="margin:0;" class="h-title-row">
+          <span class="lg-ico lg-cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span data-i18n="sheet_title">MCQ Practice Sheets (Maths / PYQ Direct Quiz)</span>
+        </h2>
+        <label class="btn btn-sm btn-green" style="margin:0; color:#fff;">
+          <span data-i18n="sheet_upload">+ Upload MCQ Sheet PDF</span>
+          <input type="file" id="sheetUploadInput" accept="application/pdf" class="hidden" />
+        </label>
+      </div>
+      <p class="small-muted" style="margin-bottom:10px;" data-i18n="sheet_desc">Jis PDF mein Question Number (1, 2, 3...) aur Options [A] [B] [C] [D] pehle se likhe hon (jaise Maths Number System Sheet, Reasoning, English, GK PYQ Sheet), use yahan upload karein — direct Question Number select karke exact wahi questions ka Testbook-style quiz banega!</p>
+      <div id="sheetsLibraryList"></div>
+    </div>
+
+    <div id="sheetSetupCard" class="card hidden">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <h2 style="margin:0;"><span data-i18n="sheet_setup_t">📋 Direct Sheet Quiz Setup:</span> <span id="selectedSheetName" style="color:#60a5fa;"></span></h2>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeSheetSetup()" data-i18n="btn_close">Band Karein</button>
+      </div>
+
+      <div id="sheetDetectedBanner" class="last-banner" style="margin-bottom:10px;"></div>
+
+      <div class="q-range-chips" id="sheetQuickChips"></div>
+
+      <div class="grid2">
+        <div>
+          <label data-i18n="lbl_from_q">From Question #</label>
+          <input type="number" id="cfgSheetFromQ" min="1" value="1" />
+        </div>
+        <div>
+          <label data-i18n="lbl_to_q">To Question #</label>
+          <input type="number" id="cfgSheetToQ" min="1" value="15" />
+        </div>
+        <div>
+          <label data-i18n="lbl_sheet_mode">Sheet Reader Engine</label>
+          <select id="cfgSheetReadMode">
+            <option value="auto" selected data-i18n="opt_sh_auto">⚡ Smart Auto (Text + Vision HD for Math Roots/Symbols)</option>
+            <option value="vision_hd" data-i18n="opt_sh_vis">📷 Visual HD OCR (Best for Maths √, Fractions, Geometry)</option>
+            <option value="text_fast" data-i18n="opt_sh_txt">🚀 Ultra-Fast Text (Best for GK / English / Vocab Sheets)</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lbl_sheet_lang">Question Text Format</label>
+          <select id="cfgSheetLang">
+            <option value="exact" selected data-i18n="opt_sh_exact">📄 Exact As-Is from Sheet (Bilingual English + Hindi)</option>
+            <option value="hi" data-i18n="opt_sh_hi">🇮🇳 Hindi Only</option>
+            <option value="en" data-i18n="opt_sh_en">🇬🇧 English Only</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lbl_marking">Exam Marking Pattern</label>
+          <select id="cfgSheetMarking">
+            <option value="2,0.5">SSC CGL (+2 / -0.5)</option>
+            <option value="1,0.25">UPSSSC / Railway (+1 / -0.25)</option>
+            <option value="1,0.33">RRB NTPC (+1 / -0.33)</option>
+            <option value="1,0">No Negative (+1 / 0)</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lbl_time_mode">Time Limit Mode (English Options)</label>
+          <select id="cfgSheetTimeMode" onchange="onSheetTimeModeChange()">
+            <option value="auto">⏱ Auto Exam Timer (48 sec / Q Total)</option>
+            <option value="none">∞ No Time Limit (Untimed Practice)</option>
+            <option value="custom">⚙️ Custom Time Limit (Set Total &/or Per-Question)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- CUSTOM TIME LIMIT PANEL FOR SHEETS (ENGLISH OPTIONS — SET ONLY ONE OR BOTH!) -->
+      <div id="sheetCustomTimePanel" class="sub-panel hidden">
+        <div class="sub-panel-title">
+          <span>⏱ Custom Time Limit Settings (Optional — Set Only One or Both)</span>
+        </div>
+        <p class="small-muted" style="margin-bottom:8px;">Leave <strong>Per-Question Time</strong> blank to spend Total Quiz Time freely on any question. Leave <strong>Total Quiz Time</strong> blank to only limit each question individually.</p>
+        <div class="grid2">
+          <div>
+            <label>Total Quiz Time — Minutes (Optional)</label>
+            <input type="number" id="cfgSheetTotalMin" min="0" placeholder="e.g. 20 (blank = no limit)" />
+          </div>
+          <div>
+            <label>Total Quiz Time — Seconds (Optional)</label>
+            <input type="number" id="cfgSheetTotalSec" min="0" max="5999" placeholder="e.g. 30 (optional extra sec)" />
+          </div>
+          <div>
+            <label>Per-Question Time — Seconds (Optional)</label>
+            <input type="number" id="cfgSheetPerQSec" min="5" placeholder="e.g. 45 sec/Q (blank = no per-Q limit)" />
+          </div>
+        </div>
+      </div>
+
+      <div id="sheetProgressBox" class="hidden" style="margin-top:14px; padding:12px; background:var(--card2); border:1px solid rgba(59,130,246,.4); border-radius:12px;">
+        <div class="row" style="justify-content:space-between; margin-bottom:4px;">
+          <span id="sheetStatusText" class="small-muted" style="color:#93c5fd; font-weight:700;">Sheet extract ho rahi hai...</span>
+          <span id="sheetPercentText" class="badge b-blue" style="font-size:0.82rem;">0%</span>
+        </div>
+        <div class="progress-wrap"><div id="sheetProgressBar" class="progress-bar"></div></div>
+        <div class="gen-stats-bar">
+          <span id="sheetDoneBadge" class="badge b-green">✅ Extracted: 0 / 0 Qs</span>
+          <span id="sheetLeftBadge" class="badge b-amber">⏳ Bache: 0 Qs</span>
+          <span id="sheetTimerBadge" class="badge b-grey">⏱ 0s</span>
+        </div>
+        <div class="row" style="justify-content:space-between; margin-top:6px;">
+          <span id="sheetMetaText" class="small-muted">Engine: Smart Sheet Extractor</span>
+          <button type="button" class="btn btn-sm btn-red" onclick="cancelSheetGeneration()" data-i18n="btn_stop">✕ Stop</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:14px;">
+        <button id="btnStartSheetGen" type="button" class="btn btn-green" onclick="generateSheetQuiz()" style="flex:1;" data-i18n="btn_start_sheet">⚡ Start Exact Sheet Quiz</button>
       </div>
     </div>
   </section>
@@ -1194,6 +1326,7 @@
               <optgroup label="🏛️ Free Indian Govt & NCERT Live Web Search">
                 <option value="tavily">🏛️ Tavily Gov Search (1,000 FREE/month — app.tavily.com)</option>
                 <option value="serper">🔎 Serper Google Gov Search (2,500 FREE — serper.dev)</option>
+                <option value="unsplash">📷 Unsplash Real Photos API (Optional Free — unsplash.com/developers)</option>
               </optgroup>
               <optgroup label="🛠️ Koi Bhi Custom AI">
                 <option value="custom">🛠️ Custom OpenAI-Compatible API (Any Endpoint)</option>
@@ -1237,7 +1370,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v14.0 Hyper-Smooth Liquid Glass • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v15.0 MCQ Sheet + Mega Images • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1249,6 +1382,10 @@
   <button class="nav-btn active" data-tab="library" onclick="hapticTap(); switchTab('library')">
     <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
     <span data-i18n="nav_lib">Library</span>
+  </button>
+  <button class="nav-btn" data-tab="sheets" onclick="hapticTap(); switchTab('sheets')">
+    <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+    <span data-i18n="nav_sheets">Sheets</span>
   </button>
   <button class="nav-btn" data-tab="history" onclick="hapticTap(); switchTab('history')">
     <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
@@ -1266,13 +1403,13 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v14.0 Hyper-Smooth Liquid Glass';
+const APP_VERSION = 'v15.0 MCQ Sheet + Mega Images';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 // ==================== INDEXEDDB STORAGE (AUTO-UPGRADEABLE) ====================
 const DB_NAME = 'ShubhamExamQuizDB_v2';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 let db = null;
 
 function openDB() {
@@ -1281,6 +1418,7 @@ function openDB() {
     req.onupgradeneeded = e => {
       const d = e.target.result;
       if (!d.objectStoreNames.contains('pdfs')) d.createObjectStore('pdfs', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('sheets')) d.createObjectStore('sheets', { keyPath: 'id' });
       if (!d.objectStoreNames.contains('tests')) d.createObjectStore('tests', { keyPath: 'id' });
       if (!d.objectStoreNames.contains('bookmarks')) d.createObjectStore('bookmarks', { keyPath: 'id' });
       if (!d.objectStoreNames.contains('mistakes')) d.createObjectStore('mistakes', { keyPath: 'id' });
@@ -1371,6 +1509,22 @@ function cycleTheme() {
 // ==================== 3-LANGUAGE SWITCHER (100% FULL APP: HINGLISH / हिंदी / ENGLISH — 0 API) ====================
 const I18N = {
   hinglish: {
+        nav_sheets: 'Sheets', hero_sheets: '📄 MCQ Sheets',
+    sheet_title: 'MCQ Practice Sheets (Maths / PYQ Direct Quiz)',
+    sheet_upload: '+ Upload MCQ Sheet PDF',
+    sheet_desc: 'Jis PDF mein Question Number (1, 2, 3...) aur Options [A] [B] [C] [D] pehle se likhe hon (jaise Maths Number System Sheet, Reasoning, English, GK PYQ Sheet), use yahan upload karein — direct Question Number select karke exact wahi questions ka Testbook-style quiz banega!',
+    sheet_empty: 'Abhi koi MCQ Sheet PDF upload nahi hai. Upar "+ Upload MCQ Sheet PDF" dabakar apni Maths / Reasoning / PYQ sheet upload karein.',
+    sheet_setup_t: '📋 Direct Sheet Quiz Setup:',
+    lbl_from_q: 'From Question #', lbl_to_q: 'To Question #',
+    lbl_sheet_mode: 'Sheet Reader Engine',
+    opt_sh_auto: '⚡ Smart Auto (Text + Vision HD for Math Roots/Symbols)',
+    opt_sh_vis: '📷 Visual HD OCR (Best for Maths √, Fractions, Geometry)',
+    opt_sh_txt: '🚀 Ultra-Fast Text (Best for GK / English / Vocab Sheets)',
+    lbl_sheet_lang: 'Question Text Format',
+    opt_sh_exact: '📄 Exact As-Is from Sheet (Bilingual English + Hindi)',
+    opt_sh_hi: '🇮🇳 Hindi Only', opt_sh_en: '🇬🇧 English Only',
+    btn_start_sheet: '⚡ Start Exact Sheet Quiz',
+    btn_open_sheet: 'Quiz Banayein',
     nav_lib: 'Library', nav_hist: 'History', nav_vault: 'Vault', nav_set: 'Settings',
     hero_sub: 'All-Subject AI Quiz Engine • SSC CGL • UPSSSC • Railway • PCS',
     hero_ready: 'Liquid Glass Ready',
@@ -1462,6 +1616,22 @@ const I18N = {
     img_not_found: 'Wikipedia/Wikidata par is exact topic ki real photo uplabdh nahi hai (galat/unrelated photo block kar di gayi hai).'
   },
   hi: {
+        nav_sheets: 'शीट्स', hero_sheets: '📄 MCQ शीट्स',
+    sheet_title: 'MCQ प्रैक्टिस शीट्स (गणित / PYQ डायरेक्ट क्विज़)',
+    sheet_upload: '+ MCQ शीट PDF अपलोड करें',
+    sheet_desc: 'जिस PDF में प्रश्न संख्या (1, 2, 3...) और विकल्प [A] [B] [C] [D] पहले से लिखे हों (जैसे गणित नंबर सिस्टम शीट, रीजनिंग, अंग्रेज़ी, GK PYQ शीट), उसे यहाँ अपलोड करें — सीधे प्रश्न संख्या चुनकर ठीक उन्हीं प्रश्नों का टेस्ट बनाएँ!',
+    sheet_empty: 'अभी कोई MCQ शीट PDF अपलोड नहीं है। ऊपर "+ MCQ शीट PDF अपलोड करें" दबाकर अपनी गणित / रीजनिंग / PYQ शीट अपलोड करें।',
+    sheet_setup_t: '📋 डायरेक्ट शीट क्विज़ सेटअप:',
+    lbl_from_q: 'प्रश्न संख्या से (From Q)', lbl_to_q: 'प्रश्न संख्या तक (To Q)',
+    lbl_sheet_mode: 'शीट रीडर इंजन',
+    opt_sh_auto: '⚡ स्मार्ट ऑटो (गणित के चिह्न/वर्गमूल के लिए ऑटो HD विज़न)',
+    opt_sh_vis: '📷 विज़ुअल HD OCR (गणित √, भिन्न, ज्यामिति के लिए सर्वोत्तम)',
+    opt_sh_txt: '🚀 अल्ट्रा-फास्ट टेक्स्ट (GK / अंग्रेज़ी / वोकैब शीट्स के लिए)',
+    lbl_sheet_lang: 'प्रश्न भाषा प्रारूप',
+    opt_sh_exact: '📄 शीट जैसा हूबहू (द्विभाषी हिंदी + अंग्रेज़ी)',
+    opt_sh_hi: '🇮🇳 केवल हिंदी', opt_sh_en: '🇬🇧 केवल अंग्रेज़ी',
+    btn_start_sheet: '⚡ सटीक शीट क्विज़ शुरू करें',
+    btn_open_sheet: 'क्विज़ बनाएँ',
     nav_lib: 'लाइब्रेरी', nav_hist: 'इतिहास', nav_vault: 'वॉल्ट', nav_set: 'सेटिंग्स',
     hero_sub: 'सभी विषयों का AI क्विज़ इंजन • SSC CGL • UPSSSC • रेलवे • PCS',
     hero_ready: 'लिक्विड ग्लास सक्रिय',
@@ -1553,6 +1723,22 @@ const I18N = {
     img_not_found: 'इस सटीक विषय की वास्तविक फ़ोटो Wikipedia/Wikidata पर उपलब्ध नहीं है (असंबंधित फ़ोटो ब्लॉक कर दी गई है)।'
   },
   en: {
+        nav_sheets: 'Sheets', hero_sheets: '📄 MCQ Sheets',
+    sheet_title: 'MCQ Practice Sheets (Maths / PYQ Direct Quiz)',
+    sheet_upload: '+ Upload MCQ Sheet PDF',
+    sheet_desc: 'Upload any PDF that already has numbered questions (1, 2, 3...) and [A] [B] [C] [D] options (like Maths Number System Sheets, Reasoning, English, or PYQ sheets) — select exact Question Numbers to launch a clean quiz directly!',
+    sheet_empty: 'No MCQ Sheet PDF uploaded yet. Tap "+ Upload MCQ Sheet PDF" above to add your Maths / Reasoning / PYQ sheet.',
+    sheet_setup_t: '📋 Direct Sheet Quiz Setup:',
+    lbl_from_q: 'From Question #', lbl_to_q: 'To Question #',
+    lbl_sheet_mode: 'Sheet Reader Engine',
+    opt_sh_auto: '⚡ Smart Auto (Text + Vision HD for Math Roots/Symbols)',
+    opt_sh_vis: '📷 Visual HD OCR (Best for Maths √, Fractions, Geometry)',
+    opt_sh_txt: '🚀 Ultra-Fast Text (Best for GK / English / Vocab Sheets)',
+    lbl_sheet_lang: 'Question Text Format',
+    opt_sh_exact: '📄 Exact As-Is from Sheet (Bilingual English + Hindi)',
+    opt_sh_hi: '🇮🇳 Hindi Only', opt_sh_en: '🇬🇧 English Only',
+    btn_start_sheet: '⚡ Start Exact Sheet Quiz',
+    btn_open_sheet: 'Start Quiz',
     nav_lib: 'Library', nav_hist: 'History', nav_vault: 'Vault', nav_set: 'Settings',
     hero_sub: 'All-Subject AI Quiz Engine • SSC CGL • UPSSSC • Railway • PCS',
     hero_ready: 'Liquid Glass Ready',
@@ -1674,6 +1860,7 @@ function setUILanguage(lang) {
   // Re-render ALL dynamic lists so EVERY visible sentence switches immediately!
   renderLibrary();
   renderApiVault();
+  if (!document.getElementById('sec-sheets').classList.contains('hidden')) renderSheetsLibrary();
   if (!document.getElementById('sec-history').classList.contains('hidden')) renderHistory();
   if (!document.getElementById('sec-vault').classList.contains('hidden')) renderVault();
   if (!document.getElementById('sec-result').classList.contains('hidden') && lastResultState) {
@@ -1736,7 +1923,7 @@ function resumeLastStudyFromHero() {
 }
 
 // ==================== ZERO-API EXACT-ENTITY & LAZY-OBSERVED REAL IMAGE ENGINE (v14.0) ====================
-const REAL_IMG_VER = 14;
+const REAL_IMG_VER = 15;
 const realImageCache = {};
 let resultImgObserver = null;
 
@@ -2300,11 +2487,102 @@ function getGoogleImagesUrl(q) {
   return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(primarySubject + extraLoc + hint)}`;
 }
 
-function openImgLightbox(imgUrl, title, pageUrl, gImgUrl) {
+function getUnsplashSearchUrl(q) {
+  const { primarySubject } = buildSmartImageCandidates(q);
+  return `https://unsplash.com/s/photos/${encodeURIComponent(primarySubject.replace(/\s+/g, '-'))}`;
+}
+function getGettySearchUrl(q) {
+  const { primarySubject } = buildSmartImageCandidates(q);
+  return `https://www.gettyimages.in/photos/${encodeURIComponent(primarySubject.replace(/\s+/g, '-'))}?phrase=${encodeURIComponent(primarySubject)}`;
+}
+
+// 100% Free, 0-API-Key, CORS-Enabled Openverse 800M+ Real Photos (Flickr, Smithsonian, Met Museum, NASA, Wikimedia, Europeana)
+async function searchOpenversePhotos(query, domain = 'general') {
+  const clean = String(query || '').replace(/[?।,"'‘’“”()\[\]{}:;–—]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!clean || clean.length < 3) return null;
+  try {
+    const url = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(clean)}&page_size=8&mature=false`;
+    const r = await fetchWithTimeout(url, {}, 5500);
+    if (!r.ok) return null;
+    const d = await r.json();
+    const photos = [];
+    for (const item of (d.results || [])) {
+      const title = item.title || '';
+      const src = item.thumbnail || item.url;
+      if (!src || !isCleanPhotoUrl(src, title)) continue;
+      if (!isStrictEntityMatch(clean, title)) continue;
+      if (!isArticleContextValid(domain, title, (item.tags || []).map(x => x.name).join(' '), '')) continue;
+      photos.push({ imgUrl: src, caption: title || clean, pageUrl: item.foreign_landing_url || item.url });
+      if (photos.length >= 4) break;
+    }
+    if (photos.length) {
+      return { imgUrl: photos[0].imgUrl, photos, title: photos[0].caption, pageUrl: photos[0].pageUrl, sourceName: 'Openverse 800M+ Archive' };
+    }
+  } catch {}
+  return null;
+}
+
+// 100% Free, 0-API-Key, CORS-Enabled NASA Image Library (Best for Space, Planets, Missions, Astronomy)
+async function searchNasaPhotos(query) {
+  const clean = String(query || '').trim();
+  if (!clean || !/(space|planet|moon|mars|sun|earth|solar|galaxy|comet|asteroid|rocket|satellite|orbit|eclipse|isro|nasa|chandrayaan|aditya|mangalyaan|ग्रह|चंद्रमा|सूर्य|मंगल|अंतरिक्ष|उपग्रह|तारा|आकाशगंगा)/i.test(clean)) {
+    return null;
+  }
+  try {
+    const url = `https://images-api.nasa.gov/search?q=${encodeURIComponent(clean)}&media_type=image&page_size=6`;
+    const r = await fetchWithTimeout(url, {}, 5000);
+    if (!r.ok) return null;
+    const d = await r.json();
+    const photos = [];
+    for (const it of (d.collection?.items || [])) {
+      const thumb = it.links?.[0]?.href;
+      const meta = it.data?.[0];
+      if (thumb && meta?.title) {
+        photos.push({ imgUrl: thumb, caption: meta.title, pageUrl: `https://images.nasa.gov/details-${meta.nasa_id || ''}` });
+        if (photos.length >= 4) break;
+      }
+    }
+    if (photos.length) {
+      return { imgUrl: photos[0].imgUrl, photos, title: photos[0].caption, pageUrl: photos[0].pageUrl, sourceName: 'NASA Official Archive' };
+    }
+  } catch {}
+  return null;
+}
+
+// Optional Free Unsplash API (if user added an Unsplash Access Key in Settings "+")
+async function searchUnsplashApiPhotos(query, domain = 'general') {
+  const key = getUnsplashKey();
+  if (!key) return null;
+  const clean = String(query || '').trim();
+  // Skip Unsplash for niche ancient inscriptions/Vedic manuscripts where stock photos are misleading
+  if (!clean || domain === 'inscription' || domain === 'scripture') return null;
+  try {
+    const r = await fetchWithTimeout(`https://api.unsplash.com/search/photos?query=${encodeURIComponent(clean)}&per_page=4&content_filter=high`, {
+      headers: { 'Authorization': 'Client-ID ' + key }
+    }, 5000);
+    if (!r.ok) return null;
+    const d = await r.json();
+    const photos = (d.results || []).map(x => ({
+      imgUrl: x.urls?.regular || x.urls?.small,
+      caption: x.alt_description || x.description || clean,
+      pageUrl: x.links?.html || 'https://unsplash.com'
+    })).filter(x => x.imgUrl);
+    if (photos.length) {
+      return { imgUrl: photos[0].imgUrl, photos: photos.slice(0, 4), title: photos[0].caption, pageUrl: photos[0].pageUrl, sourceName: 'Unsplash HD' };
+    }
+  } catch {}
+  return null;
+}
+
+function openImgLightbox(imgUrl, title, pageUrl, gImgUrl, uUrl = '', gtUrl = '') {
   document.getElementById('imgLightboxEl').src = imgUrl;
   document.getElementById('imgLightboxTitle').textContent = '🖼️ ' + (title || 'Real Reference Image');
   document.getElementById('imgLightboxSource').href = pageUrl || '#';
   document.getElementById('imgLightboxGoogle').href = gImgUrl || '#';
+  const uEl = document.getElementById('imgLightboxUnsplash');
+  const gtEl = document.getElementById('imgLightboxGetty');
+  if (uEl) uEl.href = uUrl || 'https://unsplash.com';
+  if (gtEl) gtEl.href = gtUrl || 'https://www.gettyimages.in';
   document.getElementById('imgLightboxModal').classList.remove('hidden');
 }
 function closeImgLightbox() {
@@ -2337,13 +2615,15 @@ function renderRealImageBoxHTML(uid, ctx, box, hit, primarySubject, gImgUrl) {
       </span>
     </div>
     ${tagNote}
-    <img class="real-img-thumb" loading="lazy" decoding="async" src="${escHtml(curP.imgUrl)}" alt="${safeTitle}" onclick="openImgLightbox('${escHtml(curP.imgUrl)}','${safeTitle}','${escHtml(hit.pageUrl)}','${escHtml(gImgUrl)}')" />
+    <img class="real-img-thumb" loading="lazy" decoding="async" src="${escHtml(curP.imgUrl)}" alt="${safeTitle}" onclick="openImgLightbox('${escHtml(curP.imgUrl)}','${safeTitle}','${escHtml(hit.pageUrl)}','${escHtml(gImgUrl)}','${escHtml(getUnsplashSearchUrl(renderedQCache[uid]))}','${escHtml(getGettySearchUrl(renderedQCache[uid]))}')" />
     <div class="real-img-cap">
       <span><strong>${escHtml(curP.caption || hit.title)}</strong> (Tap to zoom)</span>
-      <span class="row" style="gap:8px;">
-        <a href="${escHtml(hit.pageUrl)}" target="_blank" rel="noopener">Source</a>
-        <a href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 "${escHtml(primarySubject)}" Real Photos</a>
-      </span>
+      <a href="${escHtml(hit.pageUrl)}" target="_blank" rel="noopener">Source</a>
+    </div>
+    <div class="img-ext-links">
+      <a class="img-ext-pill" href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 Google Images</a>
+      <a class="img-ext-pill" href="${escHtml(getUnsplashSearchUrl(renderedQCache[uid]))}" target="_blank" rel="noopener">📷 Unsplash</a>
+      <a class="img-ext-pill" href="${escHtml(getGettySearchUrl(renderedQCache[uid]))}" target="_blank" rel="noopener">🏛️ Getty Images</a>
     </div>`;
 }
 
@@ -2392,6 +2672,20 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
         break;
       }
     }
+    // Secondary Mega-Archive Fallback (NASA -> Openverse 800M+ -> Optional Unsplash API) — strictly verified!
+    if (!hit && cands.length) {
+      const topC = cands[0];
+      const nasaHit = await searchNasaPhotos(topC.query);
+      if (nasaHit) hit = { ...nasaHit, matchedLabel: topC.query, matchedTag: 'NASA Verified Photo', customNote: '', activeIdx: 0 };
+      if (!hit) {
+        const ovHit = await searchOpenversePhotos(topC.query, topC.domain);
+        if (ovHit) hit = { ...ovHit, matchedLabel: topC.query, matchedTag: 'Openverse Verified Photo', customNote: '', activeIdx: 0 };
+      }
+      if (!hit && getUnsplashKey()) {
+        const unHit = await searchUnsplashApiPhotos(topC.query, topC.domain);
+        if (unHit) hit = { ...unHit, matchedLabel: topC.query, matchedTag: 'Unsplash HD Photo', customNote: '', activeIdx: 0 };
+      }
+    }
     q.realImageData = hit || null;
     q.realImageVer = REAL_IMG_VER;
   }
@@ -2401,9 +2695,11 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
   } else if (!silentIfMissing) {
     box.classList.remove('hidden');
     box.innerHTML = `
-      <div class="row" style="justify-content:space-between; gap:8px;">
-        <span class="small-muted"><strong>"${escHtml(primarySubject)}"</strong> — ${escHtml(t('img_not_found'))}</span>
-        <a class="btn btn-sm btn-amber" style="text-decoration:none;" href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 "${escHtml(primarySubject)}" Real Photos (0 API)</a>
+      <div style="margin-bottom:7px;"><span class="small-muted"><strong>"${escHtml(primarySubject)}"</strong> — ${escHtml(t('img_not_found'))}</span></div>
+      <div class="img-ext-links">
+        <a class="btn btn-sm btn-amber" style="text-decoration:none;" href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 Google Images</a>
+        <a class="img-ext-pill" href="${escHtml(getUnsplashSearchUrl(q))}" target="_blank" rel="noopener">📷 Unsplash</a>
+        <a class="img-ext-pill" href="${escHtml(getGettySearchUrl(q))}" target="_blank" rel="noopener">🏛️ Getty Images</a>
       </div>`;
   }
 }
@@ -2463,6 +2759,7 @@ const PROVIDER_META = {
   sambanova:  { name: 'SambaNova',     icon: '🟢', endpoint: 'https://api.sambanova.ai/v1/chat/completions', defaultModels: ['Meta-Llama-3.3-70B-Instruct'], hint: 'cloud.sambanova.ai/apis', modelHint: 'Auto (Meta-Llama-3.3-70B-Instruct)', type: 'ai' },
   tavily:     { name: 'Tavily Gov Search', icon: '🏛️', endpoint: 'https://api.tavily.com/search', defaultModels: [], hint: 'app.tavily.com (1000 Free/mo)', modelHint: 'Not needed for Search', type: 'search' },
   serper:     { name: 'Serper Gov Search', icon: '🔎', endpoint: 'https://google.serper.dev/search', defaultModels: [], hint: 'serper.dev (2500 Free)', modelHint: 'Not needed for Search', type: 'search' },
+  unsplash:   { name: 'Unsplash Photos',   icon: '📷', endpoint: 'https://api.unsplash.com/search/photos', defaultModels: [], hint: 'unsplash.com/developers (Free Access Key)', modelHint: 'Not needed for Photos', type: 'search' },
   nvidia:     { name: 'Nvidia NIM',    icon: '💚', endpoint: 'https://integrate.api.nvidia.com/v1/chat/completions', defaultModels: ['meta/llama-3.3-70b-instruct', 'deepseek-ai/deepseek-v3.2'], hint: 'build.nvidia.com (Free API credits)', modelHint: 'Auto (meta/llama-3.3-70b-instruct)', type: 'ai' },
   cohere:     { name: 'Cohere',        icon: '🔷', endpoint: 'https://api.cohere.ai/compatibility/v1/chat/completions', defaultModels: ['command-a-03-2025', 'command-r-plus-08-2024'], hint: 'dashboard.cohere.com/api-keys (Free Trial)', modelHint: 'Auto (command-a-03-2025)', type: 'ai' },
   huggingface:{ name: 'HuggingFace',   icon: '🤗', endpoint: 'https://router.huggingface.co/v1/chat/completions', defaultModels: ['meta-llama/Llama-3.3-70B-Instruct', 'Qwen/Qwen2.5-72B-Instruct'], hint: 'huggingface.co/settings/tokens (Free Inference)', modelHint: 'Auto (Llama-3.3-70B / Qwen2.5-72B)', type: 'ai' },
@@ -2553,6 +2850,7 @@ function getDeepSeekKey() { return getVaultEntries('deepseek')[0]?.apiKey || '';
 function getGitHubToken() { return getVaultEntries('github')[0]?.apiKey || ''; }
 function getTavilyKey() { return getVaultEntries('tavily')[0]?.apiKey || ''; }
 function getSerperKey() { return getVaultEntries('serper')[0]?.apiKey || ''; }
+function getUnsplashKey() { return getVaultEntries('unsplash')[0]?.apiKey || ''; }
 
 function getProxyUrl() { return (localStorage.getItem('shared_proxy_url') || '').trim().replace(/\/+$/, ''); }
 function getAccessCode() { return (localStorage.getItem('shared_access_code') || '').trim(); }
@@ -2708,7 +3006,7 @@ function extractJsonArray(rawText) {
 
 // ==================== NAVIGATION & SETTINGS ====================
 function switchTab(tab) {
-  ['library','history','exam','result','vault','settings'].forEach(id => {
+  ['library','sheets','history','exam','result','vault','settings'].forEach(id => {
     document.getElementById('sec-' + id).classList.toggle('hidden', id !== tab);
   });
   document.getElementById('bottomNav').classList.toggle('hidden', tab === 'exam');
@@ -2719,6 +3017,7 @@ function switchTab(tab) {
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
   if (tab === 'library') renderLibrary();
+  if (tab === 'sheets') renderSheetsLibrary();
   if (tab === 'history') renderHistory();
   if (tab === 'vault') renderVault();
   if (tab === 'settings') { renderApiVault(); autoVerifyUncheckedKeysSilent(); }
@@ -2931,6 +3230,11 @@ async function testSingleApiEntry(id, silent = false) {
         body: JSON.stringify({ api_key: e.apiKey, query: 'NCERT India', max_results: 1, include_domains: ['ncert.nic.in', 'gov.in'] })
       });
       ok = r.ok; info = r.ok ? 'Active (Gov Search)' : `Error (${r.status})`;
+    } else if (e.provider === 'unsplash') {
+      const r = await fetch('https://api.unsplash.com/search/photos?query=india&per_page=1', {
+        headers: { 'Authorization': 'Client-ID ' + e.apiKey }
+      });
+      ok = r.ok; info = r.ok ? 'Active (Unsplash Photos)' : `Invalid (${r.status})`;
     } else if (['serper','perplexity','claude','custom','nvidia','cohere','huggingface'].includes(e.provider)) {
       ok = true; info = 'Ready';
     } else {
@@ -3233,6 +3537,577 @@ function buildPatternPromptRule(patternPlan, batchTotalQ, batchPagesCount, total
     return `EXACT TYPE MIX banayein (${batchTotalQ} total): ${parts.join(', ')}.\n${formatGuide}`;
   }
   return `Exam mix banayein.\n${formatGuide}`;
+}
+
+// ==================== PRE-MADE MCQ PRACTICE SHEET ENGINE (MATHS / REASONING / PYQ SHEETS) ====================
+let activeSheet = null;
+let activeSheetAbort = null;
+
+function parseSheetAnswerKeyFromText(fullText) {
+  const ansMap = {};
+  const keyStartMatch = fullText.match(/(?:answer\s*key|answers\s*:|उत्तरमाला|उत्तर\s*कुंजी)/i);
+  const scanSlice = keyStartMatch ? fullText.slice(keyStartMatch.index) : fullText.slice(Math.max(0, fullText.length - 5000));
+  const rx = /\b(\d{1,3})\s*[\.\)\-:\s]+\s*[\[\(]?\s*([A-Da-d])\s*[\]\)]?(?=\s|$|,|;)/g;
+  let m;
+  let hits = 0;
+  while ((m = rx.exec(scanSlice)) !== null) {
+    const qn = parseInt(m[1], 10);
+    const letter = m[2].toUpperCase();
+    if (qn >= 1 && qn <= 500 && !ansMap[qn]) {
+      ansMap[qn] = { A: 0, B: 1, C: 2, D: 3 }[letter];
+      hits++;
+    }
+  }
+  return hits >= 3 ? ansMap : {};
+}
+
+async function scanMcqSheetMetadata(arrayBuffer) {
+  const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer.slice(0) }).promise;
+  const totalPages = pdfDoc.numPages;
+  const pageNums = Array.from({ length: totalPages }, (_, i) => i + 1);
+  const pageTexts = new Array(totalPages);
+
+  const CHUNK = 16;
+  for (let i = 0; i < pageNums.length; i += CHUNK) {
+    const slice = pageNums.slice(i, i + CHUNK);
+    const out = await Promise.all(slice.map(p => extractMultiLayerText(pdfDoc, p)));
+    out.forEach((info, ci) => { pageTexts[i + ci] = info; });
+  }
+
+  const allLines = [];
+  let mathSymbolCount = 0;
+  let scannedPages = 0;
+  for (const pt of pageTexts) {
+    if (pt.detectedType !== 'text_fast') scannedPages++;
+    if (/[√∛∑∫∞π≤≥≠±÷×^²³⁰¹⁴⁵⁶⁷⁸⁹]|\/[0-9]|x\^|\(-?\d+\)/i.test(pt.rawText)) mathSymbolCount++;
+    const lines = (pt.structuredText || '').split('\n');
+    for (const ln of lines) {
+      const clean = ln.trim();
+      if (clean) allLines.push({ pageNo: pt.pageNum, text: clean });
+    }
+  }
+
+  const fullJoined = pageTexts.map(p => p.structuredText).join('\n');
+  const answerKeyMap = parseSheetAnswerKeyFromText(fullJoined);
+
+  const qEntries = {};
+  let currentQ = null;
+  let lastValidQ = 0;
+  const qStartRx = /^(?:Q\.?\s*|प्रश्न\.?\s*)?(\d{1,3})\s*(?:[\.\)\:]|\|\s*)\s*(.+)$/;
+  const optLineRx = /^[\[\(]?\s*[A-Da-d]\s*[\]\)\.]/;
+
+  for (const row of allLines) {
+    const line = row.text;
+    if (/^(?:answer\s*key|उत्तरमाला|उत्तर\s*कुंजी)\b/i.test(line)) {
+      currentQ = null;
+      break;
+    }
+    const m = line.match(qStartRx);
+    if (m && !optLineRx.test(line)) {
+      const num = parseInt(m[1], 10);
+      const rest = m[2].trim();
+      const isReasonableStep = (num >= 1 && num <= 600) &&
+        ((lastValidQ === 0 && num <= 5) || (num > lastValidQ && num <= lastValidQ + 12));
+      const looksLikeQuestion = rest.length >= 4 && !/^\d+(\.\d+)?$/.test(rest);
+      if (isReasonableStep && looksLikeQuestion) {
+        currentQ = num;
+        lastValidQ = num;
+        if (!qEntries[num]) {
+          qEntries[num] = { qNum: num, startPage: row.pageNo, endPage: row.pageNo, lines: [] };
+        }
+      }
+    }
+    if (currentQ !== null && qEntries[currentQ]) {
+      qEntries[currentQ].endPage = Math.max(qEntries[currentQ].endPage, row.pageNo);
+      qEntries[currentQ].lines.push(line);
+    }
+  }
+
+  const detectedNums = Object.keys(qEntries).map(Number).sort((a, b) => a - b);
+  const minQ = detectedNums.length ? detectedNums[0] : 1;
+  const maxQ = detectedNums.length ? detectedNums[detectedNums.length - 1] : Math.max(10, totalPages * 5);
+
+  return {
+    totalPages,
+    minQ,
+    maxQ,
+    totalDetectedQs: detectedNums.length,
+    hasMathSymbols: mathSymbolCount >= 1 || scannedPages > 0,
+    scannedPages,
+    answerKeyCount: Object.keys(answerKeyMap).length,
+    answerKeyMap,
+    qIndex: detectedNums.reduce((acc, n) => {
+      acc[n] = { startPage: qEntries[n].startPage, endPage: qEntries[n].endPage, text: qEntries[n].lines.join('\n').slice(0, 1400) };
+      return acc;
+    }, {})
+  };
+}
+
+document.getElementById('sheetUploadInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  toast('📋 MCQ Sheet scan aur save ho rahi hai...');
+  try {
+    const buffer = await file.arrayBuffer();
+    const meta = await scanMcqSheetMetadata(buffer);
+    const rec = {
+      id: 'sheet_' + Date.now(),
+      name: file.name,
+      size: file.size,
+      totalPages: meta.totalPages,
+      minQ: meta.minQ,
+      maxQ: meta.maxQ,
+      totalDetectedQs: meta.totalDetectedQs,
+      hasMathSymbols: meta.hasMathSymbols,
+      answerKeyCount: meta.answerKeyCount,
+      answerKeyMap: meta.answerKeyMap,
+      qIndex: meta.qIndex,
+      lastToQ: 0,
+      addedAt: Date.now(),
+      data: buffer
+    };
+    await dbPut('sheets', rec);
+    await renderSheetsLibrary();
+    toast(meta.totalDetectedQs > 0
+      ? `✅ Sheet ready! Q${meta.minQ} se Q${meta.maxQ} (${meta.totalDetectedQs} Qs detected)`
+      : `✅ Sheet saved (${meta.totalPages} pages — Visual HD mode ready!)`);
+    openSheetSetup(rec.id);
+  } catch (err) {
+    toast('Sheet load error: ' + err.message);
+  }
+  e.target.value = '';
+});
+
+async function renderSheetsLibrary() {
+  const sheets = (await dbGetAll('sheets')).sort((a, b) => b.addedAt - a.addedAt);
+  const el = document.getElementById('sheetsLibraryList');
+  if (!el) return;
+  if (!sheets.length) {
+    el.innerHTML = `<p class="small-muted">${escHtml(t('sheet_empty'))}</p>`;
+    return;
+  }
+  el.innerHTML = sheets.map(s => {
+    const qBadge = s.totalDetectedQs > 0
+      ? `🔢 Q${s.minQ}–Q${s.maxQ} (${s.totalDetectedQs} Qs)`
+      : `📄 ${s.totalPages} Pages (Visual OCR)`;
+    const akBadge = s.answerKeyCount > 0 ? ` • 🔑 ${s.answerKeyCount} Ans Key` : '';
+    const lastTxt = s.lastToQ > 0 ? ` • 🕒 Last: up to Q${s.lastToQ}` : '';
+    return `
+      <div class="book-item">
+        <div>
+          <strong>📋 ${escHtml(s.name)}</strong>
+          <div class="book-meta">${qBadge} • 💾 ${fmtBytes(s.size)}${akBadge}${lastTxt}</div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-sm btn-green" onclick="hapticTap(); openSheetSetup('${s.id}')">${escHtml(t('btn_open_sheet'))}</button>
+          <button type="button" class="btn btn-sm btn-red" onclick="removeSheet('${s.id}')">${escHtml(t('btn_remove'))}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function removeSheet(id) {
+  if (!confirm('Is MCQ Sheet ko remove karein?')) return;
+  await dbDelete('sheets', id);
+  if (activeSheet && activeSheet.id === id) closeSheetSetup();
+  await renderSheetsLibrary();
+  toast('Sheet remove ho gayi.');
+}
+
+async function openSheetSetup(id) {
+  activeSheet = await dbGet('sheets', id);
+  if (!activeSheet) { toast('Sheet nahi mili.'); return; }
+  document.getElementById('selectedSheetName').textContent = activeSheet.name;
+
+  const minQ = activeSheet.minQ || 1;
+  const maxQ = activeSheet.maxQ || 50;
+  const nextStart = (activeSheet.lastToQ && activeSheet.lastToQ < maxQ) ? (activeSheet.lastToQ + 1) : minQ;
+  const defaultEnd = Math.min(maxQ, nextStart + 14);
+
+  document.getElementById('cfgSheetFromQ').min = 1;
+  document.getElementById('cfgSheetFromQ').max = Math.max(maxQ, 500);
+  document.getElementById('cfgSheetToQ').min = 1;
+  document.getElementById('cfgSheetToQ').max = Math.max(maxQ, 500);
+  document.getElementById('cfgSheetFromQ').value = nextStart;
+  document.getElementById('cfgSheetToQ').value = defaultEnd;
+
+  const mathTag = activeSheet.hasMathSymbols ? ' • 🧮 Math Symbols/Roots Detected (Auto HD Vision Ready)' : '';
+  const akTag = activeSheet.answerKeyCount > 0 ? ` • 🔑 Answer Key Found (${activeSheet.answerKeyCount} Qs)` : ' • 🤖 AI Exact Answer Solver Ready';
+  document.getElementById('sheetDetectedBanner').innerHTML = activeSheet.totalDetectedQs > 0
+    ? `<strong>✅ Sheet Scanned:</strong> Q${minQ} se Q${maxQ} (${activeSheet.totalDetectedQs} Questions, ${activeSheet.totalPages} Pages)${akTag}${mathTag}`
+    : `<strong>📷 Image/Scanned Sheet (${activeSheet.totalPages} Pages):</strong> Apna Question Number range (e.g. 1 se 20) dalein — Visual HD OCR exact questions nikal lega.`;
+
+  const chips = [];
+  if (nextStart > minQ) chips.push({ lbl: `⚡ Next 15 (Q${nextStart}–${Math.min(maxQ, nextStart + 14)})`, a: nextStart, b: Math.min(maxQ, nextStart + 14) });
+  chips.push({ lbl: `Q1–15`, a: 1, b: Math.min(maxQ, 15) });
+  if (maxQ > 15) chips.push({ lbl: `Q1–25`, a: 1, b: Math.min(maxQ, 25) });
+  if (maxQ > 25) chips.push({ lbl: `Q26–50`, a: 26, b: Math.min(maxQ, 50) });
+  if (maxQ > 50) chips.push({ lbl: `Q51–75`, a: 51, b: Math.min(maxQ, 75) });
+  chips.push({ lbl: `All (Q${minQ}–${maxQ})`, a: minQ, b: maxQ });
+
+  document.getElementById('sheetQuickChips').innerHTML = chips.map(c =>
+    `<button type="button" class="q-chip" onclick="hapticTap(); setSheetQRange(${c.a},${c.b})">${c.lbl}</button>`
+  ).join('');
+
+  document.getElementById('sheetSetupCard').classList.remove('hidden');
+  document.getElementById('sheetSetupCard').scrollIntoView({ behavior: 'smooth' });
+}
+
+function setSheetQRange(fromQ, toQ) {
+  document.getElementById('cfgSheetFromQ').value = fromQ;
+  document.getElementById('cfgSheetToQ').value = toQ;
+}
+
+function closeSheetSetup() {
+  document.getElementById('sheetSetupCard').classList.add('hidden');
+}
+
+function onSheetTimeModeChange() {
+  const mode = document.getElementById('cfgSheetTimeMode').value;
+  document.getElementById('sheetCustomTimePanel').classList.toggle('hidden', mode !== 'custom');
+}
+
+function cancelSheetGeneration() {
+  if (activeSheetAbort) {
+    activeSheetAbort.abort();
+    toast('Sheet quiz extraction roka ja raha hai...');
+  }
+}
+
+async function generateSheetQuiz() {
+  if (!activeSheet) return;
+  if (!hasAnyAIKey()) {
+    toast('Pehle Settings tab mein koi bhi free AI Key (Groq ya Gemini) save karein!');
+    switchTab('settings');
+    return;
+  }
+
+  const fromQ = parseInt(document.getElementById('cfgSheetFromQ').value, 10);
+  const toQ = parseInt(document.getElementById('cfgSheetToQ').value, 10);
+  const readMode = document.getElementById('cfgSheetReadMode').value || 'auto';
+  const langMode = document.getElementById('cfgSheetLang').value || 'exact';
+  const [posM, negM] = document.getElementById('cfgSheetMarking').value.split(',').map(Number);
+
+  const timeMode = document.getElementById('cfgSheetTimeMode').value || 'auto';
+  let totalLimitSec = 0;
+  let perQSec = 0;
+  if (timeMode === 'custom') {
+    const tMin = Math.max(0, parseInt(document.getElementById('cfgSheetTotalMin').value, 10) || 0);
+    const tSec = Math.max(0, parseInt(document.getElementById('cfgSheetTotalSec').value, 10) || 0);
+    totalLimitSec = tMin * 60 + tSec;
+    perQSec = Math.max(0, parseInt(document.getElementById('cfgSheetPerQSec').value, 10) || 0);
+  }
+
+  if (isNaN(fromQ) || isNaN(toQ) || fromQ < 1 || toQ < fromQ) {
+    toast('Sahi From Question aur To Question number dalein.');
+    return;
+  }
+
+  const totalTargetQs = toQ - fromQ + 1;
+  const btn = document.getElementById('btnStartSheetGen');
+  const pBox = document.getElementById('sheetProgressBox');
+  const pBar = document.getElementById('sheetProgressBar');
+  const pTxt = document.getElementById('sheetStatusText');
+  const pPct = document.getElementById('sheetPercentText');
+  const pDone = document.getElementById('sheetDoneBadge');
+  const pLeft = document.getElementById('sheetLeftBadge');
+  const pTimer = document.getElementById('sheetTimerBadge');
+  const pMeta = document.getElementById('sheetMetaText');
+
+  btn.disabled = true;
+  pBox.classList.remove('hidden');
+  activeSheetAbort = new AbortController();
+  const signal = activeSheetAbort.signal;
+
+  const tStart = Date.now();
+  let liveDone = 0;
+  let activeAiLbl = 'Smart Sheet Extractor';
+
+  function refreshSheetUI(msg = null) {
+    const shown = Math.min(totalTargetQs, liveDone);
+    const left = Math.max(0, totalTargetQs - shown);
+    const pct = liveDone > 0 ? Math.min(99, 10 + Math.round((shown / Math.max(1, totalTargetQs)) * 89)) : null;
+    if (pct !== null) { pBar.style.width = pct + '%'; pPct.textContent = pct + '%'; }
+    pDone.textContent = `✅ Extracted: ${shown} / ${totalTargetQs} Qs`;
+    pLeft.textContent = `⏳ Bache: ${left} Qs`;
+    if (msg) pTxt.textContent = msg;
+    pMeta.textContent = `Active AI: ${activeAiLbl}`;
+  }
+
+  refreshSheetUI(`📋 Q${fromQ} se Q${toQ} ke exact pages locate ho rahe hain...`);
+  pBar.style.width = '6%'; pPct.textContent = '6%';
+  const elapsedTimer = setInterval(() => {
+    pTimer.textContent = `⏱ ${Math.floor((Date.now() - tStart) / 1000)}s`;
+    pMeta.textContent = `Active AI: ${activeAiLbl}`;
+  }, 300);
+
+  try {
+    const [pdfDoc] = await Promise.all([
+      pdfjsLib.getDocument({ data: activeSheet.data.slice(0) }).promise,
+      isSharedModeActive() ? Promise.resolve([]) : buildTextAISlots(false)
+    ]);
+
+    const qIndex = activeSheet.qIndex || {};
+    const answerKeyMap = activeSheet.answerKeyMap || {};
+
+    let startPage = Infinity;
+    let endPage = 0;
+    const matchedQTexts = [];
+    for (let qn = fromQ; qn <= toQ; qn++) {
+      if (qIndex[qn]) {
+        startPage = Math.min(startPage, qIndex[qn].startPage);
+        endPage = Math.max(endPage, qIndex[qn].endPage);
+        matchedQTexts.push({ qNum: qn, ...qIndex[qn] });
+      }
+    }
+    if (!isFinite(startPage) || endPage < startPage) {
+      startPage = 1;
+      endPage = activeSheet.totalPages;
+    } else {
+      endPage = Math.min(activeSheet.totalPages, endPage + 1);
+    }
+
+    const useVision = (readMode === 'vision_hd') ||
+      (readMode === 'auto' && (activeSheet.hasMathSymbols || matchedQTexts.length < Math.max(1, Math.floor(totalTargetQs * 0.6))));
+
+    const langRule = langMode === 'hi'
+      ? 'Keep ONLY the Hindi text of each question and option (clean math formulas intact).'
+      : langMode === 'en'
+        ? 'Keep ONLY the English text of each question and option (clean math formulas intact).'
+        : 'Keep the EXACT question text and options as written in the sheet (preserve bilingual English + Hindi if present, and exact math notation like √(-16), 1/√7, 2/3, x²).';
+
+    const batches = [];
+    if (useVision && (getAllApiKeys().length > 0 || isSharedModeActive())) {
+      const pageList = [];
+      for (let p = startPage; p <= endPage; p++) pageList.push(p);
+      const step = 2;
+      for (let i = 0; i < pageList.length; i += step) {
+        const bPages = pageList.slice(i, Math.min(pageList.length, i + step + (i + step < pageList.length ? 1 : 0)));
+        batches.push({ mode: 'vision', pages: bPages });
+      }
+    } else {
+      const bSize = 12;
+      for (let i = 0; i < matchedQTexts.length; i += bSize) {
+        batches.push({ mode: 'text', qItems: matchedQTexts.slice(i, i + bSize) });
+      }
+      if (!batches.length) {
+        const allPages = [];
+        for (let p = startPage; p <= endPage; p++) allPages.push(await extractMultiLayerText(pdfDoc, p));
+        for (let i = 0; i < allPages.length; i += 3) {
+          batches.push({ mode: 'raw_pages', pageObjs: allPages.slice(i, i + 3) });
+        }
+      }
+    }
+
+    pBar.style.width = '12%'; pPct.textContent = '12%';
+    pTxt.textContent = `⚡ ${batches.length} Batches (${useVision ? 'Visual HD Math Reader' : 'Turbo Text Sheet Reader'}) extracting Q${fromQ}–Q${toQ}...`;
+
+    const batchResults = new Array(batches.length);
+    const batchLive = new Array(batches.length).fill(0);
+    const batchErrors = [];
+    let nextIdx = 0;
+
+    function onStreamHit(bIdx, cnt) {
+      batchLive[bIdx] = Math.max(batchLive[bIdx], cnt);
+      liveDone = batchLive.reduce((a, b) => a + b, 0);
+      refreshSheetUI(`⚡ Extracting exact Q${fromQ}–Q${toQ} from sheet...`);
+    }
+
+    const sysPrompt = `You are an ultra-accurate Indian exam MCQ Sheet Extractor & Solver (Maths, Reasoning, English, GK).
+CRITICAL RULES:
+1. Extract ONLY the EXACT questions numbered between Q${fromQ} and Q${toQ} directly from the sheet — DO NOT invent or rewrite questions!
+2. ${langRule}
+3. Read all mathematical expressions accurately (roots like √(-16), √7, 1/√7, fractions 2/3, negative signs -√7, powers x², geometry values).
+4. Extract exact 4 options [A, B, C, D] without option letter prefixes like "[A]" inside the option string.
+5. Extract exact exam tag shown under the question (e.g. "SSC CHSL PRE 2025", "SSC SELECTION PHASE-XIII 2025", "RRB NTPC 2025") into "y". If none, use "Practice Sheet".
+6. Solve each question with 100% mathematical/factual accuracy to set the exact correct answer index "a" (0=A, 1=B, 2=C, 3=D).
+7. Output ONLY valid JSON: {"questions":[{"n":1,"p":1,"q":"Exact question","o":["optA","optB","optC","optD"],"a":0,"y":"SSC CHSL PRE 2025","e":"Short accurate 2-line solution/trick in Hindi"}]}.`;
+
+    async function runSheetBatch(bIdx, wIdx) {
+      const b = batches[bIdx];
+      let resp;
+
+      if (b.mode === 'vision') {
+        const pStr = b.pages.join(', ');
+        const prompt = `Ye MCQ Practice Sheet ke pages (${pStr}) hain.
+Sirf Question Number ${fromQ} se ${toQ} ke beech aane wale EXACT questions (jinke chaaro options [A][B][C][D] in pages par dikh rahe hon) ko verbatim extract karein aur har sawal ko 100% sahi solve karke correct option index "a" (0=A,1=B,2=C,3=D) aur short 2-line Hindi solution "e" dein.
+${langRule}
+Coaching watermark/header/logo ignore karein. Sirf valid JSON dein:
+{"questions":[{"n":${fromQ},"p":${b.pages[0]},"q":"Exact question text","o":["A text","B text","C text","D text"],"a":0,"y":"Exam tag if shown","e":"2-line short solution"}]}`;
+
+        const parts = [{ text: prompt }];
+        for (const pNum of b.pages) {
+          const img = await renderPageCanvasImage(pdfDoc, pNum, 1.55, 0.78, true);
+          parts.push({ inline_data: { mime_type: 'image/jpeg', data: img } });
+        }
+        resp = await callGemini(parts, {
+          jsonMode: true,
+          preferredKeyIdx: wIdx,
+          signal,
+          onModel: m => { activeAiLbl = 'Vision/' + m; },
+          onStatus: s => { pTxt.textContent = `Pg ${pStr}: ${s}`; },
+          onStreamCount: cnt => onStreamHit(bIdx, cnt)
+        });
+      } else if (b.mode === 'text') {
+        const qBlock = b.qItems.map(it => `=== QUESTION ${it.qNum} (Page ${it.startPage}) ===\n${it.text}`).join('\n\n');
+        const qRangeStr = `Q${b.qItems[0].qNum}–Q${b.qItems[b.qItems.length - 1].qNum}`;
+        const userPrompt = `Niche MCQ Sheet ke exact questions (${qRangeStr}) diye hain. Har question ko EXACT extract karein (DO NOT invent new questions), 4 clean options [A,B,C,D] alag karein, exact PYQ tag "y" nikalein, aur 100% sahi solve karke "a" (0=A,1=B,2=C,3=D) + 2-line Hindi solution "e" dein.\n\n${qBlock}`;
+        resp = await callMultiAIText(sysPrompt, userPrompt, {
+          jsonMode: true,
+          workerIdx: wIdx,
+          signal,
+          onModel: m => { activeAiLbl = m; },
+          onStatus: s => { pTxt.textContent = `${qRangeStr}: ${s}`; },
+          onStreamCount: cnt => onStreamHit(bIdx, cnt)
+        });
+      } else {
+        const rawBlock = b.pageObjs.map(p => `=== PAGE ${p.pageNum} ===\n${p.structuredText.slice(0, 4500)}`).join('\n\n');
+        const userPrompt = `In pages mein se sirf Question Number ${fromQ} se ${toQ} ke EXACT questions aur 4 options extract karein aur 100% sahi solve karein.\n\n${rawBlock}`;
+        resp = await callMultiAIText(sysPrompt, userPrompt, {
+          jsonMode: true,
+          workerIdx: wIdx,
+          signal,
+          onModel: m => { activeAiLbl = m; },
+          onStatus: s => { pTxt.textContent = s; },
+          onStreamCount: cnt => onStreamHit(bIdx, cnt)
+        });
+      }
+
+      const parsed = extractJsonArray(resp.text);
+      const mapped = [];
+      parsed.forEach((item, idx) => {
+        const qText = item?.q || item?.question;
+        const optsArr = item?.o || item?.options;
+        const qNumVal = parseInt(item?.n || item?.qNo || item?.number, 10);
+        if (qText && Array.isArray(optsArr) && optsArr.length === 4) {
+          if (!isNaN(qNumVal) && (qNumVal < fromQ || qNumVal > toQ)) return;
+          const cleanOpts = optsArr.map(o => String(o || '').replace(/^[\[\(]?\s*[A-Da-d]\s*[\]\)\.\-:]\s*/, '').trim());
+          const officialKeyAns = (!isNaN(qNumVal) && answerKeyMap[qNumVal] !== undefined) ? answerKeyMap[qNumVal] : null;
+          mapped.push({
+            uid: `sq_${Date.now()}_${bIdx}_${idx}`,
+            sheetQNo: !isNaN(qNumVal) ? qNumVal : null,
+            pageNo: Number(item.p || item.pageNo) || (b.pages?.[0] || b.qItems?.[0]?.startPage || 1),
+            q: String(qText).replace(/^(?:Q\.?\s*)?\d{1,3}\s*[\.\)]\s*/, '').trim(),
+            options: cleanOpts,
+            ans: officialKeyAns !== null ? officialKeyAns : normalizeAnsIndex(item.a !== undefined ? item.a : item.ans),
+            pyq: item.y || item.pyq || 'Practice Sheet',
+            explanation: item.e || item.exp || item.explanation || '',
+            liveVerified: officialKeyAns !== null,
+            sources: []
+          });
+        }
+      });
+
+      batchResults[bIdx] = mapped;
+      batchLive[bIdx] = mapped.length;
+      liveDone = batchLive.reduce((a, b) => a + b, 0);
+      refreshSheetUI(`⚡ Extracted ${liveDone} questions (${resp.modelUsed})...`);
+    }
+
+    const workers = Math.min(useVision ? 4 : 6, batches.length);
+    await Promise.all(Array.from({ length: workers }, (_, wIdx) => (async () => {
+      while (true) {
+        if (signal.aborted) return;
+        const idx = nextIdx++;
+        if (idx >= batches.length) return;
+        try { await runSheetBatch(idx, wIdx); }
+        catch (err) {
+          if (err.message === 'USER_CANCELLED') throw err;
+          batchErrors.push(err.message);
+        }
+      }
+    })()));
+
+    const rawAll = batchResults.flat().filter(Boolean);
+    if (signal.aborted && !rawAll.length) throw new Error('USER_CANCELLED');
+
+    const byQNo = new Map();
+    const unnumbered = [];
+    for (const q of rawAll) {
+      if (q.sheetQNo) {
+        const prev = byQNo.get(q.sheetQNo);
+        if (!prev || (q.q.length + q.options.join('').length) > (prev.q.length + prev.options.join('').length)) {
+          byQNo.set(q.sheetQNo, q);
+        }
+      } else {
+        unnumbered.push(q);
+      }
+    }
+    let allQuestions = Array.from(byQNo.keys()).sort((a, b) => a - b).map(k => byQNo.get(k)).concat(unnumbered);
+    if (!allQuestions.length) {
+      throw new Error(batchErrors[0] || `Q${fromQ} se Q${toQ} extract nahi ho paye. Ek baar "Visual HD OCR" mode try karein.`);
+    }
+
+    activeSheet.lastToQ = Math.max(activeSheet.lastToQ || 0, toQ);
+    await dbPut('sheets', activeSheet);
+
+    pBar.style.width = '100%'; pPct.textContent = '100%';
+    pDone.textContent = `✅ Extracted: ${allQuestions.length} / ${allQuestions.length} Qs`;
+    pLeft.textContent = `⏳ Bache: 0 Qs`;
+    pTxt.textContent = `✅ Sheet Quiz ready! Khul raha hai...`;
+    const totalSec = ((Date.now() - tStart) / 1000).toFixed(1);
+
+    let finalTotalSec = 0;
+    let finalPerQSec = 0;
+    if (timeMode === 'auto') {
+      finalTotalSec = Math.max(5, Math.ceil(allQuestions.length * 0.8)) * 60;
+    } else if (timeMode === 'custom') {
+      finalTotalSec = totalLimitSec;
+      finalPerQSec = perQSec;
+    }
+
+    const testId = 'test_' + Date.now();
+    const testObj = {
+      id: testId,
+      bookId: activeSheet.id,
+      isSheetQuiz: true,
+      title: `📋 ${activeSheet.name.replace(/\.pdf$/i, '')} (Q${fromQ}–Q${toQ})`,
+      bookName: activeSheet.name,
+      pageRange: `Q${fromQ}-Q${toQ}`,
+      createdAt: Date.now(),
+      config: {
+        posM, negM, timeMode,
+        totalLimitSec: finalTotalSec,
+        perQSec: finalPerQSec,
+        minutes: finalTotalSec > 0 ? Math.ceil(finalTotalSec / 60) : 0
+      },
+      questions: allQuestions
+    };
+    await dbPut('tests', testObj);
+
+    const histRec = {
+      id: 'hist_' + Date.now(),
+      testId,
+      bookId: activeSheet.id,
+      bookName: `📋 ${activeSheet.name}`,
+      startPage: fromQ,
+      endPage: toQ,
+      totalPagesScanned: totalTargetQs,
+      qPerPageRequested: 1,
+      totalQuestionsGenerated: allQuestions.length,
+      scanSummary: `Direct Sheet (${useVision ? 'Visual HD' : 'Fast Text'}) • ${totalSec}s`,
+      createdAt: Date.now(),
+      attempts: []
+    };
+    await dbPut('history', histRec);
+
+    toast(`⚡ ${allQuestions.length} Exact Sheet Qs (Q${fromQ}–Q${toQ}) sirf ${totalSec}s mein ready!`);
+    startExam(testObj);
+  } catch (err) {
+    if (err.message === 'USER_CANCELLED') {
+      pTxt.textContent = 'Sheet extraction rok diya gaya.';
+      toast('Cancel ho gaya.');
+    } else {
+      toast('Error: ' + err.message);
+      pTxt.textContent = 'Error: ' + err.message;
+    }
+  } finally {
+    clearInterval(elapsedTimer);
+    activeSheetAbort = null;
+    btn.disabled = false;
+    setTimeout(() => pBox.classList.add('hidden'), 1800);
+  }
 }
 
 // ==================== HISTORY TAB ====================
@@ -4701,7 +5576,7 @@ function renderExamQuestion() {
   exam.visited.add(exam.idx);
   document.getElementById('examQCounter').textContent = `Q ${exam.idx + 1} / ${exam.questions.length}`;
   updateExamTimerDisplays();
-  document.getElementById('qPageBadge').textContent = `PDF Page ${q.pageNo}`;
+  document.getElementById('qPageBadge').textContent = q.sheetQNo ? `Sheet Q${q.sheetQNo} (Pg ${q.pageNo})` : `PDF Page ${q.pageNo}`;
   document.getElementById('qPyqBadge').textContent = q.pyq || 'Important Fact';
   document.getElementById('qText').textContent = `Q${exam.idx + 1}. ${q.q}`;
   document.getElementById('btnBookmarkQ').textContent = bookmarkedIds.has(q.uid) ? '★ Saved' : '☆ Save';
@@ -5062,7 +5937,7 @@ function renderResultList(filter) {
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
           <div class="row">
             ${stBadge}
-            <span class="badge b-blue">PDF Page ${q.pageNo}</span>
+            <span class="badge b-blue">${q.sheetQNo ? `Sheet Q${q.sheetQNo} (Pg ${q.pageNo})` : `PDF Page ${q.pageNo}`}</span>
             <span class="badge b-amber">${escHtml(q.pyq || 'Important Fact')}</span>
             ${peekBadge}
             <span class="small-muted">⏱ ${it.timeSec}s</span>
