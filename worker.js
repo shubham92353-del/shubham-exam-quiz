@@ -14,7 +14,7 @@ const GOV_DOMAINS = [
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, X-Access-Code',
+  'Access-Control-Allow-Headers': 'Content-Type, X-Access-Code, X-Owner-Key, X-Pass-Pin',
   'Access-Control-Max-Age': '86400'
 };
 
@@ -575,11 +575,24 @@ export default {
     const url = new URL(request.url);
     const code = request.headers.get('X-Access-Code') || url.searchParams.get('code') || '';
 
+    // Public health ping so owner.html can instantly verify server is alive
+    if (url.pathname === '/ping' && request.method === 'GET') {
+      return jsonRes({
+        ok: true,
+        service: 'Shubham Exam Quiz Pro Server',
+        owner: OWNER_NAME,
+        codesConfigured: splitList(env.ACCESS_CODES).length > 0
+      });
+    }
+
     if (!isCodeAuthorized(code, env)) {
+      const hasAnyCodes = splitList(env.ACCESS_CODES).length > 0;
       return jsonRes({
         ok: false,
         error: 'ACCESS_REVOKED',
-        message: `Owner (${OWNER_NAME}) ne aapka shared access code band kar diya hai ya code galat hai. Ab Settings mein apni khud ki free API keys dalein.`
+        message: hasAnyCodes
+          ? `Owner (${OWNER_NAME}) ne aapka shared access code band kar diya hai ya code galat hai. Ab Settings mein apni khud ki free API keys dalein.`
+          : `Cloudflare Worker mein ACCESS_CODES variable khali hai! Pehle Cloudflare → Settings → Runtime variables mein ACCESS_CODES (jaise f1,f2) add karke Deploy karein.`
       }, 403);
     }
 

@@ -90,7 +90,7 @@
           <div class="title">👑 Shubham Owner Panel</div>
           <div class="sub">Owner: Shubham Patel • Only Code → 1-Click Link Ready</div>
         </div>
-        <span class="badge b-green">✅ Server Auto-Connected</span>
+        <span id="srvLiveBadge" class="badge b-green">🔄 Checking Server...</span>
       </div>
 
       <p class="muted" style="margin-bottom:14px;">
@@ -240,8 +240,30 @@ function resetServerUrl() {
   setStatus('✅ Default Server URL restore ho gaya.', '#4ade80');
 }
 
+async function pingServerHealth() {
+  const b = document.getElementById('srvLiveBadge');
+  const srv = getServerUrl();
+  try {
+    const r = await fetch(`${srv}/ping`);
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) {
+      b.textContent = d.codesConfigured ? '✅ Server Live & Ready' : '⚠️ Add ACCESS_CODES in CF';
+      b.style.background = d.codesConfigured ? 'rgba(34,197,94,0.22)' : 'rgba(245,158,11,0.22)';
+      b.style.color = d.codesConfigured ? '#bbf7d0' : '#fde68a';
+      return;
+    }
+    b.textContent = `❌ Server Error (${r.status})`;
+    b.style.background = 'rgba(239,68,68,0.25)'; b.style.color = '#fecaca';
+    setStatus('❌ Worker URL galat hai ya deploy nahi hua! Advanced me apna exact Cloudflare *.workers.dev URL dalein.', '#fca5a5');
+  } catch {
+    b.textContent = '❌ Server Offline / Wrong URL';
+    b.style.background = 'rgba(239,68,68,0.25)'; b.style.color = '#fecaca';
+    setStatus('❌ Server connect nahi ho raha! Cloudflare Dashboard me apna exact *.workers.dev URL check karke niche Advanced me save karein.', '#fca5a5');
+  }
+}
 document.getElementById('inpServerUrl').value = getServerUrl();
 renderRecent();
+pingServerHealth();
 </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v17.6 People & Owner Split Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v17.7 Clean Split Fix Pro | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -759,7 +759,7 @@
     </div>
     <div>
       <div class="brand-title">Shubham Exam Quiz Pro</div>
-      <div class="brand-owner">Owner: Shubham Patel • v17.6 People & Owner Split Pro</div>
+      <div class="brand-owner">Owner: Shubham Patel • v17.7 Clean Split Fix Pro</div>
     </div>
   </div>
   <div class="row" style="gap:6px;">
@@ -1428,7 +1428,7 @@
       <div class="grid2" style="margin-bottom:10px;">
         <div>
           <label data-i18n="lbl_owner_url">Owner Server Link (URL)</label>
-          <input type="password" id="inpProxyUrl" autocomplete="off" placeholder="https://your-server.workers.dev" />
+          <input type="text" id="inpProxyUrl" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="https://shubham-quiz-api.xxx.workers.dev" />
         </div>
         <div>
           <label data-i18n="lbl_acc_code">Aapka Access Code</label>
@@ -1556,7 +1556,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v17.6 People & Owner Split Pro • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v17.7 Clean Split Fix Pro • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1589,7 +1589,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v17.6 People & Owner Split Pro';
+const APP_VERSION = 'v17.7 Clean Split Fix Pro';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -5192,7 +5192,9 @@ async function callOwnerProxy(action, payload, opts = {}) {
 async function activateSharedAccess(showToast = true, explicitUrl = null, explicitCode = null) {
   const urlInp = document.getElementById('inpProxyUrl');
   const codeInp = document.getElementById('inpAccessCode');
-  const url = sanitizeProxyUrl(explicitUrl !== null ? explicitUrl : (urlInp?.value || getProxyUrl()));
+  const rawTypedUrl = (urlInp?.value || '').trim();
+  const isMaskedField = rawTypedUrl.startsWith('🔒');
+  const url = sanitizeProxyUrl(explicitUrl !== null ? explicitUrl : (isMaskedField ? getProxyUrl() : (rawTypedUrl || getProxyUrl())));
   const code = String(explicitCode !== null ? explicitCode : (codeInp?.value || getAccessCode())).trim();
   const infoEl = document.getElementById('sharedProvidersInfo');
 
@@ -5200,14 +5202,22 @@ async function activateSharedAccess(showToast = true, explicitUrl = null, explic
     if (showToast) toast('Owner Server Link (URL) aur Access Code dono dalein.');
     return false;
   }
-  if (infoEl) { infoEl.textContent = '🔄 Access verify ho raha hai...'; infoEl.style.color = '#fcd34d'; }
+  if (/github\.io/i.test(url)) {
+    const m = '❌ Aapne GitHub website ka link daal diya hai! Yahan Cloudflare Worker URL (https://...workers.dev) dalein.';
+    if (infoEl) { infoEl.textContent = m; infoEl.style.color = '#f87171'; }
+    if (showToast) toast(m);
+    return false;
+  }
+  if (infoEl) { infoEl.textContent = '🔄 Server connect & verify ho raha hai...'; infoEl.style.color = '#fcd34d'; }
 
   try {
     const r = await fetchWithTimeout(`${url}/status`, {
       method: 'GET',
       headers: { 'X-Access-Code': code }
     }, 12000);
-    const d = await r.json().catch(() => ({}));
+    const rawTxt = await r.text();
+    let d = {};
+    try { d = JSON.parse(rawTxt); } catch {}
     if (r.status === 403 || d.error === 'ACCESS_REVOKED') {
       localStorage.removeItem('shared_access_code');
       sharedProvidersList = [];
@@ -5216,11 +5226,14 @@ async function activateSharedAccess(showToast = true, explicitUrl = null, explic
       if (showToast) toast('❌ Access Code invalid ya band hai!');
       return false;
     }
-    if (!r.ok || !d.ok) throw new Error(d.error || 'Server connect nahi hua');
+    if (!r.ok || !d.ok) {
+      const reason = d.message || d.error || (rawTxt.includes('<html') ? `Galat Server URL (HTTP ${r.status} HTML mila — Cloudflare .workers.dev URL check karein)` : `Server Error HTTP ${r.status}`);
+      throw new Error(reason);
+    }
 
     localStorage.setItem('shared_proxy_url', url);
     localStorage.setItem('shared_access_code', code);
-    if (urlInp) urlInp.value = url;
+    if (urlInp) urlInp.value = explicitUrl !== null ? '🔒 Connected via Owner Link' : url;
     if (codeInp) codeInp.value = code;
     sharedProvidersList = d.providers || [];
     updateApiStatus();
@@ -5231,8 +5244,11 @@ async function activateSharedAccess(showToast = true, explicitUrl = null, explic
     if (showToast) toast('✅ Shared Access Activate ho gaya! Ab bina API key ke full app chalayein.');
     return true;
   } catch (err) {
-    if (infoEl) { infoEl.textContent = '❌ Server verify nahi hua: ' + err.message; infoEl.style.color = '#f87171'; }
-    if (showToast) toast('Verify error: ' + err.message);
+    const msg = /Failed to fetch|NetworkError/i.test(err.message)
+      ? 'Cloudflare Worker URL galat hai ya Worker deployed nahi hai (URL check karein)'
+      : err.message;
+    if (infoEl) { infoEl.textContent = '❌ Server verify nahi hua: ' + msg; infoEl.style.color = '#f87171'; }
+    if (showToast) toast('Verify error: ' + msg);
     return false;
   }
 }
@@ -5249,10 +5265,12 @@ function disconnectSharedAccess() {
 }
 
 function generateInviteLink() {
-  const url = sanitizeProxyUrl(document.getElementById('inpProxyUrl')?.value || '');
+  const rawTypedUrl = (document.getElementById('inpProxyUrl')?.value || '').trim();
+  const url = sanitizeProxyUrl(rawTypedUrl.startsWith('🔒') ? '' : rawTypedUrl);
   const code = (document.getElementById('inpInviteCode')?.value || '').trim();
-  if (!url) { toast('Pehle upar Owner Server Link (URL) dalein! (Owner ke liye owner.html use karein)'); return; }
-  if (!code) { toast('Friend ka code likhein (jaise f1 ya didi01).'); return; }
+  if (!url) { toast('Pehle upar sahi Cloudflare Server Link (https://...workers.dev) dalein! (Owner ke liye owner.html kholein)'); return; }
+  if (/github\.io/i.test(url)) { toast('❌ GitHub link mat dalein! Cloudflare Worker URL (...workers.dev) dalein.'); return; }
+  if (!code) { toast('Friend ka code likhein (jaise f1 ya f2).'); return; }
   const base = location.origin + location.pathname;
   const pEnc = encodeProxyParam(url);
   const link = pEnc
@@ -7935,7 +7953,7 @@ document.getElementById('importBackupInput').addEventListener('change', async (e
   migrateLegacyKeysToVault();
   autoRepairMisclassifiedVaultKeys();
   renderApiVault();
-  document.getElementById('inpProxyUrl').value = getProxyUrl();
+  const savedP = getProxyUrl(); if (savedP && /github\.io/i.test(savedP)) { localStorage.removeItem('shared_proxy_url'); } else if (savedP && getAccessCode()) { document.getElementById('inpProxyUrl').value = '🔒 Connected via Owner Link'; }
   document.getElementById('inpAccessCode').value = getAccessCode();
   document.getElementById('appVersionText').textContent = `Version: ${APP_VERSION} • 24x7 Auto-Hosted PWA (Owner Access Control)`;
 
