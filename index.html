@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v13.0 Crystal Liquid Glass | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v14.0 Hyper-Smooth Liquid Glass | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -11,82 +11,89 @@
   <style>
     :root {
       --bg: #040814;
-      --orb1: rgba(56, 189, 248, 0.42);
-      --orb2: rgba(168, 85, 247, 0.36);
-      --orb3: rgba(34, 197, 94, 0.28);
-      --card: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.045) 48%, rgba(255, 255, 255, 0.085) 100%);
-      --card2: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.035) 100%);
-      --glass-strong: linear-gradient(180deg, rgba(20, 30, 58, 0.72) 0%, rgba(11, 18, 36, 0.80) 100%);
-      --glass-border: rgba(255, 255, 255, 0.22);
-      --glass-border-soft: rgba(255, 255, 255, 0.14);
-      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.36), inset 1px 0 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.10);
-      --glass-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-      --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.24);
-      --border: rgba(255, 255, 255, 0.16);
-      --text: #f8fafc; --muted: #b0c2d8; --primary: #3b82f6;
+      --bg-aurora:
+        radial-gradient(62% 46% at 10% 8%, rgba(56, 189, 248, 0.34) 0%, transparent 65%),
+        radial-gradient(58% 48% at 92% 16%, rgba(168, 85, 247, 0.30) 0%, transparent 66%),
+        radial-gradient(54% 44% at 48% 92%, rgba(16, 185, 129, 0.24) 0%, transparent 66%),
+        radial-gradient(40% 34% at 80% 72%, rgba(59, 130, 246, 0.20) 0%, transparent 64%),
+        linear-gradient(165deg, #040917 0%, #0a1329 52%, #050a18 100%);
+      --card: linear-gradient(142deg, rgba(255, 255, 255, 0.145) 0%, rgba(15, 25, 52, 0.72) 42%, rgba(255, 255, 255, 0.085) 100%);
+      --card2: linear-gradient(142deg, rgba(255, 255, 255, 0.115) 0%, rgba(20, 32, 64, 0.68) 55%, rgba(255, 255, 255, 0.06) 100%);
+      --glass-strong: linear-gradient(180deg, rgba(16, 26, 54, 0.72) 0%, rgba(8, 14, 30, 0.80) 100%);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --glass-border-soft: rgba(255, 255, 255, 0.16);
+      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.44), inset 1.5px 0 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.11);
+      --glass-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -1px 0 rgba(255, 255, 255, 0.09);
+      --glass-shadow: 0 12px 28px rgba(0, 0, 0, 0.40), 0 2px 6px rgba(0, 0, 0, 0.22);
+      --border: rgba(255, 255, 255, 0.17);
+      --text: #f8fafc; --muted: #b0c4dc; --primary: #3b82f6;
       --green: #16a34a; --green-l: #22c55e; --red: #dc2626; --red-l: #ef4444;
       --purple: #9333ea; --amber: #d97706; --q-font: 1.05rem;
-      --heading: #ffffff; --panel-soft: rgba(10, 17, 34, 0.62); --reply-bg: rgba(20, 32, 60, 0.70);
-      --input-bg: rgba(7, 13, 28, 0.56);
+      --heading: #ffffff; --panel-soft: rgba(10, 17, 36, 0.76); --reply-bg: rgba(20, 34, 66, 0.82);
+      --input-bg: rgba(7, 13, 28, 0.72);
     }
     body[data-theme="amoled"] {
       --bg: #000000;
-      --orb1: rgba(59, 130, 246, 0.22);
-      --orb2: rgba(147, 51, 234, 0.18);
-      --orb3: rgba(16, 185, 129, 0.14);
-      --card: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 55%, rgba(255, 255, 255, 0.05) 100%);
-      --card2: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
-      --glass-strong: linear-gradient(180deg, rgba(12, 16, 26, 0.84) 0%, rgba(4, 6, 12, 0.92) 100%);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --glass-border-soft: rgba(255, 255, 255, 0.10);
-      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.13);
+      --bg-aurora:
+        radial-gradient(56% 42% at 14% 10%, rgba(59, 130, 246, 0.20) 0%, transparent 64%),
+        radial-gradient(52% 44% at 88% 82%, rgba(147, 51, 234, 0.16) 0%, transparent 64%),
+        #000000;
+      --card: linear-gradient(142deg, rgba(255, 255, 255, 0.10) 0%, rgba(9, 13, 22, 0.86) 46%, rgba(255, 255, 255, 0.055) 100%);
+      --card2: linear-gradient(142deg, rgba(255, 255, 255, 0.075) 0%, rgba(12, 17, 28, 0.86) 55%, rgba(255, 255, 255, 0.035) 100%);
+      --glass-strong: linear-gradient(180deg, rgba(10, 14, 24, 0.82) 0%, rgba(3, 5, 10, 0.90) 100%);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-border-soft: rgba(255, 255, 255, 0.12);
+      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.30), inset 1px 0 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.14);
       --text: #f8fafc; --muted: #94a3b8; --heading: #ffffff;
-      --panel-soft: rgba(6, 9, 16, 0.82); --reply-bg: rgba(14, 20, 34, 0.85);
-      --input-bg: rgba(4, 7, 14, 0.80);
+      --panel-soft: rgba(6, 9, 16, 0.88); --reply-bg: rgba(14, 20, 34, 0.90);
+      --input-bg: rgba(4, 7, 14, 0.88);
     }
     body[data-theme="light"] {
       --bg: #dce8f8;
-      --orb1: rgba(56, 189, 248, 0.42);
-      --orb2: rgba(192, 132, 252, 0.34);
-      --orb3: rgba(74, 222, 128, 0.30);
-      --card: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.52) 55%, rgba(255, 255, 255, 0.68) 100%);
-      --card2: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 250, 252, 0.48) 100%);
-      --glass-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(241, 245, 252, 0.78) 100%);
-      --glass-border: rgba(255, 255, 255, 0.92);
-      --glass-border-soft: rgba(255, 255, 255, 0.75);
-      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 1), inset 1px 0 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(148, 163, 184, 0.22);
-      --glass-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(148, 163, 184, 0.18);
-      --glass-shadow: 0 14px 34px rgba(15, 23, 42, 0.11), 0 2px 8px rgba(15, 23, 42, 0.06);
+      --bg-aurora:
+        radial-gradient(60% 46% at 10% 8%, rgba(56, 189, 248, 0.34) 0%, transparent 65%),
+        radial-gradient(56% 46% at 90% 14%, rgba(192, 132, 252, 0.28) 0%, transparent 65%),
+        radial-gradient(52% 44% at 50% 92%, rgba(74, 222, 128, 0.24) 0%, transparent 65%),
+        linear-gradient(165deg, #eaf2fc 0%, #dce7f7 100%);
+      --card: linear-gradient(142deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 251, 255, 0.72) 52%, rgba(255, 255, 255, 0.82) 100%);
+      --card2: linear-gradient(142deg, rgba(255, 255, 255, 0.84) 0%, rgba(241, 246, 254, 0.70) 100%);
+      --glass-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(241, 246, 254, 0.76) 100%);
+      --glass-border: rgba(255, 255, 255, 0.96);
+      --glass-border-soft: rgba(255, 255, 255, 0.82);
+      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 1), inset 1.5px 0 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(148, 163, 184, 0.24);
+      --glass-rim-sm: inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(148, 163, 184, 0.18);
+      --glass-shadow: 0 10px 26px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05);
       --border: rgba(100, 116, 139, 0.24);
       --text: #0f172a; --muted: #475569; --heading: #0f172a;
-      --panel-soft: rgba(255, 255, 255, 0.65); --reply-bg: rgba(239, 246, 255, 0.85);
-      --input-bg: rgba(255, 255, 255, 0.72);
+      --panel-soft: rgba(255, 255, 255, 0.78); --reply-bg: rgba(239, 246, 255, 0.92);
+      --input-bg: rgba(255, 255, 255, 0.84);
     }
     body[data-theme="light"] .badge.b-blue { color: #1d4ed8; background: rgba(59,130,246,.16); }
     body[data-theme="light"] .badge.b-green { color: #15803d; background: rgba(34,197,94,.18); }
     body[data-theme="light"] .badge.b-red { color: #b91c1c; background: rgba(239,68,68,.16); }
     body[data-theme="light"] .badge.b-amber { color: #b45309; background: rgba(245,158,11,.20); }
     body[data-theme="light"] .badge.b-purple { color: #7e22ce; background: rgba(168,85,247,.16); }
-    body[data-theme="light"] .badge.b-grey { color: #334155; background: rgba(226,232,240,.85); }
-    body[data-theme="light"] .p-num, body[data-theme="light"] .rq-num.rq-skipped { background: rgba(255,255,255,.72); color: #334155; }
-    body[data-theme="light"] .inapp-ai-box { background: rgba(255,255,255,.68); }
+    body[data-theme="light"] .badge.b-grey { color: #334155; background: rgba(226,232,240,.88); }
+    body[data-theme="light"] .p-num, body[data-theme="light"] .rq-num.rq-skipped { background: rgba(255,255,255,.82); color: #334155; }
+    body[data-theme="light"] .inapp-ai-box { background: rgba(255,255,255,.80); }
     body[data-theme="light"] .ai-chip, body[data-theme="light"] .ai-web-btn, body[data-theme="light"] .subj-chip { color: #1e293b; }
-    body[data-theme="light"] .sahi-ai-card { background: linear-gradient(135deg, rgba(34,197,94,.18), rgba(255,255,255,.65)); color: #15803d; }
+    body[data-theme="light"] .sahi-ai-card { background: linear-gradient(135deg, rgba(34,197,94,.18), rgba(255,255,255,.80)); color: #15803d; }
     body[data-theme="light"] .sahi-ai-card div { color: #15803d !important; }
-    body[data-theme="light"] .toast { background: rgba(255,255,255,.90); color: #0f172a; box-shadow: 0 12px 32px rgba(15,23,42,.16); }
+    body[data-theme="light"] .toast { background: rgba(255,255,255,.92); color: #0f172a; box-shadow: 0 12px 32px rgba(15,23,42,.16); }
     body[data-theme="light"] .inapp-reply-meta, body[data-theme="light"] .on-pill { color: #15803d; }
-    body[data-theme="light"] .home-hero { background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(224,242,254,.70), rgba(237,233,254,.68)); }
-    body[data-theme="light"] .hero-quote { background: rgba(255,255,255,.74); color: #334155; }
+    body[data-theme="light"] .home-hero { background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(224,242,254,.78), rgba(237,233,254,.74)); }
+    body[data-theme="light"] .hero-quote { background: rgba(255,255,255,.82); color: #334155; }
     body[data-theme="light"] .brand-owner { color: #2563eb; }
     body[data-theme="light"] .sub-panel-title, body[data-theme="light"] .inapp-ai-head { color: #1d4ed8; }
     body[data-theme="light"] .real-img-head { color: #0369a1; }
-    body[data-theme="light"] .h-stat { background: rgba(255,255,255,.66); }
-    body[data-theme="light"] .opt-btn { background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(248,250,252,.58)); }
-    body[data-theme="light"] .hdr-ctrl { background: rgba(255,255,255,.75); }
-    body[data-theme="light"] .btn-outline { background: rgba(255,255,255,.62); }
+    body[data-theme="light"] .h-stat { background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(241,245,254,.72)); }
+    body[data-theme="light"] .opt-btn { background: linear-gradient(145deg, rgba(255,255,255,.90), rgba(248,250,252,.72)); }
+    body[data-theme="light"] .hdr-ctrl { background: rgba(255,255,255,.82); }
+    body[data-theme="light"] .btn-outline { background: rgba(255,255,255,.72); }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -94,49 +101,24 @@
       padding-bottom: 98px;
       line-height: 1.5;
       overflow-x: hidden;
+      overscroll-behavior-y: contain;
     }
 
-    /* LUMINOUS Crystal LIQUID AURORA WALLPAPER LAYER (GPU-ONLY, ZERO LAG) */
+    /* ZERO-LAG STATIC PRE-BAKED AURORA BACKDROP (NO filter:blur, NO continuous repaint -> 120 FPS!) */
     .liquid-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
-      overflow: hidden;
       pointer-events: none;
-      background: var(--bg);
+      background: var(--bg-aurora);
+      transform: translateZ(0);
     }
-    .liq-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(72px);
-      will-change: transform;
-      opacity: 0.92;
-    }
-    .liq-orb.o1 {
-      width: 340px; height: 340px; top: -90px; left: -80px;
-      background: radial-gradient(circle, var(--orb1), transparent 70%);
-      animation: orbFloat1 18s ease-in-out infinite alternate;
-    }
-    .liq-orb.o2 {
-      width: 380px; height: 380px; top: 18%; right: -120px;
-      background: radial-gradient(circle, var(--orb2), transparent 70%);
-      animation: orbFloat2 22s ease-in-out infinite alternate;
-    }
-    .liq-orb.o3 {
-      width: 320px; height: 320px; bottom: -80px; left: 22%;
-      background: radial-gradient(circle, var(--orb3), transparent 70%);
-      animation: orbFloat3 20s ease-in-out infinite alternate;
-    }
-    @keyframes orbFloat1 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(38px, 32px, 0) scale(1.12); } }
-    @keyframes orbFloat2 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-42px, 44px, 0) scale(1.08); } }
-    @keyframes orbFloat3 { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(30px, -36px, 0) scale(1.1); } }
-    @media (prefers-reduced-motion: reduce) { .liq-orb { animation: none !important; } }
 
-    /* Crystal FLOATING LIQUID GLASS HEADER */
+    /* ULTRA-HIGH LIQUID GLASS STICKY HEADER (Real-time blur refraction as content scrolls under!) */
     header {
       background: var(--glass-strong);
-      backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
-      -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
+      backdrop-filter: blur(26px) saturate(215%) brightness(1.08);
+      -webkit-backdrop-filter: blur(26px) saturate(215%) brightness(1.08);
       border-bottom: 1px solid var(--glass-border);
       box-shadow: var(--glass-rim), 0 10px 28px rgba(0, 0, 0, 0.34);
       padding: 10px 14px;
@@ -147,56 +129,73 @@
       top: 0;
       z-index: 50;
       gap: 8px;
+      transform: translateZ(0);
     }
     .brand-title { font-size: 1.02rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
     .brand-owner { font-size: 0.71rem; color: #7dd3fc; font-weight: 700; }
 
-    /* LIQUID GLASS BADGES */
+    /* CRYSTAL GLASS BADGES (Zero backdrop-filter overhead) */
     .badge {
       font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; font-weight: 700;
       display: inline-flex; align-items: center; gap: 4px;
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       box-shadow: var(--glass-rim-sm);
     }
-    .b-blue { background: rgba(59,130,246,.24); color: #bfdbfe; border: 1px solid rgba(147,197,253,.48); }
-    .b-amber { background: rgba(245,158,11,.24); color: #fde68a; border: 1px solid rgba(252,211,77,.48); }
-    .b-green { background: rgba(34,197,94,.24); color: #bbf7d0; border: 1px solid rgba(134,239,172,.48); }
-    .b-red { background: rgba(239,68,68,.24); color: #fecaca; border: 1px solid rgba(252,165,165,.48); }
-    .b-purple { background: rgba(168,85,247,.26); color: #e9d5ff; border: 1px solid rgba(216,180,254,.50); }
-    .b-grey { background: rgba(255,255,255,.10); color: var(--text); border: 1px solid var(--glass-border-soft); }
+    .b-blue { background: linear-gradient(145deg, rgba(59,130,246,.32), rgba(37,99,235,.18)); color: #bfdbfe; border: 1px solid rgba(147,197,253,.52); }
+    .b-amber { background: linear-gradient(145deg, rgba(245,158,11,.30), rgba(180,83,9,.18)); color: #fde68a; border: 1px solid rgba(252,211,77,.52); }
+    .b-green { background: linear-gradient(145deg, rgba(34,197,94,.30), rgba(21,128,61,.18)); color: #bbf7d0; border: 1px solid rgba(134,239,172,.52); }
+    .b-red { background: linear-gradient(145deg, rgba(239,68,68,.30), rgba(185,28,28,.18)); color: #fecaca; border: 1px solid rgba(252,165,165,.52); }
+    .b-purple { background: linear-gradient(145deg, rgba(168,85,247,.32), rgba(126,34,206,.18)); color: #e9d5ff; border: 1px solid rgba(216,180,254,.55); }
+    .b-grey { background: linear-gradient(145deg, rgba(255,255,255,.15), rgba(255,255,255,.06)); color: var(--text); border: 1px solid var(--glass-border-soft); }
 
     .container { max-width: 1020px; margin: 0 auto; padding: 12px; }
 
-    /* TRUE Crystal LIQUID GLASS CARDS */
+    /* ULTRA-SMOOTH HIGH CRYSTAL LIQUID GLASS CARDS (Specular Glass Optics, ZERO scroll jank!) */
     .card {
       position: relative;
       background: var(--card);
-      backdrop-filter: blur(22px) saturate(195%) brightness(1.04);
-      -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(1.04);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-rim), var(--glass-shadow);
       border-radius: 22px;
       padding: 16px;
       margin-bottom: 14px;
+      overflow: hidden;
     }
+    .card::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.03) 28%, transparent 56%, rgba(255,255,255,.07) 100%);
+    }
+    body[data-theme="light"] .card::before {
+      background: linear-gradient(125deg, rgba(255,255,255,.72) 0%, rgba(255,255,255,.12) 38%, transparent 68%);
+    }
+    .card > * { position: relative; z-index: 1; }
     .card h2 { font-size: 1rem; margin-bottom: 10px; color: var(--heading); letter-spacing: -0.015em; }
 
-    /* DECORATIVE Crystal LIQUID GLASS HOME HERO DASHBOARD */
+    /* VIEWPORT VIRTUALIZATION FOR INSTANT 120FPS SCROLLING ON 100–500 QUESTION RESULTS & HISTORY! */
+    #resultReviewList .card {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 320px;
+      contain: layout style;
+    }
+    #historyList .book-item, #savedTestsList .book-item, #bookmarksList .book-item {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 110px;
+      contain: layout style;
+    }
+
+    /* DECORATIVE CRYSTAL LIQUID GLASS HOME HERO DASHBOARD */
     .home-hero {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(168, 85, 247, 0.20) 100%);
-      backdrop-filter: blur(28px) saturate(220%) brightness(1.08);
-      -webkit-backdrop-filter: blur(28px) saturate(220%) brightness(1.08);
-      border: 1px solid rgba(255, 255, 255, 0.30);
-      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 1.5px 0 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(255,255,255,0.14), 0 20px 48px rgba(0, 0, 0, 0.48);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26) 0%, rgba(15, 25, 54, 0.72) 48%, rgba(168, 85, 247, 0.24) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.52), inset 1.5px 0 0 rgba(255,255,255,0.24), inset 0 -1px 0 rgba(255,255,255,0.16), 0 18px 42px rgba(0, 0, 0, 0.44);
       border-radius: 26px;
       padding: 18px;
       margin-bottom: 15px;
     }
     .home-hero::before {
       content: ''; position: absolute; top: -50%; left: -20%; width: 70%; height: 140%;
-      background: linear-gradient(115deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 45%, transparent 65%);
+      background: linear-gradient(115deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.04) 44%, transparent 64%);
       transform: rotate(-12deg);
       pointer-events: none;
     }
@@ -208,17 +207,16 @@
     .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 14px; position: relative; z-index: 1; }
     @media (max-width: 520px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }
     .h-stat {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(15, 24, 50, 0.56));
       border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim-sm), 0 6px 16px rgba(0,0,0,.22);
+      box-shadow: var(--glass-rim-sm), 0 6px 14px rgba(0,0,0,.20);
       border-radius: 16px;
       padding: 11px 8px;
       text-align: center;
       cursor: pointer;
-      transition: transform .22s cubic-bezier(.34,1.56,.64,1), border-color .16s, background .16s;
+      transition: transform .18s cubic-bezier(.34,1.56,.64,1), border-color .15s;
     }
-    .h-stat:hover { border-color: rgba(255,255,255,.5); transform: translateY(-2px); }
+    .h-stat:hover { border-color: rgba(255,255,255,.55); transform: translateY(-2px); }
     .h-stat:active { transform: scale(0.95); }
     .h-stat-val { font-size: 1.2rem; font-weight: 900; line-height: 1.15; }
     .h-stat-lbl { font-size: 0.71rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
@@ -226,12 +224,12 @@
     /* INTERACTIVE LIQUID GLASS SUBJECT RIBBON */
     .subj-ribbon {
       display: flex; gap: 7px; overflow-x: auto; padding: 2px 1px 4px; margin-top: 12px;
-      position: relative; z-index: 1; scrollbar-width: none;
+      position: relative; z-index: 1; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     .subj-ribbon::-webkit-scrollbar { display: none; }
     .subj-chip {
       flex: 0 0 auto;
-      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
       border: 1px solid var(--glass-border-soft);
       box-shadow: var(--glass-rim-sm);
       color: var(--text);
@@ -240,11 +238,11 @@
       font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .15s, border-color .15s;
+      transition: transform .18s cubic-bezier(.34,1.56,.64,1), background .15s, border-color .15s;
     }
     .subj-chip:hover, .subj-chip.active {
-      background: linear-gradient(135deg, rgba(59,130,246,.42), rgba(168,85,247,.32));
-      border-color: rgba(191,219,254,.75);
+      background: linear-gradient(135deg, rgba(59,130,246,.48), rgba(168,85,247,.36));
+      border-color: rgba(191,219,254,.82);
       color: #fff;
       transform: translateY(-1px);
     }
@@ -253,58 +251,56 @@
     .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; position: relative; z-index: 1; }
     .hero-quote {
       margin-top: 12px; padding: 9px 12px; border-radius: 13px;
-      background: rgba(0, 0, 0, 0.26); border: 1px solid var(--glass-border-soft);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+      background: rgba(0, 0, 0, 0.28); border: 1px solid var(--glass-border-soft);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
       font-size: 0.76rem; color: var(--text); display: flex; align-items: center; gap: 8px;
       position: relative; z-index: 1;
     }
 
-    /* Crystal LIQUID GLASS BUTTONS (SPECULAR SHEEN + SPRING PHYSICS) */
+    /* CRYSTAL LIQUID GLASS BUTTONS (SPECULAR SHEEN + SPRING PHYSICS) */
     .btn {
       position: relative; overflow: hidden;
-      border: 1px solid rgba(255,255,255,.32);
+      border: 1px solid rgba(255,255,255,.36);
       border-radius: 14px; padding: 9px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform .22s cubic-bezier(.34,1.56,.64,1), filter .14s, box-shadow .14s;
+      transition: transform .18s cubic-bezier(.34,1.56,.64,1), filter .14s;
       color: #fff;
-      background: linear-gradient(180deg, rgba(96,165,250,.92) 0%, rgba(37,99,235,.92) 100%);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.46), inset 0 -1px 0 rgba(0,0,0,.18), 0 6px 18px rgba(37,99,235,.32);
+      background: linear-gradient(180deg, rgba(96,165,250,.96) 0%, rgba(37,99,235,.96) 100%);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.52), inset 0 -1px 0 rgba(0,0,0,.18), 0 6px 16px rgba(37,99,235,.32);
     }
     .btn::after {
       content: ''; position: absolute; top: 0; left: 6%; right: 6%; height: 42%;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255,255,255,.30), transparent);
+      background: linear-gradient(180deg, rgba(255,255,255,.34), transparent);
       pointer-events: none;
     }
     .btn:hover { filter: brightness(1.08); }
     .btn:disabled { opacity: .45; cursor: not-allowed; }
     .btn-sm { padding: 6px 11px; font-size: 0.77rem; border-radius: 12px; }
     .btn-outline {
-      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
       border: 1px solid var(--glass-border);
       color: var(--text);
-      box-shadow: var(--glass-rim-sm), 0 4px 12px rgba(0,0,0,.18);
+      box-shadow: var(--glass-rim-sm), 0 4px 10px rgba(0,0,0,.16);
     }
     .btn-outline::after { opacity: 0.45; }
-    .btn-outline:hover { border-color: rgba(147,197,253,.7); background: rgba(59,130,246,.20); }
-    .btn-green { background: linear-gradient(180deg, rgba(52,211,153,.95), rgba(21,128,61,.95)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.48), 0 6px 18px rgba(22,163,74,.34); }
-    .btn-red { background: linear-gradient(180deg, rgba(248,113,113,.95), rgba(185,28,28,.95)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.42), 0 6px 18px rgba(220,38,38,.32); }
-    .btn-purple { background: linear-gradient(180deg, rgba(192,132,252,.95), rgba(126,34,206,.95)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), 0 6px 18px rgba(147,51,234,.34); }
-    .btn-amber { background: linear-gradient(180deg, rgba(251,191,36,.95), rgba(180,83,9,.95)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), 0 6px 18px rgba(217,119,6,.32); }
+    .btn-outline:hover { border-color: rgba(147,197,253,.75); background: rgba(59,130,246,.22); }
+    .btn-green { background: linear-gradient(180deg, rgba(52,211,153,.96), rgba(21,128,61,.96)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.52), 0 6px 16px rgba(22,163,74,.34); }
+    .btn-red { background: linear-gradient(180deg, rgba(248,113,113,.96), rgba(185,28,28,.96)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.46), 0 6px 16px rgba(220,38,38,.32); }
+    .btn-purple { background: linear-gradient(180deg, rgba(192,132,252,.96), rgba(126,34,206,.96)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.50), 0 6px 16px rgba(147,51,234,.34); }
+    .btn-amber { background: linear-gradient(180deg, rgba(251,191,36,.96), rgba(180,83,9,.96)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.50), 0 6px 16px rgba(217,119,6,.32); }
 
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
 
-    /* LIQUID GLASS INPUTS & DROPDOWNS */
+    /* CRYSTAL GLASS INPUTS & DROPDOWNS */
     input[type=text], input[type=password], input[type=number], select, textarea {
       width: 100%;
       background: var(--input-bg);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       color: var(--text);
       border: 1px solid var(--glass-border-soft);
-      box-shadow: inset 0 1px 3px rgba(0,0,0,.22), 0 1px 0 rgba(255,255,255,.10);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,.22), 0 1px 0 rgba(255,255,255,.12);
       border-radius: 13px;
       padding: 9px 12px;
       font-size: 0.87rem;
@@ -312,12 +308,12 @@
       transition: border-color .15s, box-shadow .15s;
     }
     input:focus, select:focus, textarea:focus {
-      border-color: rgba(147,197,253,.9);
+      border-color: rgba(147,197,253,.92);
       box-shadow: 0 0 0 3px rgba(59,130,246,.28), inset 0 1px 2px rgba(0,0,0,.18);
     }
     .hidden { display: none !important; }
 
-    /* Floating Crystal FLOATING LIQUID GLASS CAPSULE DOCK */
+    /* FLOATING CRYSTAL LIQUID GLASS CAPSULE DOCK (Real-time blur refraction over scrolling cards!) */
     .nav-bar {
       position: fixed;
       bottom: 12px;
@@ -326,8 +322,8 @@
       max-width: 560px;
       margin: 0 auto;
       background: var(--glass-strong);
-      backdrop-filter: blur(28px) saturate(220%) brightness(1.08);
-      -webkit-backdrop-filter: blur(28px) saturate(220%) brightness(1.08);
+      backdrop-filter: blur(28px) saturate(225%) brightness(1.08);
+      -webkit-backdrop-filter: blur(28px) saturate(225%) brightness(1.08);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-rim), 0 16px 38px rgba(0, 0, 0, 0.52);
       border-radius: 999px;
@@ -335,70 +331,69 @@
       justify-content: space-around;
       padding: 6px 8px;
       z-index: 60;
+      transform: translateZ(0);
     }
     .nav-btn {
       background: transparent; border: 1px solid transparent; border-radius: 999px;
-      color: var(--muted); font-size: 0.72rem; padding: 6px 16px; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 700;
-      transition: transform .22s cubic-bezier(.34,1.56,.64,1), background .18s, color .18s;
+      color: var(--muted); font-size: 0.72rem; padding: 5px 12px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; font-weight: 700;
+      transition: transform .18s cubic-bezier(.34,1.56,.64,1), background .16s, color .16s;
     }
     .nav-btn.active {
       color: #fff;
-      background: linear-gradient(145deg, rgba(96, 165, 250, 0.42), rgba(59, 130, 246, 0.24));
-      border-color: rgba(191, 219, 254, 0.55);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), 0 4px 14px rgba(59,130,246,.32);
+      background: linear-gradient(145deg, rgba(96, 165, 250, 0.44), rgba(59, 130, 246, 0.24));
+      border-color: rgba(191, 219, 254, 0.58);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.48), 0 4px 14px rgba(59,130,246,.32);
     }
-    body[data-theme="light"] .nav-btn.active { color: #1d4ed8; background: linear-gradient(145deg, rgba(59,130,246,.22), rgba(255,255,255,.78)); }
+    body[data-theme="light"] .nav-btn.active { color: #1d4ed8; background: linear-gradient(145deg, rgba(59,130,246,.22), rgba(255,255,255,.82)); }
 
     .book-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px;
       background: var(--card2); border-radius: 16px; margin-bottom: 9px;
-      border: 1px solid var(--glass-border-soft); box-shadow: var(--glass-rim-sm), 0 6px 16px rgba(0,0,0,.18); flex-wrap: wrap;
-      transition: border-color .15s, transform .2s cubic-bezier(.34,1.56,.64,1);
+      border: 1px solid var(--glass-border-soft); box-shadow: var(--glass-rim-sm), 0 5px 14px rgba(0,0,0,.18); flex-wrap: wrap;
+      transition: border-color .15s, transform .18s cubic-bezier(.34,1.56,.64,1);
     }
-    .book-item:hover { border-color: rgba(147,197,253,.55); transform: translateY(-1px); }
+    .book-item:hover { border-color: rgba(147,197,253,.58); transform: translateY(-1px); }
     .book-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
     .progress-wrap { background: var(--input-bg); border-radius: 999px; height: 11px; overflow: hidden; margin: 8px 0; border: 1px solid var(--glass-border-soft); }
     .progress-bar { height: 100%; background: linear-gradient(90deg, #38bdf8, #3b82f6, #22c55e); width: 0%; transition: width .3s; box-shadow: 0 0 12px rgba(56,189,248,.6); }
     .last-banner {
-      background: linear-gradient(135deg, rgba(59,130,246,.22), rgba(168,85,247,.14));
-      backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
-      border: 1px solid rgba(147,197,253,.45); box-shadow: var(--glass-rim-sm), 0 8px 22px rgba(0,0,0,.22);
+      background: linear-gradient(135deg, rgba(59,130,246,.26), rgba(168,85,247,.16));
+      border: 1px solid rgba(147,197,253,.48); box-shadow: var(--glass-rim-sm), 0 8px 20px rgba(0,0,0,.22);
       border-radius: 16px; padding: 11px 14px; margin-bottom: 13px; font-size: 0.84rem;
     }
 
-    /* TESTBOOK EXAM LAYOUT — Crystal LIQUID GLASS OPTIONS */
+    /* TESTBOOK EXAM LAYOUT — CRYSTAL LIQUID GLASS OPTIONS */
     .exam-grid { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
     @media (max-width: 820px) {
       .exam-grid { grid-template-columns: 1fr; }
-      .palette-panel { display: none; position: fixed; inset: 54px 0 0 0; z-index: 80; background: var(--glass-strong); backdrop-filter: blur(26px); padding: 16px; overflow-y: auto; border-radius: 0; }
+      .palette-panel { display: none; position: fixed; inset: 54px 0 0 0; z-index: 80; background: var(--glass-strong); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); padding: 16px; overflow-y: auto; border-radius: 0; }
       .palette-panel.open { display: block; }
     }
     .q-text { font-size: var(--q-font); font-weight: 600; margin: 12px 0 16px; white-space: pre-line; }
     .opt-btn {
       width: 100%; text-align: left;
-      background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(16,26,52,.58));
       color: var(--text);
       border: 1.5px solid var(--glass-border-soft);
-      box-shadow: var(--glass-rim-sm), 0 5px 14px rgba(0,0,0,.20);
+      box-shadow: var(--glass-rim-sm), 0 5px 12px rgba(0,0,0,.18);
       border-radius: 15px; padding: 12px 14px; margin-bottom: 10px;
       font-size: calc(var(--q-font) - 0.08rem); cursor: pointer;
       display: flex; gap: 11px; align-items: flex-start;
-      transition: transform .2s cubic-bezier(.34,1.56,.64,1), border-color .15s, background .15s;
+      transition: transform .18s cubic-bezier(.34,1.56,.64,1), border-color .15s, background .15s;
     }
-    .opt-btn:hover { border-color: rgba(147,197,253,.8); background: linear-gradient(145deg, rgba(59,130,246,.22), rgba(255,255,255,.06)); }
+    .opt-btn:hover { border-color: rgba(147,197,253,.82); background: linear-gradient(145deg, rgba(59,130,246,.26), rgba(20,34,68,.65)); }
     .opt-btn.selected {
       border-color: #93c5fd;
-      background: linear-gradient(135deg, rgba(59,130,246,.38), rgba(37,99,235,.20));
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.42), 0 0 0 2px rgba(96,165,250,.32), 0 8px 20px rgba(37,99,235,.28);
+      background: linear-gradient(135deg, rgba(59,130,246,.42), rgba(37,99,235,.22));
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.46), 0 0 0 2px rgba(96,165,250,.34), 0 8px 18px rgba(37,99,235,.28);
     }
-    .opt-btn.correct { border-color: var(--green-l); background: linear-gradient(135deg, rgba(34,197,94,.32), rgba(22,163,74,.16)); }
-    .opt-btn.wrong { border-color: var(--red-l); background: linear-gradient(135deg, rgba(239,68,68,.32), rgba(220,38,38,.16)); }
+    .opt-btn.correct { border-color: var(--green-l); background: linear-gradient(135deg, rgba(34,197,94,.34), rgba(22,163,74,.18)); }
+    .opt-btn.wrong { border-color: var(--red-l); background: linear-gradient(135deg, rgba(239,68,68,.34), rgba(220,38,38,.18)); }
     .opt-tag {
       font-weight: 800; min-width: 28px; height: 28px; border-radius: 10px;
-      background: rgba(255,255,255,.14); border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.32);
+      background: rgba(255,255,255,.15); border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.36);
       display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0;
     }
 
@@ -422,15 +417,15 @@
     .p-num.ansmarked { background: var(--purple); color: #fff; border-color: #a855f7; border-radius: 50%; }
     .p-num.ansmarked::after { content: ''; position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--green-l); border: 2px solid #0b1120; }
 
-    .exp-box { background: rgba(59,130,246,.14); backdrop-filter: blur(12px); border: 1px solid rgba(147,197,253,.32); border-left: 4px solid #60a5fa; box-shadow: var(--glass-rim-sm); padding: 13px; border-radius: 14px; margin-top: 12px; font-size: 0.9rem; white-space: pre-line; }
+    .exp-box { background: rgba(59,130,246,.15); border: 1px solid rgba(147,197,253,.34); border-left: 4px solid #60a5fa; box-shadow: var(--glass-rim-sm); padding: 13px; border-radius: 14px; margin-top: 12px; font-size: 0.9rem; white-space: pre-line; }
     .stat-box { background: var(--card2); padding: 11px; border-radius: 14px; text-align: center; border: 1px solid var(--glass-border-soft); }
     .stat-val { font-size: 1.25rem; font-weight: 800; }
     .stat-lbl { font-size: 0.74rem; color: var(--muted); }
     .tab-pills { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0; }
     .pill {
       padding: 6px 14px; border-radius: 999px; border: 1px solid var(--glass-border);
-      background: var(--card); backdrop-filter: blur(14px); color: var(--text); font-size: 0.8rem; cursor: pointer; font-weight: 700;
-      box-shadow: var(--glass-rim-sm); transition: .18s;
+      background: var(--card); color: var(--text); font-size: 0.8rem; cursor: pointer; font-weight: 700;
+      box-shadow: var(--glass-rim-sm); transition: .16s;
     }
     .pill.active { background: linear-gradient(180deg, #60a5fa, #2563eb); border-color: #bfdbfe; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(37,99,235,.35); }
     .sources { margin-top: 8px; font-size: 0.75rem; color: #93c5fd; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -442,10 +437,10 @@
     .ai-web-p { border-color: rgba(34,197,94,.5); color: #86efac; }
     .ai-web-c { border-color: rgba(168,85,247,.5); color: #d8b4fe; }
     .ai-web-x { border-color: rgba(245,158,11,.5); color: #fcd34d; }
-    .inapp-ai-box { margin-top: 10px; padding: 12px; background: var(--panel-soft); backdrop-filter: blur(14px); border: 1px solid rgba(147,197,253,.35); border-radius: 15px; box-shadow: var(--glass-rim-sm); }
+    .inapp-ai-box { margin-top: 10px; padding: 12px; background: var(--panel-soft); border: 1px solid rgba(147,197,253,.36); border-radius: 15px; box-shadow: var(--glass-rim-sm); }
     .inapp-ai-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 7px; font-size: 0.78rem; font-weight: 700; color: #93c5fd; flex-wrap: wrap; }
     .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .ai-chip { background: var(--card2); color: var(--text); border: 1px solid var(--glass-border-soft); border-radius: 999px; padding: 5px 11px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: .16s; box-shadow: var(--glass-rim-sm); }
+    .ai-chip { background: var(--card2); color: var(--text); border: 1px solid var(--glass-border-soft); border-radius: 999px; padding: 5px 11px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: .15s; box-shadow: var(--glass-rim-sm); }
     .ai-chip:hover { border-color: #93c5fd; background: rgba(59,130,246,.28); color: #fff; }
     .inapp-ask-row { display: flex; gap: 6px; align-items: center; }
     .inapp-ask-row input { flex: 1; padding: 7px 11px; font-size: 0.82rem; border-radius: 11px; }
@@ -455,20 +450,20 @@
     details.ext-ai-opt summary { cursor: pointer; user-select: none; }
     .ai-pick-sel { width: auto !important; padding: 3px 9px !important; font-size: 0.72rem !important; border-radius: 999px !important; background: var(--card2) !important; color: #93c5fd !important; border: 1px solid rgba(147,197,253,.45) !important; }
     .gov-chip { border-color: rgba(74,222,128,.55) !important; color: #86efac !important; background: rgba(22,163,74,.20) !important; }
-    .api-plus-btn { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(180deg, #4ade80, #15803d); color: #fff; border: 1px solid rgba(255,255,255,.45); font-size: 1.35rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.5), 0 6px 16px rgba(22,163,74,.48); transition: .2s cubic-bezier(.34,1.56,.64,1); }
+    .api-plus-btn { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(180deg, #4ade80, #15803d); color: #fff; border: 1px solid rgba(255,255,255,.48); font-size: 1.35rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 6px 16px rgba(22,163,74,.46); transition: .18s cubic-bezier(.34,1.56,.64,1); }
     .api-plus-btn:hover { transform: scale(1.1); filter: brightness(1.08); }
     .api-entry { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 13px; background: var(--card2); border: 1px solid var(--glass-border-soft); box-shadow: var(--glass-rim-sm); border-radius: 14px; margin-bottom: 8px; flex-wrap: wrap; }
     .api-entry-left { display: flex; flex-direction: column; gap: 3px; min-width: 180px; flex: 1; }
     .api-add-panel { background: var(--panel-soft); border: 1.5px dashed rgba(74,222,128,.6); border-radius: 16px; padding: 13px; margin-bottom: 12px; }
-    .sahi-ai-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; text-decoration: none; background: linear-gradient(135deg, rgba(34,197,94,.22), rgba(59,130,246,.14)); backdrop-filter: blur(14px); border: 1.5px solid rgba(134,239,172,.58); box-shadow: var(--glass-rim-sm), 0 6px 18px rgba(22,163,74,.18); border-radius: 15px; padding: 11px 13px; margin-top: 6px; color: #86efac; transition: .18s; }
-    .sahi-ai-card:hover { background: rgba(22,163,74,.28); border-color: #86efac; transform: translateY(-1px); }
-    .sahi-ai-pill { background: linear-gradient(90deg, #3b82f6, #16a34a); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 5px 11px; border-radius: 999px; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 4px 12px rgba(37,99,235,.38); }
+    .sahi-ai-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; text-decoration: none; background: linear-gradient(135deg, rgba(34,197,94,.24), rgba(59,130,246,.16)); border: 1.5px solid rgba(134,239,172,.60); box-shadow: var(--glass-rim-sm), 0 6px 16px rgba(22,163,74,.18); border-radius: 15px; padding: 11px 13px; margin-top: 6px; color: #86efac; transition: .16s; }
+    .sahi-ai-card:hover { background: rgba(22,163,74,.30); border-color: #86efac; transform: translateY(-1px); }
+    .sahi-ai-pill { background: linear-gradient(90deg, #3b82f6, #16a34a); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 5px 11px; border-radius: 999px; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 4px 12px rgba(37,99,235,.36); }
     .opt-inapp-det { margin-top: 8px; }
     .opt-inapp-det summary { cursor: pointer; font-size: 0.76rem; color: var(--muted); user-select: none; }
     .gen-stats-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 7px 0 4px; }
-    .on-pill { background: rgba(34,197,94,.20); color: #86efac; border: 1px solid rgba(74,222,128,.5); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+    .on-pill { background: rgba(34,197,94,.22); color: #86efac; border: 1px solid rgba(74,222,128,.52); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
     .auto-det-hint { font-size: 0.76rem; color: #86efac; font-weight: 600; margin-top: 4px; min-height: 16px; }
-    .sub-panel { background: var(--panel-soft); backdrop-filter: blur(12px); border: 1px dashed rgba(147,197,253,.55); border-radius: 15px; padding: 12px; margin-top: 10px; box-shadow: var(--glass-rim-sm); }
+    .sub-panel { background: var(--panel-soft); border: 1px dashed rgba(147,197,253,.58); border-radius: 15px; padding: 12px; margin-top: 10px; box-shadow: var(--glass-rim-sm); }
     .sub-panel-title { font-size: 0.8rem; font-weight: 700; color: #93c5fd; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; }
     .res-qmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; max-height: 55vh; overflow-y: auto; padding: 4px 2px; margin-top: 10px; }
@@ -482,16 +477,15 @@
     .opt-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .timeup-banner { background: rgba(220,38,38,.22); border: 1px solid rgba(248,113,113,.58); color: #fca5a5; padding: 8px 11px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
     .btn:active, .opt-btn:active, .ai-chip:active, .p-num:active, .rq-num:active, .nav-btn:active { transform: scale(0.95); }
-    section:not(.hidden) { animation: fadeSlide .24s cubic-bezier(.22,1,.36,1); }
-    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    section:not(.hidden) { animation: fadeSlide .20s ease-out; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .hdr-ctrl {
-      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.07));
       color: var(--text); border: 1px solid var(--glass-border);
       box-shadow: var(--glass-rim-sm);
       border-radius: 999px; padding: 5px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; width: auto !important; outline: none;
     }
-    .hdr-ctrl:hover { border-color: rgba(147,197,253,.85); }
+    .hdr-ctrl:hover { border-color: rgba(147,197,253,.88); }
     .res-hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--card2); border: 1px solid var(--glass-border); box-shadow: var(--glass-rim-sm); border-radius: 18px; padding: 15px; margin-bottom: 12px; }
     .acc-ring-wrap { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
     .acc-ring-wrap svg { transform: rotate(-90deg); width: 104px; height: 104px; }
@@ -502,7 +496,7 @@
     .acc-ring-lbl { font-size: 0.64rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
     .pg-bar-mini { height: 6px; width: 62px; background: var(--input-bg); border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 6px; border: 1px solid var(--glass-border-soft); }
     .pg-bar-fill { height: 100%; border-radius: 999px; }
-    .real-img-wrap { margin-top: 9px; padding: 10px; background: var(--card2); backdrop-filter: blur(14px); border: 1px solid rgba(125,211,252,.45); border-radius: 15px; box-shadow: var(--glass-rim-sm); }
+    .real-img-wrap { margin-top: 9px; padding: 10px; background: var(--card2); border: 1px solid rgba(125,211,252,.48); border-radius: 15px; box-shadow: var(--glass-rim-sm); }
     .real-img-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.74rem; color: #7dd3fc; font-weight: 700; margin-bottom: 6px; }
     .real-img-thumb { width: 100%; max-height: 230px; object-fit: contain; border-radius: 11px; background: rgba(0,0,0,.25); cursor: zoom-in; display: block; transition: .15s; }
     .real-img-thumb:hover { filter: brightness(1.06); }
@@ -519,117 +513,93 @@
 
     .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,.68); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; }
     .modal-card {
-      background: var(--glass-strong); backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
+      background: var(--glass-strong); backdrop-filter: blur(28px) saturate(215%); -webkit-backdrop-filter: blur(28px) saturate(215%);
       border: 1px solid var(--glass-border); box-shadow: var(--glass-rim), 0 24px 60px rgba(0,0,0,.58);
       border-radius: 24px; padding: 18px; width: 100%; max-width: 440px;
     }
-    .modal-grabber { width: 42px; height: 4px; border-radius: 999px; background: rgba(255,255,255,.28); margin: -4px auto 12px; }
-    /* ==================== v13.0 HIGHEST CRYSTAL LIQUID GLASS & SCULPTED ICONS ==================== */
-    .card::before {
-      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-      background: linear-gradient(125deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.02) 32%, transparent 60%, rgba(255,255,255,.06) 100%);
-      opacity: 0.9;
-    }
-    body[data-theme="light"] .card::before {
-      background: linear-gradient(125deg, rgba(255,255,255,.65) 0%, rgba(255,255,255,.10) 40%, transparent 70%);
-    }
-    .card > * { position: relative; z-index: 1; }
+    .modal-grabber { width: 42px; height: 4px; border-radius: 999px; background: rgba(255,255,255,.32); margin: -4px auto 12px; }
 
-    /* Brand Medallion in Header */
+    /* SCULPTED CRYSTAL LIQUID GLASS ICONS (Zero backdrop-filter cost, maximum glass luster!) */
     .brand-wrap { display: flex; align-items: center; gap: 10px; }
     .brand-medallion {
-      width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 14px; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.55) 0%, rgba(59, 130, 246, 0.35) 55%, rgba(168, 85, 247, 0.45) 100%);
-      backdrop-filter: blur(18px) saturate(210%); -webkit-backdrop-filter: blur(18px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.42);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(0,0,0,.22), 0 8px 20px rgba(59,130,246,.38);
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.75) 0%, rgba(59, 130, 246, 0.55) 52%, rgba(168, 85, 247, 0.65) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(0,0,0,.22), 0 8px 20px rgba(59,130,246,.38);
       color: #ffffff;
     }
     .brand-medallion::after, .lg-ico::after, .stat-orb::after {
-      content: ''; position: absolute; top: 1px; left: 10%; right: 10%; height: 42%;
+      content: ''; position: absolute; top: 1px; left: 10%; right: 10%; height: 44%;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255,255,255,.45), transparent);
+      background: linear-gradient(180deg, rgba(255,255,255,.52), transparent);
       pointer-events: none;
     }
-    .brand-medallion svg { width: 22px; height: 22px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.28)); }
+    .brand-medallion svg { width: 22px; height: 22px; }
 
-    /* Sculpted Liquid Glass Section & Heading Icons */
     .h-title-row { display: inline-flex; align-items: center; gap: 9px; }
     .lg-ico {
       width: 32px; height: 32px; border-radius: 11px; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
-      backdrop-filter: blur(14px) saturate(200%); -webkit-backdrop-filter: blur(14px) saturate(200%);
-      border: 1px solid rgba(255,255,255,.36);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(0,0,0,.18), 0 5px 14px rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.42);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.62), inset 0 -1px 0 rgba(0,0,0,.18), 0 5px 14px rgba(0,0,0,.24);
       color: #fff;
     }
     .lg-ico svg { width: 17px; height: 17px; position: relative; z-index: 1; }
-    .lg-blue   { background: linear-gradient(145deg, rgba(56,189,248,.60), rgba(37,99,235,.48)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(59,130,246,.34); }
-    .lg-purple { background: linear-gradient(145deg, rgba(192,132,252,.60), rgba(126,34,206,.48)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(147,51,234,.34); }
-    .lg-green  { background: linear-gradient(145deg, rgba(74,222,128,.58), rgba(21,128,61,.48)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(22,163,74,.34); }
-    .lg-amber  { background: linear-gradient(145deg, rgba(251,191,36,.62), rgba(180,83,9,.50)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(217,119,6,.34); }
-    .lg-red    { background: linear-gradient(145deg, rgba(248,113,113,.62), rgba(185,28,28,.50)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(220,38,38,.34); }
-    .lg-cyan   { background: linear-gradient(145deg, rgba(34,211,238,.60), rgba(14,116,144,.48)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 5px 14px rgba(6,182,212,.34); }
+    .lg-blue   { background: linear-gradient(145deg, rgba(56,189,248,.78), rgba(37,99,235,.64)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.62), 0 5px 14px rgba(59,130,246,.36); }
+    .lg-purple { background: linear-gradient(145deg, rgba(192,132,252,.78), rgba(126,34,206,.64)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.62), 0 5px 14px rgba(147,51,234,.36); }
+    .lg-green  { background: linear-gradient(145deg, rgba(74,222,128,.76), rgba(21,128,61,.64)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.62), 0 5px 14px rgba(22,163,74,.36); }
+    .lg-amber  { background: linear-gradient(145deg, rgba(251,191,36,.80), rgba(180,83,9,.66)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.62), 0 5px 14px rgba(217,119,6,.36); }
+    .lg-red    { background: linear-gradient(145deg, rgba(248,113,113,.80), rgba(185,28,28,.66)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.62), 0 5px 14px rgba(220,38,38,.36); }
+    .lg-cyan   { background: linear-gradient(145deg, rgba(34,211,238,.78), rgba(14,116,144,.64)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.62), 0 5px 14px rgba(6,182,212,.36); }
 
-    /* Home Hero Sculpted Liquid Glass Stat Orbs */
     .stat-orb {
       width: 36px; height: 36px; border-radius: 12px; margin: 0 auto 6px;
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
-      border: 1px solid rgba(255,255,255,.38);
+      border: 1px solid rgba(255,255,255,.44);
       color: #fff;
     }
     .stat-orb svg { width: 19px; height: 19px; position: relative; z-index: 1; }
 
-    /* Sculpted Liquid Glass Theme Circle Button */
     .theme-orb-btn {
       width: 34px; height: 34px; border-radius: 50%; padding: 0 !important;
       display: inline-flex; align-items: center; justify-content: center;
-      background: linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
-      backdrop-filter: blur(16px) saturate(200%); -webkit-backdrop-filter: blur(16px) saturate(200%);
+      background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.07));
       border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), 0 4px 12px rgba(0,0,0,.22);
-      color: var(--text); cursor: pointer; transition: transform .22s cubic-bezier(.34,1.56,.64,1), border-color .15s;
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.50), 0 4px 12px rgba(0,0,0,.22);
+      color: var(--text); cursor: pointer; transition: transform .2s cubic-bezier(.34,1.56,.64,1), border-color .15s;
     }
-    .theme-orb-btn:hover { border-color: rgba(147,197,253,.85); transform: rotate(14deg) scale(1.06); }
+    .theme-orb-btn:hover { border-color: rgba(147,197,253,.88); transform: rotate(14deg) scale(1.06); }
     .theme-orb-btn:active { transform: scale(0.92); }
     .theme-orb-btn svg { width: 17px; height: 17px; }
 
-    /* Sculpted Liquid Glass Bottom Dock Icons */
-    .nav-btn { gap: 3px; padding: 5px 12px; }
     .nav-ico {
       width: 34px; height: 28px; border-radius: 11px;
       display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(255,255,255,.07);
-      border: 1px solid rgba(255,255,255,.12);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
-      transition: transform .22s cubic-bezier(.34,1.56,.64,1), background .18s, box-shadow .18s;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+      transition: transform .18s cubic-bezier(.34,1.56,.64,1), background .16s;
     }
     .nav-ico svg { width: 17px; height: 17px; }
     .nav-btn.active .nav-ico {
-      background: linear-gradient(145deg, rgba(96,165,250,.65), rgba(37,99,235,.48));
-      border-color: rgba(255,255,255,.55);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.65), 0 4px 14px rgba(59,130,246,.45);
+      background: linear-gradient(145deg, rgba(96,165,250,.78), rgba(37,99,235,.58));
+      border-color: rgba(255,255,255,.62);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.72), 0 4px 14px rgba(59,130,246,.48);
       color: #fff;
       transform: translateY(-2px) scale(1.06);
     }
     body[data-theme="light"] .nav-ico { background: rgba(15,23,42,.06); border-color: rgba(15,23,42,.10); }
     body[data-theme="light"] .nav-btn.active .nav-ico { color: #fff; }
 
-    /* Decorative Crystal Top Glint on Home Hero */
-    .hero-spark-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      margin-top: 10px; padding: 7px 11px; border-radius: 12px;
-      background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.03));
-      border: 1px solid var(--glass-border-soft);
-      box-shadow: var(--glass-rim-sm);
-      font-size: 0.74rem; color: var(--muted); position: relative; z-index: 1;
-    }
-    .real-img-note { font-size: 0.72rem; color: #fde68a; background: rgba(245,158,11,.14); border: 1px solid rgba(251,191,36,.35); padding: 4px 8px; border-radius: 8px; margin-bottom: 6px; }
+    .real-img-note { font-size: 0.72rem; color: #fde68a; background: rgba(245,158,11,.15); border: 1px solid rgba(251,191,36,.38); padding: 4px 8px; border-radius: 8px; margin-bottom: 6px; }
     body[data-theme="light"] .real-img-note { color: #92400e; background: rgba(245,158,11,.14); }
+    .img-ctl-btn { background: rgba(255,255,255,.12); border: 1px solid var(--glass-border-soft); color: var(--text); border-radius: 8px; padding: 2px 7px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
+    .img-ctl-btn:hover { border-color: #93c5fd; }
+
     table.mini-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
     table.mini-tbl th, table.mini-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
     table.mini-tbl th { color: var(--muted); font-weight: 600; }
@@ -637,11 +607,7 @@
   </style>
 </head>
 <body>
-<div class="liquid-bg" aria-hidden="true">
-  <div class="liq-orb o1"></div>
-  <div class="liq-orb o2"></div>
-  <div class="liq-orb o3"></div>
-</div>
+<div class="liquid-bg" aria-hidden="true"></div>
 
 <header>
   <div class="brand-wrap">
@@ -654,7 +620,7 @@
     </div>
     <div>
       <div class="brand-title">Shubham Exam Quiz Pro</div>
-      <div class="brand-owner">Owner: Shubham Patel • v13.0 Crystal Liquid Glass</div>
+      <div class="brand-owner">Owner: Shubham Patel • v14.0 Hyper-Smooth Liquid Glass</div>
     </div>
   </div>
   <div class="row" style="gap:6px;">
@@ -1271,7 +1237,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v13.0 Crystal Liquid Glass • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v14.0 Hyper-Smooth Liquid Glass • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1300,7 +1266,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v13.0 Crystal Liquid Glass';
+const APP_VERSION = 'v14.0 Hyper-Smooth Liquid Glass';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -1769,8 +1735,11 @@ function resumeLastStudyFromHero() {
   openNextPagesFromHistory(heroLastHistory.bookId, heroLastHistory.endPage + 1);
 }
 
-// ==================== ZERO-API CONTEXT-VERIFIED EXACT REAL IMAGE ENGINE (v13.0 — ZERO WRONG PHOTO) ====================
+// ==================== ZERO-API EXACT-ENTITY & LAZY-OBSERVED REAL IMAGE ENGINE (v14.0) ====================
+const REAL_IMG_VER = 14;
 const realImageCache = {};
+let resultImgObserver = null;
+
 function isAutoRealImagesOn() {
   return localStorage.getItem('auto_real_images') !== '0';
 }
@@ -1786,7 +1755,7 @@ function toggleAutoRealImages() {
   const next = isAutoRealImagesOn() ? '0' : '1';
   localStorage.setItem('auto_real_images', next);
   updateAutoImgBtnUI();
-  toast(next === '1' ? '🖼️ Exact Context-Verified Real Images Auto-Load ON!' : '🖼️ Auto-Load OFF — sirf button dabane par image khulegi.');
+  toast(next === '1' ? '🖼️ Exact Real Images (Viewport Lazy-Load) ON!' : '🖼️ Auto-Load OFF — sirf button dabane par image khulegi.');
   if (next === '1' && lastResultState) renderResultList(currentFilter);
 }
 
@@ -1818,6 +1787,79 @@ function selectHomeSubject(btn, subjVal) {
   toast(`📚 Subject preset: ${subjVal === 'Auto-Detect Subject' ? 'All Subjects (Auto)' : subjVal}`);
 }
 
+// Curated High-Accuracy Indian Exam Hindi/English -> Exact Verified English Wikipedia Article Bridge (0 AI API!)
+const EXACT_EXAM_IMAGE_MAP = [
+  // Vedic Texts, Manuscripts & Rituals
+  { re: /(तैत्तिरीय|तैत्तरीय|taittiriya)/i, enTitle: 'Yajurveda', tag: 'Exact Vedic Text Manuscript', note: 'तैत्तिरीय आरण्यक कृष्ण यजुर्वेद की प्राचीन शाखा का ग्रंथ है (असली प्राचीन पांडुलिपि)' },
+  { re: /(यज्ञोपवीत|जनेऊ|उपनयन|upanayana)/i, enTitle: 'Upanayana', tag: 'Exact Ritual Reference', note: '' },
+  { re: /(ऋग्वेद|rigveda)/i, enTitle: 'Rigveda', tag: 'Exact Ancient Manuscript', note: '' },
+  { re: /(यजुर्वेद|yajurveda)/i, enTitle: 'Yajurveda', tag: 'Exact Ancient Manuscript', note: '' },
+  { re: /(सामवेद|samaveda)/i, enTitle: 'Samaveda', tag: 'Exact Ancient Manuscript', note: '' },
+  { re: /(अथर्ववेद|atharvaveda)/i, enTitle: 'Atharvaveda', tag: 'Exact Ancient Manuscript', note: '' },
+  { re: /(मुंडकोपनिषद|मुण्डकोपनिषद|mundaka)/i, enTitle: 'Mundaka Upanishad', tag: 'Exact Upanishad Text', note: '' },
+  { re: /(कठोपनिषद|katha upanishad)/i, enTitle: 'Katha Upanishad', tag: 'Exact Upanishad Text', note: '' },
+  { re: /(बृहदारण्यक|brihadaranyaka)/i, enTitle: 'Brihadaranyaka Upanishad', tag: 'Exact Upanishad Text', note: '' },
+  { re: /(शतपथ ब्राह्मण|shatapatha)/i, enTitle: 'Shatapatha Brahmana', tag: 'Exact Vedic Text', note: '' },
+  { re: /(अर्थशास्त्र|कौटिल्य|चाणक्य|arthashastra)/i, enTitle: 'Arthashastra', tag: 'Exact Manuscript', note: '' },
+  { re: /(अष्टाध्यायी|पाणिनि|ashtadhyayi)/i, enTitle: 'Ashtadhyayi', tag: 'Exact Sanskrit Text', note: '' },
+  { re: /(राजतरंगिणी|कल्हण|rajatarangini)/i, enTitle: 'Rajatarangini', tag: 'Exact Chronicle', note: '' },
+
+  // Prehistoric / Mesolithic / Neolithic / Indus Valley Sites & Artifacts
+  { re: /(दमदमा|महदहा|सराय नाहर राय|damdama|mahadaha|sarai nahar)/i, enTitle: 'Microlith', tag: 'Exact Archaeological Evidence', note: 'दमदमा / महदहा (प्रतापगढ़, उ.प्र.) मध्यपाषाण स्थल से मिले सूक्ष्म पाषाण उपकरण (Microliths) व साक्ष्य' },
+  { re: /(सूक्ष्म उपकरण|माइक्रोलिथ|microlith)/i, enTitle: 'Microlith', tag: 'Exact Artifact Photo', note: '' },
+  { re: /(भीमबेटका|bhimbetka)/i, enTitle: 'Bhimbetka rock shelters', tag: 'Exact Archaeological Site', note: '' },
+  { re: /(मेहरगढ़|mehrgarh)/i, enTitle: 'Mehrgarh', tag: 'Exact Archaeological Site', note: '' },
+  { re: /(बुर्जहोम|burzahom)/i, enTitle: 'Burzahom archaeological site', tag: 'Exact Archaeological Site', note: '' },
+  { re: /(कालीबंगा|कालीबंगन|kalibangan)/i, enTitle: 'Kalibangan', tag: 'Exact IVC Site', note: '' },
+  { re: /(लोथल|lothal)/i, enTitle: 'Lothal', tag: 'Exact IVC Site', note: '' },
+  { re: /(धोलावीरा|dholavira)/i, enTitle: 'Dholavira', tag: 'Exact IVC Site', note: '' },
+  { re: /(राखीगढ़ी|rakhigarhi)/i, enTitle: 'Rakhigarhi', tag: 'Exact IVC Site', note: '' },
+  { re: /(हड़प्पा|harappa)/i, enTitle: 'Harappa', tag: 'Exact IVC Site', note: '' },
+  { re: /(मोहनजोदड़ो|मोहनजोदाड़ो|mohenjo)/i, enTitle: 'Mohenjo-daro', tag: 'Exact IVC Site', note: '' },
+  { re: /(चन्हूदड़ो|chanhudaro)/i, enTitle: 'Chanhudaro', tag: 'Exact IVC Site', note: '' },
+  { re: /(बनवाली|banawali)/i, enTitle: 'Banawali', tag: 'Exact IVC Site', note: '' },
+  { re: /(पशुपति मुहर|pashupati seal)/i, enTitle: 'Pashupati seal', tag: 'Exact IVC Artifact', note: '' },
+  { re: /(नर्तकी|dancing girl)/i, enTitle: 'Dancing Girl (sculpture)', tag: 'Exact IVC Artifact', note: '' },
+  { re: /(विशाल स्नानागार|great bath)/i, enTitle: 'Great Bath, Mohenjo-daro', tag: 'Exact IVC Monument', note: '' },
+
+  // Famous Indian Inscriptions (अभिलेख / शिलालेख / स्तंभलेख)
+  { re: /(प्रयाग प्रशस्ति|इलाहाबाद स्तंभ|allahabad pillar|prayag prashasti)/i, enTitle: 'Allahabad Pillar', tag: 'Exact Inscription Photo', note: '' },
+  { re: /(जूनागढ़|गिरनार|रुद्रदामन|junagadh rock)/i, enTitle: 'Junagadh rock inscription of Rudradaman', tag: 'Exact Inscription Photo', note: '' },
+  { re: /(हाथीगुम्फा|खारवेल|hathigumpha)/i, enTitle: 'Hathigumpha inscription', tag: 'Exact Inscription Photo', note: '' },
+  { re: /(महरौली|लौह स्तंभ|mehrauli|iron pillar)/i, enTitle: 'Iron pillar of Delhi', tag: 'Exact Pillar Photo', note: '' },
+  { re: /(बेसनगर|गरुड़ स्तंभ|हेलियोडोरस|heliodorus|besnagar)/i, enTitle: 'Heliodorus pillar', tag: 'Exact Pillar Inscription', note: '' },
+  { re: /(ऐहोल|पुलकेशिन|aihole)/i, enTitle: 'Aihole', tag: 'Exact Inscription / Temple', note: '' },
+  { re: /(भितरी स्तंभ|स्कंदगुप्त.*भितरी|bhitari pillar)/i, enTitle: 'Bhitari pillar inscription of Skandagupta', tag: 'Exact Inscription Photo', note: '' },
+  { re: /(सारनाथ स्तंभ|अशोक स्तंभ|सिंह शीर्ष|lion capital)/i, enTitle: 'Lion Capital of Ashoka', tag: 'Exact Pillar Photo', note: '' },
+  { re: /(रुम्मिनदेई|लुंबिनी स्तंभ|rummindei)/i, enTitle: 'Lumbini pillar inscription', tag: 'Exact Inscription Photo', note: '' },
+  { re: /(मास्की|maski)/i, enTitle: 'Maski', tag: 'Exact Ashokan Inscription', note: '' },
+  { re: /(अशोक.*शिलालेख|शिलालेख.*अशोक|edicts of ashoka|कलिंग.*शिलालेख)/i, enTitle: 'Edicts of Ashoka', tag: 'Exact Inscription Photo', note: '' },
+  { re: /(बोगजकोई|bogazkoy|mitanni)/i, enTitle: 'Boğazkale', tag: 'Exact Ancient Inscription Site', note: '' },
+  { re: /(नासिक.*अभिलेख|गौतमीपुत्र|nasik caves)/i, enTitle: 'Nasik Caves', tag: 'Exact Cave Inscription', note: '' },
+  { re: /(एरण.*अभिलेख|भानुगुप्त|eran)/i, enTitle: 'Eran', tag: 'Exact Inscription Site', note: '' },
+
+  // Famous Monuments, Universities, Dynasties, Polity & Science
+  { re: /(साँची|सांची|sanchi)/i, enTitle: 'Sanchi', tag: 'Exact Monument Photo', note: '' },
+  { re: /(नालंदा|nalanda)/i, enTitle: 'Nalanda', tag: 'Exact Ancient University', note: '' },
+  { re: /(तक्षशिला|taxila)/i, enTitle: 'Taxila', tag: 'Exact Ancient University', note: '' },
+  { re: /(विक्रमशिला|vikramashila)/i, enTitle: 'Vikramashila', tag: 'Exact Ancient University', note: '' },
+  { re: /(अजंता|अजन्ता|ajanta)/i, enTitle: 'Ajanta Caves', tag: 'Exact Heritage Site', note: '' },
+  { re: /(एलोरा|ellora)/i, enTitle: 'Ellora Caves', tag: 'Exact Heritage Site', note: '' },
+  { re: /(खजुराहो|khajuraho)/i, enTitle: 'Khajuraho Group of Monuments', tag: 'Exact Monument Photo', note: '' },
+  { re: /(कोणार्क|सूर्य मंदिर|konark)/i, enTitle: 'Konark Sun Temple', tag: 'Exact Temple Photo', note: '' },
+  { re: /(बृहदेश्वर|राजराज|brihadisvara)/i, enTitle: 'Brihadisvara Temple', tag: 'Exact Temple Photo', note: '' },
+  { re: /(हम्पी|विजयनगर|hampi)/i, enTitle: 'Hampi', tag: 'Exact Heritage Site', note: '' },
+  { re: /(कुतुब मीनार|qutb minar)/i, enTitle: 'Qutb Minar', tag: 'Exact Monument Photo', note: '' },
+  { re: /(अढ़ाई दिन का झोपड़ा|adhai din)/i, enTitle: 'Adhai Din Ka Jhonpra', tag: 'Exact Monument Photo', note: '' },
+  { re: /(फतेहपुर सीकरी|बुलंद दरवाजा|buland darwaza)/i, enTitle: 'Buland Darwaza', tag: 'Exact Monument Photo', note: '' },
+  { re: /(चंद्रयान|chandrayaan)/i, enTitle: 'Chandrayaan-3', tag: 'Exact ISRO Mission', note: '' },
+  { re: /(आदित्य.*एल1|aditya-l1)/i, enTitle: 'Aditya-L1', tag: 'Exact ISRO Mission', note: '' },
+  { re: /(मंगलयान|mangalyaan)/i, enTitle: 'Mars Orbiter Mission', tag: 'Exact ISRO Mission', note: '' },
+  { re: /(सर्वोच्च न्यायालय|सुप्रीम कोर्ट|supreme court of india)/i, enTitle: 'Supreme Court of India', tag: 'Exact Institution Photo', note: '' },
+  { re: /(संसद भवन|parliament of india)/i, enTitle: 'Parliament House, New Delhi', tag: 'Exact Institution Photo', note: '' },
+  { re: /(रिजर्व बैंक|आरबीआई|rbi\b)/i, enTitle: 'Reserve Bank of India', tag: 'Exact Institution Photo', note: '' }
+];
+
 const IMG_STOP_WORDS = new Set([
   'का','की','के','को','में','से','पर','और','या','एक','यह','वह','जो','कि','ने','द्वारा','लिए','साथ','तथा','एवं','होता','होती','है','हैं','था','थी','थे','गया','गई','किस','क्या','कौन','कब','कहाँ','क्यों','कैसे','मिलता','मिलती','कहा','जाता','जाती','संबंधित','निम्नलिखित','इनमें','उल्लेख','प्रमुख','प्रसिद्ध','भारत','भारतीय','स्थित','राज्य','देश','काल','युग','समय','वर्ष','साक्ष्य','प्राप्त','हुआ','हुई','हुए',
   'the','of','in','on','at','to','for','from','by','with','and','or','is','was','are','were','which','what','who','where','when','found','known','called','indian','india','ancient','modern','medieval','age','period','state','located','related','evidence'
@@ -1828,8 +1870,6 @@ const GENERIC_CATEGORY_WORDS = new Set([
   'inscription','edict','pillar','book','text','aranyaka','upanishad','veda','purana','battle','treaty','dynasty','empire','king','temple','river','mountain','pass','lake','civilization','site','article','amendment','act','commission','scheme','committee','theory','law'
 ]);
 
-// Broad States, UTs, Countries, Years, Coded Answers -> NEVER use these as the photo subject!
-// (Prevents "Damdama -> Uttar Pradesh -> Taj Mahal Agra" bug 100%!)
 const BROAD_GEO_OR_GENERIC_ANS = new Set([
   'उत्तर प्रदेश','उ प्र','बिहार','मध्य प्रदेश','म प्र','राजस्थान','गुजरात','महाराष्ट्र','पंजाब','हरियाणा','उत्तराखंड','झारखंड','छत्तीसगढ़','पश्चिम बंगाल','तमिलनाडु','कर्नाटक','केरल','आंध्र प्रदेश','तेलंगाना','ओडिशा','उड़ीसा','असम','हिमाचल प्रदेश','जम्मू और कश्मीर','जम्मू कश्मीर','लद्दाख','दिल्ली','नई दिल्ली','गोवा','मणिपुर','मेघालय','मिजोरम','नागालैंड','सिक्किम','त्रिपुरा','अरुणाचल प्रदेश','चंडीगढ़','पुदुचेरी','लक्षद्वीप','अंडमान और निकोबार',
   'uttar pradesh','up','bihar','madhya pradesh','mp','rajasthan','gujarat','maharashtra','punjab','haryana','uttarakhand','jharkhand','chhattisgarh','west bengal','tamil nadu','karnataka','kerala','andhra pradesh','telangana','odisha','orissa','assam','himachal pradesh','jammu and kashmir','ladakh','delhi','new delhi','goa','manipur','meghalaya','mizoram','nagaland','sikkim','tripura','arunachal pradesh','chandigarh','puducherry',
@@ -1898,8 +1938,6 @@ function isStrictEntityMatch(query, candidateTitle, extraAliases = []) {
   return false;
 }
 
-// Detect Question Domain Context so we NEVER show Damdama Lake (Gurgaon) for Damdama Archaeological Site (Pratapgarh),
-// and NEVER show Durga Puja / random festival / unrelated modern building for an ancient book or inscription!
 function detectQuestionDomain(qText) {
   const s = String(qText || '');
   if (/(अभिलेख|शिलालेख|स्तंभलेख|प्रशस्ति|ताम्रपत्र|inscription|edict|pillar|epigraph)/i.test(s)) return 'inscription';
@@ -1911,16 +1949,13 @@ function detectQuestionDomain(qText) {
 
 function isArticleContextValid(domain, title, desc = '', extract = '') {
   const blob = normImgStr(`${title} ${desc} ${extract}`);
-  // Always reject obvious irrelevant categories unless explicitly asked
   if (/(durga puja|pandal|bollywood|film\b|television series|cricketer|footballer|railway station|assembly constituency|lok sabha constituency)/i.test(blob)) {
     return false;
   }
   if (domain === 'archaeology') {
-    // Reject lakes, dams, modern reservoirs, tourist parks, or modern states (fixes Damdama Lake & Taj Mahal!)
     if (/(lake\b|reservoir|dam\b|झील|बांध|picnic|resort|gurugram|gurgaon|haryana|taj mahal|ताजमहल|administrative division|state in northern india)/i.test(blob)) {
       return false;
     }
-    // Require genuine archaeological / prehistoric / artifact / excavation / site context
     return /(archaeolog|excavat|mesolithic|neolithic|paleolithic|chalcolithic|harappan|indus|microlith|stone tool|burial|skeleton|prehistoric|artifact|settlement|ancient|पुरास्थल|पाषाण|उत्खनन|हड़प्पा|सिंधु|उपकरण|साक्ष्य|सभ्यता|प्रतापगढ़|प्राचीन)/i.test(blob);
   }
   if (domain === 'inscription') {
@@ -1939,7 +1974,7 @@ function isArticleContextValid(domain, title, desc = '', extract = '') {
   return true;
 }
 
-const BAD_IMG_FILE = /(flag_of|coat_of_arms|emblem_of|seal_of|symbol|icon|logo|ambox|question_book|edit-clear|stub|disambig|wikimedia|commons-logo|wikisource|wikibooks|wiktionary|speaker|loudspeaker|crystal_clear|nuvola|padlock|folder|magnifying|blank_map|location_map|locator_map|locator|puja|pandal|durga_puja|selfie|crowd|procession|festival_in|alipore|taj_mahal_in_india_crest|\.svg(\.png)?$|\.ogv$|\.webm$|\.pdf$|\.djvu$)/i;
+const BAD_IMG_FILE = /(flag_of|coat_of_arms|emblem_of|seal_of|symbol|icon|logo|ambox|question_book|edit-clear|stub|disambig|wikimedia|commons-logo|wikisource|wikibooks|wiktionary|speaker|loudspeaker|crystal_clear|nuvola|padlock|folder|magnifying|blank_map|location_map|locator_map|locator|puja|pandal|durga_puja|selfie|crowd|procession|festival_in|alipore|taj_mahal_in_india_crest|om_symbol|aum_|\.svg(\.png)?$|\.ogv$|\.webm$|\.pdf$|\.djvu$)/i;
 
 function isCleanPhotoUrl(url, fileName = '') {
   if (!url) return false;
@@ -1948,8 +1983,8 @@ function isCleanPhotoUrl(url, fileName = '') {
   return /\.(jpe?g|png|webp)(\?|$|\/)/i.test(url) || /\/thumb\//i.test(url) || /Special:FilePath\//i.test(url);
 }
 
-// Fetch best clean real image + context intro from an EXACT verified Wikipedia article
-async function getExactWikiArticleImage(lang, exactTitle, domain = 'general') {
+// Fetch up to 4 clean real photos from an EXACT verified Wikipedia article (supports ◀/▶ Photo Switcher!)
+async function getExactWikiArticleImages(lang, exactTitle, domain = 'general', skipContextCheck = false) {
   if (!exactTitle) return null;
   try {
     const url = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(exactTitle)}&prop=pageimages|info|langlinks|pageprops|extracts&exintro=1&explaintext=1&exchars=280&inprop=url&lllang=en&pithumbsize=680&ppprop=wikibase_item&redirects=1&format=json&origin=*`;
@@ -1964,50 +1999,67 @@ async function getExactWikiArticleImage(lang, exactTitle, domain = 'general') {
     const qid = page.pageprops?.wikibase_item || '';
     const enLink = page.langlinks?.[0]?.['*'] || '';
 
-    // Strict Domain Context Verification (blocks Damdama Lake, blocks Taj Mahal for Damdama, blocks Durga Puja!)
-    if (!isArticleContextValid(domain, title, '', extract)) {
+    if (!skipContextCheck && !isArticleContextValid(domain, title, '', extract)) {
       return null;
     }
 
+    const pageUrl = page.fullurl || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+    const photos = [];
+    const seenSrc = new Set();
+    const addPhoto = (src, cap) => {
+      if (!src || seenSrc.has(src)) return;
+      seenSrc.add(src);
+      photos.push({ imgUrl: src, caption: cap || title });
+    };
+
     const thumb = page.thumbnail?.source;
     const thumbFile = page.pageimage || '';
-    const pageUrl = page.fullurl || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
-
     if (thumb && isCleanPhotoUrl(thumb, thumbFile)) {
-      return { imgUrl: thumb, title, pageUrl, sourceName: `${lang.toUpperCase()} Wikipedia (Verified)`, qid, enLink };
+      addPhoto(thumb, title);
     }
 
-    // Check real embedded .jpg/.png photos directly inside this context-verified article!
-    const imgListUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=images&imlimit=12&format=json&origin=*`;
-    const ir = await fetchWithTimeout(imgListUrl, {}, 4500);
-    if (ir.ok) {
+    // Also pull clean embedded .jpg/.png photos directly from this exact verified article!
+    const imgListUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=images&imlimit=14&format=json&origin=*`;
+    const ir = await fetchWithTimeout(imgListUrl, {}, 4500).catch(() => null);
+    if (ir && ir.ok) {
       const idata = await ir.json();
       const ipage = Object.values(idata.query?.pages || {})[0];
       const files = (ipage?.images || [])
         .map(x => x.title)
-        .filter(fn => fn && /\.(jpe?g|png|webp)$/i.test(fn) && !BAD_IMG_FILE.test(fn));
+        .filter(fn => fn && /\.(jpe?g|png|webp)$/i.test(fn) && !BAD_IMG_FILE.test(fn))
+        .slice(0, 5);
       if (files.length) {
-        const iiUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(files.slice(0, 3).join('|'))}&prop=imageinfo&iiprop=url|size&iiurlwidth=680&format=json&origin=*`;
-        const iir = await fetchWithTimeout(iiUrl, {}, 4500);
-        if (iir.ok) {
+        const iiUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(files.join('|'))}&prop=imageinfo&iiprop=url|size&iiurlwidth=680&format=json&origin=*`;
+        const iir = await fetchWithTimeout(iiUrl, {}, 4500).catch(() => null);
+        if (iir && iir.ok) {
           const iid = await iir.json();
-          const fpages = Object.values(iid.query?.pages || {});
-          for (const fp of fpages) {
+          for (const fp of Object.values(iid.query?.pages || {})) {
             const ii = fp.imageinfo?.[0];
             const src = ii?.thumburl || ii?.url;
-            if (src && (ii?.width || 300) >= 180 && isCleanPhotoUrl(src, fp.title || '')) {
-              return { imgUrl: src, title, pageUrl, sourceName: `${lang.toUpperCase()} Wikipedia Photo`, qid, enLink };
+            const w = ii?.width || 300;
+            const h = ii?.height || 240;
+            const ratio = w / Math.max(1, h);
+            if (src && w >= 220 && h >= 140 && ratio >= 0.45 && ratio <= 2.8 && isCleanPhotoUrl(src, fp.title || '')) {
+              const cleanCap = (fp.title || title).replace(/^File:/i, '').replace(/\.[^.]+$/, '').replace(/_/g, ' ');
+              addPhoto(src, cleanCap);
             }
           }
         }
       }
     }
 
-    return { imgUrl: null, title, pageUrl, qid, enLink };
+    return {
+      imgUrl: photos[0]?.imgUrl || null,
+      photos: photos.slice(0, 4),
+      title,
+      pageUrl,
+      sourceName: `${lang.toUpperCase()} Wikipedia (Verified)`,
+      qid,
+      enLink
+    };
   } catch { return null; }
 }
 
-// Fetch official human-curated Wikidata P18 photo + context check by QID
 async function getWikidataExactImageByQid(qid, fallbackTitle = '', domain = 'general') {
   if (!qid) return null;
   try {
@@ -2029,17 +2081,21 @@ async function getWikidataExactImageByQid(qid, fallbackTitle = '', domain = 'gen
       ? `https://en.wikipedia.org/wiki/${encodeURIComponent(enTitle.replace(/ /g, '_'))}`
       : (hiTitle ? `https://hi.wikipedia.org/wiki/${encodeURIComponent(hiTitle.replace(/ /g, '_'))}` : `https://www.wikidata.org/wiki/${qid}`);
 
+    const photos = [];
     const p18 = ent.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
     if (p18 && typeof p18 === 'string' && !BAD_IMG_FILE.test(p18)) {
-      const imgUrl = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p18.replace(/ /g, '_'))}?width=680`;
-      return { imgUrl, title: label, pageUrl, sourceName: 'Wikidata Verified (P18)', enTitle };
+      photos.push({ imgUrl: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p18.replace(/ /g, '_'))}?width=680`, caption: label });
     }
-
     if (enTitle) {
-      const enHit = await getExactWikiArticleImage('en', enTitle, domain);
-      if (enHit && enHit.imgUrl) return { ...enHit, title: `${label} (${enTitle})`, enTitle };
+      const enHit = await getExactWikiArticleImages('en', enTitle, domain);
+      if (enHit?.photos?.length) {
+        enHit.photos.forEach(ph => { if (!photos.some(x => x.imgUrl === ph.imgUrl)) photos.push(ph); });
+      }
     }
-    return { imgUrl: null, title: label, pageUrl, enTitle };
+    if (photos.length) {
+      return { imgUrl: photos[0].imgUrl, photos: photos.slice(0, 4), title: enTitle ? `${label} (${enTitle})` : label, pageUrl, sourceName: 'Wikidata / Wikipedia Verified', enTitle };
+    }
+    return { imgUrl: null, photos: [], title: label, pageUrl, enTitle };
   } catch { return null; }
 }
 
@@ -2053,7 +2109,7 @@ async function fetchWikiImageForQuery(rawQuery, domain = 'general') {
   let verifiedEnTitle = '';
   let verifiedQid = '';
 
-  // STEP 1: Exact Hindi Wikipedia Search -> Strict Title Match + Domain Context Check
+  // STEP 1: Exact Hindi Wikipedia -> Strict Title Match + Domain Context Verification
   if (hasDevanagari) {
     try {
       const sr = await fetchWithTimeout(`https://hi.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&srlimit=5&utf8=1&format=json&origin=*`, {}, 5000);
@@ -2061,13 +2117,13 @@ async function fetchWikiImageForQuery(rawQuery, domain = 'general') {
         const sd = await sr.json();
         const matches = (sd.query?.search || []).filter(item => isStrictEntityMatch(cleanQ, item.title));
         for (const exactPage of matches) {
-          const hiRes = await getExactWikiArticleImage('hi', exactPage.title, domain);
+          const hiRes = await getExactWikiArticleImages('hi', exactPage.title, domain);
           if (!hiRes) continue;
           if (hiRes.imgUrl) { realImageCache[cacheKey] = hiRes; return hiRes; }
           if (hiRes.enLink) verifiedEnTitle = hiRes.enLink;
           if (hiRes.qid) verifiedQid = hiRes.qid;
           if (verifiedEnTitle) {
-            const enRes = await getExactWikiArticleImage('en', verifiedEnTitle, domain);
+            const enRes = await getExactWikiArticleImages('en', verifiedEnTitle, domain);
             if (enRes?.imgUrl) {
               enRes.title = `${exactPage.title} (${verifiedEnTitle})`;
               enRes.sourceName = 'EN Wikipedia (Verified)';
@@ -2084,7 +2140,7 @@ async function fetchWikiImageForQuery(rawQuery, domain = 'general') {
     } catch {}
   }
 
-  // STEP 2: Direct Wikidata Official Entity Search (Bridges Hindi <-> English + Domain Check + P18)
+  // STEP 2: Direct Wikidata Official Entity Search (Hindi <-> English Bridge + Domain Check + P18)
   for (const wLang of (hasDevanagari ? ['hi', 'en'] : ['en'])) {
     try {
       const wr = await fetchWithTimeout(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(cleanQ)}&language=${wLang}&uselang=${wLang}&limit=5&format=json&origin=*`, {}, 5000);
@@ -2101,7 +2157,7 @@ async function fetchWikiImageForQuery(rawQuery, domain = 'general') {
     } catch {}
   }
 
-  // STEP 3: Exact English Wikipedia Search (for English terms like Microlith, Taittiriya Aranyaka, etc.)
+  // STEP 3: Exact English Wikipedia Search
   if (!hasDevanagari) {
     try {
       const er = await fetchWithTimeout(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&srlimit=5&utf8=1&format=json&origin=*`, {}, 5000);
@@ -2109,7 +2165,7 @@ async function fetchWikiImageForQuery(rawQuery, domain = 'general') {
         const ed = await er.json();
         const matches = (ed.query?.search || []).filter(item => isStrictEntityMatch(cleanQ, item.title));
         for (const exactPage of matches) {
-          const enRes = await getExactWikiArticleImage('en', exactPage.title, domain);
+          const enRes = await getExactWikiArticleImages('en', exactPage.title, domain);
           if (!enRes) continue;
           if (enRes.imgUrl) { realImageCache[cacheKey] = enRes; return enRes; }
           if (enRes.qid) {
@@ -2122,28 +2178,26 @@ async function fetchWikiImageForQuery(rawQuery, domain = 'general') {
     } catch {}
   }
 
-  // STEP 4: STRICT Filename-Only Commons Search ONLY when we already have a Context-Verified English Title
+  // STEP 4: Strict Filename-Only Commons Search ONLY for an already verified English title
   if (verifiedEnTitle && verifiedEnTitle.length >= 4) {
     try {
       const cUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent('intitle:"' + verifiedEnTitle + '"')}&gsrlimit=4&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=680&format=json&origin=*`;
       const cr = await fetchWithTimeout(cUrl, {}, 4500);
       if (cr.ok) {
         const cd = await cr.json();
-        const pages = Object.values(cd.query?.pages || {});
-        for (const p of pages) {
+        const photos = [];
+        for (const p of Object.values(cd.query?.pages || {})) {
           const cleanName = (p.title || '').replace(/^File:/i, '').replace(/\.[^.]+$/, '');
           const ii = p.imageinfo?.[0];
           const src = ii?.thumburl || ii?.url;
-          if (src && /^image\/(jpeg|png|webp)/i.test(ii?.mime || '') && (ii?.width || 300) >= 180 && isCleanPhotoUrl(src, cleanName) && isStrictEntityMatch(verifiedEnTitle, cleanName)) {
-            const hit = {
-              imgUrl: src,
-              title: `${verifiedEnTitle} (${cleanName})`,
-              pageUrl: ii?.descriptionurl || 'https://commons.wikimedia.org',
-              sourceName: 'Wikimedia Commons (Exact)'
-            };
-            realImageCache[cacheKey] = hit;
-            return hit;
+          if (src && /^image\/(jpeg|png|webp)/i.test(ii?.mime || '') && (ii?.width || 300) >= 200 && isCleanPhotoUrl(src, cleanName) && isStrictEntityMatch(verifiedEnTitle, cleanName)) {
+            photos.push({ imgUrl: src, caption: `${verifiedEnTitle} (${cleanName})`, pageUrl: ii?.descriptionurl });
           }
+        }
+        if (photos.length) {
+          const hit = { imgUrl: photos[0].imgUrl, photos: photos.slice(0, 4), title: verifiedEnTitle, pageUrl: photos[0].pageUrl || 'https://commons.wikimedia.org', sourceName: 'Wikimedia Commons (Exact)' };
+          realImageCache[cacheKey] = hit;
+          return hit;
         }
       }
     } catch {}
@@ -2153,17 +2207,29 @@ async function fetchWikiImageForQuery(rawQuery, domain = 'general') {
   return null;
 }
 
-// Smart Priority Candidate Extractor:
-// Handles BOTH:
-//   Case A: "‘दमदमा’ स्थल किस राज्य में है?" Ans: "उत्तर प्रदेश" -> SKIPS "उत्तर प्रदेश" (Taj Mahal!), extracts "दमदमा" (site) + "Microlith" (artifact evidence)!
-//   Case B: "यज्ञोपवीत का उल्लेख किस आरण्यक में मिलता है?" Ans: "तैत्तिरीय आरण्यक" -> Searches "तैत्तिरीय आरण्यक", then "यज्ञोपवीत" (sacred thread)!
 function buildSmartImageCandidates(q) {
   const qText = String(q.q || '');
   const ansText = (q.options && q.options[q.ans] !== undefined) ? String(q.options[q.ans]).trim() : '';
-  const domain = detectQuestionDomain(qText + ' ' + ansText);
+  const combined = `${ansText} ${qText}`;
+  const domain = detectQuestionDomain(combined);
   const ansIsBroad = isBroadOrNonVisualAnswer(ansText);
   const cands = [];
   const seen = new Set();
+
+  // Priority 0: Curated High-Accuracy Indian Exam Bridge (matches Answer first, then Question!)
+  for (const textPart of [ansIsBroad ? '' : ansText, qText]) {
+    if (!textPart) continue;
+    for (const entry of EXACT_EXAM_IMAGE_MAP) {
+      if (entry.re.test(textPart)) {
+        const key = 'curated:' + entry.enTitle.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          const matchedTxt = (textPart.match(entry.re) || [entry.enTitle])[0];
+          cands.push({ curatedEnTitle: entry.enTitle, query: matchedTxt, tag: entry.tag, customNote: entry.note, domain });
+        }
+      }
+    }
+  }
 
   function pushCand(query, tag, customDomain = null) {
     const clean = String(query || '').replace(/[?।,"'‘’“”()\[\]{}:;–—]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -2181,7 +2247,6 @@ function buildSmartImageCandidates(q) {
     if (qm[1] && qm[1].trim().length >= 2) quoted.push(qm[1].trim());
   }
 
-  // Extract parenthetical English / specific terms: (Age of Microlith) -> Microlith
   const parenTerms = [];
   const pRegex = /\(([^)]{3,45})\)/g;
   let pm;
@@ -2190,7 +2255,6 @@ function buildSmartImageCandidates(q) {
     if (inner.length >= 3) parenTerms.push(inner);
   }
 
-  // Extract specific named compounds like "प्रयाग प्रशस्ति", "जूनागढ़ अभिलेख", "साँची स्तूप", "दमदमा स्थल"
   const namedCompounds = [];
   const cRegex = /([ऀ-ॿA-Za-z0-9]{3,22}\s+(?:अभिलेख|शिलालेख|स्तंभलेख|प्रशस्ति|आरण्यक|उपनिषद|ब्राह्मण|स्तूप|मंदिर|गुफा|किला|स्थल|पुरास्थल|सभ्यता|युद्ध|नदी|दर्रा|झील))/g;
   let cm;
@@ -2201,16 +2265,11 @@ function buildSmartImageCandidates(q) {
     }
   }
 
-  // Priority Order:
-  // If answer is a State/Year/Generic (like "उत्तर प्रदेश"), NEVER use answer! Use Question's quoted site / named compound / artifact!
-  if (!ansIsBroad && ansText.length <= 55) {
-    pushCand(ansText, 'Exact Answer');
-  }
+  if (!ansIsBroad && ansText.length <= 55) pushCand(ansText, 'Exact Answer');
   quoted.forEach(t => pushCand(t, 'Exact Site / Topic'));
   namedCompounds.forEach(t => pushCand(t, 'Exact Topic'));
   parenTerms.forEach(t => pushCand(t, 'Artifact / Evidence', domain === 'archaeology' ? 'archaeology' : 'general'));
 
-  // Focused leading subject from question (e.g. "यज्ञोपवीत", "सूक्ष्म उपकरण")
   const stripped = qText
     .replace(/^(कथन\s*\(A\)|निम्नलिखित|सूची-I)[^:]*:/gi, '')
     .replace(/\([^)]*\)/g, ' ')
@@ -2220,7 +2279,8 @@ function buildSmartImageCandidates(q) {
   if (toks.length >= 2) pushCand(toks.slice(0, 2).join(' '), 'Related Evidence');
   if (toks.length >= 1) pushCand(toks[0], 'Related Topic');
 
-  return { domain, ansIsBroad, primarySubject: cands[0]?.query || qText.slice(0, 60), cands };
+  const primarySubject = quoted[0] || (!ansIsBroad ? ansText : '') || namedCompounds[0] || cands[0]?.query || qText.slice(0, 60);
+  return { domain, ansIsBroad, primarySubject, cands };
 }
 
 function getSmartImageContextHint(text, domain) {
@@ -2234,7 +2294,6 @@ function getSmartImageContextHint(text, domain) {
 function getGoogleImagesUrl(q) {
   const { domain, ansIsBroad, primarySubject } = buildSmartImageCandidates(q);
   const ansText = (q.options && q.options[q.ans] !== undefined) ? String(q.options[q.ans]).trim() : '';
-  // For "Damdama" + Ans "Uttar Pradesh" -> searches `"दमदमा" उत्तर प्रदेश archaeological site excavation evidence real photo`!
   const extraLoc = (ansIsBroad && /^(उत्तर प्रदेश|बिहार|मध्य प्रदेश|राजस्थान|गुजरात|महाराष्ट्र|पंजाब|हरियाणा|कर्नाटक|तमिलनाडु|ओडिशा)/i.test(ansText))
     ? (' ' + ansText) : '';
   const hint = getSmartImageContextHint(primarySubject + ' ' + (q.q || ''), domain);
@@ -2253,6 +2312,53 @@ function closeImgLightbox() {
   document.getElementById('imgLightboxEl').src = '';
 }
 
+function renderRealImageBoxHTML(uid, ctx, box, hit, primarySubject, gImgUrl) {
+  const photos = (hit.photos && hit.photos.length) ? hit.photos : [{ imgUrl: hit.imgUrl, caption: hit.title }];
+  const pIdx = (hit.activeIdx || 0) % photos.length;
+  const curP = photos[pIdx];
+  const safeTitle = escHtml(curP.caption || hit.title).replace(/'/g, '&#39;');
+  const noteTxt = hit.customNote
+    ? hit.customNote
+    : ((hit.matchedTag && !/Exact Answer|Exact Site|Exact Inscription|Exact Monument|Exact IVC|Exact Heritage|Exact Temple|Exact Pillar|Exact Ancient|Exact Artifact|Exact Vedic|Exact Upanishad|Exact Ritual|Exact ISRO|Exact Institution|Exact Manuscript|Exact Sanskrit|Exact Chronicle/i.test(hit.matchedTag))
+      ? `"${primarySubject}" ki direct photo Wikipedia par nahi hai — isse jude exact sakshya/topic "${hit.matchedLabel}" ki verified photo dikhai gayi hai.` : '');
+  const tagNote = noteTxt ? `<div class="real-img-note">ℹ️ ${escHtml(noteTxt)}</div>` : '';
+  const nextBtn = photos.length > 1
+    ? `<button type="button" class="img-ctl-btn" onclick="cycleRealImagePhoto('${escHtml(uid)}','${ctx}')">🔄 ${pIdx + 1}/${photos.length}</button>`
+    : '';
+
+  box.classList.remove('hidden');
+  box.innerHTML = `
+    <div class="real-img-head">
+      <span>🖼️ ${escHtml(hit.matchedTag || 'Exact Verified Photo')} • ${escHtml(hit.matchedLabel || primarySubject)}</span>
+      <span class="row" style="gap:5px;">
+        <span class="badge b-blue">${escHtml(hit.sourceName)}</span>
+        ${nextBtn}
+        <button type="button" class="img-ctl-btn" onclick="document.getElementById('${box.id}').classList.add('hidden')" title="Hide">✕</button>
+      </span>
+    </div>
+    ${tagNote}
+    <img class="real-img-thumb" loading="lazy" decoding="async" src="${escHtml(curP.imgUrl)}" alt="${safeTitle}" onclick="openImgLightbox('${escHtml(curP.imgUrl)}','${safeTitle}','${escHtml(hit.pageUrl)}','${escHtml(gImgUrl)}')" />
+    <div class="real-img-cap">
+      <span><strong>${escHtml(curP.caption || hit.title)}</strong> (Tap to zoom)</span>
+      <span class="row" style="gap:8px;">
+        <a href="${escHtml(hit.pageUrl)}" target="_blank" rel="noopener">Source</a>
+        <a href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 "${escHtml(primarySubject)}" Real Photos</a>
+      </span>
+    </div>`;
+}
+
+function cycleRealImagePhoto(uid, ctx = 'res') {
+  hapticTap();
+  const q = renderedQCache[uid];
+  if (!q || !q.realImageData || !q.realImageData.photos?.length) return;
+  q.realImageData.activeIdx = ((q.realImageData.activeIdx || 0) + 1) % q.realImageData.photos.length;
+  const safeId = String(uid).replace(/[^a-zA-Z0-9_-]/g, '_');
+  const box = document.getElementById(`real_img_${ctx}_${safeId}`);
+  if (!box) return;
+  const { primarySubject } = buildSmartImageCandidates(q);
+  renderRealImageBoxHTML(uid, ctx, box, q.realImageData, primarySubject, getGoogleImagesUrl(q));
+}
+
 async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
   const q = renderedQCache[uid];
   if (!q) return;
@@ -2267,38 +2373,31 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
     box.innerHTML = `<div class="real-img-head"><span>🔍 "${escHtml(primarySubject)}" ki exact verified photo dhoondh rahe hain (0 API)...</span></div>`;
   }
 
-  let hit = q.realImageData !== undefined ? q.realImageData : undefined;
+  let hit = (q.realImageVer === REAL_IMG_VER) ? q.realImageData : undefined;
   if (hit === undefined) {
     for (const c of cands.slice(0, 4)) {
-      const res = await fetchWikiImageForQuery(c.query, c.domain);
+      let res = null;
+      if (c.curatedEnTitle) {
+        const ck = 'curated_en:' + c.curatedEnTitle;
+        if (realImageCache[ck] !== undefined) res = realImageCache[ck];
+        else {
+          res = await getExactWikiArticleImages('en', c.curatedEnTitle, c.domain, true);
+          realImageCache[ck] = res || null;
+        }
+      } else {
+        res = await fetchWikiImageForQuery(c.query, c.domain);
+      }
       if (res && res.imgUrl) {
-        hit = { ...res, matchedLabel: c.query, matchedTag: c.tag };
+        hit = { ...res, matchedLabel: c.query, matchedTag: c.tag, customNote: c.customNote || '', activeIdx: 0 };
         break;
       }
     }
     q.realImageData = hit || null;
+    q.realImageVer = REAL_IMG_VER;
   }
 
   if (hit && hit.imgUrl) {
-    box.classList.remove('hidden');
-    const safeTitle = escHtml(hit.title).replace(/'/g, '&#39;');
-    const tagNote = (hit.matchedTag && hit.matchedTag !== 'Exact Answer' && hit.matchedTag !== 'Exact Site / Topic')
-      ? `<div class="real-img-note">ℹ️ "${escHtml(primarySubject)}" ki direct site photo Wikipedia par nahi hai — isliye isse jude exact sakshya/topic <strong>"${escHtml(hit.matchedLabel)}"</strong> ki verified photo dikhai gayi hai.</div>`
-      : '';
-    box.innerHTML = `
-      <div class="real-img-head">
-        <span>🖼️ ${escHtml(hit.matchedTag || 'Exact Verified Photo')} • ${escHtml(hit.matchedLabel || primarySubject)}</span>
-        <span class="badge b-blue">${escHtml(hit.sourceName)}</span>
-      </div>
-      ${tagNote}
-      <img class="real-img-thumb" loading="lazy" src="${escHtml(hit.imgUrl)}" alt="${safeTitle}" onclick="openImgLightbox('${escHtml(hit.imgUrl)}','${safeTitle}','${escHtml(hit.pageUrl)}','${escHtml(gImgUrl)}')" />
-      <div class="real-img-cap">
-        <span><strong>${escHtml(hit.title)}</strong> (Tap photo to zoom)</span>
-        <span class="row" style="gap:8px;">
-          <a href="${escHtml(hit.pageUrl)}" target="_blank" rel="noopener">Source</a>
-          <a href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 "${escHtml(primarySubject)}" Real Photos</a>
-        </span>
-      </div>`;
+    renderRealImageBoxHTML(uid, ctx, box, hit, primarySubject, gImgUrl);
   } else if (!silentIfMissing) {
     box.classList.remove('hidden');
     box.innerHTML = `
@@ -2321,6 +2420,29 @@ function buildRealImageSectionHtml(q, ctx = 'res') {
       <a class="btn btn-sm btn-outline" style="text-decoration:none;" href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 Google Images</a>
     </div>
     <div id="${boxId}" class="real-img-wrap hidden"></div>`;
+}
+
+function setupLazyResultImages(list) {
+  if (resultImgObserver) { try { resultImgObserver.disconnect(); } catch {} resultImgObserver = null; }
+  if (!isAutoRealImagesOn() || !('IntersectionObserver' in window)) return;
+  const targets = list.filter(it => it.status !== 'correct');
+  if (!targets.length) return;
+  resultImgObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const uid = en.target.getAttribute('data-auto-img-uid');
+      obs.unobserve(en.target);
+      if (uid) loadRealImageIntoBox(uid, 'res', true);
+    });
+  }, { rootMargin: '240px 0px' });
+
+  targets.forEach(it => {
+    const card = document.getElementById(`res-card-${it.i}`);
+    if (card) {
+      card.setAttribute('data-auto-img-uid', it.q.uid);
+      resultImgObserver.observe(card);
+    }
+  });
 }
 
 function parseKeyList(raw) {
@@ -4955,13 +5077,8 @@ function renderResultList(filter) {
     `;
   }).join('');
 
-  // Auto-load real topic photos silently (0 AI API!) for Wrong & Skipped items if enabled (capped to first 12 visible for instant smooth scroll!)
-  if (isAutoRealImagesOn()) {
-    const autoTargets = list.filter(it => it.status !== 'correct').slice(0, 12);
-    autoTargets.forEach((it, idx) => {
-      setTimeout(() => loadRealImageIntoBox(it.q.uid, 'res', true), 120 * idx);
-    });
-  }
+  // Zero-Lag Viewport-Only Lazy Real Image Observer (loads ONLY as you scroll near each Wrong/Skipped card!)
+  setupLazyResultImages(list);
 }
 
 async function bookmarkFromResult(uid) {
