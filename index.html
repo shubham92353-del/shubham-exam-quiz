@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Shubham Exam Quiz Pro | Owner: Shubham Patel</title>
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120; --card: #131c31; --card2: #1b2742; --border: #263554;
+      --text: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6;
+      --green: #16a34a; --green-l: #22c55e; --red: #dc2626; --red-l: #ef4444;
+      --purple: #9333ea; --amber: #d97706; --q-font: 1.05rem;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; line-height: 1.5; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; gap: 8px; }
+    .brand-title { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+    .brand-owner { font-size: 0.72rem; color: #60a5fa; font-weight: 600; }
+    .badge { font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    .b-blue { background: rgba(59,130,246,.2); color: #93c5fd; border: 1px solid rgba(59,130,246,.4); }
+    .b-amber { background: rgba(245,158,11,.2); color: #fcd34d; border: 1px solid rgba(245,158,11,.4); }
+    .b-green { background: rgba(34,197,94,.2); color: #86efac; border: 1px solid rgba(34,197,94,.4); }
+    .b-red { background: rgba(239,68,68,.2); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
+    .b-purple { background: rgba(168,85,247,.2); color: #d8b4fe; border: 1px solid rgba(168,85,247,.4); }
+    .b-grey { background: rgba(148,163,184,.15); color: #cbd5e1; border: 1px solid rgba(148,163,184,.3); }
+    .container { max-width: 1020px; margin: 0 auto; padding: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 13px; }
+    .card h2 { font-size: 0.98rem; margin-bottom: 10px; color: #e2e8f0; }
+    .btn { border: none; border-radius: 8px; padding: 9px 13px; font-size: 0.86rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: .15s; color: #fff; background: var(--primary); }
+    .btn:hover { filter: brightness(1.1); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-sm { padding: 6px 10px; font-size: 0.77rem; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); }
+    .btn-purple { background: var(--purple); }
+    .btn-amber { background: var(--amber); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    input[type=text], input[type=password], input[type=number], select {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 10px; font-size: 0.88rem; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+    .hidden { display: none !important; }
+    .nav-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 6px 0; z-index: 60; }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 0.74rem; padding: 5px 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 600; }
+    .nav-btn.active { color: #60a5fa; }
+    .book-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; background: var(--card2); border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border); flex-wrap: wrap; }
+    .book-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+    .progress-wrap { background: var(--bg); border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0; border: 1px solid var(--border); }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--green-l)); width: 0%; transition: width .3s; }
+    .last-banner { background: rgba(59,130,246,.12); border: 1px solid rgba(59,130,246,.35); border-radius: 10px; padding: 11px 13px; margin-bottom: 12px; font-size: 0.85rem; }
+
+    /* TESTBOOK EXAM LAYOUT */
+    .exam-grid { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+    @media (max-width: 820px) {
+      .exam-grid { grid-template-columns: 1fr; }
+      .palette-panel { display: none; position: fixed; inset: 54px 0 0 0; z-index: 80; background: var(--bg); padding: 16px; overflow-y: auto; border-radius: 0; }
+      .palette-panel.open { display: block; }
+    }
+    .q-text { font-size: var(--q-font); font-weight: 600; margin: 12px 0 16px; white-space: pre-line; }
+    .opt-btn { width: 100%; text-align: left; background: var(--card2); color: var(--text); border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 13px; margin-bottom: 9px; font-size: calc(var(--q-font) - 0.08rem); cursor: pointer; display: flex; gap: 10px; align-items: flex-start; transition: .12s; }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(59,130,246,.22); }
+    .opt-btn.correct { border-color: var(--green-l); background: rgba(34,197,94,.22); }
+    .opt-btn.wrong { border-color: var(--red-l); background: rgba(239,68,68,.22); }
+    .opt-tag { font-weight: 700; min-width: 24px; height: 24px; border-radius: 6px; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+
+    /* 5-STATE TESTBOOK PALETTE */
+    .palette-counts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; font-size: 0.74rem; }
+    .pc-item { display: flex; align-items: center; gap: 6px; color: #cbd5e1; }
+    .dot { width: 18px; height: 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; color: #fff; flex-shrink: 0; position: relative; }
+    .d-ans { background: var(--green); }
+    .d-skip { background: var(--red); }
+    .d-mark { background: var(--purple); border-radius: 50%; }
+    .d-ansmark { background: var(--purple); border-radius: 50%; }
+    .d-ansmark::after { content: ''; position: absolute; bottom: -1px; right: -1px; width: 7px; height: 7px; border-radius: 50%; background: var(--green-l); border: 1px solid #0b1120; }
+    .d-notv { background: #1e293b; border: 1px solid var(--border); color: #94a3b8; }
+
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 8px; }
+    .p-num { height: 36px; border-radius: 8px; border: 1px solid var(--border); background: #1e293b; color: #cbd5e1; font-weight: 700; cursor: pointer; font-size: 0.84rem; position: relative; }
+    .p-num.current { outline: 2px solid #fff; outline-offset: 1px; }
+    .p-num.answered { background: var(--green); color: #fff; border-color: var(--green-l); }
+    .p-num.skipped { background: var(--red); color: #fff; border-color: var(--red-l); }
+    .p-num.marked { background: var(--purple); color: #fff; border-color: #a855f7; border-radius: 50%; }
+    .p-num.ansmarked { background: var(--purple); color: #fff; border-color: #a855f7; border-radius: 50%; }
+    .p-num.ansmarked::after { content: ''; position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--green-l); border: 2px solid #0b1120; }
+
+    .exp-box { background: rgba(59,130,246,.1); border-left: 4px solid var(--primary); padding: 12px; border-radius: 8px; margin-top: 12px; font-size: 0.9rem; white-space: pre-line; }
+    .stat-box { background: var(--card2); padding: 11px; border-radius: 10px; text-align: center; border: 1px solid var(--border); }
+    .stat-val { font-size: 1.25rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.74rem; color: var(--muted); }
+    .tab-pills { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0; }
+    .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card2); color: var(--text); font-size: 0.8rem; cursor: pointer; font-weight: 600; }
+    .pill.active { background: var(--primary); border-color: var(--primary); }
+    .sources { margin-top: 8px; font-size: 0.75rem; color: #93c5fd; display: flex; flex-wrap: wrap; gap: 6px; }
+    .sources a { color: #93c5fd; text-decoration: underline; }
+    .toast { position: fixed; top: 64px; right: 14px; background: #1e293b; border: 1px solid var(--primary); padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; z-index: 250; max-width: 320px; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
+    .small-muted { font-size: 0.78rem; color: var(--muted); }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.78); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; width: 100%; max-width: 440px; }
+    table.mini-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
+    table.mini-tbl th, table.mini-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    table.mini-tbl th { color: var(--muted); font-weight: 600; }
+    footer.owner-foot { text-align: center; font-size: 0.75rem; color: var(--muted); padding: 12px 0 4px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand-title">📘 Shubham Exam Quiz Pro</div>
+    <div class="brand-owner">Owner: Shubham Patel • v3.0</div>
+  </div>
+  <div class="row">
+    <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
+  </div>
+</header>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- PAUSE OVERLAY -->
+<div id="pauseOverlay" class="modal-bg hidden">
+  <div class="modal-card" style="text-align:center;">
+    <h2 style="margin-bottom:8px;">⏸ Test Paused</h2>
+    <p class="small-muted" style="margin-bottom:16px;">Timer ruk gaya hai. Ready hone par wahi se continue karein.</p>
+    <button class="btn btn-green" style="width:100%;" onclick="togglePauseExam()">▶ Resume Test</button>
+  </div>
+</div>
+
+<!-- TESTBOOK STYLE SUBMIT MODAL -->
+<div id="submitModal" class="modal-bg hidden">
+  <div class="modal-card">
+    <h2 style="margin-bottom:6px;">📋 Exam Submit Summary</h2>
+    <p class="small-muted">Final submit karne se pehle apna status check karein:</p>
+    <table class="mini-tbl" id="submitSummaryTable"></table>
+    <div class="row" style="margin-top:14px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeSubmitModal()">Wapas Jayein</button>
+      <button class="btn btn-red" onclick="submitExam()">Confirm Submit</button>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- SCREEN 1: MY LIBRARY & TEST SETUP -->
+  <section id="sec-library">
+    <div id="lastActivityBanner" class="last-banner hidden"></div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+        <h2 style="margin:0;">📚 My Library (Permanent Storage)</h2>
+        <label class="btn btn-sm" style="margin:0; color:#fff;">
+          + Add PDF
+          <input type="file" id="pdfUploadInput" accept="application/pdf" class="hidden" />
+        </label>
+      </div>
+      <p class="small-muted" style="margin-bottom:10px;">PDF ek baar add karein—hamesha save rahegi aur 1 click mein remove bhi hogi. Har book ke saath last padha hua page bhi dikhega.</p>
+      <div id="libraryList"></div>
+    </div>
+
+    <div id="setupCard" class="card hidden">
+      <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+        <h2 style="margin:0;">⚙️ Custom Test Setup: <span id="selectedBookName" style="color:#60a5fa;"></span></h2>
+        <button class="btn btn-sm btn-outline" onclick="closeSetup()">Band Karein</button>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Start Page (1 se <span id="maxPageSpan"></span>)</label>
+          <input type="number" id="cfgStartPage" min="1" value="1" />
+        </div>
+        <div>
+          <label>End Page</label>
+          <input type="number" id="cfgEndPage" min="1" value="2" />
+        </div>
+        <div>
+          <label>Har Page se Questions</label>
+          <input type="number" id="cfgQPerPage" min="1" max="25" value="10" />
+        </div>
+        <div>
+          <label>Total Questions Cap (Optional)</label>
+          <input type="number" id="cfgTotalCap" min="1" placeholder="Auto (Pages x Q)" />
+        </div>
+        <div>
+          <label>Smart PDF Scan Engine</label>
+          <select id="cfgScanMode">
+            <option value="auto">Auto Smart Detect (Text: 4-Way Hybrid | Scanned: HD OCR)</option>
+            <option value="hybrid">Force Text 4-Way Hybrid Scan</option>
+            <option value="scanned_hd">Force Scanned HD OCR Vision (2.3x Contrast)</option>
+          </select>
+        </div>
+        <div>
+          <label>Exam Marking Pattern</label>
+          <select id="cfgMarking">
+            <option value="2,0.5">SSC CGL (+2 / -0.5)</option>
+            <option value="1,0.25">UPSSSC / Railway (+1 / -0.25)</option>
+            <option value="1,0.33">RRB NTPC (+1 / -0.33)</option>
+            <option value="1,0">No Negative (+1 / 0)</option>
+          </select>
+        </div>
+        <div>
+          <label>Time Limit (Minutes)</label>
+          <input type="number" id="cfgMinutes" min="1" placeholder="Auto (48 sec/Q)" />
+        </div>
+        <div>
+          <label>Question Pattern</label>
+          <select id="cfgPattern">
+            <option value="mix">Exam Mix (One-Liner + Statement + Sahi Milan)</option>
+            <option value="oneliner">Sirf Direct Factual One-Liner</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="genProgressBox" class="hidden" style="margin-top:14px;">
+        <div class="row" style="justify-content:space-between;">
+          <span id="genStatusText" class="small-muted">Shuru ho raha hai...</span>
+          <span id="genPercentText" class="small-muted">0%</span>
+        </div>
+        <div class="progress-wrap"><div id="genProgressBar" class="progress-bar"></div></div>
+      </div>
+
+      <div class="row" style="margin-top:14px;">
+        <button id="btnStartGen" class="btn btn-green" onclick="generateTest()" style="flex:1;">🚀 Exam-Oriented Test Banayein</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: GENERATION & TEST HISTORY -->
+  <section id="sec-history" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <h2 style="margin:0;">🕒 Quiz Generation & Study History</h2>
+        <span id="historyTotalBadge" class="badge b-blue">0 Records</span>
+      </div>
+      <p class="small-muted" style="margin-bottom:12px;">Yahan poora record dikhega ki kis PDF ke kis page se kis page tak, kitne pages aur kitne questions banaye gaye the, aur unmein kya score raha.</p>
+      <div id="historyList"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: TESTBOOK EXAM ENGINE -->
+  <section id="sec-exam" class="hidden">
+    <div class="card" style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div class="row">
+        <span id="examTimer" class="badge b-amber" style="font-size:.86rem;">⏱ 00:00</span>
+        <span id="qLiveTimer" class="badge b-grey">Q Time: 00:00</span>
+        <span id="examQCounter" class="badge b-blue">Q 1 / 10</span>
+      </div>
+      <div class="row">
+        <button class="btn btn-sm btn-outline" onclick="changeFont(-0.08)">A-</button>
+        <button class="btn btn-sm btn-outline" onclick="changeFont(0.08)">A+</button>
+        <button class="btn btn-sm btn-outline" onclick="toggleFullscreen()">⛶</button>
+        <button class="btn btn-sm btn-outline" onclick="togglePauseExam()">⏸ Pause</button>
+        <button class="btn btn-sm btn-outline" onclick="togglePalette()">📋 Palette</button>
+        <button class="btn btn-sm btn-red" onclick="openSubmitModal()">Submit</button>
+      </div>
+    </div>
+
+    <div class="exam-grid">
+      <div class="card">
+        <div class="row" style="justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:8px;">
+          <div class="row">
+            <span id="qPageBadge" class="badge b-blue">PDF Page 1</span>
+            <span id="qPyqBadge" class="badge b-amber">Important Fact</span>
+            <span id="qMarksBadge" class="badge b-green">+2 | -0.5</span>
+          </div>
+          <button id="btnBookmarkQ" class="btn btn-sm btn-outline" onclick="toggleCurrentBookmark()">☆ Save</button>
+        </div>
+
+        <div id="qText" class="q-text"></div>
+        <div id="optionsContainer"></div>
+        <div id="instantExpBox" class="exp-box hidden"></div>
+
+        <div class="row" style="margin-top:14px; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px;">
+          <div class="row">
+            <button class="btn btn-sm btn-outline" onclick="clearResponse()">Clear</button>
+            <button class="btn btn-sm btn-purple" onclick="markReviewAndNext()">Mark Review & Next</button>
+            <button id="btnShowAnswer" class="btn btn-sm btn-amber" onclick="showInstantAnswer()">👁 Show Answer</button>
+          </div>
+          <div class="row">
+            <button class="btn btn-sm btn-outline" onclick="moveQ(-1)">← Prev</button>
+            <button class="btn btn-sm btn-green" onclick="moveQ(1)">Save & Next →</button>
+          </div>
+        </div>
+        <p class="small-muted" style="margin-top:8px;">Laptop Shortcuts: 1-4 (Option), ← / → (Prev/Next), M (Mark Review), Esc (Clear)</p>
+      </div>
+
+      <div id="palettePanel" class="card palette-panel">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <h2 style="margin:0;">Question Palette</h2>
+          <button class="btn btn-sm btn-outline" onclick="togglePalette()">✕</button>
+        </div>
+        <div id="paletteCounts" class="palette-counts"></div>
+        <div id="paletteGrid" class="palette-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: RESULT & LIVE INTERNET EXPLANATION -->
+  <section id="sec-result" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+        <h2 style="margin:0;">📊 Final Result & Analysis</h2>
+        <button class="btn btn-sm btn-outline" onclick="switchTab('library')">Home</button>
+      </div>
+      <div id="resultStats" class="grid2"></div>
+
+      <div style="margin-top:14px;">
+        <h2 style="font-size:.88rem; color:var(--muted); margin-bottom:6px;">📄 Page-Wise Performance</h2>
+        <table class="mini-tbl">
+          <thead><tr><th>PDF Page</th><th>Total</th><th>Sahi</th><th>Galat</th><th>Skipped</th></tr></thead>
+          <tbody id="pageBreakdownBody"></tbody>
+        </table>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <button id="btnFetchLiveExp" class="btn btn-sm btn-amber" onclick="fetchWrongSkippedExplanations()">🌐 Wrong+Skipped Live Explanation Load/Retry</button>
+        <button id="btnReattemptMistakes" class="btn btn-sm btn-purple" onclick="reattemptMistakes()">🔁 Re-Attempt Wrong & Skipped</button>
+        <button class="btn btn-sm btn-green" onclick="reattemptFullTest()">📝 Poora Test Dobara (Offline)</button>
+      </div>
+      <div id="liveExpProgress" class="hidden" style="margin-top:10px;">
+        <span id="liveExpStatus" class="small-muted">Live internet se Hindi explanation aa raha hai...</span>
+        <div class="progress-wrap"><div id="liveExpBar" class="progress-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="tab-pills">
+      <button class="pill active" onclick="filterResults('all', this)">Sabhi</button>
+      <button class="pill" onclick="filterResults('wrong', this)">Galat</button>
+      <button class="pill" onclick="filterResults('skipped', this)">Skipped</button>
+      <button class="pill" onclick="filterResults('correct', this)">Sahi</button>
+      <button class="pill" onclick="filterResults('marked', this)">Marked</button>
+    </div>
+
+    <div id="resultReviewList"></div>
+  </section>
+
+  <!-- SCREEN 5: VAULT (SAVED TESTS, MISTAKE BANK, BOOKMARKS) -->
+  <section id="sec-vault" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <h2 style="margin:0;">🎯 Global Mistake Bank</h2>
+        <span id="mistakeBankCount" class="badge b-red">0 Questions</span>
+      </div>
+      <p class="small-muted" style="margin-bottom:10px;">Har test ke galat aur skipped sawal yahan auto-save hote hain.</p>
+      <div class="row">
+        <button id="btnPracticeMistakes" class="btn btn-sm btn-purple" onclick="launchGlobalMistakeTest()">🔁 Practice All Mistakes (Offline)</button>
+        <button class="btn btn-sm btn-outline" onclick="clearMistakeBank()">Clear Mistake Bank</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+        <h2 style="margin:0;">💾 Saved Tests (Offline Revision)</h2>
+        <div class="row">
+          <button class="btn btn-sm btn-outline" onclick="exportBackup()">⬇ Export Backup</button>
+          <label class="btn btn-sm btn-outline" style="margin:0;">
+            ⬆ Import Backup
+            <input type="file" id="importBackupInput" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+      <div id="savedTestsList"></div>
+    </div>
+
+    <div class="card">
+      <h2>⭐ Bookmarked Questions</h2>
+      <div id="bookmarksList"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: SETTINGS & AUTO-UPDATE -->
+  <section id="sec-settings" class="hidden">
+    <div class="card">
+      <h2>🔧 Gemini API Settings</h2>
+      <div style="margin-bottom:12px;">
+        <label>Free Gemini API Key (Google AI Studio)</label>
+        <div class="row">
+          <input type="password" id="inpApiKey" placeholder="AIzaSy..." style="flex:1;" />
+          <button class="btn btn-sm btn-outline" onclick="toggleKeyVis()">Show</button>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label>AI Model</label>
+        <select id="inpModel">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (Best Accuracy + Live Search)</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Fastest / High Free Limit)</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash (Backup)</option>
+        </select>
+      </div>
+      <button class="btn btn-green" onclick="saveSettings()">✅ Settings Save Karein</button>
+      <p class="small-muted" style="margin-top:10px;">API Key sirf aapke device mein save hoti hai.</p>
+    </div>
+
+    <div class="card">
+      <h2>🔄 App Update & Owner Info</h2>
+      <p style="font-size:0.9rem; margin-bottom:6px;"><strong>App Name:</strong> Shubham Exam Quiz Pro</p>
+      <p style="font-size:0.9rem; margin-bottom:6px;"><strong>Owner:</strong> Shubham Patel</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v3.0 • 24x7 Auto-Hosted PWA</p>
+      <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()">🔄 Check & Apply Latest Update Now</button>
+    </div>
+  </section>
+
+  <footer class="owner-foot">Shubham Exam Quiz Pro • Owner: Shubham Patel</footer>
+</main>
+
+<nav id="bottomNav" class="nav-bar">
+  <button class="nav-btn active" data-tab="library" onclick="switchTab('library')">📚<span>Library</span></button>
+  <button class="nav-btn" data-tab="history" onclick="switchTab('history')">🕒<span>History</span></button>
+  <button class="nav-btn" data-tab="vault" onclick="switchTab('vault')">💾<span>Vault</span></button>
+  <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">⚙️<span>Settings</span></button>
+</nav>
+
+<script>
+// ==================== APP CONFIG ====================
+const APP_VERSION = 'v3.0';
+const APP_OWNER = 'Shubham Patel';
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+// ==================== INDEXEDDB STORAGE (AUTO-UPGRADEABLE) ====================
+const DB_NAME = 'ShubhamExamQuizDB_v2';
+const DB_VERSION = 2;
+let db = null;
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('pdfs')) d.createObjectStore('pdfs', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('tests')) d.createObjectStore('tests', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('bookmarks')) d.createObjectStore('bookmarks', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('mistakes')) d.createObjectStore('mistakes', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('history')) d.createObjectStore('history', { keyPath: 'id' });
+    };
+    req.onsuccess = e => { db = e.target.result; resolve(db); };
+    req.onerror = e => reject(e.target.error);
+  });
+}
+function dbPut(store, val) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).put(val);
+    tx.oncomplete = () => res();
+    tx.onerror = e => rej(e.target.error);
+  });
+}
+function dbGetAll(store) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readonly');
+    const req = tx.objectStore(store).getAll();
+    req.onsuccess = () => res(req.result || []);
+    req.onerror = e => rej(e.target.error);
+  });
+}
+function dbGet(store, id) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readonly');
+    const req = tx.objectStore(store).get(id);
+    req.onsuccess = () => res(req.result);
+    req.onerror = e => rej(e.target.error);
+  });
+}
+function dbDelete(store, id) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).delete(id);
+    tx.oncomplete = () => res();
+    tx.onerror = e => rej(e.target.error);
+  });
+}
+function dbClear(store) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).clear();
+    tx.oncomplete = () => res();
+    tx.onerror = e => rej(e.target.error);
+  });
+}
+
+// ==================== HELPERS ====================
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3800);
+}
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function getApiKey() { return (localStorage.getItem('gemini_api_key') || '').trim(); }
+function getModel() { return localStorage.getItem('gemini_model') || 'gemini-2.5-flash'; }
+function fmtBytes(b) { return b > 1048576 ? (b/1048576).toFixed(1)+' MB' : Math.round(b/1024)+' KB'; }
+function fmtTime(sec) {
+  const m = String(Math.floor(sec/60)).padStart(2,'0');
+  const s = String(sec%60).padStart(2,'0');
+  return m + ':' + s;
+}
+function fmtDateTime(ts) {
+  return new Date(ts).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+function escHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function normalizeAnsIndex(val) {
+  if (typeof val === 'number' && val >= 0 && val <= 3) return val;
+  const s = String(val || '').trim().toUpperCase();
+  if (['0','1','2','3'].includes(s)) return Number(s);
+  const map = { A: 0, B: 1, C: 2, D: 3 };
+  return map[s[0]] !== undefined ? map[s[0]] : 0;
+}
+function extractJsonArray(rawText) {
+  let clean = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+  const start = clean.indexOf('[');
+  const end = clean.lastIndexOf(']');
+  if (start !== -1 && end !== -1 && end > start) clean = clean.slice(start, end + 1);
+  const parsed = JSON.parse(clean);
+  if (Array.isArray(parsed)) return parsed;
+  if (parsed && Array.isArray(parsed.questions)) return parsed.questions;
+  return [];
+}
+
+// ==================== NAVIGATION & SETTINGS ====================
+function switchTab(tab) {
+  ['library','history','exam','result','vault','settings'].forEach(id => {
+    document.getElementById('sec-' + id).classList.toggle('hidden', id !== tab);
+  });
+  document.getElementById('bottomNav').classList.toggle('hidden', tab === 'exam');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  if (tab === 'library') renderLibrary();
+  if (tab === 'history') renderHistory();
+  if (tab === 'vault') renderVault();
+}
+function updateApiStatus() {
+  const badge = document.getElementById('apiStatusBadge');
+  if (getApiKey()) {
+    badge.textContent = 'API Ready';
+    badge.className = 'badge b-green';
+  } else {
+    badge.textContent = 'API Key Missing';
+    badge.className = 'badge b-red';
+  }
+}
+function toggleKeyVis() {
+  const inp = document.getElementById('inpApiKey');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+function saveSettings() {
+  localStorage.setItem('gemini_api_key', document.getElementById('inpApiKey').value.trim());
+  localStorage.setItem('gemini_model', document.getElementById('inpModel').value);
+  updateApiStatus();
+  toast('Settings save ho gayi!');
+}
+async function forceCheckUpdate() {
+  toast('Latest update check ho raha hai...');
+  if ('serviceWorker' in navigator) {
+    const regs = await navigator.serviceWorker.getRegistrations();
+    for (const r of regs) await r.update();
+  }
+  if ('caches' in window) {
+    const keys = await caches.keys();
+    for (const k of keys) await caches.delete(k);
+  }
+  location.reload();
+}
+
+// ==================== MY LIBRARY ====================
+let activeBook = null;
+
+document.getElementById('pdfUploadInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  toast('PDF Library mein save ho rahi hai...');
+  try {
+    const buffer = await file.arrayBuffer();
+    const pdfDoc = await pdfjsLib.getDocument({ data: buffer.slice(0) }).promise;
+    const rec = {
+      id: 'pdf_' + Date.now(),
+      name: file.name,
+      size: file.size,
+      totalPages: pdfDoc.numPages,
+      addedAt: Date.now(),
+      data: buffer
+    };
+    await dbPut('pdfs', rec);
+    await renderLibrary();
+    toast(`PDF permanently add ho gayi (${pdfDoc.numPages} pages)`);
+  } catch (err) {
+    toast('PDF load error: ' + err.message);
+  }
+  e.target.value = '';
+});
+
+async function renderLibrary() {
+  const books = (await dbGetAll('pdfs')).sort((a,b) => b.addedAt - a.addedAt);
+  const history = (await dbGetAll('history')).sort((a,b) => b.createdAt - a.createdAt);
+
+  const banner = document.getElementById('lastActivityBanner');
+  if (history.length) {
+    const h = history[0];
+    banner.classList.remove('hidden');
+    banner.innerHTML = `<strong>🕒 Last Generated:</strong> ${escHtml(h.bookName)} • <strong>Page ${h.startPage} se ${h.endPage}</strong> (${h.totalPagesScanned} Pages) • <strong>${h.totalQuestionsGenerated} Qs</strong> <span class="small-muted">(${fmtDateTime(h.createdAt)})</span>`;
+  } else {
+    banner.classList.add('hidden');
+  }
+
+  const lastByBook = {};
+  history.forEach(h => {
+    if (!lastByBook[h.bookId]) lastByBook[h.bookId] = h;
+  });
+
+  const list = document.getElementById('libraryList');
+  if (!books.length) {
+    list.innerHTML = '<p class="small-muted">Abhi koi PDF add nahi hai. Upar "+ Add PDF" dabakar apni History PDF add karein.</p>';
+    return;
+  }
+  list.innerHTML = books.map(b => {
+    const last = lastByBook[b.id];
+    const lastInfo = last
+      ? ` • 🕒 Last: Pg ${last.startPage}-${last.endPage} (${last.totalQuestionsGenerated} Qs)`
+      : '';
+    return `
+      <div class="book-item">
+        <div>
+          <strong>${escHtml(b.name)}</strong>
+          <div class="book-meta">📄 ${b.totalPages} Pages • 💾 ${fmtBytes(b.size)}${lastInfo}</div>
+        </div>
+        <div class="row">
+          <button class="btn btn-sm btn-green" onclick="openSetup('${b.id}')">Test Banayein</button>
+          <button class="btn btn-sm btn-red" onclick="removeBook('${b.id}')">Remove</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function removeBook(id) {
+  if (!confirm('Is PDF ko My Library se permanently remove karein?')) return;
+  await dbDelete('pdfs', id);
+  if (activeBook && activeBook.id === id) closeSetup();
+  await renderLibrary();
+  toast('PDF remove ho gayi.');
+}
+
+async function openSetup(id, presetStartPage = null) {
+  activeBook = await dbGet('pdfs', id);
+  if (!activeBook) { toast('Ye PDF Library mein nahi mili (shayad remove ho chuki hai).'); return; }
+  document.getElementById('selectedBookName').textContent = activeBook.name;
+  document.getElementById('maxPageSpan').textContent = activeBook.totalPages;
+  document.getElementById('cfgStartPage').max = activeBook.totalPages;
+  document.getElementById('cfgEndPage').max = activeBook.totalPages;
+  const sPage = presetStartPage ? Math.min(presetStartPage, activeBook.totalPages) : 1;
+  document.getElementById('cfgStartPage').value = sPage;
+  document.getElementById('cfgEndPage').value = Math.min(sPage + 1, activeBook.totalPages);
+  document.getElementById('setupCard').classList.remove('hidden');
+  document.getElementById('setupCard').scrollIntoView({ behavior: 'smooth' });
+}
+function closeSetup() {
+  document.getElementById('setupCard').classList.add('hidden');
+}
+
+// ==================== HISTORY TAB ====================
+async function renderHistory() {
+  const history = (await dbGetAll('history')).sort((a,b) => b.createdAt - a.createdAt);
+  document.getElementById('historyTotalBadge').textContent = `${history.length} Records`;
+  const el = document.getElementById('historyList');
+  if (!history.length) {
+    el.innerHTML = '<p class="small-muted">Abhi tak koi test generate nahi kiya gaya hai. Jaise hi aap pehla test banayenge, yahan poora record dikhega.</p>';
+    return;
+  }
+  el.innerHTML = history.map(h => {
+    const lastAttempt = h.attempts && h.attempts.length ? h.attempts[h.attempts.length - 1] : null;
+    const scoreBadge = lastAttempt
+      ? `<span class="badge b-green">Last Score: ${lastAttempt.score}/${lastAttempt.maxScore} (${lastAttempt.acc}%)</span>`
+      : `<span class="badge b-grey">Attempt Pending</span>`;
+    const nextStart = h.endPage + 1;
+    return `
+      <div class="book-item" style="flex-direction:column; align-items:stretch;">
+        <div class="row" style="justify-content:space-between;">
+          <strong>📘 ${escHtml(h.bookName)}</strong>
+          <span class="small-muted">${fmtDateTime(h.createdAt)}</span>
+        </div>
+        <div class="row" style="margin-top:6px;">
+          <span class="badge b-blue">Page ${h.startPage} se ${h.endPage} (${h.totalPagesScanned} Pages)</span>
+          <span class="badge b-amber">${h.totalQuestionsGenerated} Total Qs (~${h.qPerPageRequested}/Page)</span>
+          <span class="badge b-purple">${escHtml(h.scanSummary || 'Auto Smart Scan')}</span>
+          ${scoreBadge}
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn btn-sm btn-green" onclick="launchSavedTest('${h.testId}')">▶ Test Kholen (Offline)</button>
+          <button class="btn btn-sm btn-outline" onclick="openNextPagesFromHistory('${h.bookId}', ${nextStart})">➡ Agle Pages (Pg ${nextStart} se)</button>
+          <button class="btn btn-sm btn-red" onclick="deleteHistoryItem('${h.id}')">Delete</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function openNextPagesFromHistory(bookId, nextStartPage) {
+  const b = await dbGet('pdfs', bookId);
+  if (!b) { toast('Ye PDF ab Library mein nahi hai.'); return; }
+  if (nextStartPage > b.totalPages) { toast('Is PDF ke sabhi pages complete ho chuke hain!'); return; }
+  switchTab('library');
+  setTimeout(() => openSetup(bookId, nextStartPage), 100);
+}
+
+async function deleteHistoryItem(id) {
+  if (!confirm('Is history record ko delete karein?')) return;
+  await dbDelete('history', id);
+  renderHistory();
+}
+
+// ==================== GEMINI API CALLER ====================
+async function callGemini(parts, opts = {}) {
+  const apiKey = getApiKey();
+  if (!apiKey) throw new Error('Pehle Settings mein apni Free Gemini API Key save karein.');
+  const model = getModel();
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const body = { contents: [{ parts }] };
+  if (opts.useSearch) {
+    body.tools = [{ google_search: {} }];
+    body.generationConfig = { temperature: 0.2 };
+  } else if (opts.jsonMode) {
+    body.generationConfig = { responseMimeType: 'application/json', temperature: 0.25 };
+  }
+
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (res.status === 429 || res.status === 503) {
+      const waitSec = attempt * 18;
+      if (opts.onStatus) opts.onStatus(`Free API limit pause: ${waitSec}s wait karke auto-resume hoga...`);
+      await sleep(waitSec * 1000);
+      continue;
+    }
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || ('API Error ' + res.status));
+    const cand = data.candidates?.[0];
+    const text = cand?.content?.parts?.map(p => p.text || '').join('\n') || '';
+    const chunks = cand?.groundingMetadata?.groundingChunks || [];
+    const sources = chunks.filter(c => c.web?.uri).map(c => ({ title: c.web.title || 'Web Source', uri: c.web.uri }));
+    return { text, sources };
+  }
+  throw new Error('Free API limit hit ho rahi hai. 1 minute baad try karein ya kam pages select karein.');
+}
+
+// ==================== SMART AUTO-DETECT MULTI-PASS PDF SCANNER ====================
+function isGarbledLegacyHindiFont(text) {
+  const devanagariCount = (text.match(/[\u0900-\u097F]/g) || []).length;
+  if (devanagariCount >= 20) return false;
+  const krutiTokens = (text.match(/\b(gS|dks|esa|fd;k|vkSj|ls|dh|dk|ds|ij|ugha|Fkk|Fks|gSa)\b/g) || []).length;
+  const weirdMidWord = (text.match(/[a-zA-Z][;\[\]\\~^]+[a-zA-Z]/g) || []).length;
+  return krutiTokens >= 3 || weirdMidWord >= 5;
+}
+
+async function extractMultiLayerText(pdfDoc, pageNum) {
+  const page = await pdfDoc.getPage(pageNum);
+  const tc = await page.getTextContent();
+  const items = tc.items.filter(it => it.str && it.str.trim());
+
+  const rawText = items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+
+  const sorted = items.map(it => ({
+    str: it.str.trim(),
+    x: Math.round(it.transform[4]),
+    y: Math.round(it.transform[5])
+  })).sort((a, b) => (Math.abs(b.y - a.y) > 6 ? b.y - a.y : a.x - b.x));
+
+  const lines = [];
+  let curLine = [];
+  let lastY = null;
+  for (const it of sorted) {
+    if (lastY === null || Math.abs(it.y - lastY) <= 6) {
+      curLine.push(it.str);
+    } else {
+      lines.push(curLine.join(' | '));
+      curLine = [it.str];
+    }
+    lastY = it.y;
+  }
+  if (curLine.length) lines.push(curLine.join(' | '));
+  const structuredText = lines.join('\n');
+
+  let detectedType = 'text_hybrid';
+  if (rawText.length < 45) detectedType = 'scanned';
+  else if (isGarbledLegacyHindiFont(rawText)) detectedType = 'scanned_legacy';
+
+  return { rawText, structuredText, detectedType };
+}
+
+async function renderPageCanvasImage(pdfDoc, pageNum, scale, enhanceContrast) {
+  const page = await pdfDoc.getPage(pageNum);
+  const viewport = page.getViewport({ scale });
+  const canvas = document.createElement('canvas');
+  canvas.width = viewport.width;
+  canvas.height = viewport.height;
+  const ctx = canvas.getContext('2d');
+  if (enhanceContrast && 'filter' in ctx) {
+    ctx.filter = 'contrast(1.18) brightness(1.02)';
+  }
+  await page.render({ canvasContext: ctx, viewport }).promise;
+  if ('filter' in ctx) ctx.filter = 'none';
+  const b64 = canvas.toDataURL('image/jpeg', enhanceContrast ? 0.88 : 0.78).split(',')[1];
+  canvas.width = 0; canvas.height = 0;
+  return b64;
+}
+
+async function generateTest() {
+  if (!activeBook) return;
+  if (!getApiKey()) { toast('Pehle Settings tab mein Gemini API Key save karein!'); switchTab('settings'); return; }
+
+  const startP = parseInt(document.getElementById('cfgStartPage').value, 10);
+  const endP = parseInt(document.getElementById('cfgEndPage').value, 10);
+  const qPerPage = parseInt(document.getElementById('cfgQPerPage').value, 10) || 10;
+  const totalCap = parseInt(document.getElementById('cfgTotalCap').value, 10) || 0;
+  const scanModePref = document.getElementById('cfgScanMode').value;
+  const [posM, negM] = document.getElementById('cfgMarking').value.split(',').map(Number);
+  const pattern = document.getElementById('cfgPattern').value;
+  const customMin = parseInt(document.getElementById('cfgMinutes').value, 10) || 0;
+
+  if (isNaN(startP) || isNaN(endP) || startP < 1 || endP > activeBook.totalPages || startP > endP) {
+    toast('Sahi Start aur End page number dalein.');
+    return;
+  }
+
+  const totalPagesToScan = endP - startP + 1;
+  const btn = document.getElementById('btnStartGen');
+  const pBox = document.getElementById('genProgressBox');
+  const pBar = document.getElementById('genProgressBar');
+  const pTxt = document.getElementById('genStatusText');
+  const pPct = document.getElementById('genPercentText');
+
+  btn.disabled = true;
+  pBox.classList.remove('hidden');
+
+  try {
+    const pdfDoc = await pdfjsLib.getDocument({ data: activeBook.data.slice(0) }).promise;
+    let allQuestions = [];
+    let hybridCount = 0, scannedCount = 0;
+    const perPageTarget = totalCap > 0 ? Math.max(1, Math.ceil(totalCap / totalPagesToScan)) : qPerPage;
+
+    const patternInstr = pattern === 'mix'
+      ? 'Zyadatar direct factual one-day exam MCQs banayein, aur jahan table ya kai facts hon wahan 1-2 Sahi Milan (Match) ya Asatya/Satya Kathan wale sawal bhi dalein.'
+      : 'Sirf direct factual one-day exam level MCQs banayein.';
+
+    for (let i = 0; i < totalPagesToScan; i++) {
+      const pNum = startP + i;
+      const pct = Math.round((i / totalPagesToScan) * 100);
+      pBar.style.width = pct + '%';
+      pPct.textContent = pct + '%';
+
+      const textData = await extractMultiLayerText(pdfDoc, pNum);
+      let effectiveMode = scanModePref;
+      if (scanModePref === 'auto') {
+        effectiveMode = (textData.detectedType === 'text_hybrid') ? 'hybrid' : 'scanned_hd';
+      }
+
+      let parts = [];
+      if (effectiveMode === 'hybrid' && textData.rawText.length >= 25) {
+        hybridCount++;
+        pTxt.textContent = `Page ${pNum} (${i+1}/${totalPagesToScan}): Text PDF mila — 4-Way Hybrid Scan chal raha hai...`;
+        const visualImg = await renderPageCanvasImage(pdfDoc, pNum, 1.5, false);
+        const promptHybrid = `Aap SSC CGL, UPSSSC, Railway aur High Court one-day exams ke senior paper setter hain.
+Aapko Page ${pNum} ke 3 layers diye gaye hain—Layer 1 (Raw Unicode Text), Layer 2 (Coordinate-Sorted Table/Line Layout), aur Layer 3 (Page Visual Image).
+STEP 1 (4-Way Audit): Teeno layers ko cross-verify karein—tables, boxes, bold facts, dates aur Hindi shabdon mein koi bhi galti ya column mix na ho.
+STEP 2 (MCQ Creation): Coaching naam, watermark aur intro chhodkar sirf hard exam facts (dates, rulers, sites, books, battles, treaties, inscriptions, dynasties, terms) se EXACT ${perPageTarget} exam-oriented Hindi MCQs banayein.
+Rules:
+1. Sabhi sawal aur 4 close confusing options shuddh Hindi (Devanagari) mein hon.
+2. ${patternInstr}
+3. "pyq": Page par exam + year likha ho to exact wahi likhein (e.g. "SSC CGL 2023"), ya 100% confirm prasiddh PYQ ho tabhi likhein, warna strictly "Important Fact" likhein.
+4. Sirf valid JSON array dein:
+[{"q":"Sawal Hindi mein","options":["Opt A","Opt B","Opt C","Opt D"],"ans":0,"pyq":"Important Fact"}]
+
+--- LAYER 2: STRUCTURED TABLE & LINE LAYOUT ---
+${textData.structuredText.slice(0, 6000)}
+
+--- LAYER 1: RAW TEXT ---
+${textData.rawText.slice(0, 4000)}`;
+
+        parts = [
+          { text: promptHybrid },
+          { inline_data: { mime_type: 'image/jpeg', data: visualImg } }
+        ];
+      } else {
+        scannedCount++;
+        const reason = textData.detectedType === 'scanned_legacy' ? 'Legacy Hindi Font mila' : 'Scanned Image Page mila';
+        pTxt.textContent = `Page ${pNum} (${i+1}/${totalPagesToScan}): ${reason} — High-HD OCR Vision chal raha hai...`;
+        const hdImg = await renderPageCanvasImage(pdfDoc, pNum, 2.3, true);
+        const promptScanned = `Aap SSC CGL, UPSSSC, Railway aur High Court one-day exams ke senior paper setter aur expert Hindi OCR reader hain.
+Ye Page ${pNum} ek SCANNED IMAGE page hai (ismein selectable text nahi hai).
+STEP 1 (Deep Visual OCR): Is high-HD image ke har heading, bullet point, table column, date, margin note aur Hindi matra ko dhyan se padhein—kisi bhi shabd ya number ko guess mat karein.
+STEP 2 (MCQ Creation): Padhe gaye core exam facts se EXACT ${perPageTarget} exam-oriented Hindi MCQs banayein. Coaching naam ya watermark ignore karein.
+Rules:
+1. Sabhi sawal aur 4 close confusing options shuddh Hindi (Devanagari) mein hon.
+2. ${patternInstr}
+3. "pyq": Image mein exam + year likha ho to exact wahi likhein, ya 100% confirm prasiddh PYQ ho tabhi likhein, warna strictly "Important Fact" likhein.
+4. Sirf valid JSON array dein:
+[{"q":"Sawal Hindi mein","options":["Opt A","Opt B","Opt C","Opt D"],"ans":0,"pyq":"Important Fact"}]`;
+
+        parts = [
+          { text: promptScanned },
+          { inline_data: { mime_type: 'image/jpeg', data: hdImg } }
+        ];
+      }
+
+      const resp = await callGemini(parts, { jsonMode: true, onStatus: s => { pTxt.textContent = s; } });
+      const parsed = extractJsonArray(resp.text);
+
+      parsed.forEach((item, idx) => {
+        if (item && item.q && Array.isArray(item.options) && item.options.length === 4) {
+          allQuestions.push({
+            uid: `q_${Date.now()}_${pNum}_${idx}`,
+            pageNo: pNum,
+            q: item.q,
+            options: item.options,
+            ans: normalizeAnsIndex(item.ans),
+            pyq: item.pyq || 'Important Fact',
+            explanation: '',
+            sources: []
+          });
+        }
+      });
+
+      if (i < totalPagesToScan - 1) await sleep(3500);
+    }
+
+    if (totalCap > 0 && allQuestions.length > totalCap) {
+      allQuestions = allQuestions.slice(0, totalCap);
+    }
+    if (!allQuestions.length) throw new Error('Koi question generate nahi ho paya.');
+
+    pBar.style.width = '100%';
+    pPct.textContent = '100%';
+
+    const scanParts = [];
+    if (hybridCount > 0) scanParts.push(`Text 4-Way (${hybridCount}p)`);
+    if (scannedCount > 0) scanParts.push(`Scanned HD OCR (${scannedCount}p)`);
+    const scanSummary = scanParts.join(' + ') || 'Smart Scan';
+
+    const testId = 'test_' + Date.now();
+    const testObj = {
+      id: testId,
+      bookId: activeBook.id,
+      title: `${activeBook.name.replace(/\.pdf$/i,'')} (Pg ${startP}-${endP})`,
+      bookName: activeBook.name,
+      pageRange: `${startP}-${endP}`,
+      createdAt: Date.now(),
+      config: { posM, negM, minutes: customMin || Math.max(5, Math.ceil(allQuestions.length * 0.8)) },
+      questions: allQuestions
+    };
+    await dbPut('tests', testObj);
+
+    const histRec = {
+      id: 'hist_' + Date.now(),
+      testId,
+      bookId: activeBook.id,
+      bookName: activeBook.name,
+      startPage: startP,
+      endPage: endP,
+      totalPagesScanned: totalPagesToScan,
+      qPerPageRequested: qPerPage,
+      totalQuestionsGenerated: allQuestions.length,
+      scanSummary,
+      createdAt: Date.now(),
+      attempts: []
+    };
+    await dbPut('history', histRec);
+
+    toast(`${allQuestions.length} MCQs ready (${scanSummary})!`);
+    startExam(testObj);
+  } catch (err) {
+    toast('Error: ' + err.message);
+    pTxt.textContent = 'Error: ' + err.message;
+  } finally {
+    btn.disabled = false;
+    setTimeout(() => pBox.classList.add('hidden'), 1500);
+  }
+}
+
+// ==================== TESTBOOK EXAM ENGINE ====================
+let exam = null;
+let examTimerInt = null;
+let bookmarkedIds = new Set();
+let currentFontRem = 1.05;
+
+function changeFont(delta) {
+  currentFontRem = Math.min(1.45, Math.max(0.85, currentFontRem + delta));
+  document.documentElement.style.setProperty('--q-font', currentFontRem + 'rem');
+}
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.().catch(() => {});
+}
+async function loadBookmarkSet() {
+  const bms = await dbGetAll('bookmarks');
+  bookmarkedIds = new Set(bms.map(b => b.id));
+}
+
+async function startExam(testObj, subsetQuestions = null) {
+  await loadBookmarkSet();
+  const qs = subsetQuestions || testObj.questions;
+  const cfg = testObj.config || { posM: 2, negM: 0.5, minutes: Math.ceil(qs.length * 0.8) };
+  const mins = subsetQuestions ? Math.max(3, Math.ceil(qs.length * 0.8)) : cfg.minutes;
+  exam = {
+    testObj,
+    questions: qs,
+    answers: {},
+    visited: new Set([0]),
+    marked: new Set(),
+    peeked: new Set(),
+    timeSpent: {},
+    idx: 0,
+    paused: false,
+    remainingSec: mins * 60,
+    totalElapsed: 0
+  };
+  document.getElementById('qMarksBadge').textContent = `+${cfg.posM} | -${cfg.negM}`;
+  switchTab('exam');
+  renderExamQuestion();
+  clearInterval(examTimerInt);
+  examTimerInt = setInterval(() => {
+    if (!exam || exam.paused) return;
+    exam.remainingSec--;
+    exam.totalElapsed++;
+    exam.timeSpent[exam.idx] = (exam.timeSpent[exam.idx] || 0) + 1;
+    document.getElementById('examTimer').textContent = '⏱ ' + fmtTime(Math.max(0, exam.remainingSec));
+    document.getElementById('qLiveTimer').textContent = 'Q Time: ' + fmtTime(exam.timeSpent[exam.idx]);
+    if (exam.remainingSec <= 0) submitExam();
+  }, 1000);
+  document.getElementById('examTimer').textContent = '⏱ ' + fmtTime(exam.remainingSec);
+}
+
+function togglePauseExam() {
+  if (!exam) return;
+  exam.paused = !exam.paused;
+  document.getElementById('pauseOverlay').classList.toggle('hidden', !exam.paused);
+}
+
+function renderExamQuestion() {
+  const q = exam.questions[exam.idx];
+  exam.visited.add(exam.idx);
+  document.getElementById('examQCounter').textContent = `Q ${exam.idx + 1} / ${exam.questions.length}`;
+  document.getElementById('qLiveTimer').textContent = 'Q Time: ' + fmtTime(exam.timeSpent[exam.idx] || 0);
+  document.getElementById('qPageBadge').textContent = `PDF Page ${q.pageNo}`;
+  document.getElementById('qPyqBadge').textContent = q.pyq || 'Important Fact';
+  document.getElementById('qText').textContent = `Q${exam.idx + 1}. ${q.q}`;
+  document.getElementById('btnBookmarkQ').textContent = bookmarkedIds.has(q.uid) ? '★ Saved' : '☆ Save';
+
+  const isPeeked = exam.peeked.has(exam.idx);
+  const sel = exam.answers[exam.idx];
+  const letters = ['A', 'B', 'C', 'D'];
+  document.getElementById('optionsContainer').innerHTML = q.options.map((opt, oi) => {
+    let cls = 'opt-btn';
+    if (isPeeked) {
+      if (oi === q.ans) cls += ' correct';
+      else if (sel === oi) cls += ' wrong';
+    } else if (sel === oi) {
+      cls += ' selected';
+    }
+    return `<button class="${cls}" onclick="selectOption(${oi})"><span class="opt-tag">${letters[oi]}</span><span>${escHtml(opt)}</span></button>`;
+  }).join('');
+
+  const expBox = document.getElementById('instantExpBox');
+  if (isPeeked) {
+    expBox.classList.remove('hidden');
+    expBox.innerHTML = `<strong>Sahi Uttar: (${letters[q.ans]}) ${escHtml(q.options[q.ans])}</strong>\n${q.explanation ? escHtml(q.explanation) : 'Live internet se Hindi explanation load ho raha hai...'}`;
+  } else {
+    expBox.classList.add('hidden');
+  }
+  renderPalette();
+}
+
+function selectOption(oi) {
+  if (exam.peeked.has(exam.idx)) return;
+  exam.answers[exam.idx] = oi;
+  renderExamQuestion();
+}
+function clearResponse() {
+  if (exam.peeked.has(exam.idx)) return;
+  delete exam.answers[exam.idx];
+  renderExamQuestion();
+}
+function markReviewAndNext() {
+  if (exam.marked.has(exam.idx)) exam.marked.delete(exam.idx);
+  else exam.marked.add(exam.idx);
+  if (exam.idx < exam.questions.length - 1) exam.idx++;
+  renderExamQuestion();
+}
+function moveQ(delta) {
+  const next = exam.idx + delta;
+  if (next >= 0 && next < exam.questions.length) {
+    exam.idx = next;
+    renderExamQuestion();
+  }
+}
+function jumpQ(i) {
+  exam.idx = i;
+  renderExamQuestion();
+  document.getElementById('palettePanel').classList.remove('open');
+}
+function togglePalette() {
+  document.getElementById('palettePanel').classList.toggle('open');
+}
+
+function getPaletteCounts() {
+  let ans = 0, skip = 0, mark = 0, ansmark = 0, notv = 0;
+  exam.questions.forEach((_, i) => {
+    const hasAns = exam.answers[i] !== undefined;
+    const isMark = exam.marked.has(i);
+    const isVis = exam.visited.has(i);
+    if (hasAns && isMark) ansmark++;
+    else if (isMark) mark++;
+    else if (hasAns) ans++;
+    else if (isVis) skip++;
+    else notv++;
+  });
+  return { ans, skip, mark, ansmark, notv };
+}
+
+function renderPalette() {
+  const c = getPaletteCounts();
+  document.getElementById('paletteCounts').innerHTML = `
+    <div class="pc-item"><span class="dot d-ans">${c.ans}</span> Answered</div>
+    <div class="pc-item"><span class="dot d-skip">${c.skip}</span> Not Answered</div>
+    <div class="pc-item"><span class="dot d-mark">${c.mark}</span> Marked</div>
+    <div class="pc-item"><span class="dot d-ansmark">${c.ansmark}</span> Ans + Marked</div>
+    <div class="pc-item"><span class="dot d-notv">${c.notv}</span> Not Visited</div>
+  `;
+  document.getElementById('paletteGrid').innerHTML = exam.questions.map((_, i) => {
+    const hasAns = exam.answers[i] !== undefined;
+    const isMark = exam.marked.has(i);
+    let cls = 'p-num';
+    if (i === exam.idx) cls += ' current';
+    if (hasAns && isMark) cls += ' ansmarked';
+    else if (isMark) cls += ' marked';
+    else if (hasAns) cls += ' answered';
+    else if (exam.visited.has(i)) cls += ' skipped';
+    return `<button class="${cls}" onclick="jumpQ(${i})">${i+1}</button>`;
+  }).join('');
+}
+
+async function showInstantAnswer() {
+  const idx = exam.idx;
+  const q = exam.questions[idx];
+  exam.peeked.add(idx);
+  renderExamQuestion();
+  if (!q.explanation && getApiKey()) {
+    try {
+      const res = await fetchLiveExplanationBatch([{ index: idx, q }]);
+      if (res[idx]) {
+        q.explanation = res[idx].exp;
+        if (res[idx].pyq) q.pyq = res[idx].pyq;
+        q.sources = res[idx].sources || [];
+        await syncQuestionToTestDB(q);
+        if (exam && exam.idx === idx) renderExamQuestion();
+      }
+    } catch (e) {
+      document.getElementById('instantExpBox').innerHTML += '\n(Live explanation error: ' + escHtml(e.message) + ')';
+    }
+  }
+}
+
+async function syncQuestionToTestDB(q) {
+  const targetTest = exam ? exam.testObj : lastResultState?.testObj;
+  if (!targetTest || targetTest.id === 'global_mistakes') return;
+  const found = targetTest.questions.find(x => x.uid === q.uid);
+  if (found) {
+    found.explanation = q.explanation;
+    found.pyq = q.pyq;
+    found.sources = q.sources;
+    await dbPut('tests', targetTest);
+  }
+}
+
+async function toggleCurrentBookmark() {
+  await toggleBookmarkObj(exam.questions[exam.idx]);
+  renderExamQuestion();
+}
+async function toggleBookmarkObj(q) {
+  if (bookmarkedIds.has(q.uid)) {
+    await dbDelete('bookmarks', q.uid);
+    bookmarkedIds.delete(q.uid);
+    toast('Bookmark hataya gaya.');
+  } else {
+    await dbPut('bookmarks', { id: q.uid, q, savedAt: Date.now() });
+    bookmarkedIds.add(q.uid);
+    toast('Question bookmark mein save ho gaya!');
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (!exam || exam.paused || document.getElementById('sec-exam').classList.contains('hidden')) return;
+  if (['1','2','3','4'].includes(e.key)) selectOption(Number(e.key) - 1);
+  else if (e.key === 'ArrowRight') moveQ(1);
+  else if (e.key === 'ArrowLeft') moveQ(-1);
+  else if (e.key === 'Escape') clearResponse();
+  else if (e.key.toLowerCase() === 'm') markReviewAndNext();
+});
+
+// ==================== SUBMIT MODAL & RESULT ====================
+let lastResultState = null;
+let currentFilter = 'all';
+
+function openSubmitModal() {
+  const c = getPaletteCounts();
+  document.getElementById('submitSummaryTable').innerHTML = `
+    <tr><th>Status</th><th>Count</th></tr>
+    <tr><td>Total Questions</td><td><strong>${exam.questions.length}</strong></td></tr>
+    <tr><td>Answered (incl. Ans+Marked)</td><td style="color:var(--green-l);"><strong>${c.ans + c.ansmark}</strong></td></tr>
+    <tr><td>Not Answered / Skipped</td><td style="color:var(--red-l);"><strong>${c.skip}</strong></td></tr>
+    <tr><td>Marked for Review (Unanswered)</td><td style="color:#d8b4fe;"><strong>${c.mark}</strong></td></tr>
+    <tr><td>Not Visited</td><td><strong>${c.notv}</strong></td></tr>
+  `;
+  document.getElementById('submitModal').classList.remove('hidden');
+}
+function closeSubmitModal() {
+  document.getElementById('submitModal').classList.add('hidden');
+}
+
+async function submitExam() {
+  closeSubmitModal();
+  clearInterval(examTimerInt);
+  const { posM, negM } = exam.testObj.config || { posM: 2, negM: 0.5 };
+  let correct = 0, wrong = 0, skipped = 0;
+
+  const items = exam.questions.map((q, i) => {
+    const uAns = exam.answers[i];
+    let status = 'skipped';
+    if (uAns === undefined) skipped++;
+    else if (uAns === q.ans) { status = 'correct'; correct++; }
+    else { status = 'wrong'; wrong++; }
+    return { i, q, uAns, status, marked: exam.marked.has(i), peeked: exam.peeked.has(i), timeSec: exam.timeSpent[i] || 0 };
+  });
+
+  for (const it of items) {
+    if (it.status === 'wrong' || it.status === 'skipped') {
+      await dbPut('mistakes', { id: it.q.uid, q: it.q, savedAt: Date.now() });
+    } else if (it.status === 'correct') {
+      await dbDelete('mistakes', it.q.uid).catch(() => {});
+    }
+  }
+
+  const posScore = Number((correct * posM).toFixed(2));
+  const negScore = Number((wrong * negM).toFixed(2));
+  const score = Number((posScore - negScore).toFixed(2));
+  const maxScore = Number((exam.questions.length * posM).toFixed(2));
+  const acc = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+  const allHist = await dbGetAll('history');
+  const hRec = allHist.find(h => h.testId === exam.testObj.id);
+  if (hRec) {
+    hRec.attempts = hRec.attempts || [];
+    hRec.attempts.push({ score, maxScore, correct, wrong, skipped, acc, attemptedAt: Date.now() });
+    await dbPut('history', hRec);
+  }
+
+  lastResultState = { testObj: exam.testObj, items, correct, wrong, skipped, posScore, negScore, score, maxScore, acc, totalTime: exam.totalElapsed };
+  exam = null;
+
+  switchTab('result');
+  renderResultSummary();
+  renderResultList('all');
+
+  if (wrong + skipped > 0 && getApiKey()) {
+    fetchWrongSkippedExplanations();
+  }
+}
+
+function renderResultSummary() {
+  const r = lastResultState;
+  const avgSec = r.items.length ? Math.round(r.totalTime / r.items.length) : 0;
+  document.getElementById('resultStats').innerHTML = `
+    <div class="stat-box"><div class="stat-val" style="color:#60a5fa;">${r.score} / ${r.maxScore}</div><div class="stat-lbl">Final Score (+${r.posScore} / -${r.negScore})</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--green-l);">${r.correct}</div><div class="stat-lbl">Sahi (Correct)</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:var(--red-l);">${r.wrong}</div><div class="stat-lbl">Galat (Wrong)</div></div>
+    <div class="stat-box"><div class="stat-val" style="color:#fbbf24;">${r.skipped}</div><div class="stat-lbl">Skipped</div></div>
+    <div class="stat-box"><div class="stat-val">${r.acc}%</div><div class="stat-lbl">Accuracy</div></div>
+    <div class="stat-box"><div class="stat-val">${fmtTime(r.totalTime)}</div><div class="stat-lbl">Time (Avg ${avgSec}s/Q)</div></div>
+  `;
+
+  const pgMap = {};
+  r.items.forEach(it => {
+    const p = it.q.pageNo || 0;
+    if (!pgMap[p]) pgMap[p] = { total: 0, correct: 0, wrong: 0, skipped: 0 };
+    pgMap[p].total++;
+    pgMap[p][it.status]++;
+  });
+  document.getElementById('pageBreakdownBody').innerHTML = Object.keys(pgMap).sort((a,b) => a-b).map(p => `
+    <tr>
+      <td><strong>Page ${p}</strong></td>
+      <td>${pgMap[p].total}</td>
+      <td style="color:var(--green-l);">${pgMap[p].correct}</td>
+      <td style="color:var(--red-l);">${pgMap[p].wrong}</td>
+      <td style="color:#fbbf24;">${pgMap[p].skipped}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('btnReattemptMistakes').disabled = (r.wrong + r.skipped === 0);
+}
+
+function filterResults(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.tab-pills .pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderResultList(type);
+}
+
+function renderResultList(filter) {
+  const letters = ['A', 'B', 'C', 'D'];
+  const list = lastResultState.items.filter(it => {
+    if (filter === 'all') return true;
+    if (filter === 'marked') return it.marked;
+    return it.status === filter;
+  });
+  const el = document.getElementById('resultReviewList');
+  if (!list.length) {
+    el.innerHTML = '<div class="card"><p class="small-muted">Is filter mein koi sawal nahi hai.</p></div>';
+    return;
+  }
+  el.innerHTML = list.map(it => {
+    const q = it.q;
+    const stBadge = it.status === 'correct' ? '<span class="badge b-green">Sahi</span>'
+      : it.status === 'wrong' ? '<span class="badge b-red">Galat</span>'
+      : '<span class="badge b-amber">Skipped</span>';
+    const peekBadge = it.peeked ? '<span class="badge b-purple">Show Answer Used</span>' : '';
+    const srcHtml = (q.sources && q.sources.length)
+      ? '<div class="sources">Live Sources: ' + q.sources.slice(0,3).map(s => `<a href="${escHtml(s.uri)}" target="_blank">${escHtml(s.title)}</a>`).join(' • ') + '</div>'
+      : '';
+    return `
+      <div class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <div class="row">
+            ${stBadge}
+            <span class="badge b-blue">PDF Page ${q.pageNo}</span>
+            <span class="badge b-amber">${escHtml(q.pyq || 'Important Fact')}</span>
+            ${peekBadge}
+            <span class="small-muted">⏱ ${it.timeSec}s</span>
+          </div>
+          <button class="btn btn-sm btn-outline" onclick="bookmarkFromResult('${q.uid}')">${bookmarkedIds.has(q.uid) ? '★ Saved' : '☆ Save'}</button>
+        </div>
+        <div style="font-weight:600; margin-bottom:8px;">Q${it.i + 1}. ${escHtml(q.q)}</div>
+        <div class="small-muted" style="margin-bottom:4px;">Aapka Jawab: <strong>${it.uAns !== undefined ? letters[it.uAns] + ') ' + escHtml(q.options[it.uAns]) : 'Skipped'}</strong></div>
+        <div style="color:var(--green-l); font-size:.9rem;">Sahi Jawab: <strong>${letters[q.ans]}) ${escHtml(q.options[q.ans])}</strong></div>
+        ${q.explanation
+          ? `<div class="exp-box"><strong>🌐 Live Hindi Explanation:</strong>\n${escHtml(q.explanation)}${srcHtml}</div>`
+          : (it.status !== 'correct'
+              ? '<p class="small-muted" style="margin-top:8px;">Live internet explanation queue mein hai...</p>'
+              : `<button class="btn btn-sm btn-outline" style="margin-top:8px;" onclick="fetchSingleResultExp(${it.i})">🌐 Live Hindi Explanation Dekhein</button>`)
+        }
+      </div>
+    `;
+  }).join('');
+}
+
+async function bookmarkFromResult(uid) {
+  const item = lastResultState.items.find(x => x.q.uid === uid);
+  if (item) { await toggleBookmarkObj(item.q); renderResultList(currentFilter); }
+}
+
+// ==================== LIVE INTERNET EXPLANATION ====================
+async function fetchLiveExplanationBatch(batch) {
+  const letters = ['A', 'B', 'C', 'D'];
+  const qBlock = batch.map(b =>
+    `ID: ${b.index}\nSawal: ${b.q.q}\nSahi Option: ${letters[b.q.ans]}) ${b.q.options[b.q.ans]}\nCurrent PYQ: ${b.q.pyq}`
+  ).join('\n---\n');
+
+  const prompt = `Google Search se live verify karke niche diye gaye one-day exam History sawalon ka accurate Hindi explanation (2 se 4 lines, exam-focused facts ke saath) text form mein dein.
+Agar live search mein pakka confirm ho ki ye sawal kisi exam (SSC CGL, CHSL, NTPC, UPSSSC, PCS, Railway) ke exact saal mein pucha gaya tha, to PYQ mein wahi likhein, warna "KEEP" likhein.
+
+STRICT OUTPUT FORMAT:
+<<<ITEM:ID_NUMBER>>>
+PYQ: Exam Name Year ya KEEP
+EXP: Shuddh Hindi mein accurate explanation aur extra exam fact.
+<<<END>>>
+
+SAWAL:
+${qBlock}`;
+
+  const resp = await callGemini([{ text: prompt }], { useSearch: true });
+  const results = {};
+  const regex = /<<<ITEM:(\d+)>>>([\s\S]*?)<<<END>>>/g;
+  let m;
+  while ((m = regex.exec(resp.text)) !== null) {
+    const idx = Number(m[1]);
+    const body = m[2];
+    const pyqMatch = body.match(/PYQ:\s*(.*)/i);
+    const expMatch = body.match(/EXP:\s*([\s\S]*)/i);
+    const pyqVal = pyqMatch ? pyqMatch[1].trim() : '';
+    results[idx] = {
+      pyq: (pyqVal && !['KEEP','NONE','N/A'].includes(pyqVal.toUpperCase())) ? pyqVal : '',
+      exp: expMatch ? expMatch[1].trim() : body.trim(),
+      sources: resp.sources
+    };
+  }
+  if (!Object.keys(results).length && batch.length === 1) {
+    results[batch[0].index] = { pyq: '', exp: resp.text.trim(), sources: resp.sources };
+  }
+  return results;
+}
+
+async function fetchSingleResultExp(itemIndex) {
+  const it = lastResultState.items.find(x => x.i === itemIndex);
+  if (!it || !getApiKey()) { toast('API Key missing hai.'); return; }
+  toast('Live explanation load ho raha hai...');
+  try {
+    const res = await fetchLiveExplanationBatch([{ index: it.i, q: it.q }]);
+    if (res[it.i]) {
+      it.q.explanation = res[it.i].exp;
+      if (res[it.i].pyq) it.q.pyq = res[it.i].pyq;
+      it.q.sources = res[it.i].sources || [];
+      await syncQuestionToTestDB(it.q);
+      renderResultList(currentFilter);
+    }
+  } catch (e) { toast('Error: ' + e.message); }
+}
+
+async function fetchWrongSkippedExplanations() {
+  if (!lastResultState) return;
+  const targets = lastResultState.items.filter(it => (it.status === 'wrong' || it.status === 'skipped') && !it.q.explanation);
+  if (!targets.length) { toast('Sabhi galat aur skipped sawalon ke explanations loaded hain!'); return; }
+
+  const box = document.getElementById('liveExpProgress');
+  const bar = document.getElementById('liveExpBar');
+  const txt = document.getElementById('liveExpStatus');
+  box.classList.remove('hidden');
+
+  const batchSize = 5;
+  try {
+    for (let i = 0; i < targets.length; i += batchSize) {
+      const slice = targets.slice(i, i + batchSize).map(it => ({ index: it.i, q: it.q }));
+      txt.textContent = `Live internet se explanation aa raha hai (${Math.min(i + batchSize, targets.length)} / ${targets.length})...`;
+      bar.style.width = Math.round((i / targets.length) * 100) + '%';
+
+      const res = await fetchLiveExplanationBatch(slice);
+      for (const s of slice) {
+        if (res[s.index]) {
+          s.q.explanation = res[s.index].exp;
+          if (res[s.index].pyq) s.q.pyq = res[s.index].pyq;
+          s.q.sources = res[s.index].sources || [];
+          await dbPut('mistakes', { id: s.q.uid, q: s.q, savedAt: Date.now() });
+        }
+      }
+      if (lastResultState.testObj.id !== 'global_mistakes') {
+        await dbPut('tests', lastResultState.testObj);
+      }
+      renderResultList(currentFilter);
+      if (i + batchSize < targets.length) await sleep(3000);
+    }
+    bar.style.width = '100%';
+    txt.textContent = 'Sabhi galat aur skipped sawalon ka live Hindi explanation ready hai!';
+    toast('Live Hindi explanations loaded!');
+  } catch (err) {
+    txt.textContent = 'Error: ' + err.message;
+    toast('Explanation Error: ' + err.message);
+  }
+}
+
+function reattemptMistakes() {
+  const mistakes = lastResultState.items.filter(it => it.status === 'wrong' || it.status === 'skipped').map(it => it.q);
+  if (mistakes.length) startExam(lastResultState.testObj, mistakes);
+}
+function reattemptFullTest() {
+  startExam(lastResultState.testObj);
+}
+
+// ==================== VAULT, MISTAKE BANK & BACKUP ====================
+async function renderVault() {
+  const mistakes = await dbGetAll('mistakes');
+  document.getElementById('mistakeBankCount').textContent = `${mistakes.length} Questions`;
+  document.getElementById('btnPracticeMistakes').disabled = mistakes.length === 0;
+
+  const tests = (await dbGetAll('tests')).sort((a,b) => b.createdAt - a.createdAt);
+  const tEl = document.getElementById('savedTestsList');
+  tEl.innerHTML = tests.length ? tests.map(t => `
+    <div class="book-item">
+      <div>
+        <strong>${escHtml(t.title)}</strong>
+        <div class="book-meta">${t.questions.length} Questions • ${fmtDateTime(t.createdAt)}</div>
+      </div>
+      <div class="row">
+        <button class="btn btn-sm btn-green" onclick="launchSavedTest('${t.id}')">Start (Offline)</button>
+        <button class="btn btn-sm btn-red" onclick="deleteSavedTest('${t.id}')">Delete</button>
+      </div>
+    </div>
+  `).join('') : '<p class="small-muted">Abhi koi saved test nahi hai.</p>';
+
+  const bms = (await dbGetAll('bookmarks')).sort((a,b) => b.savedAt - a.savedAt);
+  const bEl = document.getElementById('bookmarksList');
+  const letters = ['A','B','C','D'];
+  bEl.innerHTML = bms.length ? bms.map(b => `
+    <div class="book-item" style="flex-direction:column; align-items:stretch;">
+      <div class="row" style="justify-content:space-between;">
+        <div class="row">
+          <span class="badge b-blue">Page ${b.q.pageNo}</span>
+          <span class="badge b-amber">${escHtml(b.q.pyq || 'Important Fact')}</span>
+        </div>
+        <button class="btn btn-sm btn-red" onclick="removeBookmark('${b.id}')">Remove</button>
+      </div>
+      <div style="font-weight:600; margin-top:6px;">${escHtml(b.q.q)}</div>
+      <div style="color:var(--green-l); font-size:.88rem;">Ans: ${letters[b.q.ans]}) ${escHtml(b.q.options[b.q.ans])}</div>
+      ${b.q.explanation ? `<div class="small-muted" style="margin-top:4px; white-space:pre-line;">${escHtml(b.q.explanation)}</div>` : ''}
+    </div>
+  `).join('') : '<p class="small-muted">Abhi koi question bookmark nahi kiya gaya hai.</p>';
+}
+
+async function launchGlobalMistakeTest() {
+  const ms = await dbGetAll('mistakes');
+  if (!ms.length) return;
+  const qs = ms.map(m => m.q);
+  startExam({
+    id: 'global_mistakes',
+    title: 'Global Mistake Bank Revision',
+    config: { posM: 2, negM: 0.5, minutes: Math.max(5, Math.ceil(qs.length * 0.8)) },
+    questions: qs
+  });
+}
+async function clearMistakeBank() {
+  if (!confirm('Global Mistake Bank clear karein?')) return;
+  await dbClear('mistakes');
+  renderVault();
+  toast('Mistake Bank clear ho gaya.');
+}
+async function launchSavedTest(id) {
+  const t = await dbGet('tests', id);
+  if (!t) { toast('Ye saved test delete ho chuka hai.'); return; }
+  startExam(t);
+}
+async function deleteSavedTest(id) {
+  if (!confirm('Is saved test ko delete karein?')) return;
+  await dbDelete('tests', id);
+  renderVault();
+}
+async function removeBookmark(id) {
+  await dbDelete('bookmarks', id);
+  bookmarkedIds.delete(id);
+  renderVault();
+}
+
+async function exportBackup() {
+  const tests = await dbGetAll('tests');
+  const bookmarks = await dbGetAll('bookmarks');
+  const mistakes = await dbGetAll('mistakes');
+  const history = await dbGetAll('history');
+  const blob = new Blob([JSON.stringify({ owner: APP_OWNER, tests, bookmarks, mistakes, history }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'shubham-exam-quiz-backup.json';
+  a.click();
+  toast('Full backup (Tests, History, Bookmarks, Mistakes) download ho gaya!');
+}
+
+document.getElementById('importBackupInput').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    for (const t of (data.tests || [])) await dbPut('tests', t);
+    for (const b of (data.bookmarks || [])) await dbPut('bookmarks', b);
+    for (const m of (data.mistakes || [])) await dbPut('mistakes', m);
+    for (const h of (data.history || [])) await dbPut('history', h);
+    await loadBookmarkSet();
+    await renderVault();
+    toast('Backup import ho gaya!');
+  } catch { toast('Invalid backup file.'); }
+  e.target.value = '';
+});
+
+// ==================== INIT & AUTO-UPDATE SW ====================
+(async function init() {
+  if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      reg.update().catch(() => {});
+    }).catch(() => {});
+  }
+  await openDB();
+  await loadBookmarkSet();
+  document.getElementById('inpApiKey').value = getApiKey();
+  document.getElementById('inpModel').value = getModel();
+  document.getElementById('appVersionText').textContent = `Version: ${APP_VERSION} • 24x7 Auto-Hosted PWA (Network-First)`;
+  updateApiStatus();
+  renderLibrary();
+})();
+</script>
+</body>
+</html>
