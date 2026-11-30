@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v9.5 Mega-AI + Gov | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v9.6 Live-Stream | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -131,6 +131,9 @@
     .sahi-ai-pill { background: linear-gradient(90deg, #2563eb, #16a34a); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 8px rgba(37,99,235,.35); }
     .opt-inapp-det { margin-top: 8px; }
     .opt-inapp-det summary { cursor: pointer; font-size: 0.76rem; color: var(--muted); user-select: none; }
+    .gen-stats-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 7px 0 4px; }
+    .on-pill { background: rgba(34,197,94,.18); color: #86efac; border: 1px solid rgba(34,197,94,.45); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+    .auto-det-hint { font-size: 0.76rem; color: #86efac; font-weight: 600; margin-top: 4px; min-height: 16px; }
     .toast { position: fixed; top: 64px; right: 14px; background: #1e293b; border: 1px solid var(--primary); padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; z-index: 250; max-width: 320px; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
     .small-muted { font-size: 0.78rem; color: var(--muted); }
 
@@ -147,7 +150,7 @@
 <header>
   <div>
     <div class="brand-title">📘 Shubham Exam Quiz Pro</div>
-    <div class="brand-owner">Owner: Shubham Patel • v9.5 Mega-AI + Gov</div>
+    <div class="brand-owner">Owner: Shubham Patel • v9.6 Live-Stream</div>
   </div>
   <div class="row">
     <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
@@ -290,14 +293,19 @@
         </div>
       </div>
 
-      <div id="genProgressBox" class="hidden" style="margin-top:14px;">
+      <div id="genProgressBox" class="hidden" style="margin-top:14px; padding:12px; background:var(--card2); border:1px solid rgba(59,130,246,.4); border-radius:10px;">
         <div class="row" style="justify-content:space-between; margin-bottom:4px;">
-          <span id="genStatusText" class="small-muted" style="color:#93c5fd; font-weight:600;">Shuru ho raha hai...</span>
-          <span id="genPercentText" class="badge b-blue">0%</span>
+          <span id="genStatusText" class="small-muted" style="color:#93c5fd; font-weight:700;">Shuru ho raha hai...</span>
+          <span id="genPercentText" class="badge b-blue" style="font-size:0.82rem;">0%</span>
         </div>
         <div class="progress-wrap"><div id="genProgressBar" class="progress-bar"></div></div>
-        <div class="row" style="justify-content:space-between; margin-top:4px;">
-          <span id="genMetaText" class="small-muted">⏱ 0s • Model: auto</span>
+        <div class="gen-stats-bar">
+          <span id="genDoneBadge" class="badge b-green">✅ Ban Chuke: 0 / 0 Qs</span>
+          <span id="genLeftBadge" class="badge b-amber">⏳ Bache Hain: 0 Qs</span>
+          <span id="genTimerBadge" class="badge b-grey">⏱ 0s</span>
+        </div>
+        <div class="row" style="justify-content:space-between; margin-top:6px;">
+          <span id="genMetaText" class="small-muted">AI: Multi-AI Pool</span>
           <button id="btnCancelGen" type="button" class="btn btn-sm btn-red" onclick="cancelGeneration()">✕ Stop</button>
         </div>
       </div>
@@ -501,12 +509,19 @@
       <!-- INLINE "+" ADD API PANEL -->
       <div id="addApiPanel" class="api-add-panel hidden">
         <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <strong style="color:#86efac; font-size:0.9rem;">➕ Nayi API Key / Model Add Karein</strong>
+          <strong style="color:#86efac; font-size:0.9rem;">➕ Nayi 1-Line API Key Add Karein (Auto-Detect)</strong>
           <button type="button" class="btn btn-sm btn-outline" onclick="closeAddApiPanel()">✕ Band</button>
         </div>
+
+        <div style="margin-bottom:10px;">
+          <label>Step 1: Apni 1-Line API Key / Token Yahan Paste Karein <span id="newApiLinkHint" class="small-muted"></span></label>
+          <input type="text" id="newApiKeyVal" oninput="autoDetectProviderFromKey()" placeholder="Bas apni key paste karein (github_pat_... / gsk_... / AIza... / tvly-... / sk-...)" />
+          <div id="autoDetectMsg" class="auto-det-hint"></div>
+        </div>
+
         <div class="grid2" style="margin-bottom:10px;">
           <div>
-            <label>AI Provider / Gov Search Chunein</label>
+            <label>Step 2: AI Provider (Key paste karte hi auto-select hoga)</label>
             <select id="newApiProvider" onchange="onProviderChoiceChange()">
               <optgroup label="🔥 100% Free & Ultra-Fast AIs (No Card)">
                 <option value="groq">🔥 Groq (Free 14,400/day — console.groq.com/keys)</option>
@@ -537,14 +552,9 @@
             </select>
           </div>
           <div>
-            <label>Label / Naam (Optional)</label>
-            <input type="text" id="newApiLabel" placeholder="e.g. Gmail 1, Gmail 2, My GPT" />
+            <label>Label / Naam (Optional — khali chhod sakte hain)</label>
+            <input type="text" id="newApiLabel" placeholder="Auto (e.g. GitHub Free AI 1)" />
           </div>
-        </div>
-
-        <div style="margin-bottom:10px;">
-          <label>API Key / Token <span id="newApiLinkHint" class="small-muted"></span></label>
-          <input type="text" id="newApiKeyVal" placeholder="gsk_... / AIzaSy... / github_pat_... / sk-..." />
         </div>
 
         <div class="grid2" style="margin-bottom:10px;">
@@ -559,7 +569,7 @@
         </div>
 
         <div class="row">
-          <button type="button" class="btn btn-green btn-sm" onclick="addApiEntryFromForm()">✅ Add to Pool</button>
+          <button type="button" class="btn btn-green btn-sm" onclick="addApiEntryFromForm()">✅ Add to Pool (Auto-ON)</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="closeAddApiPanel()">Cancel</button>
         </div>
       </div>
@@ -578,7 +588,7 @@
       <h2>🔄 App Update & Owner Info</h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong>App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong>Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v9.5 Mega-AI + Gov • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v9.6 Live-Stream • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -595,7 +605,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v9.5 Mega-AI + Gov';
+const APP_VERSION = 'v9.6 Live-Stream';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -939,7 +949,7 @@ function switchTab(tab) {
   if (tab === 'library') renderLibrary();
   if (tab === 'history') renderHistory();
   if (tab === 'vault') renderVault();
-  if (tab === 'settings') renderApiVault();
+  if (tab === 'settings') { renderApiVault(); autoVerifyUncheckedKeysSilent(); }
 }
 function updateApiStatus() {
   const badge = document.getElementById('apiStatusBadge');
@@ -970,6 +980,7 @@ function toggleVaultKeyVis() {
 
 function openAddApiPanel() {
   document.getElementById('addApiPanel').classList.remove('hidden');
+  document.getElementById('autoDetectMsg').textContent = '';
   onProviderChoiceChange();
   document.getElementById('newApiKeyVal').focus();
 }
@@ -979,6 +990,37 @@ function closeAddApiPanel() {
   document.getElementById('newApiModelVal').value = '';
   document.getElementById('newApiLabel').value = '';
   document.getElementById('newApiBaseUrlVal').value = '';
+  document.getElementById('autoDetectMsg').textContent = '';
+}
+
+function autoDetectProviderFromKey() {
+  const k = (document.getElementById('newApiKeyVal').value || '').trim();
+  const msg = document.getElementById('autoDetectMsg');
+  if (!k || k.length < 4) { msg.textContent = ''; return; }
+  let detected = null;
+  if (/^(github_pat_|ghp_|gho_|ghu_)/i.test(k)) detected = 'github';
+  else if (/^gsk_/i.test(k)) detected = 'groq';
+  else if (/^(AIza|AQ\.)/.test(k)) detected = 'gemini';
+  else if (/^tvly-/i.test(k)) detected = 'tavily';
+  else if (/^csk-/i.test(k)) detected = 'cerebras';
+  else if (/^sk-or-/i.test(k)) detected = 'openrouter';
+  else if (/^xai-/i.test(k)) detected = 'xai';
+  else if (/^pplx-/i.test(k)) detected = 'perplexity';
+  else if (/^sk-ant-/i.test(k)) detected = 'claude';
+  else if (/^nvapi-/i.test(k)) detected = 'nvidia';
+  else if (/^hf_/i.test(k)) detected = 'huggingface';
+  else if (/^sk-proj-/i.test(k)) detected = 'openai';
+
+  if (detected) {
+    document.getElementById('newApiProvider').value = detected;
+    onProviderChoiceChange();
+    const meta = PROVIDER_META[detected];
+    msg.textContent = `✨ Auto-Detected: ${meta.icon} ${meta.name} — ab seedha "✅ Add to Pool" daba dein!`;
+    msg.style.color = '#86efac';
+  } else {
+    msg.textContent = 'Upar dropdown se apna provider verify karke "✅ Add to Pool" daba dein.';
+    msg.style.color = '#93c5fd';
+  }
 }
 
 function onProviderChoiceChange() {
@@ -1004,6 +1046,9 @@ function addApiEntryFromForm() {
   }
 
   const vault = getApiVault();
+  const dup = vault.find(v => v.apiKey === apiKey && v.provider === provider);
+  if (dup) { toast(`Ye key pehle se "${dup.label}" naam se active hai!`); return; }
+
   const meta = PROVIDER_META[provider] || { name: provider };
   const sameCount = vault.filter(v => v.provider === provider).length;
   const entry = {
@@ -1012,13 +1057,17 @@ function addApiEntryFromForm() {
     apiKey,
     model,
     baseUrl,
-    label: label || `${meta.name} ${sameCount + 1}`
+    label: label || `${meta.name} ${sameCount + 1}`,
+    verifiedOk: null,
+    verifiedInfo: ''
   };
   vault.push(entry);
   saveApiVault(vault);
   closeAddApiPanel();
   renderApiVault();
-  toast(`✅ ${entry.label} pool mein add ho gaya!`);
+  toast(`✅ ${entry.label} add & Auto-ON ho gaya!`);
+  // Silently verify in background & permanently store Active badge
+  testSingleApiEntry(entry.id, true);
 }
 
 function deleteApiEntry(id) {
@@ -1042,12 +1091,22 @@ function renderApiVault() {
   if (!el) return;
   const vault = getApiVault();
   if (!vault.length) {
-    el.innerHTML = '<p class="small-muted" style="padding:8px 0;">Abhi koi personal API key add nahi hai. Upar green <strong>+</strong> button dabakar apni Groq, Gemini, GitHub (Free GPT-4o/Grok), ChatGPT, Perplexity, ya Tavily Gov Search key add karein.</p>';
+    el.innerHTML = '<p class="small-muted" style="padding:8px 0;">Abhi koi personal API key add nahi hai. Upar green <strong>+</strong> button dabakar apni 1-line API key paste karein.</p>';
     return;
   }
   el.innerHTML = vault.map(e => {
     const meta = PROVIDER_META[e.provider] || { name: e.provider, icon: '🤖', type: 'ai' };
-    const st = vaultTestStatus[e.id] || '';
+    const liveSt = vaultTestStatus[e.id];
+    let statusBadge = '';
+    if (liveSt) {
+      statusBadge = `<span class="small-muted" style="font-weight:700;">${liveSt}</span>`;
+    } else if (e.verifiedOk === true) {
+      statusBadge = `<span class="on-pill">✅ Auto-ON • ${escHtml(e.verifiedInfo || 'Active')}</span>`;
+    } else if (e.verifiedOk === false) {
+      statusBadge = `<span class="badge b-red">❌ ${escHtml(e.verifiedInfo || 'Check Key')}</span>`;
+    } else {
+      statusBadge = `<span class="on-pill">● Auto-ON (Ready)</span>`;
+    }
     const modelBadge = meta.type === 'search'
       ? '<span class="badge b-green">🏛️ Gov Search</span>'
       : `<span class="badge b-blue">${escHtml(e.model || 'Auto Latest')}</span>`;
@@ -1057,12 +1116,12 @@ function renderApiVault() {
           <div class="row" style="gap:6px;">
             <strong>${meta.icon} ${escHtml(e.label || meta.name)}</strong>
             ${modelBadge}
-            ${st ? `<span class="small-muted" style="font-weight:700;">${st}</span>` : ''}
+            ${statusBadge}
           </div>
           <div class="small-muted" style="font-family:monospace; word-break:break-all;">${escHtml(maskKeyStr(e.apiKey))}${e.baseUrl ? ' • ' + escHtml(e.baseUrl) : ''}</div>
         </div>
         <div class="row">
-          <button type="button" class="btn btn-sm btn-outline" onclick="testSingleApiEntry('${e.id}')">🧪 Test</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="testSingleApiEntry('${e.id}')">🧪 Re-Check</button>
           <button type="button" class="btn btn-sm btn-red" onclick="deleteApiEntry('${e.id}')">✕</button>
         </div>
       </div>
@@ -1071,7 +1130,8 @@ function renderApiVault() {
 }
 
 async function testSingleApiEntry(id, silent = false) {
-  const e = getApiVault().find(x => x.id === id);
+  const vault = getApiVault();
+  const e = vault.find(x => x.id === id);
   if (!e) return false;
   vaultTestStatus[id] = '<span style="color:#fcd34d;">Checking...</span>';
   renderApiVault();
@@ -1100,7 +1160,7 @@ async function testSingleApiEntry(id, silent = false) {
       });
       ok = r.ok; info = r.ok ? 'Active (Gov Search)' : `Error (${r.status})`;
     } else if (['serper','perplexity','claude','custom','nvidia','cohere','huggingface'].includes(e.provider)) {
-      ok = true; info = 'Saved & Ready';
+      ok = true; info = 'Ready';
     } else {
       const checkUrls = {
         groq: 'https://api.groq.com/openai/v1/models',
@@ -1115,15 +1175,34 @@ async function testSingleApiEntry(id, silent = false) {
       const r = await fetch(checkUrls[e.provider], { headers: { 'Authorization': 'Bearer ' + e.apiKey } });
       ok = r.ok; info = r.ok ? 'Active' : `Invalid (${r.status})`;
     }
-    vaultTestStatus[id] = ok ? `<span style="color:#4ade80;">✅ ${info}</span>` : `<span style="color:#f87171;">❌ ${info}</span>`;
+
+    // Persist verified status permanently in localStorage!
+    const freshVault = getApiVault();
+    const target = freshVault.find(x => x.id === id);
+    if (target) {
+      target.verifiedOk = ok;
+      target.verifiedInfo = info;
+      localStorage.setItem('api_vault_v85', JSON.stringify(freshVault));
+    }
+    delete vaultTestStatus[id];
     renderApiVault();
     if (!silent) toast(ok ? `✅ ${e.label}: ${info}` : `❌ ${e.label}: ${info}`);
     return ok;
   } catch {
-    vaultTestStatus[id] = '<span style="color:#f87171;">❌ Network Error</span>';
+    delete vaultTestStatus[id];
     renderApiVault();
     if (!silent) toast(`❌ ${e.label}: Network Error`);
     return false;
+  }
+}
+
+let autoVerifiedOnce = false;
+async function autoVerifyUncheckedKeysSilent() {
+  if (autoVerifiedOnce) return;
+  autoVerifiedOnce = true;
+  const unchecked = getApiVault().filter(e => e.verifiedOk === undefined || e.verifiedOk === null);
+  for (const e of unchecked) {
+    await testSingleApiEntry(e.id, true);
   }
 }
 
@@ -1134,7 +1213,7 @@ async function testAllKeysLive() {
   for (const e of vault) {
     if (await testSingleApiEntry(e.id, true)) okCount++;
   }
-  toast(`Live Test Complete: ${okCount}/${vault.length} Keys Active!`);
+  toast(`Live Test Complete: ${okCount}/${vault.length} Keys Auto-ON & Verified!`);
 }
 async function forceCheckUpdate() {
   toast('Latest update check ho raha hai...');
@@ -1612,7 +1691,10 @@ async function callGemini(rawParts, opts = {}) {
       // Minimal mode with search fallback: try without google_search if search itself caused 400
     }
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const wantGemStream = typeof opts.onStreamCount === 'function' && !opts.useSearch;
+    const url = wantGemStream
+      ? `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`
+      : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     let res;
     try {
@@ -1636,6 +1718,45 @@ async function callGemini(rawParts, opts = {}) {
       lastError = `${res.status === 429 ? '429 Limit' : '503 Overload'} (${model})`;
       if (opts.onStatus) opts.onStatus(`${model}${keyTag} busy — turant dusre Gmail/model par switch...`);
       continue;
+    }
+
+    if (res.ok && wantGemStream && (res.headers.get('content-type') || '').toLowerCase().includes('text/event-stream') && res.body) {
+      cachedWorkingModel = model;
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let sseBuf = '';
+      let fullText = '';
+      let lastReported = 0;
+      const allSources = [];
+      while (true) {
+        if (opts.signal?.aborted) { try { reader.cancel(); } catch {} throw new Error('USER_CANCELLED'); }
+        const { done, value } = await reader.read();
+        if (done) break;
+        sseBuf += decoder.decode(value, { stream: true });
+        const lines = sseBuf.split('\n');
+        sseBuf = lines.pop() || '';
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line.startsWith('data:')) continue;
+          const payloadStr = line.slice(5).trim();
+          if (!payloadStr || payloadStr === '[DONE]') continue;
+          try {
+            const chunk = JSON.parse(payloadStr);
+            const partsArr = chunk.candidates?.[0]?.content?.parts || [];
+            for (const p of partsArr) {
+              if (p.text) fullText += p.text;
+            }
+            const gChunks = chunk.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+            gChunks.forEach(c => { if (c.web?.uri) allSources.push({ title: c.web.title || 'Web Source', uri: c.web.uri }); });
+            const qNow = countStreamedQuestions(fullText);
+            if (qNow > lastReported) {
+              lastReported = qNow;
+              opts.onStreamCount(qNow);
+            }
+          } catch {}
+        }
+      }
+      return { text: fullText, sources: allSources, modelUsed: model };
     }
 
     let data = {};
@@ -1787,12 +1908,19 @@ async function fetchLiveGroqModels(apiKey) {
   return fallback;
 }
 
-async function callOpenAICompatible({ provider, endpoint, apiKey, model, systemPrompt, userPrompt, jsonMode, extraHeaders, signal }) {
+function countStreamedQuestions(buf) {
+  // Count each MCQ as soon as its 4 options array completes in the live JSON stream!
+  const m = buf.match(/"(?:o|options)"\s*:\s*\[[^\]]*\]/g);
+  return m ? m.length : 0;
+}
+
+async function callOpenAICompatible({ provider, endpoint, apiKey, model, systemPrompt, userPrompt, jsonMode, extraHeaders, signal, onStreamCount }) {
   const headers = {
     'Content-Type': 'application/json',
     'Authorization': 'Bearer ' + apiKey,
     ...(extraHeaders || {})
   };
+  const wantStream = typeof onStreamCount === 'function';
 
   for (const useJsonFmt of (jsonMode ? [true, false] : [false])) {
     const body = {
@@ -1804,25 +1932,68 @@ async function callOpenAICompatible({ provider, endpoint, apiKey, model, systemP
       ]
     };
     if (useJsonFmt) body.response_format = { type: 'json_object' };
+    if (wantStream) body.stream = true;
 
     const res = await fetchWithTimeout(endpoint, {
       method: 'POST',
       headers,
       body: JSON.stringify(body)
-    }, 45000, signal);
+    }, 55000, signal);
 
     if (res.status === 429 || res.status === 503) {
       const err = new Error(`${provider} ${res.status}`);
       err.code = res.status;
       throw err;
     }
-    const data = await res.json().catch(() => ({}));
+
     if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
       if (res.status === 400 && useJsonFmt) continue;
       const err = new Error(data.error?.message || `${provider} ${res.status}`);
       err.code = res.status;
       throw err;
     }
+
+    const ctype = (res.headers.get('content-type') || '').toLowerCase();
+    if (wantStream && ctype.includes('text/event-stream') && res.body) {
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let sseBuf = '';
+      let fullText = '';
+      let lastReported = 0;
+
+      while (true) {
+        if (signal?.aborted) { try { reader.cancel(); } catch {} throw new Error('USER_CANCELLED'); }
+        const { done, value } = await reader.read();
+        if (done) break;
+        sseBuf += decoder.decode(value, { stream: true });
+        const lines = sseBuf.split('\n');
+        sseBuf = lines.pop() || '';
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line.startsWith('data:')) continue;
+          const payloadStr = line.slice(5).trim();
+          if (!payloadStr || payloadStr === '[DONE]') continue;
+          try {
+            const chunk = JSON.parse(payloadStr);
+            const delta = chunk.choices?.[0]?.delta?.content;
+            if (delta) {
+              fullText += delta;
+              const qNow = countStreamedQuestions(fullText);
+              if (qNow > lastReported) {
+                lastReported = qNow;
+                onStreamCount(qNow);
+              }
+            }
+          } catch {}
+        }
+      }
+      if (!fullText.trim()) throw new Error(`${provider} empty stream`);
+      return { text: fullText, sources: [], modelUsed: `${provider}/${model.split('/').pop()}` };
+    }
+
+    // Standard non-stream JSON fallback
+    const data = await res.json().catch(() => ({}));
     const text = data.choices?.[0]?.message?.content || '';
     if (!text) throw new Error(`${provider} empty response`);
     return { text, sources: [], modelUsed: `${provider}/${model.split('/').pop()}` };
@@ -1952,7 +2123,8 @@ async function callMultiAIText(systemPrompt, userPrompt, opts = {}) {
           systemPrompt,
           userPrompt,
           jsonMode: !!opts.jsonMode,
-          signal: opts.signal
+          signal: opts.signal,
+          onStreamCount: opts.onStreamCount
         });
       } catch (err) {
         if (err.message === 'USER_CANCELLED') throw err;
@@ -1972,7 +2144,8 @@ async function callMultiAIText(systemPrompt, userPrompt, opts = {}) {
       preferredKeyIdx: opts.workerIdx ?? 0,
       signal: opts.signal,
       onModel: opts.onModel,
-      onStatus: opts.onStatus
+      onStatus: opts.onStatus,
+      onStreamCount: opts.onStreamCount
     });
   }
 
@@ -2086,16 +2259,39 @@ async function generateTest() {
   activeGenAbort = new AbortController();
   const signal = activeGenAbort.signal;
 
+  const pDoneBadge = document.getElementById('genDoneBadge');
+  const pLeftBadge = document.getElementById('genLeftBadge');
+  const pTimerBadge = document.getElementById('genTimerBadge');
+
+  const expectedTotalQs = totalCap > 0 ? totalCap : (totalPagesToScan * qPerPage);
   const tStart = Date.now();
   let activeModelLabel = 'Multi-AI Pool';
-  let totalGeneratedSoFar = 0;
+  let liveDoneQs = 0;
+
+  function refreshLiveProgressUI(statusMsg = null) {
+    const shownDone = Math.min(expectedTotalQs, liveDoneQs);
+    const leftQs = Math.max(0, expectedTotalQs - shownDone);
+    const pct = liveDoneQs > 0
+      ? Math.min(99, 10 + Math.round((shownDone / Math.max(1, expectedTotalQs)) * 89))
+      : null;
+    if (pct !== null) {
+      pBar.style.width = pct + '%';
+      pPct.textContent = pct + '%';
+    }
+    if (pDoneBadge) pDoneBadge.textContent = `✅ Ban Chuke: ${shownDone} / ${expectedTotalQs} Qs`;
+    if (pLeftBadge) pLeftBadge.textContent = `⏳ Bache Hain: ${leftQs} Qs`;
+    if (statusMsg) pTxt.textContent = statusMsg;
+    pMeta.textContent = `Active AI: ${activeModelLabel}`;
+  }
+
+  refreshLiveProgressUI(`Phase 1: ${totalPagesToScan} pages locally scan ho rahe hain...`);
   let elapsedTimer = setInterval(() => {
     const sec = Math.floor((Date.now() - tStart) / 1000);
-    pMeta.textContent = `⏱ ${sec}s • AI: ${activeModelLabel} • Ready: ${totalGeneratedSoFar} Qs`;
-  }, 400);
+    if (pTimerBadge) pTimerBadge.textContent = `⏱ ${sec}s`;
+    pMeta.textContent = `Active AI: ${activeModelLabel}`;
+  }, 300);
 
   try {
-    pTxt.textContent = `Phase 1: ${totalPagesToScan} pages locally scan ho rahe hain...`;
     pBar.style.width = '5%';
     pPct.textContent = '5%';
 
@@ -2162,8 +2358,17 @@ async function generateTest() {
     let completedBatches = 0;
     let completedPages = 0;
     const batchResults = new Array(batches.length);
+    const batchLiveCounts = new Array(batches.length).fill(0);
     const batchErrors = [];
     let nextIdx = 0;
+
+    function updateBatchLiveCount(bIdx, count, pageListStr) {
+      const capForBatch = batches[bIdx].pages.length * perPageTarget;
+      batchLiveCounts[bIdx] = Math.min(capForBatch, Math.max(batchLiveCounts[bIdx], count));
+      liveDoneQs = batchLiveCounts.reduce((a, b) => a + b, 0);
+      const leftNow = Math.max(0, expectedTotalQs - liveDoneQs);
+      refreshLiveProgressUI(`⚡ Live generating (Pg ${pageListStr}): ${Math.min(expectedTotalQs, liveDoneQs)}/${expectedTotalQs} Qs bane • ${leftNow} bache...`);
+    }
 
     async function processBatch(bIdx, wIdx = 0) {
       const b = batches[bIdx];
@@ -2197,7 +2402,8 @@ ${combinedText}`;
           workerIdx: wIdx,
           signal,
           onModel: m => { activeModelLabel = m; },
-          onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; }
+          onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; },
+          onStreamCount: cnt => updateBatchLiveCount(bIdx, cnt, pageListStr)
         });
       } else if (b.mode === 'hybrid') {
         const combinedText = b.pages.map(p => `=== PAGE ${p.pageNum} ===\n${p.structuredText.slice(0, 3000)}`).join('\n\n');
@@ -2213,7 +2419,8 @@ Sirf JSON array dein: [{"p":${b.pages[0].pageNum},"q":"Sawal","o":["A","B","C","
           preferredKeyIdx: wIdx,
           signal,
           onModel: m => { activeModelLabel = m; },
-          onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; }
+          onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; },
+          onStreamCount: cnt => updateBatchLiveCount(bIdx, cnt, pageListStr)
         });
       } else {
         const prompt = `Expert Hindi OCR reader + SSC/UPSSSC paper setter banein (${subjectLabel}). Ye ${b.pages.length} SCANNED PDF pages hain (Pages ${pageListStr}).
@@ -2230,7 +2437,8 @@ Coaching naam/watermark chhodein. Sirf JSON array dein:
           preferredKeyIdx: wIdx,
           signal,
           onModel: m => { activeModelLabel = m; },
-          onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; }
+          onStatus: s => { pTxt.textContent = `Pages ${pageListStr}: ${s}`; },
+          onStreamCount: cnt => updateBatchLiveCount(bIdx, cnt, pageListStr)
         });
       }
 
@@ -2256,13 +2464,12 @@ Coaching naam/watermark chhodein. Sirf JSON array dein:
       });
 
       batchResults[bIdx] = mapped;
-      totalGeneratedSoFar += mapped.length;
+      batchLiveCounts[bIdx] = mapped.length;
+      liveDoneQs = batchLiveCounts.reduce((a, b) => a + b, 0);
       completedBatches++;
       completedPages += b.pages.length;
-      const pct = Math.min(98, 12 + Math.round((completedBatches / batches.length) * 86));
-      pBar.style.width = pct + '%';
-      pPct.textContent = pct + '%';
-      pTxt.textContent = `⚡ ${completedPages}/${totalPagesToScan} Pages done (${totalGeneratedSoFar} MCQs via ${resp.modelUsed})...`;
+      const leftNow = Math.max(0, expectedTotalQs - liveDoneQs);
+      refreshLiveProgressUI(`⚡ ${completedPages}/${totalPagesToScan} Pages done • ${liveDoneQs} Qs bane • ${leftNow} bache (${resp.modelUsed})`);
     }
 
     async function worker(wIdx) {
@@ -2294,6 +2501,9 @@ Coaching naam/watermark chhodein. Sirf JSON array dein:
 
     pBar.style.width = '100%';
     pPct.textContent = '100%';
+    if (pDoneBadge) pDoneBadge.textContent = `✅ Ban Chuke: ${allQuestions.length} / ${allQuestions.length} Qs`;
+    if (pLeftBadge) pLeftBadge.textContent = `⏳ Bache Hain: 0 Qs`;
+    pTxt.textContent = `✅ Poora test ready hai! Khul raha hai...`;
     const totalSec = ((Date.now() - tStart) / 1000).toFixed(1);
 
     const scanParts = [];
