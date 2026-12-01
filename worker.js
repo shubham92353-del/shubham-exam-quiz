@@ -898,6 +898,7 @@ async function handleCloudAuthAndSync(url, request, env) {
       tests: Array.isArray(body.data.tests) ? body.data.tests : [],
       mistakes: Array.isArray(body.data.mistakes) ? body.data.mistakes : [],
       bookmarks: Array.isArray(body.data.bookmarks) ? body.data.bookmarks : [],
+      results: Array.isArray(body.data.results) ? body.data.results : [],
       deletedIds: (body.data.deletedIds && typeof body.data.deletedIds === 'object') ? body.data.deletedIds : {},
       progressMap: (body.data.progressMap && typeof body.data.progressMap === 'object') ? body.data.progressMap : {},
       dailyLog: (body.data.dailyLog && typeof body.data.dailyLog === 'object') ? body.data.dailyLog : null,
@@ -931,7 +932,7 @@ export default {
       const kvCodes = await getKvAccessCodes(env);
       return jsonRes({
         ok: true,
-        service: 'Shubham Exam Quiz Pro Server v19',
+        service: 'Shubham Exam Quiz Pro Server v20',
         owner: OWNER_NAME,
         codesConfigured: splitList(env.ACCESS_CODES).length > 0 || kvCodes.length > 0,
         cloudSyncReady: !!env.QUIZ_SYNC_KV,

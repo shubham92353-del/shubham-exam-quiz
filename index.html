@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v19.0 Ultimate Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v20.0 Combined Results Pro | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -845,6 +845,69 @@
     body[data-theme="light"] .tts-btn { color: #0369a1; }
     .katex { font-size: 1.06em; }
 
+        /* v20.0 COMBINED RESULTS, 4-OPTIONS DRAWER & TTS TOGGLE STYLES */
+    .nav-bar { max-width: 660px; padding: 5px 4px; left: 8px; right: 8px; }
+    .nav-btn { padding: 4px 4px; font-size: 0.64rem; gap: 2px; min-width: 48px; }
+    .nav-ico { width: 28px; height: 24px; border-radius: 9px; }
+    .nav-ico svg { width: 15px; height: 15px; }
+    .tts-btn.speaking {
+      background: linear-gradient(145deg, rgba(239,68,68,.85), rgba(185,28,28,.85));
+      border-color: rgba(254,202,202,.7); color: #fff;
+      box-shadow: 0 0 12px rgba(239,68,68,.45);
+    }
+    .res-opts-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      margin: 8px 0 4px;
+    }
+    .res-opts-toggle {
+      background: var(--card2); border: 1px solid var(--glass-border-soft); color: var(--text);
+      border-radius: 999px; padding: 4px 11px; font-size: 0.74rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: var(--glass-rim-sm); transition: .15s;
+    }
+    .res-opts-toggle:hover { border-color: #93c5fd; }
+    .res-opts-toggle:active { transform: scale(0.95); }
+    .res-opts-all-btn {
+      background: rgba(56,189,248,.16); border: 1px solid rgba(125,211,252,.45); color: #7dd3fc;
+      border-radius: 999px; padding: 4px 10px; font-size: 0.71rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      transition: .15s;
+    }
+    .res-opts-all-btn.active {
+      background: linear-gradient(145deg, rgba(34,197,94,.85), rgba(21,128,61,.85));
+      border-color: rgba(255,255,255,.5); color: #fff;
+    }
+    body[data-theme="light"] .res-opts-all-btn { color: #0369a1; background: rgba(14,165,233,.12); }
+    body[data-theme="light"] .res-opts-all-btn.active { color: #fff; }
+    .res-opts-list {
+      margin: 6px 0 9px; padding: 8px; border-radius: 14px;
+      background: var(--panel-soft); border: 1px solid var(--glass-border-soft);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .res-opt-row {
+      display: flex; align-items: flex-start; gap: 8px; padding: 7px 10px;
+      border-radius: 11px; font-size: 0.84rem;
+      background: var(--card2); border: 1px solid var(--glass-border-soft);
+    }
+    .res-opt-row.ro-correct {
+      background: rgba(34,197,94,.20); border-color: rgba(74,222,128,.62); color: var(--text); font-weight: 700;
+    }
+    .res-opt-row.ro-wrong {
+      background: rgba(239,68,68,.20); border-color: rgba(248,113,113,.62); color: var(--text); font-weight: 700;
+    }
+    .combine-sticky-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 15px; margin-bottom: 11px;
+      background: linear-gradient(135deg, rgba(59,130,246,.24), rgba(168,85,247,.20));
+      border: 1.5px solid rgba(147,197,253,.52);
+    }
+    .group-combine-card {
+      padding: 11px 12px; border-radius: 15px; margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(16,185,129,.16), rgba(59,130,246,.14));
+      border: 1px solid rgba(134,239,172,.45);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
     table.mini-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
     table.mini-tbl th, table.mini-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
     table.mini-tbl th { color: var(--muted); font-weight: 600; }
@@ -866,7 +929,7 @@
       </div>
       <div class="brand-text">
         <div class="brand-title">Shubham Exam Quiz Pro</div>
-        <div class="brand-owner">Owner: Shubham Patel • v19.0 Ultimate Pro</div>
+        <div class="brand-owner">Owner: Shubham Patel • v20.0 Combined Results Pro</div>
       </div>
     </div>
     <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
@@ -907,7 +970,7 @@
       <div>
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
           <span id="fcMetaBadge" class="badge b-amber">Topic</span>
-          <button type="button" class="tts-btn" onclick="speakFlashcardCurrent()">🔊 Listen</button>
+          <button type="button" id="btnFcTts" class="tts-btn" data-tts-key="fc" onclick="speakFlashcardCurrent()">🔊 Listen</button>
         </div>
         <div id="fcQuestion" class="fc-q"></div>
       </div>
@@ -1620,6 +1683,39 @@
     </div>
   </section>
 
+  <!-- SCREEN 3B: RESULTS HUB & MULTI-PART RESULT COMBINER -->
+  <section id="sec-results" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <h2 style="margin:0;" class="h-title-row">
+          <span class="lg-ico lg-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+          <span data-i18n="rhub_title">Results & Combine Multi-Part Tests</span>
+        </h2>
+        <div class="row" style="gap:6px;">
+          <span id="resultsHubCountBadge" class="badge b-blue">0 Results</span>
+          <button type="button" class="btn btn-sm btn-red" onclick="clearAllSavedResults()" data-i18n="btn_clear_all">🗑️ Clear All</button>
+        </div>
+      </div>
+      <p class="small-muted" style="margin-bottom:10px;" data-i18n="rhub_desc">Kisi bhi badi PDF (jaise 300 pages: 1-100, 101-200, 201-300) ke alag-alag parts ke results ko select karke 1 click mein Combine Final Result dekhein!</p>
+
+      <!-- AUTO-GROUPED SAME-PDF MULTI-PART QUICK COMBINE -->
+      <div id="resultsAutoGroupsWrap"></div>
+
+      <!-- MANUAL MULTI-SELECT COMBINE ACTION BAR -->
+      <div id="combineActionBar" class="combine-sticky-bar">
+        <div class="row" style="gap:6px;">
+          <strong id="combineSelectedCountText" style="font-size:0.83rem;">0 Selected</strong>
+          <button type="button" class="img-ctl-btn" onclick="selectAllVisibleResults(true)" data-i18n="rhub_sel_all">Select All</button>
+          <button type="button" class="img-ctl-btn" onclick="selectAllVisibleResults(false)" data-i18n="rhub_clr_sel">Clear</button>
+        </div>
+        <button id="btnCombineSelected" type="button" class="btn btn-sm btn-green" onclick="combineSelectedResults()" disabled data-i18n="rhub_combine_btn">📊 Combine Selected Results</button>
+      </div>
+
+      <div class="search-bar-wrap"><span class="search-bar-ico">🔍</span><input type="text" id="searchResultsHub" oninput="renderResultsHub()" data-i18n-ph="ph_srch_res" placeholder="Search Results by PDF / Sheet / Pages..." /></div>
+      <div id="resultsHubList"></div>
+    </div>
+  </section>
+
   <!-- SCREEN 4: RESULT & LIVE INTERNET EXPLANATION -->
   <section id="sec-result" class="hidden">
     <div class="card">
@@ -1628,10 +1724,16 @@
         <div class="row">
           <button class="btn btn-sm btn-purple" onclick="openResultQMap()" data-i18n="res_qmap">🧭 Q-Jump Map</button>
           <button class="btn btn-sm btn-red" onclick="deleteCurrentResultTest()" data-i18n="res_del">🗑️ Delete Test</button>
+          <button class="btn btn-sm btn-outline" onclick="switchTab('results')" data-i18n="btn_all_res">📊 Results</button>
           <button class="btn btn-sm btn-outline" onclick="switchTab('library')" data-i18n="btn_home">Home</button>
         </div>
       </div>
       <div id="resultStats" class="grid2"></div>
+
+      <div id="combinedPartsWrap" class="hidden" style="margin-top:14px;">
+        <h2 style="font-size:.88rem; color:#86efac; margin-bottom:6px;" data-i18n="res_parts_perf">🔗 Combined Parts Summary</h2>
+        <table class="mini-tbl"><thead><tr><th data-i18n="th_part">Test Part</th><th data-i18n="th_total">Total</th><th data-i18n="lbl_sahi">Correct</th><th data-i18n="lbl_galat">Wrong</th><th data-i18n="lbl_score">Score</th></tr></thead><tbody id="combinedPartsBody"></tbody></table>
+      </div>
 
       <div style="margin-top:14px;">
         <h2 style="font-size:.88rem; color:var(--muted); margin-bottom:6px;" data-i18n="res_page_perf">📄 Page-Wise Performance</h2>
@@ -1863,7 +1965,7 @@
             <label data-i18n="lbl_api_step2">Step 2: AI Provider (Key paste karte hi auto-select hoga)</label>
             <select id="newApiProvider" onchange="onProviderChoiceChange()">
               <optgroup label="🔥 100% Free & Ultra-Fast AIs (No Card)">
-                <option value="groq">🔥 Groq (Free 14,400/day — console.groq.com/keys)</option>
+                <option value="groq">🔥 Groq Cloud (Fast Llama/Qwen Free 14,400/day — console.groq.com)</option>
                 <option value="gemini">🔵 Gemini (Free OCR + Search — aistudio.google.com)</option>
                 <option value="github">🐙 GitHub Models (FREE GPT-4o / Grok / DeepSeek!)</option>
                 <option value="cerebras">⚡ Cerebras (World's Fastest Free AI)</option>
@@ -1876,7 +1978,7 @@
               </optgroup>
               <optgroup label="👑 Top-Class Flagship AIs">
                 <option value="openai">🤖 ChatGPT / OpenAI (GPT-4o / GPT-4.1 / GPT-5)</option>
-                <option value="xai">⚡ Grok (xAI Latest)</option>
+                <option value="xai">⚡ Grok by xAI (Elon Musk — console.x.ai)</option>
                 <option value="perplexity">🌐 Perplexity Sonar (Live Web Search)</option>
                 <option value="claude">🧠 Claude (Anthropic)</option>
                 <option value="deepseek">🐋 DeepSeek (V3 / R1)</option>
@@ -1935,7 +2037,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v19.0 Ultimate Pro • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v20.0 Combined Results Pro • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1951,6 +2053,10 @@
   <button class="nav-btn" data-tab="sheets" onclick="hapticTap(); switchTab('sheets')">
     <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
     <span data-i18n="nav_sheets">Sheets</span>
+  </button>
+  <button class="nav-btn" data-tab="results" onclick="hapticTap(); switchTab('results')">
+    <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+    <span data-i18n="nav_results">Results</span>
   </button>
   <button class="nav-btn" data-tab="history" onclick="hapticTap(); switchTab('history')">
     <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
@@ -1968,13 +2074,13 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v19.0 Ultimate Pro';
+const APP_VERSION = 'v20.0 Combined Results Pro';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 // ==================== INDEXEDDB STORAGE (AUTO-UPGRADEABLE) ====================
 const DB_NAME = 'ShubhamExamQuizDB_v2';
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 let db = null;
 
 function openDB() {
@@ -1989,12 +2095,13 @@ function openDB() {
       if (!d.objectStoreNames.contains('mistakes')) d.createObjectStore('mistakes', { keyPath: 'id' });
       if (!d.objectStoreNames.contains('history')) d.createObjectStore('history', { keyPath: 'id' });
       if (!d.objectStoreNames.contains('imgcache')) d.createObjectStore('imgcache', { keyPath: 'key' });
+      if (!d.objectStoreNames.contains('results')) d.createObjectStore('results', { keyPath: 'id' });
     };
     req.onsuccess = e => { db = e.target.result; resolve(db); };
     req.onerror = e => reject(e.target.error);
   });
 }
-const CLOUD_SYNC_STORES = new Set(['history', 'tests', 'mistakes', 'bookmarks']);
+const CLOUD_SYNC_STORES = new Set(['history', 'tests', 'mistakes', 'bookmarks', 'results']);
 let _suppressCloudAutoPush = false;
 function dbPut(store, val) {
   return new Promise((res, rej) => {
@@ -2119,6 +2226,12 @@ function cycleTheme() {
 // ==================== 3-LANGUAGE SWITCHER (100% FULL APP: HINGLISH / हिंदी / ENGLISH — 0 API) ====================
 const I18N = {
   hinglish: {
+    nav_results: 'Results', btn_all_res: '📊 Results',
+    rhub_title: 'Results & Combine Multi-Part Tests',
+    rhub_desc: 'Kisi bhi badi PDF (jaise 300 pages: 1-100, 101-200, 201-300) ke alag-alag parts ke results ko select karke 1 click mein Combine Final Result dekhein!',
+    rhub_sel_all: 'Select All', rhub_clr_sel: 'Clear', rhub_combine_btn: '📊 Combine Selected Results',
+    ph_srch_res: 'Results search karein (PDF / Sheet / Pages)...',
+    res_parts_perf: '🔗 Combined Parts Summary', th_part: 'Test Part',
     btn_edit_goal: '⚙️ Goal', ch_detected: '📑 Detected Chapters (1-Tap Page Range):',
     ph_srch_lib: 'Library mein PDF search karein...', ph_srch_sh: 'MCQ Sheets search karein...',
     ph_srch_hist: 'History search karein (PDF / Sheet)...', ph_srch_vt: 'Saved Tests search karein...',
@@ -2256,6 +2369,12 @@ const I18N = {
     img_not_found: 'Wikipedia/Wikidata par is exact topic ki real photo uplabdh nahi hai (galat/unrelated photo block kar di gayi hai).'
   },
   hi: {
+    nav_results: 'परिणाम', btn_all_res: '📊 परिणाम',
+    rhub_title: 'परिणाम व मल्टी-पार्ट रिजल्ट कंबाइनर',
+    rhub_desc: 'किसी भी बड़ी PDF (जैसे 300 पेज: 1-100, 101-200, 201-300) के अलग-अलग भागों के परिणामों को चुनकर 1 क्लिक में संयुक्त अंतिम परिणाम देखें!',
+    rhub_sel_all: 'सभी चुनें', rhub_clr_sel: 'साफ़ करें', rhub_combine_btn: '📊 चुने गए परिणाम जोड़ें',
+    ph_srch_res: 'परिणाम खोजें (PDF / शीट / पेज)...',
+    res_parts_perf: '🔗 संयुक्त भाग सारांश (Parts Summary)', th_part: 'टेस्ट भाग',
     btn_edit_goal: '⚙️ लक्ष्य', ch_detected: '📑 पहचाने गए अध्याय (1-टैप पेज चुनें):',
     ph_srch_lib: 'लाइब्रेरी में PDF खोजें...', ph_srch_sh: 'MCQ शीट्स खोजें...',
     ph_srch_hist: 'इतिहास खोजें (PDF / शीट)...', ph_srch_vt: 'सेव टेस्ट खोजें...',
@@ -2393,6 +2512,12 @@ const I18N = {
     img_not_found: 'इस सटीक विषय की वास्तविक फ़ोटो Wikipedia/Wikidata पर उपलब्ध नहीं है (असंबंधित फ़ोटो ब्लॉक कर दी गई है)।'
   },
   en: {
+    nav_results: 'Results', btn_all_res: '📊 Results',
+    rhub_title: 'Results & Combine Multi-Part Tests',
+    rhub_desc: 'Combine results from multiple parts of a large PDF (e.g., Pages 1–100 + 101–200 + 201–300) into one unified Final Result in 1 click!',
+    rhub_sel_all: 'Select All', rhub_clr_sel: 'Clear', rhub_combine_btn: '📊 Combine Selected Results',
+    ph_srch_res: 'Search Results by PDF / Sheet / Pages...',
+    res_parts_perf: '🔗 Combined Parts Summary', th_part: 'Test Part',
     btn_edit_goal: '⚙️ Goal', ch_detected: '📑 Detected Chapters (1-Tap Page Range):',
     ph_srch_lib: 'Search PDFs in Library...', ph_srch_sh: 'Search MCQ Sheets...',
     ph_srch_hist: 'Search History (PDF / Sheet)...', ph_srch_vt: 'Search Saved Tests...',
@@ -2573,6 +2698,7 @@ function setUILanguage(lang) {
   if (!document.getElementById('sec-sheets').classList.contains('hidden')) renderSheetsLibrary();
   if (!document.getElementById('sec-history').classList.contains('hidden')) renderHistory();
   if (!document.getElementById('sec-vault').classList.contains('hidden')) renderVault();
+  if (!document.getElementById('sec-results').classList.contains('hidden')) renderResultsHub();
   const gSel = document.getElementById('guideLangSelect');
   if (gSel) gSel.value = clean;
   if (!document.getElementById('appGuideModal').classList.contains('hidden')) renderAppGuideModal();
@@ -3722,7 +3848,7 @@ function renderRealImageBoxHTML(uid, ctx, box, hit, primarySubject, gImgUrl) {
   const pIdx = (hit.activeIdx || 0) % photos.length;
   const curP = photos[pIdx];
   const safeTitle = escHtml(curP.caption || hit.title).replace(/'/g, '&#39;');
-  const noteTxt = hit.customNote || (hit.isAiGenerated ? `"${primarySubject}" ka exact question-answer reference AI Visual banaya gaya hai (real photos ke liye niche Unsplash / Getty / Google Images tap karein).` : '');
+  const noteTxt = hit.customNote || (hit.isAiGenerated ? tl(`"${primarySubject}" ka exact reference AI Visual banaya gaya hai.`, `"${primarySubject}" का सटीक संदर्भ AI चित्र बनाया गया है।`, `Exact reference AI Visual generated for "${primarySubject}".`) : '');
   const tagNote = noteTxt ? `<div class="real-img-note">ℹ️ ${escHtml(noteTxt)}</div>` : '';
   const nextBtn = photos.length > 1
     ? `<button type="button" class="img-ctl-btn" onclick="cycleRealImagePhoto('${escHtml(uid)}','${ctx}')">🔄 ${pIdx + 1}/${photos.length}</button>`
@@ -3778,7 +3904,7 @@ async function forceAiGenerateVisual(uid, ctx = 'res', explicitEngine = null) {
   const gImgUrl = getGoogleImagesUrl(q);
   const engLabel = chosenEngine === 'auto' ? 'Top Multi-AI (Seedream / GPT / FLUX / Gemini)' : chosenEngine.toUpperCase();
   box.classList.remove('hidden');
-  box.innerHTML = `<div class="real-img-head"><span>🎨 "${escHtml(primarySubject)}" ka exact AI Visual (${escHtml(engLabel)}) generate ho raha hai...</span></div>`;
+  box.innerHTML = `<div class="real-img-head"><span>🎨 ${tl(`"${escHtml(primarySubject)}" ka exact AI Visual (${escHtml(engLabel)}) generate ho raha hai...`, `"${escHtml(primarySubject)}" का AI चित्र (${escHtml(engLabel)}) बन रहा है...`, `Generating exact AI Visual for "${escHtml(primarySubject)}" (${escHtml(engLabel)})...`)}</span></div>`;
 
   const aiHit = await generateFastAIImageForQuestion(q, chosenEngine);
   if (aiHit && aiHit.imgUrl) {
@@ -4231,7 +4357,8 @@ function extractJsonArray(rawText) {
 
 // ==================== NAVIGATION & SETTINGS ====================
 function switchTab(tab) {
-  ['library','sheets','history','exam','result','vault','settings'].forEach(id => {
+  if (typeof stopSpeakingTTS === 'function') stopSpeakingTTS(false);
+  ['library','sheets','results','history','exam','result','vault','settings'].forEach(id => {
     document.getElementById('sec-' + id).classList.toggle('hidden', id !== tab);
   });
   document.getElementById('bottomNav').classList.toggle('hidden', tab === 'exam');
@@ -4239,12 +4366,13 @@ function switchTab(tab) {
   if (qMapBtn) qMapBtn.classList.toggle('hidden', tab !== 'result' || !lastResultState);
   const infoBtn = document.getElementById('btnHomeInfo');
   if (infoBtn) infoBtn.classList.toggle('hidden', tab !== 'library');
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab || (tab === 'result' && b.dataset.tab === 'results')));
   window.scrollTo(0, 0);
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
   if (tab === 'library') renderLibrary();
   if (tab === 'sheets') renderSheetsLibrary();
+  if (tab === 'results') renderResultsHub();
   if (tab === 'history') renderHistory();
   if (tab === 'vault') renderVault();
   if (tab === 'settings') { renderApiVault(); autoVerifyUncheckedKeysSilent(); }
@@ -4262,7 +4390,7 @@ function updateApiStatus() {
     if (lockBox) lockBox.classList.remove('hidden');
     if (formWrap) formWrap.classList.add('hidden');
     if (metaEl) {
-      metaEl.textContent = `Owner: ${APP_OWNER} • Active AIs: ${sharedProvidersList.join(', ') || 'Ready'} (Server Link & Code Hidden)`;
+      metaEl.textContent = tl(`Owner: ${APP_OWNER} • Active AIs: ${sharedProvidersList.join(', ') || 'Ready'} (Server Link & Code Hidden)`, `ओनर: ${APP_OWNER} • सक्रिय AI: ${sharedProvidersList.join(', ') || 'तैयार'} (सर्वर लिंक व कोड सुरक्षित)`, `Owner: ${APP_OWNER} • Active AIs: ${sharedProvidersList.join(', ') || 'Ready'} (Server Link & Code Hidden)`);
     }
     if (document.getElementById('inpProxyUrl')) document.getElementById('inpProxyUrl').value = '';
     if (document.getElementById('inpAccessCode')) document.getElementById('inpAccessCode').value = '';
@@ -5266,7 +5394,7 @@ async function generateSheetQuiz() {
     const pct = liveDone > 0 ? Math.min(99, 10 + Math.round((shown / Math.max(1, totalTargetQs)) * 89)) : null;
     if (pct !== null) { pBar.style.width = pct + '%'; pPct.textContent = pct + '%'; }
     pDone.textContent = `✅ Ready: ${shown} / ${totalTargetQs} Qs`;
-    pLeft.textContent = `⏳ Bache: ${left} Qs`;
+    pLeft.textContent = `⏳ ${tl('Bache', 'शेष', 'Left')}: ${left} Qs`;
     if (pSpeed) pSpeed.textContent = `⚡ ${qps.toFixed(1)} Qs/s`;
     if (msg) pTxt.textContent = msg;
     pMeta.textContent = `Engine: ${activeAiLbl}`;
@@ -5536,9 +5664,9 @@ Return ONLY compact JSON: {"questions":[{"n":1,"p":1,"q":"Exact question","o":["
     const totalSec = ((Date.now() - tStart) / 1000).toFixed(2);
     pBar.style.width = '100%'; pPct.textContent = '100%';
     pDone.textContent = `✅ Ready: ${allQuestions.length} / ${allQuestions.length} Qs`;
-    pLeft.textContent = `⏳ Bache: 0 Qs`;
+    pLeft.textContent = `⏳ ${tl('Bache', 'शेष', 'Left')}: 0 Qs`;
     if (pSpeed) pSpeed.textContent = `⚡ ${(allQuestions.length / Math.max(0.1, Number(totalSec))).toFixed(1)} Qs/s`;
-    pTxt.textContent = `⚡ ${totalSec}s mein Peak Ready! Khul raha hai...`;
+    pTxt.textContent = tl(`⚡ ${totalSec}s mein Peak Ready! Khul raha hai...`, `⚡ ${totalSec}s में तैयार! खुल रहा है...`, `⚡ Ready in ${totalSec}s! Opening...`);
 
     let finalTotalSec = 0;
     let finalPerQSec = 0;
@@ -5721,7 +5849,7 @@ function handleAccessRevoked(msg) {
   const inpUrl = document.getElementById('inpProxyUrl');
   if (inpUrl) inpUrl.value = '';
   const infoEl = document.getElementById('sharedProvidersInfo');
-  if (infoEl) infoEl.textContent = '❌ Shared Access band ho gaya hai. Ab neeche apni khud ki API keys dalein.';
+  if (infoEl) infoEl.textContent = tl('❌ Shared Access band ho gaya hai. Ab neeche apni khud ki API keys dalein.', '❌ शेयर्ड एक्सेस बंद हो गया है। नीचे अपनी API कुंजियाँ डालें।', '❌ Shared Access revoked. Add your own free API keys below.');
   updateApiStatus();
   const modalMsg = document.getElementById('revokedModalMsg');
   if (modalMsg && msg) modalMsg.textContent = msg;
@@ -5828,7 +5956,7 @@ function disconnectSharedAccess() {
   sharedProvidersList = [];
   if (document.getElementById('inpAccessCode')) document.getElementById('inpAccessCode').value = '';
   if (document.getElementById('inpProxyUrl')) document.getElementById('inpProxyUrl').value = '';
-  document.getElementById('sharedProvidersInfo').textContent = 'Shared Pass disconnect ho gaya. Ab aap apni khud ki API keys use kar sakte hain.';
+  document.getElementById('sharedProvidersInfo').textContent = tl('Shared Pass disconnect ho gaya. Ab aap apni khud ki API keys use kar sakte hain.', 'शेयर्ड पास डिस्कनेक्ट हो गया। अब आप अपनी API कुंजियाँ उपयोग कर सकते हैं।', 'Shared Pass disconnected. You can now use your own API keys.');
   updateApiStatus();
   toast(tl('Shared Access band kiya gaya. Own Keys mode active!', 'शेयर्ड एक्सेस बंद किया गया। अपनी API कुंजी मोड सक्रिय!', 'Shared Access disconnected. Own Keys mode active!'));
 }
@@ -6720,8 +6848,8 @@ async function generateTest() {
       pBar.style.width = pct + '%';
       pPct.textContent = pct + '%';
     }
-    if (pDoneBadge) pDoneBadge.textContent = `✅ Ban Chuke: ${shownDone} / ${expectedTotalQs} Qs`;
-    if (pLeftBadge) pLeftBadge.textContent = `⏳ Bache: ${leftQs} Qs${etaSec !== null && leftQs > 0 ? ' (~' + etaSec + 's)' : ''}`;
+    if (pDoneBadge) pDoneBadge.textContent = `✅ ${tl('Ban Chuke', 'तैयार', 'Done')}: ${shownDone} / ${expectedTotalQs} Qs`;
+    if (pLeftBadge) pLeftBadge.textContent = `⏳ ${tl('Bache', 'शेष', 'Left')}: ${leftQs} Qs${etaSec !== null && leftQs > 0 ? ' (~' + etaSec + 's)' : ''}`;
     if (pSpeedBadge) pSpeedBadge.textContent = `⚡ ${qps.toFixed(1)} Qs/s`;
     if (statusMsg) pTxt.textContent = statusMsg;
     pMeta.textContent = `Active AI: ${activeModelLabel}`;
@@ -6949,9 +7077,9 @@ ${combinedText}`;
 
     pBar.style.width = '100%';
     pPct.textContent = '100%';
-    if (pDoneBadge) pDoneBadge.textContent = `✅ Ban Chuke: ${allQuestions.length} / ${allQuestions.length} Qs`;
-    if (pLeftBadge) pLeftBadge.textContent = `⏳ Bache: 0 Qs`;
-    pTxt.textContent = `✅ Poora test ready hai! Khul raha hai...`;
+    if (pDoneBadge) pDoneBadge.textContent = `✅ ${tl('Ban Chuke', 'तैयार', 'Done')}: ${allQuestions.length} / ${allQuestions.length} Qs`;
+    if (pLeftBadge) pLeftBadge.textContent = `⏳ ${tl('Bache', 'शेष', 'Left')}: 0 Qs`;
+    pTxt.textContent = tl('✅ Poora test ready hai! Khul raha hai...', '✅ पूरा टेस्ट तैयार है! खुल रहा है...', '✅ Full test ready! Opening...');
     const totalSec = ((Date.now() - tStart) / 1000).toFixed(1);
 
     const scanParts = [];
@@ -7599,12 +7727,12 @@ let currentFilter = 'all';
 function openSubmitModal() {
   const c = getPaletteCounts();
   document.getElementById('submitSummaryTable').innerHTML = `
-    <tr><th>Status</th><th>Count</th></tr>
-    <tr><td>Total Questions</td><td><strong>${exam.questions.length}</strong></td></tr>
-    <tr><td>Answered (incl. Ans+Marked)</td><td style="color:var(--green-l);"><strong>${c.ans + c.ansmark}</strong></td></tr>
-    <tr><td>Not Answered / Skipped</td><td style="color:var(--red-l);"><strong>${c.skip}</strong></td></tr>
-    <tr><td>Marked for Review (Unanswered)</td><td style="color:#d8b4fe;"><strong>${c.mark}</strong></td></tr>
-    <tr><td>Not Visited</td><td><strong>${c.notv}</strong></td></tr>
+    <tr><th>${tl('Status', 'स्थिति', 'Status')}</th><th>${tl('Count', 'संख्या', 'Count')}</th></tr>
+    <tr><td>${tl('Total Questions', 'कुल प्रश्न', 'Total Questions')}</td><td><strong>${exam.questions.length}</strong></td></tr>
+    <tr><td>${tl('Answered (incl. Ans+Marked)', 'उत्तर दिए (मार्क सहित)', 'Answered (incl. Ans+Marked)')}</td><td style="color:var(--green-l);"><strong>${c.ans + c.ansmark}</strong></td></tr>
+    <tr><td>${tl('Not Answered / Skipped', 'उत्तर नहीं दिया / छोड़ा', 'Not Answered / Skipped')}</td><td style="color:var(--red-l);"><strong>${c.skip}</strong></td></tr>
+    <tr><td>${tl('Marked for Review (Unanswered)', 'रिव्यू के लिए मार्क', 'Marked for Review (Unanswered)')}</td><td style="color:#d8b4fe;"><strong>${c.mark}</strong></td></tr>
+    <tr><td>${tl('Not Visited', 'नहीं देखे गए', 'Not Visited')}</td><td><strong>${c.notv}</strong></td></tr>
   `;
   document.getElementById('submitModal').classList.remove('hidden');
 }
@@ -7682,7 +7810,43 @@ async function submitExam() {
   }
 
   updateAndGetStudyStreak(true);
-  lastResultState = { testObj: exam.testObj, items, correct, wrong, skipped, posScore, negScore, score, maxScore, acc, totalTime: exam.totalElapsed };
+  const resRecordId = 'res_' + Date.now();
+  lastResultState = {
+    id: resRecordId,
+    testObj: exam.testObj,
+    items,
+    correct, wrong, skipped, posScore, negScore, score, maxScore, acc,
+    totalTime: exam.totalElapsed,
+    posM, negM,
+    createdAt: Date.now(),
+    isCombined: false,
+    partBreakdown: null
+  };
+  resultShowAllOpts = false;
+  resultExpandedOptSet = new Set();
+
+  // Persist complete Result Snapshot to 'results' store for Results Tab + Multi-Part Combining!
+  try {
+    const cleanItems = items.map(it => {
+      const qCopy = { ...it.q };
+      delete qCopy.realImageData; delete qCopy.realImageVer;
+      return { ...it, q: qCopy };
+    });
+    await dbPut('results', {
+      id: resRecordId,
+      testId: exam.testObj.id,
+      title: exam.testObj.title || 'Quiz Result',
+      bookId: exam.testObj.bookId || '',
+      bookName: exam.testObj.bookName || exam.testObj.title || 'Practice Test',
+      pageRange: exam.testObj.pageRange || '',
+      isSheet: !!exam.testObj.isSheetQuiz,
+      createdAt: lastResultState.createdAt,
+      posM, negM,
+      score, maxScore, posScore, negScore, correct, wrong, skipped, acc,
+      totalTime: exam.totalElapsed,
+      items: cleanItems
+    });
+  } catch {}
   exam = null;
 
   switchTab('result');
@@ -7738,6 +7902,33 @@ function renderResultSummary() {
     </div>
   `;
 
+  // Show Combined Parts Summary Table if this is a Multi-Part Combined Result!
+  const cpWrap = document.getElementById('combinedPartsWrap');
+  const cpBody = document.getElementById('combinedPartsBody');
+  if (cpWrap && cpBody) {
+    if (r.isCombined && Array.isArray(r.partBreakdown) && r.partBreakdown.length) {
+      cpWrap.classList.remove('hidden');
+      cpBody.innerHTML = r.partBreakdown.map(pt => `
+        <tr>
+          <td><strong>${escHtml(pt.title)}</strong></td>
+          <td>${pt.total}</td>
+          <td style="color:var(--green-l); font-weight:700;">${pt.correct}</td>
+          <td style="color:var(--red-l); font-weight:700;">${pt.wrong}</td>
+          <td><strong>${pt.score}/${pt.maxScore}</strong> (${pt.acc}%)</td>
+        </tr>`).join('') + `
+        <tr style="background:rgba(59,130,246,.16);">
+          <td><strong>🏆 ${tl('GRAND TOTAL', 'कुल योग', 'GRAND TOTAL')} (${r.partBreakdown.length} Parts)</strong></td>
+          <td><strong>${r.items.length}</strong></td>
+          <td style="color:var(--green-l); font-weight:900;">${r.correct}</td>
+          <td style="color:var(--red-l); font-weight:900;">${r.wrong}</td>
+          <td><strong>${r.score}/${r.maxScore} (${r.acc}%)</strong></td>
+        </tr>`;
+    } else {
+      cpWrap.classList.add('hidden');
+      cpBody.innerHTML = '';
+    }
+  }
+
   const pgMap = {};
   r.items.forEach(it => {
     const p = it.q.pageNo || 0;
@@ -7769,6 +7960,32 @@ function filterResults(type, btn) {
   renderResultList(type);
 }
 
+let resultShowAllOpts = false;
+let resultExpandedOptSet = new Set();
+
+function toggleResultSingleOptions(qIdx) {
+  hapticTap();
+  if (resultShowAllOpts) {
+    // Switching out of All mode: keep all others expanded except this one, or collapse this one
+    resultShowAllOpts = false;
+    resultExpandedOptSet = new Set(lastResultState.items.map(x => x.i).filter(i => i !== qIdx));
+  } else {
+    if (resultExpandedOptSet.has(qIdx)) resultExpandedOptSet.delete(qIdx);
+    else resultExpandedOptSet.add(qIdx);
+  }
+  renderResultList(currentFilter);
+}
+
+function toggleResultApplyOptionsAll() {
+  hapticTap();
+  resultShowAllOpts = !resultShowAllOpts;
+  if (!resultShowAllOpts) resultExpandedOptSet.clear();
+  renderResultList(currentFilter);
+  toast(resultShowAllOpts
+    ? tl('✅ Sabhi questions ke 4 options show kar diye gaye!', '✅ सभी प्रश्नों के चारों विकल्प दिखा दिए गए!', '✅ All 4 options shown for every question!')
+    : tl('ℹ️ Sabhi options collapse kar diye gaye.', 'ℹ️ सभी विकल्प बंद कर दिए गए।', 'ℹ️ Collapsed options for all questions.'));
+}
+
 function renderResultList(filter) {
   const letters = ['A', 'B', 'C', 'D'];
   const list = lastResultState.items.filter(it => {
@@ -7778,7 +7995,7 @@ function renderResultList(filter) {
   });
   const el = document.getElementById('resultReviewList');
   if (!list.length) {
-    el.innerHTML = '<div class="card"><p class="small-muted">Is filter mein koi sawal nahi hai.</p></div>';
+    el.innerHTML = `<div class="card"><p class="small-muted">${tl('Is filter mein koi sawal nahi hai.', 'इस फ़िल्टर में कोई प्रश्न नहीं है।', 'No questions in this filter.')}</p></div>`;
     return;
   }
   el.innerHTML = list.map(it => {
@@ -7787,14 +8004,15 @@ function renderResultList(filter) {
     const stBadge = isCorrect ? `<span class="badge b-green">${t('lbl_sahi')}</span>`
       : it.status === 'wrong' ? `<span class="badge b-red">${t('lbl_galat')}</span>`
       : `<span class="badge b-amber">${t('lbl_skipped')}</span>`;
-    const peekBadge = it.peeked ? '<span class="badge b-purple">Show Answer Used</span>' : '';
+    const peekBadge = it.peeked ? `<span class="badge b-purple">${tl('Show Answer Used', 'उत्तर देखा गया', 'Answer Peeked')}</span>` : '';
+    const partTagBadge = it.partTag ? `<span class="badge b-grey">📑 ${escHtml(it.partTag)}</span>` : '';
     const srcHtml = (q.sources && q.sources.length)
-      ? '<div class="sources">🏛️ Live Sources: ' + q.sources.slice(0,3).map(s => `<a href="${escHtml(s.uri)}" target="_blank">${escHtml(s.title)}</a>`).join(' • ') + '</div>'
+      ? `<div class="sources">🏛️ ${tl('Live Sources', 'लाइव स्रोत', 'Live Sources')}: ` + q.sources.slice(0,3).map(s => `<a href="${escHtml(s.uri)}" target="_blank">${escHtml(s.title)}</a>`).join(' • ') + '</div>'
       : '';
     const gAiUrl = getGoogleAIModeUrl(q);
 
     const sahiTouchCard = `
-      <a class="sahi-ai-card" href="${gAiUrl}" target="_blank" rel="noopener" title="Touch karein — Google AI Mode mein direct free solution (0 API)">
+      <a class="sahi-ai-card" href="${gAiUrl}" target="_blank" rel="noopener" title="${tl('Touch karein — Google AI Mode mein direct free solution (0 API)', 'टच करें — Google AI मोड में सीधा समाधान (0 API)', 'Tap for direct free Google AI Mode solution (0 API)')}">
         <div>
           <div style="font-size:0.74rem; color:#bbf7d0; font-weight:600;">${t('lbl_correct_ans')}</div>
           <div style="font-size:0.95rem; font-weight:800; color:#4ade80;">${letters[q.ans]}) ${renderMathHtml(q.options[q.ans])}</div>
@@ -7802,22 +8020,57 @@ function renderResultList(filter) {
         <span class="sahi-ai-pill">✨ Google AI Mode (0 API)</span>
       </a>`;
 
+    // Expandable All-4-Options Arrow + "Apply to All" Control
+    const optsOpen = resultShowAllOpts || resultExpandedOptSet.has(it.i);
+    const allOptsListHtml = optsOpen ? `
+      <div class="res-opts-list">
+        ${(q.options || []).map((opt, oi) => {
+          const isAns = oi === q.ans;
+          const isUserWrong = (it.uAns === oi && !isAns);
+          const rowCls = isAns ? 'res-opt-row ro-correct' : (isUserWrong ? 'res-opt-row ro-wrong' : 'res-opt-row');
+          const tagMark = isAns ? '✅' : (isUserWrong ? '❌' : '');
+          return `<div class="${rowCls}"><span class="opt-tag" style="min-width:24px;height:24px;font-size:0.74rem;">${letters[oi]}</span><span style="flex:1;">${renderMathHtml(opt)}</span>${tagMark ? `<span>${tagMark}</span>` : ''}</div>`;
+        }).join('')}
+      </div>` : '';
+
+    const optsBarHtml = `
+      <div class="res-opts-bar">
+        <button type="button" class="res-opts-toggle" onclick="toggleResultSingleOptions(${it.i})">
+          <span>${optsOpen ? '▴' : '▾'}</span>
+          <span>${optsOpen
+            ? tl('Hide Options', 'विकल्प छिपाएँ', 'Hide Options')
+            : tl('All 4 Options', 'सभी 4 विकल्प देखें', 'Show All 4 Options')}</span>
+        </button>
+        ${optsOpen ? `<button type="button" class="res-opts-all-btn ${resultShowAllOpts ? 'active' : ''}" onclick="toggleResultApplyOptionsAll()">
+          ${resultShowAllOpts
+            ? tl('✅ Applied to All (Reset)', '✅ सभी पर लागू (हटाएँ)', '✅ Applied to All (Reset)')
+            : tl('⏩ Apply to All', '⏩ सभी प्रश्नों पर लागू करें', '⏩ Apply to All')}
+        </button>` : ''}
+      </div>
+      ${allOptsListHtml}`;
+
     const realImgHtml = buildRealImageSectionHtml(q, 'res');
 
     let expSectionHtml = '';
     if (isCorrect) {
       expSectionHtml = `
         ${realImgHtml}
-        ${q.explanation ? `<div class="exp-box"><strong>⚡ Saved Hindi Explanation:</strong>\n${escHtml(q.explanation)}${srcHtml}</div>` : ''}
+        ${q.explanation ? `<div class="exp-box"><strong>⚡ ${tl('Saved Explanation:', 'सेव व्याख्या:', 'Saved Explanation:')}</strong>\n${escHtml(q.explanation)}${srcHtml}</div>` : ''}
         <details class="opt-inapp-det">
           <summary>${escHtml(t('opt_sahi_inapp'))}</summary>
           ${buildInAppAIPanel(q, "res")}
         </details>`;
     } else {
       expSectionHtml = q.explanation
-        ? `${realImgHtml}<div class="exp-box"><strong>${q.liveVerified ? '🏛️ Live Gov & Web Verified Hindi Explanation:' : '⚡ Instant Hindi Explanation:'}</strong>\n${escHtml(q.explanation)}${srcHtml}${!q.liveVerified ? `<div style="margin-top:8px;"><button class="btn btn-sm btn-outline" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ Live Gov Web Deep Verify</button></div>` : ''}${buildInAppAIPanel(q, "res")}</div>`
-        : `${realImgHtml}<div style="margin-top:8px;"><span class="small-muted" style="display:block; margin-bottom:6px;">⚡ Galat/Skipped explanation live load ho raha hai (ya upar Sahi Jawab touch karke 0-API Google AI Mode dekhein)...</span><button class="btn btn-sm btn-amber" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ In-App Gov + Hindi Explanation Load Karein</button>${buildInAppAIPanel(q, "res")}</div>`;
+        ? `${realImgHtml}<div class="exp-box"><strong>${q.liveVerified
+            ? tl('🏛️ Live Gov & Web Verified Explanation:', '🏛️ सरकारी वेब सत्यापित व्याख्या:', '🏛️ Live Gov & Web Verified Explanation:')
+            : tl('⚡ Instant Explanation:', '⚡ त्वरित व्याख्या:', '⚡ Instant Explanation:')}</strong>\n${escHtml(q.explanation)}${srcHtml}${!q.liveVerified ? `<div style="margin-top:8px;"><button class="btn btn-sm btn-outline" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ ${tl('Live Gov Web Deep Verify', 'सरकारी वेब डीप सत्यापन', 'Live Gov Web Deep Verify')}</button></div>` : ''}${buildInAppAIPanel(q, "res")}</div>`
+        : `${realImgHtml}<div style="margin-top:8px;"><span class="small-muted" style="display:block; margin-bottom:6px;">${tl('⚡ Galat/Skipped explanation live load ho raha hai (ya upar Sahi Jawab touch karke 0-API Google AI Mode dekhein)...', '⚡ गलत/छोड़े गए प्रश्न की व्याख्या लोड हो रही है...', '⚡ Loading explanation for wrong/skipped question (or tap Correct Answer above for 0-API Google AI Mode)...')}</span><button class="btn btn-sm btn-amber" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ ${tl('In-App Gov + Explanation Load Karein', 'इन-ऐप सरकारी व्याख्या लोड करें', 'Load In-App Gov Explanation')}</button>${buildInAppAIPanel(q, "res")}</div>`;
     }
+
+    const ttsKey = `res_${it.i}`;
+    const isSpeakingThis = (_ttsActiveKey === ttsKey);
+    const saveLbl = bookmarkedIds.has(q.uid) ? tl('★ Saved', '★ सेव', '★ Saved') : tl('☆ Save', '☆ सेव', '☆ Save');
 
     return `
       <div class="card" id="res-card-${it.i}">
@@ -7826,18 +8079,20 @@ function renderResultList(filter) {
             ${stBadge}
             ${getSpeedBadgeHtml(it)}
             <span class="badge b-blue">${q.sheetQNo ? `Sheet Q${q.sheetQNo} (Pg ${q.pageNo})` : `PDF Page ${q.pageNo}`}</span>
+            ${partTagBadge}
             <span class="badge b-amber">${escHtml(q.pyq || 'Important Fact')}</span>
             ${peekBadge}
             <span class="small-muted">⏱ ${it.timeSec}s</span>
           </div>
           <div class="row" style="gap:5px;">
-            <button type="button" class="tts-btn" onclick="speakResultQuestion(${it.i})" title="Listen Explanation (0 API)">🔊</button>
-            <button class="btn btn-sm btn-outline" onclick="hapticTap(); bookmarkFromResult('${q.uid}')">${bookmarkedIds.has(q.uid) ? '★ Saved' : '☆ Save'}</button>
+            <button type="button" class="tts-btn ${isSpeakingThis ? 'speaking' : ''}" data-tts-key="${ttsKey}" onclick="speakResultQuestion(${it.i})" title="${tl('Listen / Stop Voice (0 API)', 'सुनें / रोकें (0 API)', 'Listen / Stop Voice (0 API)')}">${isSpeakingThis ? '⏹️' : '🔊'}</button>
+            <button class="btn btn-sm btn-outline" onclick="hapticTap(); bookmarkFromResult('${q.uid}')">${saveLbl}</button>
           </div>
         </div>
         <div style="font-weight:600; margin-bottom:8px;">Q${it.i + 1}. ${renderMathHtml(q.q)}</div>
         <div class="small-muted" style="margin-bottom:4px;">${t('lbl_your_ans')}: <strong>${it.uAns !== undefined ? letters[it.uAns] + ') ' + renderMathHtml(q.options[it.uAns]) : t('lbl_skipped')}</strong></div>
         ${sahiTouchCard}
+        ${optsBarHtml}
         ${expSectionHtml}
       </div>
     `;
@@ -7857,10 +8112,10 @@ function openResultQMap() {
   if (!lastResultState) return;
   const r = lastResultState;
   document.getElementById('resultQMapLegend').innerHTML = `
-    <span class="badge b-green">🟢 Sahi: ${r.correct}</span>
-    <span class="badge b-red">🔴 Galat: ${r.wrong}</span>
-    <span class="badge b-grey">⬜ Skipped: ${r.skipped}</span>
-    <span class="badge b-blue">Total: ${r.items.length}</span>
+    <span class="badge b-green">🟢 ${t('lbl_sahi')}: ${r.correct}</span>
+    <span class="badge b-red">🔴 ${t('lbl_galat')}: ${r.wrong}</span>
+    <span class="badge b-grey">⬜ ${t('lbl_skipped')}: ${r.skipped}</span>
+    <span class="badge b-blue">${t('th_total')}: ${r.items.length}</span>
   `;
   document.getElementById('resultQMapGrid').innerHTML = r.items.map(it => {
     const cls = it.status === 'correct' ? 'rq-num rq-correct'
@@ -8390,7 +8645,7 @@ async function fetchWrongSkippedExplanations(forceRefreshAll = false) {
   let doneCount = 0;
   let bPtr = 0;
   try {
-    txt.textContent = `🏛️ Official Gov Web + Multi-AI se ${targets.length} sawalon ka Hindi explanation aa raha hai...`;
+    txt.textContent = tl(`🏛️ Official Gov Web + Multi-AI se ${targets.length} sawalon ka explanation aa raha hai...`, `🏛️ सरकारी वेब + मल्टी-AI से ${targets.length} प्रश्नों की व्याख्या आ रही है...`, `🏛️ Fetching official Gov Web + Multi-AI explanations for ${targets.length} questions...`);
     bar.style.width = '12%';
 
     async function expWorker(wIdx) {
@@ -8420,7 +8675,7 @@ async function fetchWrongSkippedExplanations(forceRefreshAll = false) {
 
     await Promise.all(Array.from({ length: Math.min(3, expBatches.length) }, (_, wIdx) => expWorker(wIdx)));
     bar.style.width = '100%';
-    txt.textContent = '✅ Sabhi galat aur skipped sawalon ka official Gov Web verified Hindi explanation ready hai!';
+    txt.textContent = tl('✅ Sabhi galat aur skipped sawalon ka official Gov Web verified explanation ready hai!', '✅ सभी गलत व छोड़े गए प्रश्नों की सत्यापित व्याख्या तैयार है!', '✅ Official Gov Web verified explanations ready for all wrong & skipped questions!');
     toast(tl('🏛️ Official Gov Hindi explanations ready!', '🏛️ आधिकारिक सरकारी वेब व्याख्याएँ तैयार हैं!', '🏛️ Official Gov Web explanations ready!'));
     setTimeout(() => box.classList.add('hidden'), 2500);
   } catch (err) {
@@ -8804,12 +9059,13 @@ function stripTransientTestFields(tObj) {
 }
 
 async function collectLocalSyncPayload() {
-  const [history, tests, mistakes, bookmarks, sheets] = await Promise.all([
+  const [history, tests, mistakes, bookmarks, sheets, results] = await Promise.all([
     dbGetAll('history'),
     dbGetAll('tests'),
     dbGetAll('mistakes'),
     dbGetAll('bookmarks'),
-    dbGetAll('sheets')
+    dbGetAll('sheets'),
+    dbGetAll('results')
   ]);
   const progressMap = {};
   sheets.forEach(s => { if (s.name && s.lastToQ) progressMap['sheet:' + s.name] = Math.max(progressMap['sheet:' + s.name] || 0, s.lastToQ); });
@@ -8825,6 +9081,7 @@ async function collectLocalSyncPayload() {
     tests: tests.map(stripTransientTestFields),
     mistakes: mistakes.map(m => { const c = { ...m }; delete c.realImageData; delete c.realImageVer; return c; }),
     bookmarks: bookmarks.map(b => { const c = { ...b }; delete c.realImageData; delete c.realImageVer; return c; }),
+    results: results.map(stripTransientResultRecord),
     deletedIds: getDeletedIdsMap(),
     progressMap,
     dailyLog: getDailyGoalState(),
@@ -8845,14 +9102,14 @@ async function applyCloudSnapshotToLocal(cloudData, replaceLocal = false) {
   _suppressCloudAutoPush = true;
   try {
     if (replaceLocal) {
-      await Promise.all([dbClear('history'), dbClear('tests'), dbClear('mistakes'), dbClear('bookmarks')]);
+      await Promise.all([dbClear('history'), dbClear('tests'), dbClear('mistakes'), dbClear('bookmarks'), dbClear('results')]);
       saveDeletedIdsMap({});
     }
     if (cloudData && typeof cloudData === 'object') {
       // 1) Merge Tombstones (True Delete-Sync across Phone & Laptop!)
       const mergedDel = getDeletedIdsMap();
       const cloudDel = (cloudData.deletedIds && typeof cloudData.deletedIds === 'object') ? cloudData.deletedIds : {};
-      for (const st of ['history', 'tests', 'mistakes', 'bookmarks']) {
+      for (const st of ['history', 'tests', 'mistakes', 'bookmarks', 'results']) {
         mergedDel[st] = { ...(mergedDel[st] || {}), ...(cloudDel[st] || {}) };
         // Delete locally anything that was deleted on another device!
         for (const delId of Object.keys(mergedDel[st])) {
@@ -8886,6 +9143,9 @@ async function applyCloudSnapshotToLocal(cloudData, replaceLocal = false) {
       }
       for (const cb of (cloudData.bookmarks || [])) {
         if (!isDeleted('bookmarks', cb.id)) await dbPut('bookmarks', cb);
+      }
+      for (const cr of (cloudData.results || [])) {
+        if (!isDeleted('results', cr.id)) await dbPut('results', cr);
       }
 
       // 5) Sync Sheet lastToQ progress cleanly
@@ -8928,6 +9188,7 @@ async function applyCloudSnapshotToLocal(cloudData, replaceLocal = false) {
   updateCloudStorageMeterUI();
   if (!document.getElementById('sec-history').classList.contains('hidden')) renderHistory();
   if (!document.getElementById('sec-vault').classList.contains('hidden')) renderVault();
+  if (!document.getElementById('sec-results').classList.contains('hidden')) renderResultsHub();
 }
 
 async function pushToCloud(showToast = false) {
@@ -9087,12 +9348,13 @@ async function cloudLogout() {
   if (clearLocal) {
     _suppressCloudAutoPush = true;
     try {
-      await Promise.all([dbClear('history'), dbClear('tests'), dbClear('mistakes'), dbClear('bookmarks')]);
+      await Promise.all([dbClear('history'), dbClear('tests'), dbClear('mistakes'), dbClear('bookmarks'), dbClear('results')]);
       await loadBookmarkSet();
     } finally { _suppressCloudAutoPush = false; }
     renderLibrary();
     if (!document.getElementById('sec-history').classList.contains('hidden')) renderHistory();
     if (!document.getElementById('sec-vault').classList.contains('hidden')) renderVault();
+  if (!document.getElementById('sec-results').classList.contains('hidden')) renderResultsHub();
   }
   document.getElementById('cloudAuthModal').classList.add('hidden');
   toast(tl('🚪 Logout ho gaya. Guest Mode active hai.', '🚪 लॉगआउट हो गया। गेस्ट मोड सक्रिय है।', '🚪 Logged out. Guest Mode is now active.'));
@@ -9374,25 +9636,339 @@ function getSpeedBadgeHtml(it) {
   return '';
 }
 
-// 6) VOICE READ-ALOUD (TTS — 0 API, BUILT-IN HINDI / ENGLISH SPEECH)
-function speakText(text) {
-  if (!('speechSynthesis' in window)) { toast(tl('Is browser mein Voice TTS support nahi hai.', 'इस ब्राउज़र में वॉइस TTS समर्थित नहीं है।', 'Voice TTS is not supported in this browser.')); return; }
+// 6) VOICE READ-ALOUD WITH 1-TAP START / STOP TOGGLE (TTS — 0 API)
+let _ttsActiveKey = null;
+
+function refreshTtsButtonsUI() {
+  document.querySelectorAll('[data-tts-key]').forEach(btn => {
+    const k = btn.getAttribute('data-tts-key');
+    const active = (_ttsActiveKey && k === _ttsActiveKey);
+    btn.classList.toggle('speaking', active);
+    if (k === 'fc') {
+      btn.textContent = active ? tl('⏹️ Stop', '⏹️ रोकें', '⏹️ Stop') : tl('🔊 Listen', '🔊 सुनें', '🔊 Listen');
+    } else {
+      btn.textContent = active ? '⏹️' : '🔊';
+    }
+  });
+}
+
+function stopSpeakingTTS(showToastMsg = false) {
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch {}
+  }
+  const wasSpeaking = !!_ttsActiveKey;
+  _ttsActiveKey = null;
+  refreshTtsButtonsUI();
+  if (showToastMsg && wasSpeaking) {
+    toast(tl('🔇 Voice band kar di gayi.', '🔇 आवाज़ बंद कर दी गई।', '🔇 Voice stopped.'));
+  }
+}
+
+function speakText(text, key = 'default') {
+  if (!('speechSynthesis' in window)) {
+    toast(tl('Is browser mein Voice TTS support nahi hai.', 'इस ब्राउज़र में वॉइस TTS समर्थित नहीं है।', 'Voice TTS is not supported in this browser.'));
+    return;
+  }
+  // If same icon tapped again while speaking -> STOP immediately!
+  if (_ttsActiveKey === key && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+    stopSpeakingTTS(true);
+    return;
+  }
   window.speechSynthesis.cancel();
   const clean = String(text || '').replace(/[*#`]/g, '').trim();
-  if (!clean) return;
-  const ut = new SpeechSynthesisUtterance(clean.slice(0, 900));
+  if (!clean) { _ttsActiveKey = null; refreshTtsButtonsUI(); return; }
+
+  _ttsActiveKey = key;
+  refreshTtsButtonsUI();
+
+  const ut = new SpeechSynthesisUtterance(clean.slice(0, 950));
   ut.lang = /[\u0900-\u097F]/.test(clean) ? 'hi-IN' : 'en-IN';
   ut.rate = 1.02;
+  ut.onend = () => { if (_ttsActiveKey === key) { _ttsActiveKey = null; refreshTtsButtonsUI(); } };
+  ut.onerror = () => { if (_ttsActiveKey === key) { _ttsActiveKey = null; refreshTtsButtonsUI(); } };
   window.speechSynthesis.speak(ut);
-  toast(tl('🔊 Voice padh raha hai...', '🔊 आवाज़ में पढ़ा जा रहा है...', '🔊 Reading aloud...'));
+  toast(tl('🔊 Reading aloud... (Dobara dabane par band hoga)', '🔊 पढ़ा जा रहा है... (दोबारा दबाने पर रुकेगा)', '🔊 Reading aloud... (Tap again to stop)'));
 }
+
 function speakResultQuestion(idx) {
   if (!lastResultState) return;
+  const key = `res_${idx}`;
+  if (_ttsActiveKey === key) { stopSpeakingTTS(true); return; }
   const it = lastResultState.items.find(x => x.i === idx);
   if (!it) return;
   const q = it.q;
   const ansTxt = q.options?.[q.ans] || '';
-  speakText(`${q.q}. Sahi uttar hai: ${ansTxt}. ${q.explanation || ''}`);
+  const ansLead = /[\u0900-\u097F]/.test(q.q) ? 'सही उत्तर है:' : tl('Correct answer is:', 'सही उत्तर है:', 'Correct answer is:');
+  speakText(`${q.q}. ${ansLead} ${ansTxt}. ${q.explanation || ''}`, key);
+}
+
+// 6B) RESULTS HUB & MULTI-PART RESULT COMBINER (e.g., Pg 1-100 + 101-200 + 201-300 -> 1 FINAL RESULT)
+let selectedResultIds = new Set();
+
+function stripTransientResultRecord(r) {
+  if (!r || typeof r !== 'object') return r;
+  const items = Array.isArray(r.items) ? r.items.map(it => {
+    const qCopy = { ...(it.q || {}) };
+    delete qCopy.realImageData; delete qCopy.realImageVer;
+    return { ...it, q: qCopy };
+  }) : [];
+  return { ...r, items };
+}
+
+async function renderResultsHub() {
+  const allRes = (await dbGetAll('results')).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const srch = (document.getElementById('searchResultsHub')?.value || '').trim().toLowerCase();
+  const list = srch
+    ? allRes.filter(r => `${r.title || ''} ${r.bookName || ''} ${r.pageRange || ''}`.toLowerCase().includes(srch))
+    : allRes;
+
+  // Clean selectedResultIds of deleted items
+  const validSet = new Set(allRes.map(r => r.id));
+  selectedResultIds = new Set(Array.from(selectedResultIds).filter(id => validSet.has(id)));
+
+  const badge = document.getElementById('resultsHubCountBadge');
+  if (badge) badge.textContent = `${list.length} ${tl('Results', 'परिणाम', 'Results')}`;
+
+  // 1) Auto-Grouped Multi-Part PDF Quick Combine Cards (when same PDF/Sheet has 2+ part results!)
+  const grpWrap = document.getElementById('resultsAutoGroupsWrap');
+  if (grpWrap) {
+    const byBook = {};
+    allRes.forEach(r => {
+      const bKey = String(r.bookName || '').replace(/^📋\s*/, '').trim();
+      if (!bKey) return;
+      if (!byBook[bKey]) byBook[bKey] = [];
+      byBook[bKey].push(r);
+    });
+    const multiGroups = Object.entries(byBook).filter(([, arr]) => arr.length >= 2);
+    if (multiGroups.length) {
+      grpWrap.innerHTML = multiGroups.map(([bName, arr]) => {
+        const totalQs = arr.reduce((s, x) => s + (x.items?.length || 0), 0);
+        const idsJson = encodeURIComponent(JSON.stringify(arr.map(x => x.id)));
+        return `
+          <div class="group-combine-card">
+            <div>
+              <strong style="font-size:0.86rem; color:#86efac;">📚 ${escHtml(bName)}</strong>
+              <div class="small-muted">${arr.length} ${tl('Part Results mile', 'भाग परिणाम मिले', 'Part Results found')} • ${totalQs} ${tl('Total Qs', 'कुल प्रश्न', 'Total Qs')}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-green" onclick="combineResultsByIds(JSON.parse(decodeURIComponent('${idsJson}')))">
+              🔗 ${tl(`Combine All ${arr.length} Parts`, `सभी ${arr.length} भाग जोड़ें`, `Combine All ${arr.length} Parts`)}
+            </button>
+          </div>`;
+      }).join('');
+    } else {
+      grpWrap.innerHTML = '';
+    }
+  }
+
+  updateCombineBarUI();
+
+  const el = document.getElementById('resultsHubList');
+  if (!el) return;
+  if (!list.length) {
+    el.innerHTML = `<p class="small-muted">${tl('Abhi koi completed test result save nahi hua hai. Jaise hi aap koi test submit karenge, uska full result yahan auto-save ho jayega (aur aap 2+ parts ko combine kar sakenge)!', 'अभी कोई पूर्ण टेस्ट परिणाम सेव नहीं हुआ है। टेस्ट सबमिट करते ही पूरा परिणाम यहाँ सेव हो जाएगा।', 'No completed test results saved yet. Submit any test and its full result will appear here so you can review or combine multiple parts!')}</p>`;
+    return;
+  }
+
+  el.innerHTML = list.map(r => {
+    const checked = selectedResultIds.has(r.id) ? 'checked' : '';
+    const accCol = r.acc >= 75 ? 'b-green' : r.acc >= 45 ? 'b-amber' : 'b-red';
+    return `
+      <div class="book-item" style="flex-direction:column; align-items:stretch;">
+        <div class="row" style="justify-content:space-between; align-items:flex-start;">
+          <label style="display:flex; align-items:center; gap:9px; cursor:pointer; margin:0; flex:1; min-width:180px;">
+            <input type="checkbox" class="res-hub-chk" data-rid="${escHtml(r.id)}" ${checked} onchange="toggleResultSelection('${escHtml(r.id)}', this.checked)" style="width:18px; height:18px; flex-shrink:0;" />
+            <span>
+              <strong style="color:var(--heading); font-size:0.88rem;">${escHtml(r.title)}</strong>
+              <span class="book-meta" style="display:block;">${fmtDateTime(r.createdAt)} • ${r.items?.length || 0} Qs • ⏱ ${fmtTime(r.totalTime || 0)}</span>
+            </span>
+          </label>
+          <span class="badge ${accCol}">${r.score}/${r.maxScore} (${r.acc}%)</span>
+        </div>
+        <div class="row" style="margin-top:8px; justify-content:space-between;">
+          <div class="row" style="gap:5px;">
+            <span class="badge b-green">✅ ${r.correct}</span>
+            <span class="badge b-red">❌ ${r.wrong}</span>
+            <span class="badge b-amber">⏭ ${r.skipped}</span>
+          </div>
+          <div class="row" style="gap:6px;">
+            <button type="button" class="btn btn-sm btn-green" onclick="openSavedResultDetail('${escHtml(r.id)}')">👁 ${tl('View Result', 'परिणाम देखें', 'View Result')}</button>
+            <button type="button" class="btn btn-sm btn-red" onclick="deleteSavedResult('${escHtml(r.id)}')">✕</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function toggleResultSelection(id, checked) {
+  if (checked) selectedResultIds.add(id);
+  else selectedResultIds.delete(id);
+  updateCombineBarUI();
+}
+
+function selectAllVisibleResults(flag) {
+  hapticTap();
+  document.querySelectorAll('.res-hub-chk').forEach(chk => {
+    const rid = chk.getAttribute('data-rid');
+    chk.checked = !!flag;
+    if (flag) selectedResultIds.add(rid);
+    else selectedResultIds.delete(rid);
+  });
+  updateCombineBarUI();
+}
+
+function updateCombineBarUI() {
+  const n = selectedResultIds.size;
+  const txt = document.getElementById('combineSelectedCountText');
+  const btn = document.getElementById('btnCombineSelected');
+  if (txt) txt.textContent = `${n} ${tl('Selected', 'चुने गए', 'Selected')}`;
+  if (btn) {
+    btn.disabled = n < 2;
+    btn.textContent = n >= 2
+      ? tl(`📊 Combine ${n} Selected Results`, `📊 ${n} चुने परिणाम जोड़ें`, `📊 Combine ${n} Selected Results`)
+      : t('rhub_combine_btn');
+  }
+}
+
+async function openSavedResultDetail(id) {
+  const rec = await dbGet('results', id);
+  if (!rec) { toast(tl('Result nahi mila.', 'परिणाम नहीं मिला।', 'Result not found.')); return; }
+  resultShowAllOpts = false;
+  resultExpandedOptSet = new Set();
+  lastResultState = {
+    id: rec.id,
+    testObj: {
+      id: rec.testId || rec.id,
+      title: rec.title,
+      bookName: rec.bookName,
+      pageRange: rec.pageRange,
+      isSheetQuiz: !!rec.isSheet,
+      config: { posM: rec.posM ?? 2, negM: rec.negM ?? 0.5 },
+      questions: (rec.items || []).map(it => it.q)
+    },
+    items: (rec.items || []).map((it, idx) => ({ ...it, i: idx })),
+    correct: rec.correct, wrong: rec.wrong, skipped: rec.skipped,
+    posScore: rec.posScore, negScore: rec.negScore,
+    score: rec.score, maxScore: rec.maxScore, acc: rec.acc,
+    totalTime: rec.totalTime || 0,
+    isCombined: false,
+    partBreakdown: null
+  };
+  currentFilter = 'all';
+  switchTab('result');
+  renderResultSummary();
+  document.querySelectorAll('#sec-result .tab-pills .pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+  renderResultList('all');
+}
+
+function combineSelectedResults() {
+  const ids = Array.from(selectedResultIds);
+  if (ids.length < 2) {
+    toast(tl('Combine karne ke liye kam se kam 2 results select karein.', 'जोड़ने के लिए कम से कम 2 परिणाम चुनें।', 'Select at least 2 results to combine.'));
+    return;
+  }
+  combineResultsByIds(ids);
+}
+
+async function combineResultsByIds(ids) {
+  hapticTap();
+  const records = [];
+  for (const id of ids) {
+    const r = await dbGet('results', id);
+    if (r && Array.isArray(r.items) && r.items.length) records.push(r);
+  }
+  if (records.length < 2) {
+    toast(tl('Combine karne ke liye kam se kam 2 valid results chahiye.', 'कम से कम 2 मान्य परिणाम आवश्यक हैं।', 'At least 2 valid results are required to combine.'));
+    return;
+  }
+  // Sort chronologically (Part 1 -> Part 2 -> Part 3)
+  records.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+  let combinedItems = [];
+  let correct = 0, wrong = 0, skipped = 0;
+  let posScore = 0, negScore = 0, maxScore = 0, totalTime = 0;
+  const partBreakdown = [];
+
+  records.forEach((rec, pIdx) => {
+    const partLabel = rec.pageRange ? `${rec.pageRange}` : `Part ${pIdx + 1}`;
+    partBreakdown.push({
+      title: rec.title || partLabel,
+      total: rec.items.length,
+      correct: rec.correct || 0,
+      wrong: rec.wrong || 0,
+      skipped: rec.skipped || 0,
+      score: rec.score || 0,
+      maxScore: rec.maxScore || 0,
+      acc: rec.acc || 0
+    });
+    correct += Number(rec.correct) || 0;
+    wrong += Number(rec.wrong) || 0;
+    skipped += Number(rec.skipped) || 0;
+    posScore += Number(rec.posScore) || 0;
+    negScore += Number(rec.negScore) || 0;
+    maxScore += Number(rec.maxScore) || 0;
+    totalTime += Number(rec.totalTime) || 0;
+
+    rec.items.forEach(it => {
+      combinedItems.push({
+        ...it,
+        i: combinedItems.length,
+        partTag: partLabel
+      });
+    });
+  });
+
+  posScore = Number(posScore.toFixed(2));
+  negScore = Number(negScore.toFixed(2));
+  const score = Number((posScore - negScore).toFixed(2));
+  maxScore = Number(maxScore.toFixed(2));
+  const acc = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+  const uniqueBooks = Array.from(new Set(records.map(r => String(r.bookName || '').replace(/^📋\s*/, '').trim()).filter(Boolean)));
+  const combinedTitle = uniqueBooks.length === 1
+    ? `🔗 ${uniqueBooks[0]} (Combined ${records.length} Parts)`
+    : `🔗 Combined Final Result (${records.length} Tests)`;
+
+  resultShowAllOpts = false;
+  resultExpandedOptSet = new Set();
+  lastResultState = {
+    id: 'combined_' + Date.now(),
+    testObj: {
+      id: 'combined_result',
+      title: combinedTitle,
+      bookName: uniqueBooks.join(' + ') || 'Combined',
+      config: { posM: records[0].posM ?? 2, negM: records[0].negM ?? 0.5 },
+      questions: combinedItems.map(it => it.q)
+    },
+    items: combinedItems,
+    correct, wrong, skipped, posScore, negScore, score, maxScore, acc,
+    totalTime,
+    isCombined: true,
+    partBreakdown
+  };
+
+  currentFilter = 'all';
+  switchTab('result');
+  renderResultSummary();
+  document.querySelectorAll('#sec-result .tab-pills .pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+  renderResultList('all');
+  toast(tl(`🔗 ${records.length} Parts (${combinedItems.length} Qs) ka Combined Final Result ready hai!`, `🔗 ${records.length} भागों (${combinedItems.length} प्रश्न) का संयुक्त परिणाम तैयार है!`, `🔗 Combined Final Result ready (${records.length} parts, ${combinedItems.length} Qs)!`));
+}
+
+async function deleteSavedResult(id) {
+  if (!confirm(tl('Is saved result ko delete karein?', 'क्या इस सेव परिणाम को हटाएँ?', 'Delete this saved result?'))) return;
+  await dbDelete('results', id);
+  selectedResultIds.delete(id);
+  renderResultsHub();
+  toast(tl('🗑️ Result delete ho gaya.', '🗑️ परिणाम हटा दिया गया।', '🗑️ Result deleted.'));
+}
+
+async function clearAllSavedResults() {
+  if (!confirm(tl('Sabhi Saved Results delete karein?', 'क्या सभी सेव परिणाम हटाएँ?', 'Delete all Saved Results?'))) return;
+  const all = await dbGetAll('results');
+  for (const r of all) await dbDelete('results', r.id);
+  selectedResultIds.clear();
+  renderResultsHub();
+  toast(tl('🗑️ Sabhi Saved Results clear ho gaye.', '🗑️ सभी सेव परिणाम साफ़ हो गए।', '🗑️ All Saved Results cleared.'));
 }
 
 // 7) PRINT-READY REVISION PDF EXPORT (WRONG + SKIPPED + BOOKMARKED)
@@ -9458,7 +10034,7 @@ async function openFlashcards(mode = 'mistakes') {
   renderFlashcard();
 }
 function closeFlashcards() {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  stopSpeakingTTS(false);
   fcState = null;
   document.getElementById('flashcardModal').classList.add('hidden');
   renderVault();
@@ -9485,9 +10061,11 @@ function revealFlashcard() {
 }
 function speakFlashcardCurrent() {
   if (!fcState) return;
+  if (_ttsActiveKey === 'fc') { stopSpeakingTTS(true); return; }
   const q = fcState.cards[fcState.idx]?.q;
   if (!q) return;
-  speakText(fcState.revealed ? `${q.q}. Sahi uttar: ${q.options?.[q.ans] || ''}. ${q.explanation || ''}` : q.q);
+  const ansLead = /[\u0900-\u097F]/.test(q.q) ? 'सही उत्तर है:' : tl('Correct answer is:', 'सही उत्तर है:', 'Correct answer is:');
+  speakText(fcState.revealed ? `${q.q}. ${ansLead} ${q.options?.[q.ans] || ''}. ${q.explanation || ''}` : q.q, 'fc');
 }
 async function rateFlashcard(gotIt) {
   hapticTap();
@@ -9571,12 +10149,13 @@ async function updateCloudStorageMeterUI() {
     const bTests = JSON.stringify(payload.tests || []).length;
     const bMis = JSON.stringify(payload.mistakes || []).length;
     const bBm = JSON.stringify(payload.bookmarks || []).length;
-    const totalBytes = bHist + bTests + bMis + bBm + 512;
+    const bRes = JSON.stringify(payload.results || []).length;
+    const totalBytes = bHist + bTests + bMis + bBm + bRes + 512;
     const limitBytes = 20 * 1024 * 1024;
     const pct = Math.min(100, Math.max(1, Math.round((totalBytes / limitBytes) * 100)));
     txt.textContent = `☁️ ${tl('Storage Used', 'स्टोरेज उपयोग', 'Storage Used')}: ${fmtBytes(totalBytes)} / 20 MB (${pct}%)`;
     bar.style.width = pct + '%';
-    if (brk) brk.textContent = `Tests: ${fmtBytes(bTests)} • History: ${fmtBytes(bHist)} • Mistakes: ${fmtBytes(bMis)} • Bookmarks: ${fmtBytes(bBm)}`;
+    if (brk) brk.textContent = `Tests: ${fmtBytes(bTests)} • Results: ${fmtBytes(bRes)} • History: ${fmtBytes(bHist)} • Mistakes: ${fmtBytes(bMis)}`;
   } catch {}
 }
 
