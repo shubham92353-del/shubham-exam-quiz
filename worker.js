@@ -123,7 +123,7 @@ async function handleOwnerCodesApi(url, request, env) {
   return jsonRes({ ok: false, error: 'Method not allowed' }, 405);
 }
 
-// ==================== CENTRAL OWNER API KEY VAULT (KV + CLOUDFLARE SECRETS MERGED) ====================
+// ==================== CENTRAL OWNER API KEY VAULT v21.1 (LIVE DEEP AUTO-DETECT + MULTI-KEY POOL) ====================
 const SUPPORTED_KV_PROVIDERS = new Set([
   'groq', 'gemini', 'github', 'cerebras', 'openrouter', 'mistral', 'sambanova',
   'nvidia', 'cohere', 'huggingface', 'deepseek', 'openai', 'xai', 'perplexity',
@@ -174,46 +174,155 @@ function listStaticEnvProviders(env) {
   return out;
 }
 
-// Merges static Cloudflare Secrets + active owner.html KV keys seamlessly!
+// Merges static Cloudflare Secrets + ALL active owner.html KV keys (supports multiple keys for EVERY provider!)
 async function buildEffectiveEnv(env) {
   const kvAll = await getKvApiKeys(env);
   const activeKv = kvAll.filter(x => x && x.active !== false && x.apiKey);
-  const eff = { ...env, _kvEntries: activeKv };
+  const eff = { ...env, _kvEntries: activeKv, _pools: {} };
 
-  const mergeList = (baseVal, prov) => {
+  const mergeArr = (baseVal, prov) => {
     const base = splitList(baseVal);
     const extra = activeKv.filter(x => x.provider === prov).map(x => String(x.apiKey).trim());
-    return Array.from(new Set([...extra, ...base])).join(',');
-  };
-  const pickFirst = (baseVal, prov) => {
-    const hit = activeKv.find(x => x.provider === prov);
-    return (hit && hit.apiKey) ? String(hit.apiKey).trim() : (baseVal || '');
+    return Array.from(new Set([...extra, ...base]));
   };
 
-  eff.GROQ_KEYS = mergeList(env.GROQ_KEYS, 'groq');
-  eff.GEMINI_KEYS = mergeList(env.GEMINI_KEYS, 'gemini');
-  eff.GITHUB_TOKEN = pickFirst(env.GITHUB_TOKEN, 'github');
-  eff.CEREBRAS_KEY = pickFirst(env.CEREBRAS_KEY, 'cerebras');
-  eff.OPENROUTER_KEY = pickFirst(env.OPENROUTER_KEY, 'openrouter');
-  eff.MISTRAL_KEY = pickFirst(env.MISTRAL_KEY, 'mistral');
-  eff.SAMBANOVA_KEY = pickFirst(env.SAMBANOVA_KEY, 'sambanova');
-  eff.NVIDIA_KEY = pickFirst(env.NVIDIA_KEY, 'nvidia');
-  eff.COHERE_KEY = pickFirst(env.COHERE_KEY, 'cohere');
-  eff.HUGGINGFACE_KEY = pickFirst(env.HUGGINGFACE_KEY, 'huggingface');
-  eff.DEEPSEEK_KEY = pickFirst(env.DEEPSEEK_KEY, 'deepseek');
-  eff.OPENAI_KEY = pickFirst(env.OPENAI_KEY, 'openai');
-  eff.XAI_KEY = pickFirst(env.XAI_KEY, 'xai');
-  eff.PERPLEXITY_KEY = pickFirst(env.PERPLEXITY_KEY, 'perplexity');
-  eff.CLAUDE_KEY = pickFirst(env.CLAUDE_KEY, 'claude');
-  eff.TAVILY_KEY = pickFirst(env.TAVILY_KEY, 'tavily');
-  eff.SERPER_KEY = pickFirst(env.SERPER_KEY, 'serper');
-  eff.UNSPLASH_KEY = pickFirst(env.UNSPLASH_KEY, 'unsplash');
-  eff.PEXELS_KEY = pickFirst(env.PEXELS_KEY, 'pexels');
-  eff.POLLINATIONS_KEY = pickFirst(env.POLLINATIONS_KEY, 'pollinations');
-  eff.TOGETHER_KEY = pickFirst(env.TOGETHER_KEY, 'together');
-  eff.FAL_KEY = pickFirst(env.FAL_KEY, 'fal');
-  eff.SEEDREAM_KEY = pickFirst(env.SEEDREAM_KEY, 'seedream');
+  const provToEnv = {
+    groq: 'GROQ_KEYS', gemini: 'GEMINI_KEYS', github: 'GITHUB_TOKEN', cerebras: 'CEREBRAS_KEY',
+    openrouter: 'OPENROUTER_KEY', mistral: 'MISTRAL_KEY', sambanova: 'SAMBANOVA_KEY',
+    nvidia: 'NVIDIA_KEY', cohere: 'COHERE_KEY', huggingface: 'HUGGINGFACE_KEY',
+    deepseek: 'DEEPSEEK_KEY', openai: 'OPENAI_KEY', xai: 'XAI_KEY', perplexity: 'PERPLEXITY_KEY',
+    claude: 'CLAUDE_KEY', tavily: 'TAVILY_KEY', serper: 'SERPER_KEY',
+    unsplash: 'UNSPLASH_KEY', pexels: 'PEXELS_KEY', pollinations: 'POLLINATIONS_KEY',
+    together: 'TOGETHER_KEY', fal: 'FAL_KEY', seedream: 'SEEDREAM_KEY'
+  };
+
+  for (const [prov, envKey] of Object.entries(provToEnv)) {
+    const arr = mergeArr(env[envKey], prov);
+    eff._pools[prov] = arr;
+    if (prov === 'groq' || prov === 'gemini') eff[envKey] = arr.join(',');
+    else eff[envKey] = arr[0] || '';
+  }
   return eff;
+}
+
+async function fetchTimed(url, init = {}, ms = 5500) {
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), ms);
+  try {
+    return await fetch(url, { ...init, signal: ctrl.signal });
+  } finally {
+    clearTimeout(tid);
+  }
+}
+
+function detectProviderByPrefixFast(rawKey) {
+  const k = String(rawKey || '').trim();
+  if (k.length < 8) return null;
+  if (/^(github_pat_|ghp_|gho_|ghu_)/i.test(k)) return 'github';
+  if (/^gsk_/i.test(k)) return 'groq';
+  if (/^(AIza|AQ\.)/.test(k)) return 'gemini';
+  if (/^tvly-/i.test(k)) return 'tavily';
+  if (/^csk-/i.test(k)) return 'cerebras';
+  if (/^sk-or-/i.test(k)) return 'openrouter';
+  if (/^xai-/i.test(k)) return 'xai';
+  if (/^pplx-/i.test(k)) return 'perplexity';
+  if (/^sk-ant-/i.test(k)) return 'claude';
+  if (/^nvapi-/i.test(k)) return 'nvidia';
+  if (/^hf_/i.test(k)) return 'huggingface';
+  if (/^sk-proj-/i.test(k)) return 'openai';
+  if (/^tgp_v1_/i.test(k)) return 'together';
+  if (/^fal_/i.test(k) || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9a-f]{16,}$/i.test(k)) return 'fal';
+  if (/^pk_[A-Za-z0-9_-]{8,}$/.test(k)) return 'pollinations';
+  return null;
+}
+
+// LIVE DEEP SERVER AUTO-DETECTOR: Identifies ANY API key even WITHOUT popular/known prefixes (Mistral, Cohere, SambaNova, DeepSeek, Unsplash, Pexels, Serper, Together, Pollinations, Seedream, etc.)!
+async function detectProviderDeepOnServer(rawKey) {
+  const k = String(rawKey || '').trim();
+  if (!k || k.length < 8) return { ok: false, error: 'Key bahut chhoti hai.' };
+
+  // Phase 1: Instant unmistakable prefix + live verify
+  const fastP = detectProviderByPrefixFast(k);
+  if (fastP) {
+    const v = await testSingleKeyOnServer({ provider: fastP, apiKey: k });
+    return { ok: true, provider: fastP, verified: v.ok, info: v.info, method: 'prefix' };
+  }
+
+  // Phase 2: Parallel Live Probing across ALL non-prefixed / ambiguous providers!
+  const probes = [];
+  const addGetProbe = (provider, url, headers) => {
+    probes.push((async () => {
+      try {
+        const r = await fetchTimed(url, { headers }, 5500);
+        if (r.ok) return { provider, info: `${provider.toUpperCase()} Verified Live` };
+      } catch {}
+      return null;
+    })());
+  };
+
+  if (/^sk-[A-Za-z0-9_-]{16,}$/.test(k)) {
+    // Ambiguous sk-... could be OpenAI, DeepSeek, or OpenRouter
+    addGetProbe('openai', 'https://api.openai.com/v1/models', { 'Authorization': 'Bearer ' + k });
+    addGetProbe('deepseek', 'https://api.deepseek.com/models', { 'Authorization': 'Bearer ' + k });
+    addGetProbe('openrouter', 'https://openrouter.ai/api/v1/auth/key', { 'Authorization': 'Bearer ' + k });
+    addGetProbe('mistral', 'https://api.mistral.ai/v1/models', { 'Authorization': 'Bearer ' + k });
+  } else if (/^sk_[A-Za-z0-9_-]{8,}$/.test(k)) {
+    // Pollinations secret key (sk_...)
+    probes.push((async () => {
+      try {
+        const r = await fetchTimed('https://gen.pollinations.ai/v1/models', { headers: { 'Authorization': 'Bearer ' + k } }, 5000);
+        if (r.ok || r.status === 404) return { provider: 'pollinations', info: 'Pollinations AI Image Key' };
+      } catch {}
+      return { provider: 'pollinations', info: 'Pollinations Key (sk_)' };
+    })());
+  } else {
+    // Unknown / prefix-less keys (Mistral, SambaNova, Cohere, Together, Unsplash, Pexels, Nvidia, Serper, Seedream, etc.)
+    addGetProbe('mistral', 'https://api.mistral.ai/v1/models', { 'Authorization': 'Bearer ' + k });
+    addGetProbe('sambanova', 'https://api.sambanova.ai/v1/models', { 'Authorization': 'Bearer ' + k });
+    addGetProbe('cohere', 'https://api.cohere.ai/v1/models', { 'Authorization': 'Bearer ' + k });
+    addGetProbe('together', 'https://api.together.xyz/v1/models', { 'Authorization': 'Bearer ' + k });
+    addGetProbe('unsplash', 'https://api.unsplash.com/search/photos?query=india&per_page=1', { 'Authorization': 'Client-ID ' + k });
+    addGetProbe('pexels', 'https://api.pexels.com/v1/search?query=india&per_page=1', { 'Authorization': k });
+    addGetProbe('groq', 'https://api.groq.com/openai/v1/models', { 'Authorization': 'Bearer ' + k });
+    addGetProbe('cerebras', 'https://api.cerebras.ai/v1/models', { 'Authorization': 'Bearer ' + k });
+    addGetProbe('nvidia', 'https://integrate.api.nvidia.com/v1/models', { 'Authorization': 'Bearer ' + k });
+    addGetProbe('huggingface', 'https://huggingface.co/api/whoami-v2', { 'Authorization': 'Bearer ' + k });
+
+    // Cohere v2 / compatibility check fallback
+    probes.push((async () => {
+      try {
+        const r = await fetchTimed('https://api.cohere.com/v2/models', { headers: { 'Authorization': 'Bearer ' + k } }, 5000);
+        if (r.ok) return { provider: 'cohere', info: 'Cohere Verified Live' };
+      } catch {}
+      return null;
+    })());
+
+    // Serper check (40-char hex)
+    if (/^[0-9a-f]{40}$/i.test(k)) {
+      probes.push((async () => {
+        try {
+          const r = await fetchTimed('https://google.serper.dev/search', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-API-KEY': k },
+            body: JSON.stringify({ q: 'NCERT', num: 1 })
+          }, 5500);
+          if (r.ok) return { provider: 'serper', info: 'Serper Google Search Verified' };
+        } catch {}
+        return null;
+      })());
+    }
+  }
+
+  const results = (await Promise.all(probes)).filter(Boolean);
+  if (results.length) {
+    return { ok: true, provider: results[0].provider, verified: true, info: results[0].info, method: 'live_probe' };
+  }
+
+  // Smart fallback for UUID keys that don't expose GET /models (BytePlus Seedream)
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(k)) {
+    return { ok: true, provider: 'seedream', verified: false, info: 'UUID Format (Seedream / Check Provider)', method: 'format_guess' };
+  }
+  return { ok: false, error: 'Live probe mein koi matching provider nahi mila (key galat/expired ho sakti hai ya Custom provider chunein).' };
 }
 
 async function testSingleKeyOnServer(entry) {
@@ -221,11 +330,11 @@ async function testSingleKeyOnServer(entry) {
   const k = entry.apiKey;
   try {
     if (p === 'gemini') {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(k)}`);
+      const r = await fetchTimed(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(k)}`);
       return { ok: r.ok, info: r.ok ? 'Gemini Live Active' : `HTTP ${r.status}` };
     }
     if (p === 'github') {
-      const r = await fetch('https://models.github.ai/inference/chat/completions', {
+      const r = await fetchTimed('https://models.github.ai/inference/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + k },
         body: JSON.stringify({ model: entry.model || 'openai/gpt-4o-mini', messages: [{ role: 'user', content: 'OK' }], max_tokens: 4 })
@@ -233,20 +342,40 @@ async function testSingleKeyOnServer(entry) {
       return { ok: r.ok, info: r.ok ? 'GitHub GPT-4o/Grok Active' : `HTTP ${r.status}` };
     }
     if (p === 'tavily') {
-      const r = await fetch('https://api.tavily.com/search', {
+      const r = await fetchTimed('https://api.tavily.com/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ api_key: k, query: 'NCERT India', max_results: 1 })
       });
       return { ok: r.ok, info: r.ok ? 'Tavily Gov Active' : `HTTP ${r.status}` };
     }
+    if (p === 'serper') {
+      const r = await fetchTimed('https://google.serper.dev/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-API-KEY': k },
+        body: JSON.stringify({ q: 'NCERT', num: 1 })
+      });
+      return { ok: r.ok, info: r.ok ? 'Serper Google Active' : `HTTP ${r.status}` };
+    }
     if (p === 'unsplash') {
-      const r = await fetch('https://api.unsplash.com/search/photos?query=india&per_page=1', { headers: { 'Authorization': 'Client-ID ' + k } });
+      const r = await fetchTimed('https://api.unsplash.com/search/photos?query=india&per_page=1', { headers: { 'Authorization': 'Client-ID ' + k } });
       return { ok: r.ok, info: r.ok ? 'Unsplash Active' : `HTTP ${r.status}` };
     }
     if (p === 'pexels') {
-      const r = await fetch('https://api.pexels.com/v1/search?query=india&per_page=1', { headers: { 'Authorization': k } });
+      const r = await fetchTimed('https://api.pexels.com/v1/search?query=india&per_page=1', { headers: { 'Authorization': k } });
       return { ok: r.ok, info: r.ok ? 'Pexels Active' : `HTTP ${r.status}` };
+    }
+    if (p === 'huggingface') {
+      const r = await fetchTimed('https://huggingface.co/api/whoami-v2', { headers: { 'Authorization': 'Bearer ' + k } });
+      return { ok: r.ok, info: r.ok ? 'HuggingFace Active' : `HTTP ${r.status}` };
+    }
+    if (p === 'cohere') {
+      const r = await fetchTimed('https://api.cohere.ai/v1/models', { headers: { 'Authorization': 'Bearer ' + k } });
+      return { ok: r.ok, info: r.ok ? 'Cohere Active' : `HTTP ${r.status}` };
+    }
+    if (p === 'nvidia') {
+      const r = await fetchTimed('https://integrate.api.nvidia.com/v1/models', { headers: { 'Authorization': 'Bearer ' + k } });
+      return { ok: r.ok, info: r.ok ? 'Nvidia NIM Active' : `HTTP ${r.status}` };
     }
     const modelUrls = {
       groq: 'https://api.groq.com/openai/v1/models',
@@ -260,7 +389,7 @@ async function testSingleKeyOnServer(entry) {
       together: 'https://api.together.xyz/v1/models'
     };
     if (modelUrls[p]) {
-      const r = await fetch(modelUrls[p], { headers: { 'Authorization': 'Bearer ' + k } });
+      const r = await fetchTimed(modelUrls[p], { headers: { 'Authorization': 'Bearer ' + k } });
       return { ok: r.ok, info: r.ok ? 'Active & Verified' : `Invalid (${r.status})` };
     }
     return { ok: k.length >= 10, info: k.length >= 10 ? 'Saved & Ready' : 'Key too short' };
@@ -304,18 +433,89 @@ async function handleOwnerKeysApi(url, request, env) {
     const body = await request.json().catch(() => ({}));
     const action = String(body.action || 'add');
 
+    // 1) LIVE DEEP DETECT SINGLE KEY (NO PREFIX NEEDED!)
+    if (action === 'detect') {
+      const apiKey = String(body.apiKey || '').trim();
+      const det = await detectProviderDeepOnServer(apiKey);
+      return jsonRes(det, det.ok ? 200 : 400);
+    }
+
+    // 2) SMART BULK IMPORT (SYNC PHONE KEYS OR PASTE 7+ UNKNOWN KEYS AT ONCE!)
+    if (action === 'smart_bulk_add') {
+      const items = Array.isArray(body.items) ? body.items.slice(0, 35) : [];
+      if (!items.length) return jsonRes({ ok: false, error: 'Koi key nahi mili.' }, 400);
+
+      const report = [];
+      let addedCount = 0;
+
+      // Detect unknown providers in parallel!
+      const resolved = await Promise.all(items.map(async it => {
+        const apiKey = String(it?.apiKey || it || '').trim();
+        let provider = String(it?.provider || '').trim().toLowerCase();
+        const label = String(it?.label || '').trim().slice(0, 50);
+        const model = String(it?.model || '').trim().slice(0, 120);
+        const baseUrl = String(it?.baseUrl || '').trim().slice(0, 260);
+        if (!apiKey || apiKey.length < 8) return { status: 'invalid', apiKey, msg: 'Key too short' };
+
+        if (!provider || provider === 'auto' || !SUPPORTED_KV_PROVIDERS.has(provider)) {
+          const det = await detectProviderDeepOnServer(apiKey);
+          if (!det.ok) return { status: 'unknown', apiKey, msg: det.error || 'Provider detect nahi hua' };
+          provider = det.provider;
+        }
+        return { status: 'ready', apiKey, provider, label, model, baseUrl };
+      }));
+
+      for (const r of resolved) {
+        if (r.status !== 'ready') {
+          report.push({ maskedKey: maskApiKeySafe(r.apiKey), ok: false, status: r.status, message: r.msg });
+          continue;
+        }
+        const dup = kvKeys.find(x => x.apiKey === r.apiKey && x.provider === r.provider);
+        if (dup) {
+          report.push({ maskedKey: maskApiKeySafe(r.apiKey), ok: true, status: 'duplicate', provider: r.provider, message: `Already saved (${dup.label})` });
+          continue;
+        }
+        const sameCnt = kvKeys.filter(x => x.provider === r.provider).length;
+        const finalLabel = r.label || `${r.provider.toUpperCase()} ${sameCnt + 1}`;
+        kvKeys.unshift({
+          id: 'kvk_' + Date.now() + '_' + randomHex(3),
+          provider: r.provider,
+          apiKey: r.apiKey,
+          model: r.model,
+          baseUrl: r.baseUrl,
+          label: finalLabel,
+          active: true,
+          createdAt: Date.now()
+        });
+        addedCount++;
+        report.push({ maskedKey: maskApiKeySafe(r.apiKey), ok: true, status: 'added', provider: r.provider, message: `Detected & Added (${r.provider.toUpperCase()})` });
+      }
+
+      if (addedCount > 0) {
+        await env.QUIZ_SYNC_KV.put('owner:api_keys', JSON.stringify(kvKeys));
+      }
+      const eff = await buildEffectiveEnv(env);
+      return jsonRes({ ok: true, addedCount, report, kvKeys: sanitizeList(kvKeys), envProviders, activeProviders: getActiveProviderLabels(eff) });
+    }
+
+    // 3) SINGLE ADD (WITH AUTO DEEP DETECT IF provider === 'auto')
     if (action === 'add') {
-      const provider = String(body.provider || '').trim().toLowerCase();
+      let provider = String(body.provider || 'auto').trim().toLowerCase();
       const apiKey = String(body.apiKey || '').trim();
       const model = String(body.model || '').trim().slice(0, 120);
       const baseUrl = String(body.baseUrl || '').trim().slice(0, 260);
       const label = String(body.label || '').trim().slice(0, 50);
 
-      if (!SUPPORTED_KV_PROVIDERS.has(provider)) {
-        return jsonRes({ ok: false, error: 'Unsupported provider: ' + provider }, 400);
-      }
       if (!apiKey || apiKey.length < 8) {
         return jsonRes({ ok: false, error: 'Valid API key paste karein (min 8 chars).' }, 400);
+      }
+      if (!provider || provider === 'auto') {
+        const det = await detectProviderDeepOnServer(apiKey);
+        if (!det.ok) return jsonRes({ ok: false, error: det.error }, 400);
+        provider = det.provider;
+      }
+      if (!SUPPORTED_KV_PROVIDERS.has(provider)) {
+        return jsonRes({ ok: false, error: 'Unsupported provider: ' + provider }, 400);
       }
       if (provider === 'custom' && (!baseUrl.startsWith('http') || !model)) {
         return jsonRes({ ok: false, error: 'Custom AI ke liye Endpoint URL aur Model Name dono zaroori hain.' }, 400);
@@ -336,7 +536,11 @@ async function handleOwnerKeysApi(url, request, env) {
         createdAt: Date.now()
       });
       await env.QUIZ_SYNC_KV.put('owner:api_keys', JSON.stringify(kvKeys));
-    } else if (action === 'toggle') {
+      const eff = await buildEffectiveEnv(env);
+      return jsonRes({ ok: true, detectedProvider: provider, kvKeys: sanitizeList(kvKeys), envProviders, activeProviders: getActiveProviderLabels(eff) });
+    }
+
+    if (action === 'toggle') {
       const id = String(body.id || '');
       const target = kvKeys.find(x => x.id === id);
       if (!target) return jsonRes({ ok: false, error: 'Key not found.' }, 404);
@@ -365,23 +569,25 @@ async function handleOwnerKeysApi(url, request, env) {
 
 function getActiveProviderLabels(env) {
   const list = [];
-  const gq = splitList(env.GROQ_KEYS).length;
-  const gm = splitList(env.GEMINI_KEYS).length;
-  if (gq) list.push(gq > 1 ? `Groq x${gq}` : 'Groq');
-  if (gm) list.push(gm > 1 ? `Gemini x${gm}` : 'Gemini');
-  if (env.GITHUB_TOKEN) list.push('GitHub GPT-4o/Grok');
-  if (env.CEREBRAS_KEY) list.push('Cerebras');
-  if (env.OPENROUTER_KEY) list.push('OpenRouter');
-  if (env.MISTRAL_KEY) list.push('Mistral');
-  if (env.SAMBANOVA_KEY) list.push('SambaNova');
-  if (env.NVIDIA_KEY) list.push('Nvidia NIM');
-  if (env.COHERE_KEY) list.push('Cohere');
-  if (env.HUGGINGFACE_KEY) list.push('HuggingFace');
-  if (env.DEEPSEEK_KEY) list.push('DeepSeek');
-  if (env.OPENAI_KEY) list.push('ChatGPT');
-  if (env.XAI_KEY) list.push('Grok xAI');
-  if (env.PERPLEXITY_KEY) list.push('Perplexity');
-  if (env.CLAUDE_KEY) list.push('Claude');
+  const pools = env._pools || {};
+  const cnt = (p, fallbackVal) => (pools[p]?.length) || splitList(fallbackVal).length;
+  const addTag = (name, n) => { if (n > 0) list.push(n > 1 ? `${name} x${n}` : name); };
+
+  addTag('Groq', cnt('groq', env.GROQ_KEYS));
+  addTag('Gemini', cnt('gemini', env.GEMINI_KEYS));
+  addTag('GitHub GPT-4o/Grok', cnt('github', env.GITHUB_TOKEN));
+  addTag('Cerebras', cnt('cerebras', env.CEREBRAS_KEY));
+  addTag('OpenRouter', cnt('openrouter', env.OPENROUTER_KEY));
+  addTag('Mistral', cnt('mistral', env.MISTRAL_KEY));
+  addTag('SambaNova', cnt('sambanova', env.SAMBANOVA_KEY));
+  addTag('Nvidia NIM', cnt('nvidia', env.NVIDIA_KEY));
+  addTag('Cohere', cnt('cohere', env.COHERE_KEY));
+  addTag('HuggingFace', cnt('huggingface', env.HUGGINGFACE_KEY));
+  addTag('DeepSeek', cnt('deepseek', env.DEEPSEEK_KEY));
+  addTag('ChatGPT', cnt('openai', env.OPENAI_KEY));
+  addTag('Grok xAI', cnt('xai', env.XAI_KEY));
+  addTag('Perplexity', cnt('perplexity', env.PERPLEXITY_KEY));
+  addTag('Claude', cnt('claude', env.CLAUDE_KEY));
   if ((env._kvEntries || []).some(x => x.provider === 'custom')) list.push('Custom AI');
   if (env.TAVILY_KEY || env.SERPER_KEY) list.push('Gov Search');
   if (env.POLLINATIONS_KEY || env.TOGETHER_KEY || env.SEEDREAM_KEY || env.FAL_KEY) list.push('AI Images');
@@ -612,7 +818,12 @@ async function handleVisionOcr(parts, opts, env) {
 
 async function handleAiText(payload, env) {
   const { systemPrompt = '', userPrompt = '', jsonMode = false, providerChoice = 'auto', preferGovSearch = false, workerIdx = 0 } = payload || {};
-  const groqKeys = splitList(env.GROQ_KEYS);
+  const pools = env._pools || {};
+  const wNum = Number(workerIdx) || 0;
+  const pickKey = (prov, fallback) => {
+    const arr = pools[prov] && pools[prov].length ? pools[prov] : splitList(fallback);
+    return arr.length ? arr[wNum % arr.length] : '';
+  };
   const kvEntries = env._kvEntries || [];
   const slots = [];
   const pickModel = (prov, def) => {
@@ -620,51 +831,40 @@ async function handleAiText(payload, env) {
     return hit ? hit.model : def;
   };
 
-  if (env.CEREBRAS_KEY) {
-    slots.push({ tag: 'cerebras', fn: () => callOpenAICompat('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_KEY, pickModel('cerebras', 'llama-3.3-70b'), systemPrompt, userPrompt, jsonMode) });
+  const kCer = pickKey('cerebras', env.CEREBRAS_KEY);
+  if (kCer) slots.push({ tag: 'cerebras', fn: () => callOpenAICompat('https://api.cerebras.ai/v1/chat/completions', kCer, pickModel('cerebras', 'llama-3.3-70b'), systemPrompt, userPrompt, jsonMode) });
+  const kGrq = pickKey('groq', env.GROQ_KEYS);
+  if (kGrq) {
+    slots.push({ tag: 'groq', fn: () => callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', kGrq, pickModel('groq', 'llama-3.3-70b-versatile'), systemPrompt, userPrompt, jsonMode) });
+    slots.push({ tag: 'groq', fn: () => callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', kGrq, 'llama-3.1-8b-instant', systemPrompt, userPrompt, jsonMode) });
   }
-  if (groqKeys.length) {
-    const gk = groqKeys[(Number(workerIdx) || 0) % groqKeys.length];
-    slots.push({ tag: 'groq', fn: () => callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', gk, pickModel('groq', 'llama-3.3-70b-versatile'), systemPrompt, userPrompt, jsonMode) });
-    slots.push({ tag: 'groq', fn: () => callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', gk, 'llama-3.1-8b-instant', systemPrompt, userPrompt, jsonMode) });
+  const kGh = pickKey('github', env.GITHUB_TOKEN);
+  if (kGh) {
+    slots.push({ tag: 'github_gpt4o', fn: () => callOpenAICompat('https://models.github.ai/inference/chat/completions', kGh, pickModel('github', 'openai/gpt-4o-mini'), systemPrompt, userPrompt, jsonMode) });
+    slots.push({ tag: 'github_grok', fn: () => callOpenAICompat('https://models.github.ai/inference/chat/completions', kGh, 'xai/grok-3-mini', systemPrompt, userPrompt, jsonMode) });
   }
-  if (env.GITHUB_TOKEN) {
-    slots.push({ tag: 'github_gpt4o', fn: () => callOpenAICompat('https://models.github.ai/inference/chat/completions', env.GITHUB_TOKEN, pickModel('github', 'openai/gpt-4o-mini'), systemPrompt, userPrompt, jsonMode) });
-    slots.push({ tag: 'github_grok', fn: () => callOpenAICompat('https://models.github.ai/inference/chat/completions', env.GITHUB_TOKEN, 'xai/grok-3-mini', systemPrompt, userPrompt, jsonMode) });
-  }
-  if (env.SAMBANOVA_KEY) {
-    slots.push({ tag: 'sambanova', fn: () => callOpenAICompat('https://api.sambanova.ai/v1/chat/completions', env.SAMBANOVA_KEY, pickModel('sambanova', 'Meta-Llama-3.3-70B-Instruct'), systemPrompt, userPrompt, jsonMode) });
-  }
-  if (env.MISTRAL_KEY) {
-    slots.push({ tag: 'mistral', fn: () => callOpenAICompat('https://api.mistral.ai/v1/chat/completions', env.MISTRAL_KEY, pickModel('mistral', 'mistral-small-latest'), systemPrompt, userPrompt, jsonMode) });
-  }
-  if (env.NVIDIA_KEY) {
-    slots.push({ tag: 'nvidia', fn: () => callOpenAICompat('https://integrate.api.nvidia.com/v1/chat/completions', env.NVIDIA_KEY, pickModel('nvidia', 'meta/llama-3.3-70b-instruct'), systemPrompt, userPrompt, jsonMode) });
-  }
-  if (env.COHERE_KEY) {
-    slots.push({ tag: 'cohere', fn: () => callOpenAICompat('https://api.cohere.ai/compatibility/v1/chat/completions', env.COHERE_KEY, pickModel('cohere', 'command-a-03-2025'), systemPrompt, userPrompt, jsonMode) });
-  }
-  if (env.OPENROUTER_KEY) {
-    slots.push({ tag: 'openrouter', fn: () => callOpenAICompat('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_KEY, pickModel('openrouter', 'openrouter/free'), systemPrompt, userPrompt, jsonMode, { 'X-Title': 'Shubham Exam Quiz Pro' }) });
-  }
-  if (env.HUGGINGFACE_KEY) {
-    slots.push({ tag: 'huggingface', fn: () => callOpenAICompat('https://router.huggingface.co/v1/chat/completions', env.HUGGINGFACE_KEY, pickModel('huggingface', 'meta-llama/Llama-3.3-70B-Instruct'), systemPrompt, userPrompt, jsonMode) });
-  }
-  if (env.DEEPSEEK_KEY) {
-    slots.push({ tag: 'deepseek', fn: () => callOpenAICompat('https://api.deepseek.com/chat/completions', env.DEEPSEEK_KEY, pickModel('deepseek', 'deepseek-chat'), systemPrompt, userPrompt, jsonMode) });
-  }
-  if (env.OPENAI_KEY) {
-    slots.push({ tag: 'openai', fn: () => callOpenAICompat('https://api.openai.com/v1/chat/completions', env.OPENAI_KEY, pickModel('openai', 'gpt-4o-mini'), systemPrompt, userPrompt, jsonMode) });
-  }
-  if (env.XAI_KEY) {
-    slots.push({ tag: 'xai', fn: () => callOpenAICompat('https://api.x.ai/v1/chat/completions', env.XAI_KEY, pickModel('xai', 'grok-3-mini'), systemPrompt, userPrompt, jsonMode) });
-  }
-  if (env.PERPLEXITY_KEY) {
-    slots.push({ tag: 'perplexity', fn: () => callOpenAICompat('https://api.perplexity.ai/chat/completions', env.PERPLEXITY_KEY, pickModel('perplexity', 'sonar'), systemPrompt, userPrompt, false) });
-  }
-  if (env.CLAUDE_KEY) {
-    slots.push({ tag: 'claude', fn: () => callClaude(env.CLAUDE_KEY, systemPrompt, userPrompt) });
-  }
+  const kSmb = pickKey('sambanova', env.SAMBANOVA_KEY);
+  if (kSmb) slots.push({ tag: 'sambanova', fn: () => callOpenAICompat('https://api.sambanova.ai/v1/chat/completions', kSmb, pickModel('sambanova', 'Meta-Llama-3.3-70B-Instruct'), systemPrompt, userPrompt, jsonMode) });
+  const kMis = pickKey('mistral', env.MISTRAL_KEY);
+  if (kMis) slots.push({ tag: 'mistral', fn: () => callOpenAICompat('https://api.mistral.ai/v1/chat/completions', kMis, pickModel('mistral', 'mistral-small-latest'), systemPrompt, userPrompt, jsonMode) });
+  const kNv = pickKey('nvidia', env.NVIDIA_KEY);
+  if (kNv) slots.push({ tag: 'nvidia', fn: () => callOpenAICompat('https://integrate.api.nvidia.com/v1/chat/completions', kNv, pickModel('nvidia', 'meta/llama-3.3-70b-instruct'), systemPrompt, userPrompt, jsonMode) });
+  const kCoh = pickKey('cohere', env.COHERE_KEY);
+  if (kCoh) slots.push({ tag: 'cohere', fn: () => callOpenAICompat('https://api.cohere.ai/compatibility/v1/chat/completions', kCoh, pickModel('cohere', 'command-a-03-2025'), systemPrompt, userPrompt, jsonMode) });
+  const kOr = pickKey('openrouter', env.OPENROUTER_KEY);
+  if (kOr) slots.push({ tag: 'openrouter', fn: () => callOpenAICompat('https://openrouter.ai/api/v1/chat/completions', kOr, pickModel('openrouter', 'openrouter/free'), systemPrompt, userPrompt, jsonMode, { 'X-Title': 'Shubham Exam Quiz Pro' }) });
+  const kHf = pickKey('huggingface', env.HUGGINGFACE_KEY);
+  if (kHf) slots.push({ tag: 'huggingface', fn: () => callOpenAICompat('https://router.huggingface.co/v1/chat/completions', kHf, pickModel('huggingface', 'meta-llama/Llama-3.3-70B-Instruct'), systemPrompt, userPrompt, jsonMode) });
+  const kDs = pickKey('deepseek', env.DEEPSEEK_KEY);
+  if (kDs) slots.push({ tag: 'deepseek', fn: () => callOpenAICompat('https://api.deepseek.com/chat/completions', kDs, pickModel('deepseek', 'deepseek-chat'), systemPrompt, userPrompt, jsonMode) });
+  const kOai = pickKey('openai', env.OPENAI_KEY);
+  if (kOai) slots.push({ tag: 'openai', fn: () => callOpenAICompat('https://api.openai.com/v1/chat/completions', kOai, pickModel('openai', 'gpt-4o-mini'), systemPrompt, userPrompt, jsonMode) });
+  const kXai = pickKey('xai', env.XAI_KEY);
+  if (kXai) slots.push({ tag: 'xai', fn: () => callOpenAICompat('https://api.x.ai/v1/chat/completions', kXai, pickModel('xai', 'grok-3-mini'), systemPrompt, userPrompt, jsonMode) });
+  const kPplx = pickKey('perplexity', env.PERPLEXITY_KEY);
+  if (kPplx) slots.push({ tag: 'perplexity', fn: () => callOpenAICompat('https://api.perplexity.ai/chat/completions', kPplx, pickModel('perplexity', 'sonar'), systemPrompt, userPrompt, false) });
+  const kCl = pickKey('claude', env.CLAUDE_KEY);
+  if (kCl) slots.push({ tag: 'claude', fn: () => callClaude(kCl, systemPrompt, userPrompt) });
   for (const ce of kvEntries.filter(x => x.provider === 'custom' && x.baseUrl && x.model)) {
     slots.push({ tag: 'custom', fn: () => callOpenAICompat(ce.baseUrl, ce.apiKey, ce.model, systemPrompt, userPrompt, jsonMode) });
   }
@@ -1279,7 +1479,7 @@ export default {
       const [kvCodes, effEnv] = await Promise.all([getKvAccessCodes(env), buildEffectiveEnv(env)]);
       return jsonRes({
         ok: true,
-        service: 'Shubham Exam Quiz Pro Server v21',
+        service: 'Shubham Exam Quiz Pro Server v21.1',
         owner: OWNER_NAME,
         codesConfigured: splitList(env.ACCESS_CODES).length > 0 || kvCodes.length > 0,
         cloudSyncReady: !!env.QUIZ_SYNC_KV,
