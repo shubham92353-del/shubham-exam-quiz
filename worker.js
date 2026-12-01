@@ -13,7 +13,7 @@ const GOV_DOMAINS = [
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Sync-Token, X-Access-Code, X-Owner-Key, X-Pass-Pin',
   'Access-Control-Max-Age': '86400'
 };
@@ -32,11 +32,95 @@ function splitList(val) {
     .filter(Boolean);
 }
 
-function isCodeAuthorized(code, env) {
+async function getKvAccessCodes(env) {
+  if (!env.QUIZ_SYNC_KV) return [];
+  try {
+    const raw = await env.QUIZ_SYNC_KV.get('owner:access_codes');
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+
+async function isCodeAuthorizedAsync(code, env) {
   const clean = String(code || '').trim().toLowerCase();
-  if (!clean) return false;
-  const allowed = splitList(env.ACCESS_CODES).map(c => c.toLowerCase());
-  return allowed.includes(clean);
+  if (!clean) return { ok: false, reason: 'EMPTY' };
+
+  // 1) Check dynamic KV access codes first (supports ON/OFF toggle & expiry!)
+  const kvCodes = await getKvAccessCodes(env);
+  const kvMatch = kvCodes.find(c => String(c.code || '').trim().toLowerCase() === clean);
+  if (kvMatch) {
+    if (kvMatch.active === false) return { ok: false, reason: 'DISABLED' };
+    if (kvMatch.expiresAt && Date.now() > Number(kvMatch.expiresAt)) return { ok: false, reason: 'EXPIRED' };
+    return { ok: true, source: 'kv', entry: kvMatch };
+  }
+
+  // 2) Fallback to static Cloudflare env.ACCESS_CODES
+  const envAllowed = splitList(env.ACCESS_CODES).map(c => c.toLowerCase());
+  if (envAllowed.includes(clean)) return { ok: true, source: 'env' };
+  return { ok: false, reason: 'INVALID', hasAny: kvCodes.length > 0 || envAllowed.length > 0 };
+}
+
+async function handleOwnerCodesApi(url, request, env) {
+  if (!env.QUIZ_SYNC_KV) {
+    return jsonRes({ ok: false, error: 'QUIZ_SYNC_KV not bound in Worker.' }, 503);
+  }
+  const configuredPin = String(env.OWNER_PIN || '').trim();
+  const suppliedPin = String(request.headers.get('X-Owner-Key') || '').trim();
+  if (!configuredPin) {
+    return jsonRes({
+      ok: false,
+      code: 'OWNER_PIN_NOT_SET',
+      error: 'Cloudflare Worker Settings → Variables & Secrets mein OWNER_PIN (apna secret password) add karein, tabhi 1-Click Code Manager unlock hoga.'
+    }, 503);
+  }
+  if (!suppliedPin || !timingSafeEqualStr(suppliedPin, configuredPin)) {
+    return jsonRes({ ok: false, code: 'BAD_OWNER_PIN', error: 'Owner PIN galat hai!' }, 401);
+  }
+
+  const envCodes = splitList(env.ACCESS_CODES);
+  let kvCodes = await getKvAccessCodes(env);
+
+  if (request.method === 'GET') {
+    return jsonRes({ ok: true, kvCodes, envCodes });
+  }
+
+  if (request.method === 'POST') {
+    const body = await request.json().catch(() => ({}));
+    const action = String(body.action || 'upsert');
+    const code = String(body.code || '').trim().replace(/\s+/g, '');
+    if (!code || code.length < 2 || code.length > 32) {
+      return jsonRes({ ok: false, error: 'Code 2–32 characters ka hona chahiye (bina space).' }, 400);
+    }
+    const low = code.toLowerCase();
+
+    if (action === 'delete') {
+      kvCodes = kvCodes.filter(c => String(c.code || '').toLowerCase() !== low);
+    } else if (action === 'toggle') {
+      const target = kvCodes.find(c => String(c.code || '').toLowerCase() === low);
+      if (!target) return jsonRes({ ok: false, error: 'Code not found in KV list.' }, 404);
+      target.active = target.active === false ? true : false;
+    } else {
+      const label = String(body.label || '').trim().slice(0, 40);
+      const validDays = Number(body.validDays) || 0;
+      const expiresAt = validDays > 0 ? (Date.now() + validDays * 86400000) : null;
+      const idx = kvCodes.findIndex(c => String(c.code || '').toLowerCase() === low);
+      const rec = {
+        code,
+        label,
+        active: body.active !== false,
+        expiresAt,
+        createdAt: idx >= 0 ? (kvCodes[idx].createdAt || Date.now()) : Date.now(),
+        updatedAt: Date.now()
+      };
+      if (idx >= 0) kvCodes[idx] = rec;
+      else kvCodes.unshift(rec);
+    }
+
+    await env.QUIZ_SYNC_KV.put('owner:access_codes', JSON.stringify(kvCodes));
+    return jsonRes({ ok: true, kvCodes, envCodes });
+  }
+
+  return jsonRes({ ok: false, error: 'Method not allowed' }, 405);
 }
 
 function getActiveProviderLabels(env) {
@@ -701,6 +785,16 @@ async function handleCloudAuthAndSync(url, request, env) {
     if (!ident) return jsonRes({ ok: false, code: 'INVALID_ID', error: 'Enter a valid Gmail or 10-digit Mobile Number.' }, 400);
     if (!password) return jsonRes({ ok: false, code: 'SHORT_PASS', error: 'Enter your password.' }, 400);
 
+    // Brute-force Rate-Limit Check (5 failed tries -> 10 min lock)
+    const rlKey = `rl:${ident.key}`;
+    const rawRl = await env.QUIZ_SYNC_KV.get(rlKey);
+    let rl = { count: 0, lockedUntil: 0 };
+    if (rawRl) { try { rl = JSON.parse(rawRl); } catch {} }
+    if (rl.lockedUntil && Date.now() < rl.lockedUntil) {
+      const waitMin = Math.max(1, Math.ceil((rl.lockedUntil - Date.now()) / 60000));
+      return jsonRes({ ok: false, code: 'RATE_LIMITED', waitMin, error: `Too many wrong attempts. Try again in ${waitMin} min.` }, 429);
+    }
+
     const rawUser = await env.QUIZ_SYNC_KV.get(`user:${ident.key}`);
     if (!rawUser) {
       return jsonRes({ ok: false, code: 'NOT_FOUND', error: 'No account found. Please Create Account first.' }, 401);
@@ -711,8 +805,15 @@ async function handleCloudAuthAndSync(url, request, env) {
 
     const checkHash = await hashPasswordPBKDF2(password, userRec.salt);
     if (!timingSafeEqualStr(checkHash, userRec.hash)) {
-      return jsonRes({ ok: false, code: 'WRONG_PASS', error: 'Incorrect password.' }, 401);
+      const nextCount = (rl.count || 0) + 1;
+      const lockedUntil = nextCount >= 5 ? (Date.now() + 10 * 60 * 1000) : 0;
+      await env.QUIZ_SYNC_KV.put(rlKey, JSON.stringify({ count: nextCount >= 5 ? 0 : nextCount, lockedUntil }), { expirationTtl: 660 });
+      if (lockedUntil) {
+        return jsonRes({ ok: false, code: 'RATE_LIMITED', waitMin: 10, error: '5 wrong attempts. Account login locked for 10 minutes.' }, 429);
+      }
+      return jsonRes({ ok: false, code: 'WRONG_PASS', attemptsLeft: Math.max(1, 5 - nextCount), error: 'Incorrect password.' }, 401);
     }
+    if (rawRl) await env.QUIZ_SYNC_KV.delete(rlKey);
 
     const disp = userRec.identifier || userRec.email || ident.display;
     const token = await createUserSession(env, ident.key, disp);
@@ -735,6 +836,30 @@ async function handleCloudAuthAndSync(url, request, env) {
     return jsonRes({ ok: true });
   }
 
+  // 3B) CHANGE PASSWORD (Requires active session + old password)
+  if (url.pathname === '/auth/change-password' && request.method === 'POST') {
+    const sess = await resolveAuthSession(request, env);
+    if (!sess || sess.error) return jsonRes({ ok: false, code: 'SESSION_EXPIRED', error: 'Session expired.' }, 401);
+    const body = await request.json().catch(() => ({}));
+    const oldPassword = String(body.oldPassword || '');
+    const newPassword = String(body.newPassword || '');
+    if (newPassword.length < 4) return jsonRes({ ok: false, code: 'SHORT_PASS', error: 'New password must be at least 4 characters.' }, 400);
+
+    const rawUser = await env.QUIZ_SYNC_KV.get(`user:${sess.key}`);
+    if (!rawUser) return jsonRes({ ok: false, code: 'NOT_FOUND', error: 'User not found.' }, 404);
+    const userRec = JSON.parse(rawUser);
+    const oldHash = await hashPasswordPBKDF2(oldPassword, userRec.salt);
+    if (!timingSafeEqualStr(oldHash, userRec.hash)) {
+      return jsonRes({ ok: false, code: 'WRONG_PASS', error: 'Current password is incorrect.' }, 401);
+    }
+    const newSalt = randomHex(16);
+    userRec.salt = newSalt;
+    userRec.hash = await hashPasswordPBKDF2(newPassword, newSalt);
+    userRec.pwChangedAt = Date.now();
+    await env.QUIZ_SYNC_KV.put(`user:${sess.key}`, JSON.stringify(userRec));
+    return jsonRes({ ok: true });
+  }
+
   // 4) SYNC PULL (Download latest cloud snapshot)
   if (url.pathname === '/sync/pull' && request.method === 'GET') {
     const sess = await resolveAuthSession(request, env);
@@ -754,7 +879,7 @@ async function handleCloudAuthAndSync(url, request, env) {
     }
     let data = null;
     if (rawData) { try { data = JSON.parse(rawData); } catch {} }
-    return jsonRes({ ok: true, user, data });
+    return jsonRes({ ok: true, user, data, bytes: rawData ? rawData.length : 0, limitBytes: 20 * 1024 * 1024 });
   }
 
   // 5) SYNC PUSH (Save latest local snapshot to Cloudflare KV)
@@ -773,6 +898,9 @@ async function handleCloudAuthAndSync(url, request, env) {
       tests: Array.isArray(body.data.tests) ? body.data.tests : [],
       mistakes: Array.isArray(body.data.mistakes) ? body.data.mistakes : [],
       bookmarks: Array.isArray(body.data.bookmarks) ? body.data.bookmarks : [],
+      deletedIds: (body.data.deletedIds && typeof body.data.deletedIds === 'object') ? body.data.deletedIds : {},
+      progressMap: (body.data.progressMap && typeof body.data.progressMap === 'object') ? body.data.progressMap : {},
+      dailyLog: (body.data.dailyLog && typeof body.data.dailyLog === 'object') ? body.data.dailyLog : null,
       streak: body.data.streak || null,
       prefs: body.data.prefs || null,
       updatedAt
@@ -784,7 +912,7 @@ async function handleCloudAuthAndSync(url, request, env) {
     }
 
     await env.QUIZ_SYNC_KV.put(`data:${sess.key}`, serialized);
-    return jsonRes({ ok: true, updatedAt, bytes: serialized.length });
+    return jsonRes({ ok: true, updatedAt, bytes: serialized.length, limitBytes: 20 * 1024 * 1024 });
   }
 
   return null;
@@ -800,13 +928,24 @@ export default {
 
     // Public health ping so owner.html & app can verify server + KV status
     if (url.pathname === '/ping' && request.method === 'GET') {
+      const kvCodes = await getKvAccessCodes(env);
       return jsonRes({
         ok: true,
-        service: 'Shubham Exam Quiz Pro Server',
+        service: 'Shubham Exam Quiz Pro Server v19',
         owner: OWNER_NAME,
-        codesConfigured: splitList(env.ACCESS_CODES).length > 0,
-        cloudSyncReady: !!env.QUIZ_SYNC_KV
+        codesConfigured: splitList(env.ACCESS_CODES).length > 0 || kvCodes.length > 0,
+        cloudSyncReady: !!env.QUIZ_SYNC_KV,
+        ownerManagerReady: !!(env.QUIZ_SYNC_KV && env.OWNER_PIN)
       });
+    }
+
+    // Owner 1-Click Dynamic Access Code Manager (Protected by OWNER_PIN)
+    if (url.pathname === '/owner/codes') {
+      try {
+        return await handleOwnerCodesApi(url, request, env);
+      } catch (err) {
+        return jsonRes({ ok: false, error: err.message || 'Owner API error' }, 500);
+      }
     }
 
     // Cloud Account Auth & Multi-Device Sync Routes (Independent of Shared AI ACCESS_CODES)
@@ -820,16 +959,15 @@ export default {
     }
 
     const code = request.headers.get('X-Access-Code') || url.searchParams.get('code') || '';
+    const authRes = await isCodeAuthorizedAsync(code, env);
 
-    if (!isCodeAuthorized(code, env)) {
-      const hasAnyCodes = splitList(env.ACCESS_CODES).length > 0;
-      return jsonRes({
-        ok: false,
-        error: 'ACCESS_REVOKED',
-        message: hasAnyCodes
+    if (!authRes.ok) {
+      const msg = authRes.reason === 'EXPIRED'
+        ? `Aapka shared access pass expire ho chuka hai. Owner (${OWNER_NAME}) se naya pass lein ya apni free API keys dalein.`
+        : (authRes.hasAny !== false
           ? `Owner (${OWNER_NAME}) ne aapka shared access code band kar diya hai ya code galat hai. Ab Settings mein apni khud ki free API keys dalein.`
-          : `Cloudflare Worker mein ACCESS_CODES variable khali hai! Pehle Cloudflare → Settings → Runtime variables mein ACCESS_CODES (jaise f1,f2) add karke Deploy karein.`
-      }, 403);
+          : `Cloudflare Worker mein koi access code configured nahi hai.`);
+      return jsonRes({ ok: false, error: 'ACCESS_REVOKED', reason: authRes.reason, message: msg }, 403);
     }
 
     if (url.pathname === '/status' && request.method === 'GET') {

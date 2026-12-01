@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v18.1 Slim Sync Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v19.0 Ultimate Pro | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -8,6 +8,8 @@
   <title>Shubham Exam Quiz Pro | Owner: Shubham Patel</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <style>
     :root {
       --bg: #040814;
@@ -790,6 +792,59 @@
     .auth-divider { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: 0.74rem; color: var(--muted); }
     .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
+        /* v19.0 ULTIMATE PRO STYLES */
+    .search-bar-wrap { margin-bottom: 10px; position: relative; }
+    .search-bar-wrap input { padding-left: 34px; font-size: 0.82rem; border-radius: 999px; }
+    .search-bar-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); opacity: 0.7; font-size: 0.85rem; pointer-events: none; }
+    .daily-goal-box {
+      margin-top: 11px; padding: 10px 12px; border-radius: 15px;
+      background: rgba(0,0,0,.22); border: 1px solid var(--glass-border-soft);
+      position: relative; z-index: 1;
+    }
+    body[data-theme="light"] .daily-goal-box { background: rgba(255,255,255,.78); }
+    .subj-acc-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 7px; margin-top: 8px; }
+    .sa-pill {
+      padding: 6px 9px; border-radius: 11px; background: var(--card2); border: 1px solid var(--glass-border-soft);
+      font-size: 0.72rem;
+    }
+    .sa-bar { height: 5px; border-radius: 999px; background: var(--input-bg); overflow: hidden; margin-top: 4px; }
+    .sa-bar > span { display: block; height: 100%; border-radius: 999px; }
+    .update-banner {
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); z-index: 260;
+      background: linear-gradient(135deg, #2563eb, #16a34a); color: #fff;
+      border: 1px solid rgba(255,255,255,.55); border-radius: 999px;
+      padding: 8px 16px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0,0,0,.55); display: flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+    }
+    .resume-exam-banner {
+      background: linear-gradient(135deg, rgba(245,158,11,.24), rgba(234,88,12,.16));
+      border: 1.5px solid rgba(252,211,77,.55); border-radius: 18px;
+      padding: 12px 14px; margin-bottom: 13px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .chapter-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; max-height: 110px; overflow-y: auto; }
+    .ch-chip {
+      background: rgba(56,189,248,.16); border: 1px solid rgba(125,211,252,.42); color: var(--text);
+      border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .ch-chip:hover { background: rgba(59,130,246,.38); color: #fff; }
+    .storage-meter { margin-top: 9px; padding: 9px 11px; border-radius: 13px; background: var(--input-bg); border: 1px solid var(--glass-border-soft); }
+    .flashcard-stage {
+      background: var(--card2); border: 1.5px solid rgba(147,197,253,.45); border-radius: 20px;
+      padding: 18px 15px; margin: 10px 0; min-height: 210px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .fc-q { font-size: 1rem; font-weight: 700; white-space: pre-line; line-height: 1.55; }
+    .fc-ans { margin-top: 12px; padding: 11px; border-radius: 13px; background: rgba(34,197,94,.16); border: 1px solid rgba(134,239,172,.50); }
+    .tts-btn {
+      background: rgba(56,189,248,.18); border: 1px solid rgba(125,211,252,.48); color: #7dd3fc;
+      border-radius: 999px; padding: 3px 9px; font-size: 0.71rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    body[data-theme="light"] .tts-btn { color: #0369a1; }
+    .katex { font-size: 1.06em; }
+
     table.mini-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
     table.mini-tbl th, table.mini-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
     table.mini-tbl th { color: var(--muted); font-weight: 600; }
@@ -811,7 +866,7 @@
       </div>
       <div class="brand-text">
         <div class="brand-title">Shubham Exam Quiz Pro</div>
-        <div class="brand-owner">Shubham Patel • v18.1 Slim Sync Pro</div>
+        <div class="brand-owner">Owner: Shubham Patel • v19.0 Ultimate Pro</div>
       </div>
     </div>
     <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
@@ -834,6 +889,77 @@
 </header>
 
 <div id="toast" class="toast hidden"></div>
+
+<!-- AUTO-UPDATE BANNER -->
+<button id="updateBannerPill" type="button" class="update-banner hidden" onclick="applyPendingUpdate()">✨ New Update Ready — Tap to Refresh</button>
+
+<!-- RAPID-FIRE FLASHCARD REVISION MODAL (MISTAKE BANK / BOOKMARKS) -->
+<div id="flashcardModal" class="modal-bg hidden" onclick="if(event.target===this) closeFlashcards()">
+  <div class="modal-card" style="max-width:560px;"><div class="modal-grabber"></div>
+    <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+      <strong id="fcTitle" style="font-size:0.95rem;">⚡ Rapid Flashcards</strong>
+      <div class="row" style="gap:6px;">
+        <span id="fcCounter" class="badge b-blue">1 / 20</span>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeFlashcards()">✕</button>
+      </div>
+    </div>
+    <div class="flashcard-stage">
+      <div>
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <span id="fcMetaBadge" class="badge b-amber">Topic</span>
+          <button type="button" class="tts-btn" onclick="speakFlashcardCurrent()">🔊 Listen</button>
+        </div>
+        <div id="fcQuestion" class="fc-q"></div>
+      </div>
+      <div id="fcAnswerWrap" class="fc-ans hidden">
+        <div id="fcAnsText" style="font-weight:800; color:#4ade80; font-size:0.95rem;"></div>
+        <div id="fcExpText" class="small-muted" style="margin-top:6px; white-space:pre-line; color:var(--text);"></div>
+      </div>
+    </div>
+    <div id="fcRevealRow" class="row">
+      <button type="button" class="btn btn-amber" style="width:100%;" onclick="revealFlashcard()">👁 Tap to Reveal Answer</button>
+    </div>
+    <div id="fcActionRow" class="row hidden">
+      <button type="button" class="btn btn-red" style="flex:1;" onclick="rateFlashcard(false)">🔁 Revise Again</button>
+      <button type="button" class="btn btn-green" style="flex:1;" onclick="rateFlashcard(true)">✅ Got It (Master +1)</button>
+    </div>
+  </div>
+</div>
+
+<!-- MIXED FULL MOCK BUILDER MODAL -->
+<div id="mixedMockModal" class="modal-bg hidden" onclick="if(event.target===this) closeMixedMockModal()">
+  <div class="modal-card" style="max-width:540px;"><div class="modal-grabber"></div>
+    <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+      <strong style="font-size:0.96rem;" data-i18n="mix_title">🎯 Mixed Full Exam Mock Builder</strong>
+      <button type="button" class="btn btn-sm btn-outline" onclick="closeMixedMockModal()">✕</button>
+    </div>
+    <p class="small-muted" style="margin-bottom:10px;" data-i18n="mix_desc">Alag-alag Saved Tests select karke ek combined shuffled Full Exam Mock banayein (100% offline):</p>
+    <div id="mixedMockTestsChecklist" style="max-height:38vh; overflow-y:auto; margin-bottom:10px;"></div>
+    <div class="grid2" style="margin-bottom:12px;">
+      <div>
+        <label data-i18n="mix_qcnt">Total Questions</label>
+        <select id="mixMockCount">
+          <option value="25">25 Questions (Mini Mock)</option>
+          <option value="50" selected>50 Questions (Standard Mock)</option>
+          <option value="100">100 Questions (Full SSC/UPSSSC Mock)</option>
+          <option value="9999">All Selected Questions</option>
+        </select>
+      </div>
+      <div>
+        <label data-i18n="lbl_marking">Exam Marking Pattern</label>
+        <select id="mixMockMarking">
+          <option value="2,0.5">SSC CGL (+2 / -0.5)</option>
+          <option value="1,0.25">UPSSSC / Railway (+1 / -0.25)</option>
+          <option value="1,0.33">RRB NTPC (+1 / -0.33)</option>
+          <option value="1,0">No Negative (+1 / 0)</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" class="btn btn-green" style="width:100%;" onclick="launchMixedFullMock()" data-i18n="mix_start">🚀 Start Mixed Full Mock</button>
+  </div>
+</div>
+
+
 
 <!-- PAUSE OVERLAY -->
 <div id="pauseOverlay" class="modal-bg hidden">
@@ -1080,12 +1206,22 @@
         <button type="button" class="btn btn-sm btn-outline" onclick="hapticTap(); switchTab('settings')" data-i18n="hero_apis">🔑 AI & APIs</button>
       </div>
 
+      <div id="dailyGoalBox" class="daily-goal-box">
+        <div class="row" style="justify-content:space-between; margin-bottom:4px;">
+          <span id="dailyGoalLabel" style="font-size:0.78rem; font-weight:800;">🎯 Today's Target: 0 / 100 Qs</span>
+          <button type="button" class="img-ctl-btn" onclick="editDailyGoal()" data-i18n="btn_edit_goal">⚙️ Goal</button>
+        </div>
+        <div class="progress-wrap" style="height:8px; margin:4px 0;"><div id="dailyGoalBar" class="progress-bar"></div></div>
+        <div id="subjectAccBars" class="subj-acc-bars"></div>
+      </div>
+
       <div id="heroQuoteBox" class="hero-quote">
         <span>💡</span>
         <span id="heroQuoteText">Consistent daily mock practice turns weak topics into top exam scores.</span>
       </div>
     </div>
 
+    <div id="resumeExamBanner" class="resume-exam-banner hidden"></div>
     <div id="lastActivityBanner" class="last-banner hidden"></div>
 
     <div id="libraryCardWrap" class="card">
@@ -1097,6 +1233,7 @@
         </label>
       </div>
       <p class="small-muted" style="margin-bottom:10px;" data-i18n="lib_desc">Apni kisi bhi subject ki PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) ek baar upload karein—permanently save rahegi aur 1 click mein remove bhi hogi.</p>
+      <div class="search-bar-wrap"><span class="search-bar-ico">🔍</span><input type="text" id="searchLibrary" oninput="renderLibrary()" data-i18n-ph="ph_srch_lib" placeholder="Search PDFs in Library..." /></div>
       <div id="libraryList"></div>
     </div>
 
@@ -1105,6 +1242,8 @@
         <h2 style="margin:0;"><span data-i18n="setup_title">⚙️ Custom Test Setup:</span> <span id="selectedBookName" style="color:#60a5fa;"></span></h2>
         <button class="btn btn-sm btn-outline" onclick="closeSetup()" data-i18n="btn_close">Band Karein</button>
       </div>
+
+      <div id="setupChaptersWrap" class="hidden" style="margin-bottom:10px;"><div class="small-muted" style="font-weight:700; margin-bottom:4px;" data-i18n="ch_detected">📑 Detected Chapters (1-Tap Page Range):</div><div id="setupChapterChips" class="chapter-chips"></div></div>
 
       <div class="grid2">
         <div>
@@ -1196,20 +1335,20 @@
       <!-- CUSTOM TIME LIMIT PANEL (ENGLISH OPTIONS — SET ONLY ONE OR BOTH!) -->
       <div id="customTimePanel" class="sub-panel hidden">
         <div class="sub-panel-title">
-          <span>⏱ Custom Time Limit Settings (Optional — Set Only One or Both)</span>
+          <span data-i18n="ct_title">⏱ Custom Time Limit Settings (Optional — Set Only One or Both)</span>
         </div>
         <p class="small-muted" style="margin-bottom:8px;">Leave <strong>Per-Question Time</strong> blank to spend Total Quiz Time freely on any question. Leave <strong>Total Quiz Time</strong> blank to only limit each question individually.</p>
         <div class="grid2">
           <div>
-            <label>Total Quiz Time — Minutes (Optional)</label>
+            <label data-i18n="ct_tmin">Total Quiz Time — Minutes (Optional)</label>
             <input type="number" id="cfgTotalMin" min="0" placeholder="e.g. 20 (blank = no limit)" />
           </div>
           <div>
-            <label>Total Quiz Time — Seconds (Optional)</label>
+            <label data-i18n="ct_tsec">Total Quiz Time — Seconds (Optional)</label>
             <input type="number" id="cfgTotalSec" min="0" max="5999" placeholder="e.g. 30 (optional extra sec)" />
           </div>
           <div>
-            <label>Per-Question Time — Seconds (Optional)</label>
+            <label data-i18n="ct_qsec">Per-Question Time — Seconds (Optional)</label>
             <input type="number" id="cfgPerQSec" min="5" placeholder="e.g. 30 sec/Q (blank = no per-Q limit)" />
           </div>
         </div>
@@ -1282,6 +1421,7 @@
         </label>
       </div>
       <p class="small-muted" style="margin-bottom:10px;" data-i18n="sheet_desc">Jis PDF mein Question Number (1, 2, 3...) aur Options [A] [B] [C] [D] pehle se likhe hon (jaise Maths Number System Sheet, Reasoning, English, GK PYQ Sheet), use yahan upload karein — direct Question Number select karke exact wahi questions ka Testbook-style quiz banega!</p>
+      <div class="search-bar-wrap"><span class="search-bar-ico">🔍</span><input type="text" id="searchSheets" oninput="renderSheetsLibrary()" data-i18n-ph="ph_srch_sh" placeholder="Search MCQ Sheets..." /></div>
       <div id="sheetsLibraryList"></div>
     </div>
 
@@ -1342,20 +1482,20 @@
       <!-- CUSTOM TIME LIMIT PANEL FOR SHEETS (ENGLISH OPTIONS — SET ONLY ONE OR BOTH!) -->
       <div id="sheetCustomTimePanel" class="sub-panel hidden">
         <div class="sub-panel-title">
-          <span>⏱ Custom Time Limit Settings (Optional — Set Only One or Both)</span>
+          <span data-i18n="ct_title">⏱ Custom Time Limit Settings (Optional — Set Only One or Both)</span>
         </div>
         <p class="small-muted" style="margin-bottom:8px;">Leave <strong>Per-Question Time</strong> blank to spend Total Quiz Time freely on any question. Leave <strong>Total Quiz Time</strong> blank to only limit each question individually.</p>
         <div class="grid2">
           <div>
-            <label>Total Quiz Time — Minutes (Optional)</label>
+            <label data-i18n="ct_tmin">Total Quiz Time — Minutes (Optional)</label>
             <input type="number" id="cfgSheetTotalMin" min="0" placeholder="e.g. 20 (blank = no limit)" />
           </div>
           <div>
-            <label>Total Quiz Time — Seconds (Optional)</label>
+            <label data-i18n="ct_tsec">Total Quiz Time — Seconds (Optional)</label>
             <input type="number" id="cfgSheetTotalSec" min="0" max="5999" placeholder="e.g. 30 (optional extra sec)" />
           </div>
           <div>
-            <label>Per-Question Time — Seconds (Optional)</label>
+            <label data-i18n="ct_qsec">Per-Question Time — Seconds (Optional)</label>
             <input type="number" id="cfgSheetPerQSec" min="5" placeholder="e.g. 45 sec/Q (blank = no per-Q limit)" />
           </div>
         </div>
@@ -1403,6 +1543,7 @@
       </div>
 
       <p id="histDescText" class="small-muted" style="margin-bottom:12px;" data-i18n="hist_desc">Yahan poora record dikhega ki kis PDF ke kis page se kis page tak, kitne pages aur kitne questions banaye gaye the, aur unmein kya score raha.</p>
+      <div class="search-bar-wrap"><span class="search-bar-ico">🔍</span><input type="text" id="searchHistory" oninput="renderHistory()" data-i18n-ph="ph_srch_hist" placeholder="Search History by PDF / Sheet / Date..." /></div>
       <div id="historyList"></div>
     </div>
   </section>
@@ -1513,6 +1654,7 @@
         <button id="btnFetchLiveExp" class="btn btn-sm btn-amber" onclick="fetchWrongSkippedExplanations(true)" data-i18n="res_live_verify">🏛️ Gov Web + Live Verify (Wrong + Skipped)</button>
         <button id="btnReattemptMistakes" class="btn btn-sm btn-purple" onclick="reattemptMistakes()" data-i18n="res_re_m">🔁 Re-Attempt Wrong & Skipped</button>
         <button class="btn btn-sm btn-green" onclick="reattemptFullTest()" data-i18n="res_re_all">📝 Poora Test Dobara (Offline)</button>
+        <button class="btn btn-sm btn-outline" onclick="printRevisionSheet()" data-i18n="btn_print_pdf">🖨️ Print / Save Revision PDF</button>
       </div>
       <div id="liveExpProgress" class="hidden" style="margin-top:10px;">
         <span id="liveExpStatus" class="small-muted">Live internet se Hindi explanation aa raha hai...</span>
@@ -1531,16 +1673,37 @@
     <div id="resultReviewList"></div>
   </section>
 
-  <!-- SCREEN 5: VAULT (SAVED TESTS, MISTAKE BANK, BOOKMARKS) -->
+  <!-- SCREEN 5: VAULT (SMART MISTAKE BANK, MIXED MOCK, SAVED TESTS, FLASHCARDS, BOOKMARKS) -->
   <section id="sec-vault" class="hidden">
     <div class="card">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-        <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span><span data-i18n="vault_mistake">Global Mistake Bank</span></h2>
-        <span id="mistakeBankCount" class="badge b-red">0 Questions</span>
+        <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span><span data-i18n="vault_mistake">Smart Mistake Bank (Auto-Master)</span></h2>
+        <div class="row" style="gap:5px;">
+          <span id="mistakeMasteredBadge" class="badge b-green">🏆 0 Mastered</span>
+          <span id="mistakeBankCount" class="badge b-red">0 Questions</span>
+        </div>
       </div>
-      <p class="small-muted" style="margin-bottom:10px;" data-i18n="vault_m_desc">Har test ke galat aur skipped sawal yahan auto-save hote hain.</p>
+      <p class="small-muted" style="margin-bottom:9px;" data-i18n="vault_m_desc">Har test ke galat aur skipped sawal yahan auto-save hote hain. Lagatar 2 baar sahi karne par sawal "Mastered" hokar khud hat jata hai!</p>
+      <div class="grid2" style="margin-bottom:10px;">
+        <div>
+          <label data-i18n="lbl_m_src">Filter by PDF / Source</label>
+          <select id="mistakeSourceFilter" onchange="renderVault()">
+            <option value="all">All Sources</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lbl_m_cnt">Mini-Mock Size</label>
+          <select id="mistakeMiniCount">
+            <option value="20" selected>⚡ Random 20 Questions</option>
+            <option value="50">🔥 Random 50 Questions</option>
+            <option value="100">📚 Random 100 Questions</option>
+            <option value="9999">All Filtered Mistakes</option>
+          </select>
+        </div>
+      </div>
       <div class="row">
-        <button id="btnPracticeMistakes" class="btn btn-sm btn-purple" onclick="launchGlobalMistakeTest()" data-i18n="vault_m_btn">🔁 Practice All Mistakes (Offline)</button>
+        <button id="btnPracticeMistakes" class="btn btn-sm btn-purple" onclick="launchGlobalMistakeTest()" data-i18n="vault_m_btn">🔁 Start Mistake Mini-Mock</button>
+        <button id="btnFlashMistakes" class="btn btn-sm btn-amber" onclick="openFlashcards('mistakes')" data-i18n="btn_fc_m">⚡ Flashcards (Mistakes)</button>
         <button class="btn btn-sm btn-outline" onclick="clearMistakeBank()" data-i18n="vault_m_clr">Clear Mistake Bank</button>
       </div>
     </div>
@@ -1549,6 +1712,7 @@
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
         <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span><span data-i18n="vault_saved">Saved Tests (Offline Revision)</span></h2>
         <div class="row">
+          <button class="btn btn-sm btn-purple" onclick="openMixedMockModal()" data-i18n="btn_mixed_mock">🎯 Mixed Full Mock</button>
           <button class="btn btn-sm btn-red" onclick="clearAllSavedTests()" data-i18n="btn_del_all">🗑️ Delete All</button>
           <button class="btn btn-sm btn-outline" onclick="exportBackup()" data-i18n="btn_export">⬇ Export Backup</button>
           <label class="btn btn-sm btn-outline" style="margin:0;">
@@ -1557,11 +1721,16 @@
           </label>
         </div>
       </div>
+      <div class="search-bar-wrap"><span class="search-bar-ico">🔍</span><input type="text" id="searchVaultTests" oninput="renderVault()" data-i18n-ph="ph_srch_vt" placeholder="Search Saved Tests..." /></div>
       <div id="savedTestsList"></div>
     </div>
 
     <div class="card">
-      <h2 class="h-title-row"><span class="lg-ico lg-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span data-i18n="vault_bm">Bookmarked Questions</span></h2>
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span data-i18n="vault_bm">Bookmarked Questions</span></h2>
+        <button id="btnFlashBookmarks" class="btn btn-sm btn-amber" onclick="openFlashcards('bookmarks')" data-i18n="btn_fc_bm">⚡ Flashcards (Bookmarks)</button>
+      </div>
+      <div class="search-bar-wrap"><span class="search-bar-ico">🔍</span><input type="text" id="searchVaultBookmarks" oninput="renderVault()" data-i18n-ph="ph_srch_bm" placeholder="Search Bookmarked Questions..." /></div>
       <div id="bookmarksList"></div>
     </div>
   </section>
@@ -1588,6 +1757,33 @@
         <button id="btnSettingsCloudLogout" type="button" class="btn btn-sm btn-red hidden" onclick="cloudLogout()" data-i18n="cl_logout_sm">🚪 Logout</button>
       </div>
       <div id="settingsCloudMeta" class="small-muted" style="margin-top:8px;"></div>
+
+      <!-- CLOUD STORAGE USAGE METER -->
+      <div id="cloudStorageMeterWrap" class="storage-meter hidden">
+        <div class="row" style="justify-content:space-between; margin-bottom:4px;">
+          <span id="cloudStorageText" style="font-size:0.76rem; font-weight:800;">☁️ Storage Used: 0 KB / 20 MB</span>
+          <button type="button" class="img-ctl-btn" onclick="trimOldCloudTests()" data-i18n="btn_trim_old">🧹 Trim Old Tests</button>
+        </div>
+        <div class="progress-wrap" style="height:7px; margin:4px 0;"><div id="cloudStorageBar" class="progress-bar"></div></div>
+        <div id="cloudStorageBreakdown" class="small-muted" style="font-size:0.70rem;"></div>
+      </div>
+
+      <!-- CHANGE PASSWORD PANEL (LOGGED-IN ONLY) -->
+      <details id="cloudChangePwWrap" class="hidden" style="margin-top:10px; padding:10px; background:var(--card2); border-radius:12px; border:1px solid var(--glass-border-soft);">
+        <summary style="cursor:pointer; font-size:0.80rem; font-weight:700; color:#93c5fd;" data-i18n="cl_chpw_sum">🔑 Change Account Password</summary>
+        <div class="grid2" style="margin-top:8px; margin-bottom:8px;">
+          <div>
+            <label data-i18n="cl_old_pw">Current Password</label>
+            <input type="password" id="inpOldCloudPw" placeholder="••••••" />
+          </div>
+          <div>
+            <label data-i18n="cl_new_pw">New Password (min 4 chars)</label>
+            <input type="password" id="inpNewCloudPw" placeholder="••••••" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-green" onclick="submitChangePassword()" data-i18n="cl_btn_chpw">✅ Update Password</button>
+        <div id="changePwStatus" class="small-muted" style="margin-top:6px; font-weight:700;"></div>
+      </details>
     </div>
 
     <!-- SHARED ACCESS PASS CARD (PRIVACY LOCK — HIDES SERVER URL & CODE WHEN ACTIVE) -->
@@ -1739,7 +1935,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v18.1 Slim Sync Pro • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v19.0 Ultimate Pro • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1772,13 +1968,13 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v18.1 Slim Sync Pro';
+const APP_VERSION = 'v19.0 Ultimate Pro';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 // ==================== INDEXEDDB STORAGE (AUTO-UPGRADEABLE) ====================
 const DB_NAME = 'ShubhamExamQuizDB_v2';
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 let db = null;
 
 function openDB() {
@@ -1792,6 +1988,7 @@ function openDB() {
       if (!d.objectStoreNames.contains('bookmarks')) d.createObjectStore('bookmarks', { keyPath: 'id' });
       if (!d.objectStoreNames.contains('mistakes')) d.createObjectStore('mistakes', { keyPath: 'id' });
       if (!d.objectStoreNames.contains('history')) d.createObjectStore('history', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('imgcache')) d.createObjectStore('imgcache', { keyPath: 'key' });
     };
     req.onsuccess = e => { db = e.target.result; resolve(db); };
     req.onerror = e => reject(e.target.error);
@@ -1804,7 +2001,7 @@ function dbPut(store, val) {
     const tx = db.transaction(store, 'readwrite');
     tx.objectStore(store).put(val);
     tx.oncomplete = () => {
-      if (!_suppressCloudAutoPush && CLOUD_SYNC_STORES.has(store)) scheduleCloudPush();
+      if (!_suppressCloudAutoPush && CLOUD_SYNC_STORES.has(store)) { if (val && val.id) clearCloudTombstone(store, val.id); scheduleCloudPush(); }
       res();
     };
     tx.onerror = e => rej(e.target.error);
@@ -1826,12 +2023,45 @@ function dbGet(store, id) {
     req.onerror = e => rej(e.target.error);
   });
 }
+function getDeletedIdsMap() {
+  try {
+    const raw = localStorage.getItem('cloud_deleted_ids_v19');
+    const obj = raw ? JSON.parse(raw) : {};
+    return (obj && typeof obj === 'object') ? obj : {};
+  } catch { return {}; }
+}
+function saveDeletedIdsMap(map) {
+  localStorage.setItem('cloud_deleted_ids_v19', JSON.stringify(map || {}));
+}
+function recordCloudTombstone(store, id) {
+  if (!CLOUD_SYNC_STORES.has(store) || !id) return;
+  const map = getDeletedIdsMap();
+  if (!map[store]) map[store] = {};
+  map[store][String(id)] = Date.now();
+  // Prune tombstones older than 90 days
+  const cutoff = Date.now() - 90 * 86400000;
+  for (const k of Object.keys(map[store])) {
+    if (Number(map[store][k]) < cutoff) delete map[store][k];
+  }
+  saveDeletedIdsMap(map);
+}
+function clearCloudTombstone(store, id) {
+  if (!CLOUD_SYNC_STORES.has(store) || !id) return;
+  const map = getDeletedIdsMap();
+  if (map[store] && map[store][String(id)]) {
+    delete map[store][String(id)];
+    saveDeletedIdsMap(map);
+  }
+}
 function dbDelete(store, id) {
   return new Promise((res, rej) => {
     const tx = db.transaction(store, 'readwrite');
     tx.objectStore(store).delete(id);
     tx.oncomplete = () => {
-      if (!_suppressCloudAutoPush && CLOUD_SYNC_STORES.has(store)) scheduleCloudPush();
+      if (!_suppressCloudAutoPush && CLOUD_SYNC_STORES.has(store)) {
+        recordCloudTombstone(store, id);
+        scheduleCloudPush();
+      }
       res();
     };
     tx.onerror = e => rej(e.target.error);
@@ -1889,6 +2119,20 @@ function cycleTheme() {
 // ==================== 3-LANGUAGE SWITCHER (100% FULL APP: HINGLISH / हिंदी / ENGLISH — 0 API) ====================
 const I18N = {
   hinglish: {
+    btn_edit_goal: '⚙️ Goal', ch_detected: '📑 Detected Chapters (1-Tap Page Range):',
+    ph_srch_lib: 'Library mein PDF search karein...', ph_srch_sh: 'MCQ Sheets search karein...',
+    ph_srch_hist: 'History search karein (PDF / Sheet)...', ph_srch_vt: 'Saved Tests search karein...',
+    ph_srch_bm: 'Bookmarked sawal search karein...',
+    lbl_m_src: 'Filter by PDF / Source', lbl_m_cnt: 'Mini-Mock Size',
+    btn_fc_m: '⚡ Flashcards (Mistakes)', btn_fc_bm: '⚡ Flashcards (Bookmarks)',
+    btn_mixed_mock: '🎯 Mixed Full Mock', btn_print_pdf: '🖨️ Print / Save Revision PDF',
+    mix_title: '🎯 Mixed Full Exam Mock Builder', mix_desc: 'Alag-alag Saved Tests select karke ek combined shuffled Full Exam Mock banayein (100% offline):',
+    mix_qcnt: 'Total Questions', mix_start: '🚀 Start Mixed Full Mock',
+    btn_trim_old: '🧹 Trim Old Tests', cl_chpw_sum: '🔑 Change Account Password',
+    cl_old_pw: 'Current Password', cl_new_pw: 'New Password (min 4 chars)', cl_btn_chpw: '✅ Update Password',
+    ct_title: '⏱ Custom Time Limit Settings (Optional — Ek ya Dono Set Karein)',
+    ct_tmin: 'Total Quiz Time — Minutes (Optional)', ct_tsec: 'Total Quiz Time — Seconds (Optional)',
+    ct_qsec: 'Per-Question Time — Seconds (Optional)',
     cl_title: '☁️ Cloud Account & Sync', cl_sub: 'Phone + Laptop Sync • No OTP',
     cl_synced_b: '☁️ Synced', cl_sync_now: '🔄 Sync Now', cl_switch: '🔁 Switch Account',
     cl_logout_btn: '🚪 Logout (Guest)', cl_logout_sm: '🚪 Logout', cl_cont_app: 'Continue App',
@@ -2012,6 +2256,20 @@ const I18N = {
     img_not_found: 'Wikipedia/Wikidata par is exact topic ki real photo uplabdh nahi hai (galat/unrelated photo block kar di gayi hai).'
   },
   hi: {
+    btn_edit_goal: '⚙️ लक्ष्य', ch_detected: '📑 पहचाने गए अध्याय (1-टैप पेज चुनें):',
+    ph_srch_lib: 'लाइब्रेरी में PDF खोजें...', ph_srch_sh: 'MCQ शीट्स खोजें...',
+    ph_srch_hist: 'इतिहास खोजें (PDF / शीट)...', ph_srch_vt: 'सेव टेस्ट खोजें...',
+    ph_srch_bm: 'बुकमार्क प्रश्न खोजें...',
+    lbl_m_src: 'PDF / स्रोत चुनें', lbl_m_cnt: 'मिनी-मॉक संख्या',
+    btn_fc_m: '⚡ फ़्लैशकार्ड (गलतियाँ)', btn_fc_bm: '⚡ फ़्लैशकार्ड (बुकमार्क)',
+    btn_mixed_mock: '🎯 मिक्स्ड फुल मॉक', btn_print_pdf: '🖨️ रिवीज़न PDF प्रिंट / सेव',
+    mix_title: '🎯 मिक्स्ड फुल एग्जाम मॉक बिल्डर', mix_desc: 'अलग-अलग सेव टेस्ट चुनकर एक संयुक्त फुल एग्जाम मॉक बनाएँ (100% ऑफ़लाइन):',
+    mix_qcnt: 'कुल प्रश्न', mix_start: '🚀 मिक्स्ड फुल मॉक शुरू करें',
+    btn_trim_old: '🧹 पुराने टेस्ट हटाएँ', cl_chpw_sum: '🔑 अकाउंट पासवर्ड बदलें',
+    cl_old_pw: 'वर्तमान पासवर्ड', cl_new_pw: 'नया पासवर्ड (कम से कम 4 अक्षर)', cl_btn_chpw: '✅ पासवर्ड अपडेट करें',
+    ct_title: '⏱ कस्टम समय सीमा सेटिंग्स (वैकल्पिक — एक या दोनों सेट करें)',
+    ct_tmin: 'कुल क्विज़ समय — मिनट (वैकल्पिक)', ct_tsec: 'कुल क्विज़ समय — सेकंड (वैकल्पिक)',
+    ct_qsec: 'प्रति-प्रश्न समय — सेकंड (वैकल्पिक)',
     cl_title: '☁️ क्लाउड अकाउंट व सिंक', cl_sub: 'फोन + लैपटॉप सिंक • बिना OTP',
     cl_synced_b: '☁️ सिंक सक्रिय', cl_sync_now: '🔄 अभी सिंक करें', cl_switch: '🔁 अकाउंट बदलें',
     cl_logout_btn: '🚪 लॉगआउट (गेस्ट)', cl_logout_sm: '🚪 लॉगआउट', cl_cont_app: 'ऐप जारी रखें',
@@ -2135,6 +2393,20 @@ const I18N = {
     img_not_found: 'इस सटीक विषय की वास्तविक फ़ोटो Wikipedia/Wikidata पर उपलब्ध नहीं है (असंबंधित फ़ोटो ब्लॉक कर दी गई है)।'
   },
   en: {
+    btn_edit_goal: '⚙️ Goal', ch_detected: '📑 Detected Chapters (1-Tap Page Range):',
+    ph_srch_lib: 'Search PDFs in Library...', ph_srch_sh: 'Search MCQ Sheets...',
+    ph_srch_hist: 'Search History (PDF / Sheet)...', ph_srch_vt: 'Search Saved Tests...',
+    ph_srch_bm: 'Search Bookmarked Questions...',
+    lbl_m_src: 'Filter by PDF / Source', lbl_m_cnt: 'Mini-Mock Size',
+    btn_fc_m: '⚡ Flashcards (Mistakes)', btn_fc_bm: '⚡ Flashcards (Bookmarks)',
+    btn_mixed_mock: '🎯 Mixed Full Mock', btn_print_pdf: '🖨️ Print / Save Revision PDF',
+    mix_title: '🎯 Mixed Full Exam Mock Builder', mix_desc: 'Select multiple Saved Tests to combine & shuffle into one full-length offline exam mock:',
+    mix_qcnt: 'Total Questions', mix_start: '🚀 Start Mixed Full Mock',
+    btn_trim_old: '🧹 Trim Old Tests', cl_chpw_sum: '🔑 Change Account Password',
+    cl_old_pw: 'Current Password', cl_new_pw: 'New Password (min 4 chars)', cl_btn_chpw: '✅ Update Password',
+    ct_title: '⏱ Custom Time Limit Settings (Optional — Set Only One or Both)',
+    ct_tmin: 'Total Quiz Time — Minutes (Optional)', ct_tsec: 'Total Quiz Time — Seconds (Optional)',
+    ct_qsec: 'Per-Question Time — Seconds (Optional)',
     cl_title: '☁️ Cloud Account & Sync', cl_sub: 'Phone + Laptop Sync • No OTP',
     cl_synced_b: '☁️ Synced', cl_sync_now: '🔄 Sync Now', cl_switch: '🔁 Switch Account',
     cl_logout_btn: '🚪 Logout (Guest)', cl_logout_sm: '🚪 Logout', cl_cont_app: 'Continue App',
@@ -2614,6 +2886,7 @@ async function renderHomeHeroDashboard(books, history) {
   }
   if (btnMis) btnMis.classList.toggle('hidden', mistakes.length === 0);
 
+  renderDailyGoalAndSubjectBars(history);
   const qEl = document.getElementById('heroQuoteText');
   const quotes = I18N[getUILang()]?.hero_quotes || I18N.hinglish.hero_quotes;
   if (qEl && quotes.length) {
@@ -3550,6 +3823,18 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
     if (realImageCache[cacheKey] !== undefined) {
       hit = realImageCache[cacheKey];
     } else {
+      // Check persistent IndexedDB visual image cache (0 wait on revisit!)
+      let dbCached = null;
+      try {
+        const rec = await dbGet('imgcache', cacheKey);
+        if (rec && rec.hit && (Date.now() - (rec.savedAt || 0)) < 7 * 86400000) {
+          dbCached = rec.hit;
+        }
+      } catch {}
+      if (dbCached) {
+        hit = dbCached;
+        realImageCache[cacheKey] = hit;
+      } else {
       const topNote = cands[0]?.customNote || '';
       const topTag = cands[0]?.tag || 'Verified Visual';
 
@@ -3585,6 +3870,10 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
 
       hit = found ? { ...found, matchedLabel: primarySubject, matchedTag: found.isAiGenerated ? 'Exact AI Reference' : topTag, customNote: topNote, activeIdx: 0 } : null;
       realImageCache[cacheKey] = hit;
+      if (hit && hit.imgUrl && !String(hit.imgUrl).startsWith('blob:')) {
+        dbPut('imgcache', { key: cacheKey, hit, savedAt: Date.now() }).catch(() => {});
+      }
+      }
     }
     q.realImageData = hit;
     q.realImageVer = REAL_IMG_VER;
@@ -4363,12 +4652,15 @@ async function renderLibrary() {
   });
 
   renderHomeHeroDashboard(books, history);
+  renderResumeExamBanner();
   const list = document.getElementById('libraryList');
-  if (!books.length) {
-    list.innerHTML = `<p class="small-muted">${escHtml(t('lib_empty'))}</p>`;
+  const qSrch = (document.getElementById('searchLibrary')?.value || '').trim().toLowerCase();
+  const filteredBooks = qSrch ? books.filter(b => b.name.toLowerCase().includes(qSrch)) : books;
+  if (!filteredBooks.length) {
+    list.innerHTML = `<p class="small-muted">${escHtml(qSrch ? tl('Is search mein koi PDF nahi mili.', 'इस खोज में कोई PDF नहीं मिली।', 'No PDFs match your search.') : t('lib_empty'))}</p>`;
     return;
   }
-  list.innerHTML = books.map(b => {
+  list.innerHTML = filteredBooks.map(b => {
     const last = lastByBook[b.id];
     const lastInfo = last
       ? ` • 🕒 Last: Pg ${last.startPage}-${last.endPage} (${last.totalQuestionsGenerated} Qs)`
@@ -4408,6 +4700,7 @@ async function openSetup(id, presetStartPage = null) {
   document.getElementById('cfgEndPage').value = Math.min(sPage + 1, activeBook.totalPages);
   document.getElementById('setupCard').classList.remove('hidden');
   document.getElementById('setupCard').scrollIntoView({ behavior: 'smooth' });
+  loadPdfChaptersForSetup(activeBook);
 }
 function closeSetup() {
   document.getElementById('setupCard').classList.add('hidden');
@@ -4765,11 +5058,13 @@ async function renderSheetsLibrary() {
   const sheets = (await dbGetAll('sheets')).sort((a, b) => b.addedAt - a.addedAt);
   const el = document.getElementById('sheetsLibraryList');
   if (!el) return;
-  if (!sheets.length) {
-    el.innerHTML = `<p class="small-muted">${escHtml(t('sheet_empty'))}</p>`;
+  const qSrch = (document.getElementById('searchSheets')?.value || '').trim().toLowerCase();
+  const filteredSheets = qSrch ? sheets.filter(s => s.name.toLowerCase().includes(qSrch)) : sheets;
+  if (!filteredSheets.length) {
+    el.innerHTML = `<p class="small-muted">${escHtml(qSrch ? tl('Is search mein koi Sheet nahi mili.', 'इस खोज में कोई शीट नहीं मिली।', 'No sheets match your search.') : t('sheet_empty'))}</p>`;
     return;
   }
-  el.innerHTML = sheets.map(s => {
+  el.innerHTML = filteredSheets.map(s => {
     const qBadge = s.totalDetectedQs > 0
       ? `🔢 Q${s.minQ}–Q${s.maxQ} (${s.totalDetectedQs} Qs)`
       : `📄 ${s.totalPages} Pages (Visual OCR)`;
@@ -5343,7 +5638,9 @@ async function renderHistory() {
     btnSh.textContent = `${t('hist_tab_sheet')} (${sheetHist.length})`;
   }
 
-  const list = currentHistorySubTab === 'sheets' ? sheetHist : normalHist;
+  const rawList = currentHistorySubTab === 'sheets' ? sheetHist : normalHist;
+  const hSrch = (document.getElementById('searchHistory')?.value || '').trim().toLowerCase();
+  const list = hSrch ? rawList.filter(h => `${h.bookName || ''} ${h.scanSummary || ''} ${fmtDateTime(h.createdAt)}`.toLowerCase().includes(hSrch)) : rawList;
   document.getElementById('historyTotalBadge').textContent = `${list.length} Records`;
   const el = document.getElementById('historyList');
   if (!list.length) {
@@ -6808,6 +7105,7 @@ async function startExam(testObj, subsetQuestions = null) {
     if (!exam || exam.paused) return;
     exam.totalElapsed++;
     exam.timeSpent[exam.idx] = (exam.timeSpent[exam.idx] || 0) + 1;
+    if (exam.totalElapsed % 5 === 0) saveExamCheckpoint();
 
     // 1. Total Quiz Countdown (only if set!)
     if (exam.totalLimitSec > 0) {
@@ -7123,7 +7421,7 @@ function renderExamQuestion() {
     updateSheetLangBarUI('exact');
   }
 
-  document.getElementById('qText').textContent = `Q${exam.idx + 1}. ${displayQ}`;
+  document.getElementById('qText').innerHTML = renderMathHtml(`Q${exam.idx + 1}. ${displayQ}`);
   document.getElementById('btnBookmarkQ').textContent = bookmarkedIds.has(q.uid) ? '★ Saved' : '☆ Save';
 
   const isPeeked = exam.peeked.has(exam.idx);
@@ -7141,7 +7439,7 @@ function renderExamQuestion() {
       cls += ' selected';
     }
     const disAttr = (isLockedTimeUp && !isPeeked) ? 'disabled' : '';
-    return `<button class="${cls}" ${disAttr} onclick="selectOption(${oi})"><span class="opt-tag">${letters[oi]}</span><span>${escHtml(opt)}</span></button>`;
+    return `<button class="${cls}" ${disAttr} onclick="selectOption(${oi})"><span class="opt-tag">${letters[oi]}</span><span>${renderMathHtml(opt)}</span></button>`;
   }).join('');
 
   const expBox = document.getElementById('instantExpBox');
@@ -7162,28 +7460,33 @@ function selectOption(oi) {
   if (exam.peeked.has(exam.idx) || exam.timedOut.has(exam.idx)) return;
   hapticTap();
   exam.answers[exam.idx] = oi;
+  saveExamCheckpoint();
   renderExamQuestion();
 }
 function clearResponse() {
   if (exam.peeked.has(exam.idx) || exam.timedOut.has(exam.idx)) return;
   delete exam.answers[exam.idx];
+  saveExamCheckpoint();
   renderExamQuestion();
 }
 function markReviewAndNext() {
   if (exam.marked.has(exam.idx)) exam.marked.delete(exam.idx);
   else exam.marked.add(exam.idx);
   if (exam.idx < exam.questions.length - 1) exam.idx++;
+  saveExamCheckpoint();
   renderExamQuestion();
 }
 function moveQ(delta) {
   const next = exam.idx + delta;
   if (next >= 0 && next < exam.questions.length) {
     exam.idx = next;
+    saveExamCheckpoint();
     renderExamQuestion();
   }
 }
 function jumpQ(i) {
   exam.idx = i;
+  saveExamCheckpoint();
   renderExamQuestion();
   document.getElementById('palettePanel').classList.remove('open');
 }
@@ -7334,13 +7637,35 @@ async function submitExam() {
     return { i, q, uAns, status, marked: exam.marked.has(i), peeked: exam.peeked.has(i), timeSec: exam.timeSpent[i] || 0 };
   });
 
+  const existingMistakes = new Map((await dbGetAll('mistakes')).map(m => [m.id, m]));
+  let newlyMastered = 0;
   for (const it of items) {
+    const prevM = existingMistakes.get(it.q.uid);
     if (it.status === 'wrong' || it.status === 'skipped') {
-      await dbPut('mistakes', { id: it.q.uid, q: it.q, savedAt: Date.now() });
-    } else if (it.status === 'correct') {
-      await dbDelete('mistakes', it.q.uid).catch(() => {});
+      await dbPut('mistakes', {
+        id: it.q.uid,
+        q: it.q,
+        source: exam.testObj.bookName || exam.testObj.title || 'Practice',
+        masterStreak: 0,
+        savedAt: Date.now()
+      });
+    } else if (it.status === 'correct' && prevM) {
+      const nextStreak = (Number(prevM.masterStreak) || 0) + 1;
+      if (nextStreak >= 2) {
+        await dbDelete('mistakes', it.q.uid).catch(() => {});
+        newlyMastered++;
+      } else {
+        await dbPut('mistakes', { ...prevM, masterStreak: nextStreak, updatedAt: Date.now() });
+      }
     }
   }
+  if (newlyMastered > 0) {
+    const curMastered = parseInt(localStorage.getItem('mistake_mastered_total') || '0', 10) || 0;
+    localStorage.setItem('mistake_mastered_total', String(curMastered + newlyMastered));
+    toast(tl(`🏆 ${newlyMastered} sawal Mastered hokar Mistake Bank se clear ho gaye!`, `🏆 ${newlyMastered} प्रश्न मास्टर होकर मिस्टेक बैंक से हट गए!`, `🏆 ${newlyMastered} questions mastered & graduated from Mistake Bank!`));
+  }
+  recordDailyQuestionsAttempted(items.length);
+  clearExamCheckpoint();
 
   const posScore = Number((correct * posM).toFixed(2));
   const negScore = Number((wrong * negM).toFixed(2));
@@ -7403,6 +7728,11 @@ function renderResultSummary() {
           <span class="badge b-green">✅ ${t('lbl_sahi')}: ${r.correct}</span>
           <span class="badge b-red">❌ ${t('lbl_galat')}: ${r.wrong}</span>
           <span class="badge b-amber">⏭ ${t('lbl_skipped')}: ${r.skipped}</span>
+        </div>
+        <div class="row" style="gap:6px; margin-top:6px;">
+          <span class="badge b-blue">⚡ ${tl('Fast', 'तेज़', 'Fast')}: ${r.items.filter(x => x.status === 'correct' && x.timeSec <= 25).length}</span>
+          <span class="badge b-purple">🔥 ${tl('Silly Mistake', 'जल्दबाज़ी गलती', 'Silly')}: ${r.items.filter(x => x.status === 'wrong' && x.timeSec > 0 && x.timeSec <= 12).length}</span>
+          <span class="badge b-red">⏳ ${tl('Time-Killer', 'समय-खपत', 'Time-Killer')}: ${r.items.filter(x => x.status !== 'correct' && x.timeSec >= 55).length}</span>
         </div>
       </div>
     </div>
@@ -7467,7 +7797,7 @@ function renderResultList(filter) {
       <a class="sahi-ai-card" href="${gAiUrl}" target="_blank" rel="noopener" title="Touch karein — Google AI Mode mein direct free solution (0 API)">
         <div>
           <div style="font-size:0.74rem; color:#bbf7d0; font-weight:600;">${t('lbl_correct_ans')}</div>
-          <div style="font-size:0.95rem; font-weight:800; color:#4ade80;">${letters[q.ans]}) ${escHtml(q.options[q.ans])}</div>
+          <div style="font-size:0.95rem; font-weight:800; color:#4ade80;">${letters[q.ans]}) ${renderMathHtml(q.options[q.ans])}</div>
         </div>
         <span class="sahi-ai-pill">✨ Google AI Mode (0 API)</span>
       </a>`;
@@ -7494,15 +7824,19 @@ function renderResultList(filter) {
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
           <div class="row">
             ${stBadge}
+            ${getSpeedBadgeHtml(it)}
             <span class="badge b-blue">${q.sheetQNo ? `Sheet Q${q.sheetQNo} (Pg ${q.pageNo})` : `PDF Page ${q.pageNo}`}</span>
             <span class="badge b-amber">${escHtml(q.pyq || 'Important Fact')}</span>
             ${peekBadge}
             <span class="small-muted">⏱ ${it.timeSec}s</span>
           </div>
-          <button class="btn btn-sm btn-outline" onclick="hapticTap(); bookmarkFromResult('${q.uid}')">${bookmarkedIds.has(q.uid) ? '★ Saved' : '☆ Save'}</button>
+          <div class="row" style="gap:5px;">
+            <button type="button" class="tts-btn" onclick="speakResultQuestion(${it.i})" title="Listen Explanation (0 API)">🔊</button>
+            <button class="btn btn-sm btn-outline" onclick="hapticTap(); bookmarkFromResult('${q.uid}')">${bookmarkedIds.has(q.uid) ? '★ Saved' : '☆ Save'}</button>
+          </div>
         </div>
-        <div style="font-weight:600; margin-bottom:8px;">Q${it.i + 1}. ${escHtml(q.q)}</div>
-        <div class="small-muted" style="margin-bottom:4px;">${t('lbl_your_ans')}: <strong>${it.uAns !== undefined ? letters[it.uAns] + ') ' + escHtml(q.options[it.uAns]) : t('lbl_skipped')}</strong></div>
+        <div style="font-weight:600; margin-bottom:8px;">Q${it.i + 1}. ${renderMathHtml(q.q)}</div>
+        <div class="small-muted" style="margin-bottom:4px;">${t('lbl_your_ans')}: <strong>${it.uAns !== undefined ? letters[it.uAns] + ') ' + renderMathHtml(q.options[it.uAns]) : t('lbl_skipped')}</strong></div>
         ${sahiTouchCard}
         ${expSectionHtml}
       </div>
@@ -8106,25 +8440,54 @@ function reattemptFullTest() {
 // ==================== VAULT, MISTAKE BANK & BACKUP ====================
 async function renderVault() {
   const mistakes = await dbGetAll('mistakes');
-  document.getElementById('mistakeBankCount').textContent = `${mistakes.length} Questions`;
-  document.getElementById('btnPracticeMistakes').disabled = mistakes.length === 0;
+  const masteredCnt = parseInt(localStorage.getItem('mistake_mastered_total') || '0', 10) || 0;
+  const mBadge = document.getElementById('mistakeMasteredBadge');
+  if (mBadge) mBadge.textContent = `🏆 ${masteredCnt} Mastered`;
 
-  const tests = (await dbGetAll('tests')).sort((a,b) => b.createdAt - a.createdAt);
+  // Populate Mistake Bank Source Filter
+  const srcSel = document.getElementById('mistakeSourceFilter');
+  const prevSrc = srcSel ? srcSel.value : 'all';
+  if (srcSel) {
+    const srcCounts = {};
+    mistakes.forEach(m => {
+      const s = m.source || 'Other';
+      srcCounts[s] = (srcCounts[s] || 0) + 1;
+    });
+    const opts = [`<option value="all">${tl('All Sources', 'सभी स्रोत', 'All Sources')} (${mistakes.length})</option>`]
+      .concat(Object.keys(srcCounts).sort().map(s => `<option value="${escHtml(s)}">${escHtml(s)} (${srcCounts[s]})</option>`));
+    srcSel.innerHTML = opts.join('');
+    srcSel.value = srcCounts[prevSrc] ? prevSrc : 'all';
+  }
+  const activeSrc = srcSel ? srcSel.value : 'all';
+  const filteredMistakes = activeSrc === 'all' ? mistakes : mistakes.filter(m => (m.source || 'Other') === activeSrc);
+
+  document.getElementById('mistakeBankCount').textContent = `${filteredMistakes.length} Questions`;
+  document.getElementById('btnPracticeMistakes').disabled = filteredMistakes.length === 0;
+  const fMBtn = document.getElementById('btnFlashMistakes');
+  if (fMBtn) fMBtn.disabled = filteredMistakes.length === 0;
+
+  const allTests = (await dbGetAll('tests')).sort((a,b) => b.createdAt - a.createdAt);
+  const tSrch = (document.getElementById('searchVaultTests')?.value || '').trim().toLowerCase();
+  const tests = tSrch ? allTests.filter(x => `${x.title} ${x.bookName || ''}`.toLowerCase().includes(tSrch)) : allTests;
   const tEl = document.getElementById('savedTestsList');
-  tEl.innerHTML = tests.length ? tests.map(t => `
+  tEl.innerHTML = tests.length ? tests.map(tObj => `
     <div class="book-item">
       <div>
-        <strong>${escHtml(t.title)}</strong>
-        <div class="book-meta">${t.questions.length} Questions • ${fmtDateTime(t.createdAt)}</div>
+        <strong>${escHtml(tObj.title)}</strong>
+        <div class="book-meta">${tObj.questions.length} Questions • ${fmtDateTime(tObj.createdAt)}</div>
       </div>
       <div class="row">
-        <button class="btn btn-sm btn-green" onclick="launchSavedTest('${t.id}')">${escHtml(t('btn_start_off'))}</button>
-        <button class="btn btn-sm btn-red" onclick="deleteSavedTest('${t.id}')">${escHtml(t('btn_del'))}</button>
+        <button class="btn btn-sm btn-green" onclick="launchSavedTest('${tObj.id}')">${escHtml(t('btn_start_off'))}</button>
+        <button class="btn btn-sm btn-red" onclick="deleteSavedTest('${tObj.id}')">${escHtml(t('btn_del'))}</button>
       </div>
     </div>
-  `).join('') : `<p class="small-muted">${escHtml(t('vault_no_tests'))}</p>`;
+  `).join('') : `<p class="small-muted">${escHtml(tSrch ? tl('Koi test match nahi hua.', 'कोई टेस्ट नहीं मिला।', 'No saved tests match.') : t('vault_no_tests'))}</p>`;
 
-  const bms = (await dbGetAll('bookmarks')).sort((a,b) => b.savedAt - a.savedAt);
+  const allBms = (await dbGetAll('bookmarks')).sort((a,b) => b.savedAt - a.savedAt);
+  const fBmBtn = document.getElementById('btnFlashBookmarks');
+  if (fBmBtn) fBmBtn.disabled = allBms.length === 0;
+  const bmSrch = (document.getElementById('searchVaultBookmarks')?.value || '').trim().toLowerCase();
+  const bms = bmSrch ? allBms.filter(b => `${b.q?.q || ''} ${b.q?.pyq || ''} ${b.q?.explanation || ''}`.toLowerCase().includes(bmSrch)) : allBms;
   const bEl = document.getElementById('bookmarksList');
   const letters = ['A','B','C','D'];
   bEl.innerHTML = bms.length ? bms.map(b => `
@@ -8136,21 +8499,31 @@ async function renderVault() {
         </div>
         <button class="btn btn-sm btn-red" onclick="removeBookmark('${b.id}')">Remove</button>
       </div>
-      <div style="font-weight:600; margin-top:6px;">${escHtml(b.q.q)}</div>
-      <div style="color:var(--green-l); font-size:.88rem;">Ans: ${letters[b.q.ans]}) ${escHtml(b.q.options[b.q.ans])}</div>
+      <div style="font-weight:600; margin-top:6px;">${renderMathHtml(b.q.q)}</div>
+      <div style="color:var(--green-l); font-size:.88rem;">Ans: ${letters[b.q.ans]}) ${renderMathHtml(b.q.options[b.q.ans])}</div>
       ${b.q.explanation ? `<div class="small-muted" style="margin-top:4px; white-space:pre-line;">${escHtml(b.q.explanation)}</div>` : ''}${buildRealImageSectionHtml(b.q, "bm")}${buildInAppAIPanel(b.q, "bm")}
     </div>
-  `).join('') : `<p class="small-muted">${escHtml(t('vault_no_bm'))}</p>`;
+  `).join('') : `<p class="small-muted">${escHtml(bmSrch ? tl('Koi bookmark match nahi hua.', 'कोई बुकमार्क नहीं मिला।', 'No bookmarks match.') : t('vault_no_bm'))}</p>`;
 }
 
 async function launchGlobalMistakeTest() {
-  const ms = await dbGetAll('mistakes');
-  if (!ms.length) return;
-  const qs = ms.map(m => m.q);
+  const allMs = await dbGetAll('mistakes');
+  if (!allMs.length) return;
+  const srcSel = document.getElementById('mistakeSourceFilter');
+  const activeSrc = srcSel ? srcSel.value : 'all';
+  const pool = activeSrc === 'all' ? allMs : allMs.filter(m => (m.source || 'Other') === activeSrc);
+  if (!pool.length) return;
+  const cntSel = document.getElementById('mistakeMiniCount');
+  const maxN = cntSel ? (parseInt(cntSel.value, 10) || 20) : 20;
+  // Prioritize lowest masterStreak (0 before 1), then shuffle within group
+  const shuffled = [...pool].sort((a, b) => ((a.masterStreak || 0) - (b.masterStreak || 0)) || (Math.random() - 0.5));
+  const picked = shuffled.slice(0, Math.min(maxN, shuffled.length));
+  const qs = picked.map(m => m.q);
   startExam({
     id: 'global_mistakes',
-    title: 'Global Mistake Bank Revision',
-    config: { posM: 2, negM: 0.5, minutes: Math.max(5, Math.ceil(qs.length * 0.8)) },
+    title: `Smart Mistake Mini-Mock (${qs.length} Qs)`,
+    bookName: activeSrc === 'all' ? 'Mistake Bank' : activeSrc,
+    config: { posM: 2, negM: 0.5, timeMode: 'auto', minutes: Math.max(5, Math.ceil(qs.length * 0.8)) },
     questions: qs
   });
 }
@@ -8249,6 +8622,7 @@ function mapCloudServerError(code, fallbackMsg) {
   if (code === 'WRONG_PASS') return tl('Password galat hai! Sahi password dalein.', 'पासवर्ड गलत है! कृपया सही पासवर्ड डालें।', 'Incorrect password! Please try again.');
   if (code === 'KV_NOT_BOUND') return tl('Cloudflare mein QUIZ_SYNC_KV storage connect nahi hai.', 'Cloudflare में QUIZ_SYNC_KV स्टोरेज कनेक्ट नहीं है।', 'QUIZ_SYNC_KV storage is not bound in Cloudflare.');
   if (code === 'SESSION_EXPIRED') return tl('Session expire ho gaya — dobara Login karein.', 'सत्र समाप्त हो गया — कृपया दोबारा लॉगिन करें।', 'Session expired — please login again.');
+  if (code === 'RATE_LIMITED') return tl('5 baar galat password! Security ke liye 10 minute lock hai.', '5 बार गलत पासवर्ड! सुरक्षा के लिए 10 मिनट लॉक है।', '5 wrong attempts! Account login locked for 10 minutes.');
   if (code === 'LIMIT_EXCEEDED') return tl('Sync limit (20MB) cross ho gayi. Purane tests clear karein.', 'सिंक सीमा (20MB) पार हो गई। पुराने टेस्ट हटाएँ।', 'Sync data limit (20MB) exceeded. Clear old tests.');
   return fallbackMsg || tl('Server error hua, dobara try karein.', 'सर्वर त्रुटि हुई, दोबारा प्रयास करें।', 'Server error occurred, please try again.');
 }
@@ -8308,6 +8682,9 @@ function updateCloudAccountUI() {
     if (bSync) bSync.classList.remove('hidden');
     if (bSw) bSw.classList.remove('hidden');
     if (bOut) bOut.classList.remove('hidden');
+    document.getElementById('cloudStorageMeterWrap')?.classList.remove('hidden');
+    document.getElementById('cloudChangePwWrap')?.classList.remove('hidden');
+    updateCloudStorageMeterUI();
   } else {
     if (pill) { pill.textContent = tl('👤 Guest', '👤 गेस्ट', '👤 Guest'); pill.classList.remove('synced'); }
     if (sBadge) { sBadge.textContent = t('cl_guest_b'); sBadge.className = 'badge b-grey'; }
@@ -8321,6 +8698,8 @@ function updateCloudAccountUI() {
     if (bSync) bSync.classList.add('hidden');
     if (bSw) bSw.classList.add('hidden');
     if (bOut) bOut.classList.add('hidden');
+    document.getElementById('cloudStorageMeterWrap')?.classList.add('hidden');
+    document.getElementById('cloudChangePwWrap')?.classList.add('hidden');
   }
 }
 
@@ -8425,20 +8804,34 @@ function stripTransientTestFields(tObj) {
 }
 
 async function collectLocalSyncPayload() {
-  const [history, tests, mistakes, bookmarks] = await Promise.all([
+  const [history, tests, mistakes, bookmarks, sheets] = await Promise.all([
     dbGetAll('history'),
     dbGetAll('tests'),
     dbGetAll('mistakes'),
-    dbGetAll('bookmarks')
+    dbGetAll('bookmarks'),
+    dbGetAll('sheets')
   ]);
+  const progressMap = {};
+  sheets.forEach(s => { if (s.name && s.lastToQ) progressMap['sheet:' + s.name] = Math.max(progressMap['sheet:' + s.name] || 0, s.lastToQ); });
+  history.forEach(h => {
+    const cleanName = String(h.bookName || '').replace(/^📋\s*/, '');
+    if (cleanName && h.endPage) {
+      const k = (isSheetHistoryRecord(h) ? 'sheet:' : 'pdf:') + cleanName;
+      progressMap[k] = Math.max(progressMap[k] || 0, Number(h.endPage) || 0);
+    }
+  });
   return {
     history,
     tests: tests.map(stripTransientTestFields),
     mistakes: mistakes.map(m => { const c = { ...m }; delete c.realImageData; delete c.realImageVer; return c; }),
     bookmarks: bookmarks.map(b => { const c = { ...b }; delete c.realImageData; delete c.realImageVer; return c; }),
+    deletedIds: getDeletedIdsMap(),
+    progressMap,
+    dailyLog: getDailyGoalState(),
     streak: {
       date: localStorage.getItem('study_streak_date') || '',
-      count: parseInt(localStorage.getItem('study_streak_count') || '0', 10) || 0
+      count: parseInt(localStorage.getItem('study_streak_count') || '0', 10) || 0,
+      mastered: parseInt(localStorage.getItem('mistake_mastered_total') || '0', 10) || 0
     },
     prefs: {
       theme: localStorage.getItem('ui_theme') || 'midnight',
@@ -8453,29 +8846,77 @@ async function applyCloudSnapshotToLocal(cloudData, replaceLocal = false) {
   try {
     if (replaceLocal) {
       await Promise.all([dbClear('history'), dbClear('tests'), dbClear('mistakes'), dbClear('bookmarks')]);
+      saveDeletedIdsMap({});
     }
     if (cloudData && typeof cloudData === 'object') {
+      // 1) Merge Tombstones (True Delete-Sync across Phone & Laptop!)
+      const mergedDel = getDeletedIdsMap();
+      const cloudDel = (cloudData.deletedIds && typeof cloudData.deletedIds === 'object') ? cloudData.deletedIds : {};
+      for (const st of ['history', 'tests', 'mistakes', 'bookmarks']) {
+        mergedDel[st] = { ...(mergedDel[st] || {}), ...(cloudDel[st] || {}) };
+        // Delete locally anything that was deleted on another device!
+        for (const delId of Object.keys(mergedDel[st])) {
+          await dbDelete(st, delId).catch(() => {});
+        }
+      }
+      saveDeletedIdsMap(mergedDel);
+
+      const isDeleted = (st, id) => !!(mergedDel[st] && mergedDel[st][String(id)]);
+
+      // 2) Merge History
       const localHistMap = new Map((await dbGetAll('history')).map(h => [h.id, h]));
       for (const ch of (cloudData.history || [])) {
+        if (isDeleted('history', ch.id)) continue;
         const lh = localHistMap.get(ch.id);
         if (!lh || (ch.attempts?.length || 0) >= (lh.attempts?.length || 0)) {
           await dbPut('history', ch);
         }
       }
+      // 3) Merge Tests
       const localTestsMap = new Map((await dbGetAll('tests')).map(t => [t.id, t]));
       for (const ct of (cloudData.tests || [])) {
+        if (isDeleted('tests', ct.id)) continue;
         if (!localTestsMap.has(ct.id) || replaceLocal) {
           await dbPut('tests', ct);
         }
       }
-      for (const cm of (cloudData.mistakes || [])) await dbPut('mistakes', cm);
-      for (const cb of (cloudData.bookmarks || [])) await dbPut('bookmarks', cb);
+      // 4) Merge Mistakes & Bookmarks
+      for (const cm of (cloudData.mistakes || [])) {
+        if (!isDeleted('mistakes', cm.id)) await dbPut('mistakes', cm);
+      }
+      for (const cb of (cloudData.bookmarks || [])) {
+        if (!isDeleted('bookmarks', cb.id)) await dbPut('bookmarks', cb);
+      }
 
-      if (cloudData.streak && cloudData.streak.count) {
-        const curCnt = parseInt(localStorage.getItem('study_streak_count') || '0', 10) || 0;
-        if (replaceLocal || cloudData.streak.count > curCnt) {
-          localStorage.setItem('study_streak_date', cloudData.streak.date || '');
-          localStorage.setItem('study_streak_count', String(cloudData.streak.count));
+      // 5) Sync Sheet lastToQ progress cleanly
+      if (cloudData.progressMap && typeof cloudData.progressMap === 'object') {
+        const sheets = await dbGetAll('sheets');
+        for (const sh of sheets) {
+          const remoteToQ = Number(cloudData.progressMap['sheet:' + sh.name] || 0);
+          if (remoteToQ > (sh.lastToQ || 0)) {
+            sh.lastToQ = remoteToQ;
+            await dbPut('sheets', sh);
+          }
+        }
+      }
+
+      // 6) Sync Daily Goal Log & Streak + Mastered Count
+      if (cloudData.dailyLog && typeof cloudData.dailyLog === 'object') {
+        mergeDailyGoalFromCloud(cloudData.dailyLog);
+      }
+      if (cloudData.streak) {
+        if (cloudData.streak.count) {
+          const curCnt = parseInt(localStorage.getItem('study_streak_count') || '0', 10) || 0;
+          if (replaceLocal || cloudData.streak.count > curCnt) {
+            localStorage.setItem('study_streak_date', cloudData.streak.date || '');
+            localStorage.setItem('study_streak_count', String(cloudData.streak.count));
+          }
+        }
+        if (cloudData.streak.mastered) {
+          const curM = parseInt(localStorage.getItem('mistake_mastered_total') || '0', 10) || 0;
+          if (replaceLocal || cloudData.streak.mastered > curM) {
+            localStorage.setItem('mistake_mastered_total', String(cloudData.streak.mastered));
+          }
         }
       }
     }
@@ -8484,6 +8925,7 @@ async function applyCloudSnapshotToLocal(cloudData, replaceLocal = false) {
     _suppressCloudAutoPush = false;
   }
   renderLibrary();
+  updateCloudStorageMeterUI();
   if (!document.getElementById('sec-history').classList.contains('hidden')) renderHistory();
   if (!document.getElementById('sec-vault').classList.contains('hidden')) renderVault();
 }
@@ -8663,6 +9105,560 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
+// ==================== v19.0 ULTIMATE PRO ENGINES ====================
+
+// 1) KATEX MATH RENDERER (ZERO-CRASH, PRESERVES HINDI TEXT, TEXTBOOK FORMATTING FOR MATHS SHEETS)
+function renderMathHtml(rawText) {
+  const safe = escHtml(rawText || '');
+  if (typeof katex === 'undefined') return safe;
+  // Convert explicit $...$ and $$...$$ blocks first, plus common math expressions like √(...), a/b fractions in math context, x^2
+  let out = safe;
+  // Explicit $$...$$ display math
+  out = out.replace(/\$\$([^$]+)\$\$/g, (_, expr) => {
+    try { return katex.renderToString(expr.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'), { displayMode: false, throwOnError: false }); } catch { return _; }
+  });
+  // Explicit $...$ inline math
+  out = out.replace(/\$([^$\n]{1,120})\$/g, (_, expr) => {
+    try { return katex.renderToString(expr.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'), { displayMode: false, throwOnError: false }); } catch { return _; }
+  });
+  // Auto-render crisp radicals like √(-16), √7, 1/√7, √(x+1), powers like x^2, 2^3, (a+b)^2
+  out = out.replace(/(\d+\s*\/\s*√\s*\(?-?[a-zA-Z0-9+\-]+\)?|√\s*\([^)]+\)|√\s*-?\d+(?:\.\d+)?|[a-zA-Z0-9\)]+\^\{?[a-zA-Z0-9+\-]+\}?)/g, (tok) => {
+    if (/[\u0900-\u097F]/.test(tok)) return tok;
+    let tex = tok
+      .replace(/^(\d+)\s*\/\s*√\s*\(?(-?[a-zA-Z0-9+\-]+)\)?$/, '\\frac{$1}{\\sqrt{$2}}')
+      .replace(/√\s*\(([^)]+)\)/g, '\\sqrt{$1}')
+      .replace(/√\s*(-?\d+(?:\.\d+)?)/g, '\\sqrt{$1}')
+      .replace(/\^([a-zA-Z0-9+\-]+)/g, '^{$1}');
+    try { return katex.renderToString(tex, { displayMode: false, throwOnError: false }); } catch { return tok; }
+  });
+  return out;
+}
+
+// 2) LIVE EXAM AUTO-SAVE & CRASH/REFRESH RECOVERY
+const EXAM_CKPT_KEY = 'active_exam_checkpoint_v19';
+function saveExamCheckpoint() {
+  if (!exam || !exam.testObj) return;
+  try {
+    const snap = {
+      savedAt: Date.now(),
+      testId: exam.testObj.id,
+      title: exam.testObj.title || 'Test',
+      totalQs: exam.questions.length,
+      idx: exam.idx,
+      answers: exam.answers,
+      visited: Array.from(exam.visited || []),
+      marked: Array.from(exam.marked || []),
+      peeked: Array.from(exam.peeked || []),
+      timedOut: Array.from(exam.timedOut || []),
+      timeSpent: exam.timeSpent || {},
+      qRemainingSec: exam.qRemainingSec || {},
+      remainingSec: exam.remainingSec,
+      totalElapsed: exam.totalElapsed,
+      sheetUpcomingLang: exam.sheetUpcomingLang,
+      sheetUpcomingFromIdx: exam.sheetUpcomingFromIdx,
+      qLangOverrides: exam.qLangOverrides || {},
+      subsetQuestions: exam.testObj.id === 'global_mistakes' || exam.testObj.id === 'mixed_mock' ? exam.questions : null,
+      testObjMeta: exam.testObj.id === 'global_mistakes' || exam.testObj.id === 'mixed_mock' ? exam.testObj : null
+    };
+    localStorage.setItem(EXAM_CKPT_KEY, JSON.stringify(snap));
+  } catch {}
+}
+function clearExamCheckpoint() {
+  localStorage.removeItem(EXAM_CKPT_KEY);
+  document.getElementById('resumeExamBanner')?.classList.add('hidden');
+}
+function getExamCheckpoint() {
+  try {
+    const raw = localStorage.getItem(EXAM_CKPT_KEY);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (!obj || !obj.testId || (Date.now() - (obj.savedAt || 0)) > 48 * 3600000) return null;
+    return obj;
+  } catch { return null; }
+}
+function renderResumeExamBanner() {
+  const el = document.getElementById('resumeExamBanner');
+  if (!el) return;
+  const ck = getExamCheckpoint();
+  if (!ck || exam) { el.classList.add('hidden'); return; }
+  const ansCnt = Object.keys(ck.answers || {}).length;
+  el.classList.remove('hidden');
+  el.innerHTML = `
+    <div>
+      <strong style="color:#fde68a;">⚡ ${tl('Unfinished Test Mila!', 'अधूरा टेस्ट मिला!', 'Unfinished Test Found!')}</strong>
+      <div class="small-muted">${escHtml(ck.title)} • Q${(ck.idx || 0) + 1}/${ck.totalQs} (${ansCnt} answered)</div>
+    </div>
+    <div class="row" style="gap:6px;">
+      <button type="button" class="btn btn-sm btn-green" onclick="resumeExamFromCheckpoint()">▶ ${tl('Resume', 'जारी रखें', 'Resume')}</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="clearExamCheckpoint()">✕</button>
+    </div>`;
+}
+async function resumeExamFromCheckpoint() {
+  const ck = getExamCheckpoint();
+  if (!ck) return;
+  let testObj = ck.testObjMeta || await dbGet('tests', ck.testId);
+  if (!testObj) { clearExamCheckpoint(); toast(tl('Test ab uplabdh nahi hai.', 'टेस्ट अब उपलब्ध नहीं है।', 'Test is no longer available.')); return; }
+  await startExam(testObj, ck.subsetQuestions || null);
+  if (!exam) return;
+  exam.idx = Math.min(ck.idx || 0, exam.questions.length - 1);
+  exam.answers = ck.answers || {};
+  exam.visited = new Set(ck.visited || [0]);
+  exam.marked = new Set(ck.marked || []);
+  exam.peeked = new Set(ck.peeked || []);
+  exam.timedOut = new Set(ck.timedOut || []);
+  exam.timeSpent = ck.timeSpent || {};
+  if (ck.qRemainingSec) exam.qRemainingSec = ck.qRemainingSec;
+  if (typeof ck.remainingSec === 'number') exam.remainingSec = ck.remainingSec;
+  exam.totalElapsed = ck.totalElapsed || 0;
+  if (ck.sheetUpcomingLang) exam.sheetUpcomingLang = ck.sheetUpcomingLang;
+  if (typeof ck.sheetUpcomingFromIdx === 'number') exam.sheetUpcomingFromIdx = ck.sheetUpcomingFromIdx;
+  if (ck.qLangOverrides) exam.qLangOverrides = ck.qLangOverrides;
+  updateExamTimerDisplays();
+  renderExamQuestion();
+  toast(tl('⚡ Wahi se test resume ho gaya!', '⚡ वहीं से टेस्ट फिर शुरू हो गया!', '⚡ Resumed test right where you left off!'));
+}
+
+// 3) DAILY STUDY TARGET + SUBJECT-WISE ACCURACY BARS
+function getDailyGoalState() {
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    const raw = localStorage.getItem('daily_q_log_v19');
+    const obj = raw ? JSON.parse(raw) : { date: today, done: 0, target: 100 };
+    if (obj.date !== today) return { date: today, done: 0, target: Number(obj.target) || 100 };
+    return { date: today, done: Number(obj.done) || 0, target: Number(obj.target) || 100 };
+  } catch { return { date: today, done: 0, target: 100 }; }
+}
+function recordDailyQuestionsAttempted(count) {
+  const st = getDailyGoalState();
+  st.done += Math.max(0, Number(count) || 0);
+  localStorage.setItem('daily_q_log_v19', JSON.stringify(st));
+  scheduleCloudPush();
+}
+function mergeDailyGoalFromCloud(remote) {
+  const local = getDailyGoalState();
+  if (remote.date === local.date) {
+    local.done = Math.max(local.done, Number(remote.done) || 0);
+  }
+  if (remote.target) local.target = Number(remote.target);
+  localStorage.setItem('daily_q_log_v19', JSON.stringify(local));
+}
+function editDailyGoal() {
+  const st = getDailyGoalState();
+  const val = prompt(tl('Rozana kitne questions solve karne ka target rakhein?', 'रोज़ाना कितने प्रश्न हल करने का लक्ष्य रखें?', 'Set your daily questions target:'), String(st.target));
+  const num = parseInt(val || '', 10);
+  if (num >= 5 && num <= 1000) {
+    st.target = num;
+    localStorage.setItem('daily_q_log_v19', JSON.stringify(st));
+    renderLibrary();
+    scheduleCloudPush();
+    toast(tl(`🎯 Daily target set: ${num} Qs/day`, `🎯 दैनिक लक्ष्य सेट: ${num} प्रश्न/दिन`, `🎯 Daily target set: ${num} Qs/day`));
+  }
+}
+function detectSubjectBucket(name) {
+  const s = String(name || '').toLowerCase();
+  if (/(math|number|algebra|geom|percent|ratio|profit|mensur|trig|गणित)/.test(s)) return 'Maths';
+  if (/(hist|itihas|प्राचीन|मध्यकालीन|आधुनिक|इतिहास|ancient|medieval|modern)/.test(s)) return 'History';
+  if (/(polity|constit|संविधान|राजव्यवस्था)/.test(s)) return 'Polity';
+  if (/(geo|bhugol|भूगोल)/.test(s)) return 'Geography';
+  if (/(sci|bio|phys|chem|विज्ञान)/.test(s)) return 'Science';
+  if (/(eco|अर्थव्यवस्था)/.test(s)) return 'Economy';
+  if (/(reason|रीजनिंग)/.test(s)) return 'Reasoning';
+  if (/(eng|vocab|ows|idiom|grammar)/.test(s)) return 'English';
+  if (/(comp|कंप्यूटर)/.test(s)) return 'Computer';
+  return 'GK / Mixed';
+}
+function renderDailyGoalAndSubjectBars(history) {
+  const st = getDailyGoalState();
+  const pct = Math.min(100, Math.round((st.done / Math.max(1, st.target)) * 100));
+  const lbl = document.getElementById('dailyGoalLabel');
+  const bar = document.getElementById('dailyGoalBar');
+  if (lbl) lbl.textContent = tl(`🎯 Today's Target: ${st.done} / ${st.target} Qs (${pct}%)`, `🎯 आज का लक्ष्य: ${st.done} / ${st.target} प्रश्न (${pct}%)`, `🎯 Today's Target: ${st.done} / ${st.target} Qs (${pct}%)`);
+  if (bar) bar.style.width = pct + '%';
+
+  const bySubj = {};
+  (history || []).forEach(h => {
+    const subj = detectSubjectBucket(h.bookName);
+    (h.attempts || []).forEach(a => {
+      if (typeof a.acc === 'number') {
+        if (!bySubj[subj]) bySubj[subj] = { sum: 0, cnt: 0 };
+        bySubj[subj].sum += a.acc;
+        bySubj[subj].cnt++;
+      }
+    });
+  });
+  const el = document.getElementById('subjectAccBars');
+  if (!el) return;
+  const entries = Object.entries(bySubj).map(([k, v]) => ({ subj: k, avg: Math.round(v.sum / v.cnt), cnt: v.cnt })).sort((a, b) => a.avg - b.avg).slice(0, 4);
+  if (!entries.length) { el.innerHTML = ''; return; }
+  el.innerHTML = entries.map(e => {
+    const col = e.avg >= 75 ? '#22c55e' : e.avg >= 45 ? '#f59e0b' : '#ef4444';
+    return `<div class="sa-pill"><div class="row" style="justify-content:space-between;"><strong>${escHtml(e.subj)}</strong><span style="color:${col}; font-weight:800;">${e.avg}%</span></div><div class="sa-bar"><span style="width:${e.avg}%; background:${col};"></span></div></div>`;
+  }).join('');
+}
+
+// 4) BACKGROUND PDF CHAPTER / HEADING PRE-INDEX (1-TAP PAGE RANGE IN SETUP)
+async function loadPdfChaptersForSetup(book) {
+  const wrap = document.getElementById('setupChaptersWrap');
+  const box = document.getElementById('setupChapterChips');
+  if (!wrap || !box || !book) return;
+  wrap.classList.add('hidden');
+  box.innerHTML = '';
+
+  if (Array.isArray(book.chapters) && book.chapters.length) {
+    renderChapterChips(book.chapters, book.totalPages);
+    return;
+  }
+  try {
+    const pdfDoc = await pdfjsLib.getDocument({ data: book.data.slice(0) }).promise;
+    const chapters = [];
+    // Try native PDF outline (bookmarks/TOC) first — 100% accurate & instant!
+    const outline = await pdfDoc.getOutline().catch(() => null);
+    if (outline && outline.length) {
+      for (const item of outline.slice(0, 24)) {
+        try {
+          let dest = item.dest;
+          if (typeof dest === 'string') dest = await pdfDoc.getDestination(dest);
+          if (Array.isArray(dest) && dest[0]) {
+            const pIdx = await pdfDoc.getPageIndex(dest[0]);
+            chapters.push({ title: String(item.title || '').trim().slice(0, 38), page: pIdx + 1 });
+          }
+        } catch {}
+      }
+    }
+    // Fallback: quick text heading scan on first 40 pages
+    if (!chapters.length) {
+      const scanCap = Math.min(book.totalPages, 40);
+      const headingRx = /^(?:chapter|unit|lesson|part|अध्याय|पाठ|इकाई|भाग)\s*[\dIVX]+[\s:\-–.]*(.{0,32})/i;
+      for (let p = 1; p <= scanCap; p++) {
+        const pg = await pdfDoc.getPage(p);
+        const tc = await pg.getTextContent();
+        const firstLines = tc.items.slice(0, 12).map(x => String(x.str || '').trim()).filter(Boolean).join(' ');
+        const m = firstLines.match(headingRx);
+        if (m) chapters.push({ title: m[0].trim().slice(0, 38), page: p });
+        if (chapters.length >= 16) break;
+      }
+    }
+    if (chapters.length) {
+      book.chapters = chapters;
+      await dbPut('pdfs', book).catch(() => {});
+      if (activeBook && activeBook.id === book.id) renderChapterChips(chapters, book.totalPages);
+    }
+  } catch {}
+}
+function renderChapterChips(chapters, totalPages) {
+  const wrap = document.getElementById('setupChaptersWrap');
+  const box = document.getElementById('setupChapterChips');
+  if (!wrap || !box || !chapters.length) return;
+  wrap.classList.remove('hidden');
+  box.innerHTML = chapters.map((ch, idx) => {
+    const startP = ch.page;
+    const endP = (idx + 1 < chapters.length) ? Math.max(startP, chapters[idx + 1].page - 1) : Math.min(totalPages, startP + 4);
+    return `<button type="button" class="ch-chip" onclick="applyChapterRange(${startP},${endP})">📑 ${escHtml(ch.title)} (Pg ${startP}–${endP})</button>`;
+  }).join('');
+}
+function applyChapterRange(startP, endP) {
+  hapticTap();
+  document.getElementById('cfgStartPage').value = startP;
+  document.getElementById('cfgEndPage').value = endP;
+  updatePatternPreview();
+  toast(tl(`📑 Page ${startP} se ${endP} set ho gaya!`, `📑 पेज ${startP} से ${endP} सेट हो गया!`, `📑 Page range ${startP}–${endP} selected!`));
+}
+
+// 5) QUESTION-WISE SPEED BADGE HELPER
+function getSpeedBadgeHtml(it) {
+  const sec = Number(it.timeSec) || 0;
+  if (it.status === 'correct' && sec > 0 && sec <= 25) return `<span class="badge b-blue">⚡ ${tl('Fast', 'तेज़', 'Fast')}</span>`;
+  if (it.status === 'correct' && sec >= 55) return `<span class="badge b-amber">🐢 ${tl('Slow', 'धीमा', 'Slow')}</span>`;
+  if (it.status === 'wrong' && sec > 0 && sec <= 12) return `<span class="badge b-purple">🔥 ${tl('Silly Mistake', 'जल्दबाज़ी', 'Silly')}</span>`;
+  if (it.status !== 'correct' && sec >= 55) return `<span class="badge b-red">⏳ ${tl('Time-Killer', 'समय-खपत', 'Time-Killer')}</span>`;
+  return '';
+}
+
+// 6) VOICE READ-ALOUD (TTS — 0 API, BUILT-IN HINDI / ENGLISH SPEECH)
+function speakText(text) {
+  if (!('speechSynthesis' in window)) { toast(tl('Is browser mein Voice TTS support nahi hai.', 'इस ब्राउज़र में वॉइस TTS समर्थित नहीं है।', 'Voice TTS is not supported in this browser.')); return; }
+  window.speechSynthesis.cancel();
+  const clean = String(text || '').replace(/[*#`]/g, '').trim();
+  if (!clean) return;
+  const ut = new SpeechSynthesisUtterance(clean.slice(0, 900));
+  ut.lang = /[\u0900-\u097F]/.test(clean) ? 'hi-IN' : 'en-IN';
+  ut.rate = 1.02;
+  window.speechSynthesis.speak(ut);
+  toast(tl('🔊 Voice padh raha hai...', '🔊 आवाज़ में पढ़ा जा रहा है...', '🔊 Reading aloud...'));
+}
+function speakResultQuestion(idx) {
+  if (!lastResultState) return;
+  const it = lastResultState.items.find(x => x.i === idx);
+  if (!it) return;
+  const q = it.q;
+  const ansTxt = q.options?.[q.ans] || '';
+  speakText(`${q.q}. Sahi uttar hai: ${ansTxt}. ${q.explanation || ''}`);
+}
+
+// 7) PRINT-READY REVISION PDF EXPORT (WRONG + SKIPPED + BOOKMARKED)
+function printRevisionSheet() {
+  if (!lastResultState) return;
+  const letters = ['A', 'B', 'C', 'D'];
+  const items = lastResultState.items.filter(it => it.status !== 'correct' || bookmarkedIds.has(it.q.uid));
+  const useList = items.length ? items : lastResultState.items;
+  const title = lastResultState.testObj?.title || 'Revision Sheet';
+  const rowsHtml = useList.map((it, idx) => {
+    const q = it.q;
+    const optsHtml = (q.options || []).map((o, oi) => `<div style="margin:2px 0 2px 14px;">(${letters[oi]}) ${escHtml(o)}</div>`).join('');
+    return `<div style="margin-bottom:14px; page-break-inside:avoid;">
+      <div style="font-weight:700;">Q${idx + 1}. ${escHtml(q.q)} <span style="font-weight:400; font-size:11px; color:#555;">[${it.status.toUpperCase()} | Pg ${q.pageNo || 1}]</span></div>
+      ${optsHtml}
+    </div>`;
+  }).join('');
+  const keyHtml = useList.map((it, idx) => {
+    const q = it.q;
+    return `<div style="margin-bottom:8px; page-break-inside:avoid;">
+      <strong>Q${idx + 1}: (${letters[q.ans]}) ${escHtml(q.options?.[q.ans] || '')}</strong>
+      ${q.explanation ? `<div style="font-size:12px; color:#333; margin-top:2px;">${escHtml(q.explanation)}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  const w = window.open('', '_blank');
+  if (!w) { toast(tl('Popup blocked — browser settings mein allow karein.', 'पॉपअप ब्लॉक है — अनुमति दें।', 'Popup blocked — please allow popups to print.')); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escHtml(title)} — Revision PDF</title>
+    <style>body{font-family:Arial,sans-serif;color:#111;padding:20px;line-height:1.45;font-size:13px;}h1{font-size:18px;margin-bottom:4px;}hr{margin:16px 0;border:none;border-top:1px solid #aaa;}@media print{.no-print{display:none;}}</style>
+    </head><body>
+    <div class="no-print" style="margin-bottom:14px;"><button onclick="window.print()" style="padding:8px 16px;font-weight:700;cursor:pointer;">🖨️ Print / Save as PDF</button></div>
+    <h1>${escHtml(title)} — Wrong, Skipped & Bookmarked Revision</h1>
+    <div style="font-size:12px;color:#555;margin-bottom:14px;">Shubham Exam Quiz Pro • Owner: ${APP_OWNER} • Total: ${useList.length} Qs</div>
+    ${rowsHtml}
+    <hr /><h2 style="font-size:15px;">Answer Key & Explanations</h2>
+    ${keyHtml}
+    </body></html>`);
+  w.document.close();
+  setTimeout(() => { try { w.print(); } catch {} }, 400);
+}
+
+// 8) RAPID-FIRE FLASHCARD MODE (MISTAKE BANK / BOOKMARKS)
+let fcState = null;
+async function openFlashcards(mode = 'mistakes') {
+  hapticTap();
+  let list = [];
+  if (mode === 'mistakes') {
+    const all = await dbGetAll('mistakes');
+    const srcSel = document.getElementById('mistakeSourceFilter');
+    const activeSrc = srcSel ? srcSel.value : 'all';
+    const pool = activeSrc === 'all' ? all : all.filter(m => (m.source || 'Other') === activeSrc);
+    list = [...pool].sort(() => Math.random() - 0.5).slice(0, 30);
+  } else {
+    const bms = await dbGetAll('bookmarks');
+    list = [...bms].sort(() => Math.random() - 0.5).slice(0, 30);
+  }
+  if (!list.length) { toast(tl('Flashcards ke liye koi sawal nahi hai.', 'फ़्लैशकार्ड के लिए कोई प्रश्न नहीं है।', 'No questions available for Flashcards.')); return; }
+  fcState = { mode, cards: list, idx: 0, revealed: false };
+  document.getElementById('fcTitle').textContent = mode === 'mistakes'
+    ? tl('⚡ Rapid Flashcards (Mistake Bank)', '⚡ फ़्लैशकार्ड (मिस्टेक बैंक)', '⚡ Rapid Flashcards (Mistake Bank)')
+    : tl('⚡ Rapid Flashcards (Bookmarks)', '⚡ फ़्लैशकार्ड (बुकमार्क)', '⚡ Rapid Flashcards (Bookmarks)');
+  document.getElementById('flashcardModal').classList.remove('hidden');
+  renderFlashcard();
+}
+function closeFlashcards() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  fcState = null;
+  document.getElementById('flashcardModal').classList.add('hidden');
+  renderVault();
+}
+function renderFlashcard() {
+  if (!fcState || !fcState.cards.length) return;
+  const card = fcState.cards[fcState.idx];
+  const q = card.q;
+  const letters = ['A', 'B', 'C', 'D'];
+  document.getElementById('fcCounter').textContent = `${fcState.idx + 1} / ${fcState.cards.length}`;
+  document.getElementById('fcMetaBadge').textContent = `Pg ${q.pageNo || 1} • ${q.pyq || 'Fact'}${fcState.mode === 'mistakes' ? ` • Mastery ${card.masterStreak || 0}/2` : ''}`;
+  document.getElementById('fcQuestion').innerHTML = renderMathHtml(q.q);
+  document.getElementById('fcAnsText').innerHTML = `✅ (${letters[q.ans]}) ${renderMathHtml(q.options?.[q.ans] || '')}`;
+  document.getElementById('fcExpText').textContent = q.explanation || '';
+  document.getElementById('fcAnswerWrap').classList.toggle('hidden', !fcState.revealed);
+  document.getElementById('fcRevealRow').classList.toggle('hidden', fcState.revealed);
+  document.getElementById('fcActionRow').classList.toggle('hidden', !fcState.revealed);
+}
+function revealFlashcard() {
+  hapticTap();
+  if (!fcState) return;
+  fcState.revealed = true;
+  renderFlashcard();
+}
+function speakFlashcardCurrent() {
+  if (!fcState) return;
+  const q = fcState.cards[fcState.idx]?.q;
+  if (!q) return;
+  speakText(fcState.revealed ? `${q.q}. Sahi uttar: ${q.options?.[q.ans] || ''}. ${q.explanation || ''}` : q.q);
+}
+async function rateFlashcard(gotIt) {
+  hapticTap();
+  if (!fcState) return;
+  const card = fcState.cards[fcState.idx];
+  if (fcState.mode === 'mistakes') {
+    if (gotIt) {
+      const nextSt = (Number(card.masterStreak) || 0) + 1;
+      if (nextSt >= 2) {
+        await dbDelete('mistakes', card.id).catch(() => {});
+        const curM = parseInt(localStorage.getItem('mistake_mastered_total') || '0', 10) || 0;
+        localStorage.setItem('mistake_mastered_total', String(curM + 1));
+      } else {
+        await dbPut('mistakes', { ...card, masterStreak: nextSt, updatedAt: Date.now() });
+      }
+    } else {
+      await dbPut('mistakes', { ...card, masterStreak: 0, updatedAt: Date.now() });
+      fcState.cards.push(card);
+    }
+  } else if (!gotIt) {
+    fcState.cards.push(card);
+  }
+  fcState.idx++;
+  fcState.revealed = false;
+  if (fcState.idx >= fcState.cards.length) {
+    toast(tl('🎉 Flashcard revision complete!', '🎉 फ़्लैशकार्ड रिवीज़न पूरा हुआ!', '🎉 Flashcard session complete!'));
+    closeFlashcards();
+    return;
+  }
+  renderFlashcard();
+}
+
+// 9) MIXED FULL MOCK BUILDER
+async function openMixedMockModal() {
+  hapticTap();
+  const tests = (await dbGetAll('tests')).sort((a, b) => b.createdAt - a.createdAt);
+  if (tests.length < 2) {
+    toast(tl('Mixed Mock ke liye kam se kam 2 Saved Tests hone chahiye.', 'मिक्स्ड मॉक के लिए कम से कम 2 सेव टेस्ट होने चाहिए।', 'Save at least 2 tests to build a Mixed Full Mock.'));
+    return;
+  }
+  const box = document.getElementById('mixedMockTestsChecklist');
+  box.innerHTML = tests.map((tObj, i) => `
+    <label style="display:flex; align-items:center; gap:8px; padding:8px 10px; background:var(--card2); border:1px solid var(--glass-border-soft); border-radius:12px; margin-bottom:6px; cursor:pointer;">
+      <input type="checkbox" class="mix-test-chk" value="${escHtml(tObj.id)}" ${i < 3 ? 'checked' : ''} style="width:auto;" />
+      <span style="flex:1; font-size:0.82rem; color:var(--text);"><strong>${escHtml(tObj.title)}</strong> <span class="small-muted">(${tObj.questions.length} Qs)</span></span>
+    </label>
+  `).join('');
+  document.getElementById('mixedMockModal').classList.remove('hidden');
+}
+function closeMixedMockModal() { document.getElementById('mixedMockModal').classList.add('hidden'); }
+async function launchMixedFullMock() {
+  const ids = Array.from(document.querySelectorAll('.mix-test-chk:checked')).map(x => x.value);
+  if (!ids.length) { toast(tl('Kam se kam 1 test select karein.', 'कम से कम 1 टेस्ट चुनें।', 'Select at least 1 test.')); return; }
+  const allPool = [];
+  for (const id of ids) {
+    const tObj = await dbGet('tests', id);
+    if (tObj && Array.isArray(tObj.questions)) allPool.push(...tObj.questions);
+  }
+  const maxQ = parseInt(document.getElementById('mixMockCount').value, 10) || 50;
+  const [posM, negM] = document.getElementById('mixMockMarking').value.split(',').map(Number);
+  const shuffled = allPool.sort(() => Math.random() - 0.5).slice(0, Math.min(maxQ, allPool.length));
+  closeMixedMockModal();
+  startExam({
+    id: 'mixed_mock',
+    title: `🎯 Mixed Full Mock (${shuffled.length} Qs)`,
+    bookName: 'Mixed Mock',
+    config: { posM, negM, timeMode: 'auto', minutes: Math.max(5, Math.ceil(shuffled.length * 0.8)) },
+    questions: shuffled
+  });
+}
+
+// 10) CLOUD STORAGE USAGE METER + TRIM OLD TESTS + CHANGE PASSWORD
+async function updateCloudStorageMeterUI() {
+  const txt = document.getElementById('cloudStorageText');
+  const bar = document.getElementById('cloudStorageBar');
+  const brk = document.getElementById('cloudStorageBreakdown');
+  if (!txt || !bar || !isCloudLoggedIn()) return;
+  try {
+    const payload = await collectLocalSyncPayload();
+    const bHist = JSON.stringify(payload.history || []).length;
+    const bTests = JSON.stringify(payload.tests || []).length;
+    const bMis = JSON.stringify(payload.mistakes || []).length;
+    const bBm = JSON.stringify(payload.bookmarks || []).length;
+    const totalBytes = bHist + bTests + bMis + bBm + 512;
+    const limitBytes = 20 * 1024 * 1024;
+    const pct = Math.min(100, Math.max(1, Math.round((totalBytes / limitBytes) * 100)));
+    txt.textContent = `☁️ ${tl('Storage Used', 'स्टोरेज उपयोग', 'Storage Used')}: ${fmtBytes(totalBytes)} / 20 MB (${pct}%)`;
+    bar.style.width = pct + '%';
+    if (brk) brk.textContent = `Tests: ${fmtBytes(bTests)} • History: ${fmtBytes(bHist)} • Mistakes: ${fmtBytes(bMis)} • Bookmarks: ${fmtBytes(bBm)}`;
+  } catch {}
+}
+
+async function trimOldCloudTests() {
+  const tests = (await dbGetAll('tests')).sort((a, b) => b.createdAt - a.createdAt);
+  if (tests.length <= 15) {
+    toast(tl('15 ya usse kam tests hain — trim karne ki zaroorat nahi.', '15 या उससे कम टेस्ट हैं — ट्रिम की आवश्यकता नहीं।', '15 or fewer tests saved — no trimming needed.'));
+    return;
+  }
+  const toRemove = tests.slice(15);
+  if (!confirm(tl(`Sabse purane ${toRemove.length} Saved Tests delete karke space khali karein? (Latest 15 aur Mistake Bank safe rahenge)`, `सबसे पुराने ${toRemove.length} सेव टेस्ट हटाकर जगह खाली करें?`, `Delete oldest ${toRemove.length} Saved Tests to free cloud space? (Latest 15 & Mistake Bank stay safe)`))) return;
+  for (const tObj of toRemove) await dbDelete('tests', tObj.id);
+  updateCloudStorageMeterUI();
+  toast(tl(`🧹 ${toRemove.length} purane tests trim ho gaye!`, `🧹 ${toRemove.length} पुराने टेस्ट हटा दिए गए!`, `🧹 Trimmed ${toRemove.length} old tests!`));
+}
+
+async function submitChangePassword() {
+  const oldPassword = document.getElementById('inpOldCloudPw')?.value || '';
+  const newPassword = document.getElementById('inpNewCloudPw')?.value || '';
+  const stEl = document.getElementById('changePwStatus');
+  if (!oldPassword || newPassword.length < 4) {
+    stEl.textContent = '❌ ' + tl('Purana aur naya password (min 4 chars) dalein.', 'पुराना और नया पासवर्ड (कम से कम 4 अक्षर) डालें।', 'Enter current and new password (min 4 chars).');
+    stEl.style.color = '#f87171';
+    return;
+  }
+  stEl.textContent = '🔄 Updating...'; stEl.style.color = '#fcd34d';
+  try {
+    const r = await fetchWithTimeout(`${CLOUD_SYNC_API}/auth/change-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getCloudToken() },
+      body: JSON.stringify({ oldPassword, newPassword })
+    }, 15000);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(mapCloudServerError(d.code, d.error));
+    document.getElementById('inpOldCloudPw').value = '';
+    document.getElementById('inpNewCloudPw').value = '';
+    stEl.textContent = '✅ ' + tl('Password update ho gaya!', 'पासवर्ड अपडेट हो गया!', 'Password updated successfully!');
+    stEl.style.color = '#4ade80';
+  } catch (err) {
+    stEl.textContent = '❌ ' + err.message;
+    stEl.style.color = '#f87171';
+  }
+}
+
+// 11) MOBILE SWIPE NAVIGATION IN EXAM SCREEN (LEFT = NEXT, RIGHT = PREV)
+(function attachExamSwipe() {
+  const sec = document.getElementById('sec-exam');
+  if (!sec) return;
+  let sx = 0, sy = 0;
+  sec.addEventListener('touchstart', e => {
+    if (!e.touches || e.touches.length !== 1) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+  sec.addEventListener('touchend', e => {
+    if (!exam || exam.paused || !e.changedTouches || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+      if (dx < 0) moveQ(1);
+      else moveQ(-1);
+    }
+  }, { passive: true });
+})();
+
+// 12) AUTO-UPDATE NOTIFICATION BANNER (SERVICE WORKER)
+let _pendingSwReg = null;
+function showUpdateBanner(reg) {
+  _pendingSwReg = reg;
+  const b = document.getElementById('updateBannerPill');
+  if (b) {
+    b.textContent = tl('✨ Naya Update Ready hai — Tap to Refresh', '✨ नया अपडेट तैयार है — रीफ़्रेश करें', '✨ New Update Ready — Tap to Refresh');
+    b.classList.remove('hidden');
+  }
+}
+function applyPendingUpdate() {
+  if (_pendingSwReg && _pendingSwReg.waiting) {
+    _pendingSwReg.waiting.postMessage('SKIP_WAITING');
+  }
+  location.reload();
+}
+
 // ==================== INIT & AUTO-UPDATE SW ====================
 (async function init() {
   applyTheme(localStorage.getItem('ui_theme') || 'midnight');
@@ -8670,6 +9666,13 @@ document.addEventListener('visibilitychange', () => {
   if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').then(reg => {
+      if (reg.waiting) showUpdateBanner(reg);
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (nw) nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdateBanner(reg);
+        });
+      });
       reg.update().catch(() => {});
     }).catch(() => {});
   }
