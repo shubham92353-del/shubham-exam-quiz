@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v17.8 Privacy Lock Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v18.0 Cloud Sync Pro | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -739,6 +739,38 @@
     .img-fix-btn:active { transform: scale(0.94); }
     .hist-subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
 
+        /* CLOUD ACCOUNT & SYNC UI */
+    .acct-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+      background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+      border: 1px solid var(--glass-border); color: var(--text);
+      box-shadow: var(--glass-rim-sm); transition: transform .15s, border-color .15s;
+      max-width: 132px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .acct-pill:hover { border-color: rgba(147,197,253,.88); }
+    .acct-pill:active { transform: scale(0.94); }
+    .acct-pill.synced {
+      background: linear-gradient(145deg, rgba(34,197,94,.28), rgba(21,128,61,.16));
+      border-color: rgba(134,239,172,.58); color: #bbf7d0;
+    }
+    body[data-theme="light"] .acct-pill.synced { color: #15803d; background: rgba(34,197,94,.16); }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; background: var(--input-bg); border: 1px solid var(--glass-border-soft); border-radius: 14px; margin-bottom: 12px; }
+    .auth-tab-btn {
+      border: 1px solid transparent; border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; font-weight: 800;
+      background: transparent; color: var(--muted); cursor: pointer; transition: .15s;
+    }
+    .auth-tab-btn.active {
+      background: linear-gradient(180deg, rgba(96,165,250,.95), rgba(37,99,235,.95));
+      border-color: rgba(255,255,255,.45); color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.48), 0 4px 12px rgba(37,99,235,.32);
+    }
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { padding-right: 40px; }
+    .pw-eye { position: absolute; right: 8px; background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 0.95rem; padding: 4px; }
+    .auth-divider { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: 0.74rem; color: var(--muted); }
+    .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
     table.mini-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
     table.mini-tbl th, table.mini-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
     table.mini-tbl th { color: var(--muted); font-weight: 600; }
@@ -759,7 +791,7 @@
     </div>
     <div>
       <div class="brand-title">Shubham Exam Quiz Pro</div>
-      <div class="brand-owner">Owner: Shubham Patel • v17.8 Privacy Lock Pro</div>
+      <div class="brand-owner">Owner: Shubham Patel • v18.0 Cloud Sync Pro</div>
     </div>
   </div>
   <div class="row" style="gap:6px;">
@@ -775,6 +807,7 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
       <span>Q-Map</span>
     </button>
+    <button id="btnHeaderAccount" type="button" class="acct-pill" onclick="openCloudAuthModal()" title="Cloud Account & Multi-Device Sync">👤 Guest</button>
     <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
   </div>
 </header>
@@ -787,6 +820,96 @@
     <h2 style="margin-bottom:8px;" data-i18n="mod_pause_t">⏸ Test Paused</h2>
     <p class="small-muted" style="margin-bottom:16px;" data-i18n="mod_pause_d">Timer ruk gaya hai. Ready hone par wahi se continue karein.</p>
     <button class="btn btn-green" style="width:100%;" onclick="togglePauseExam()" data-i18n="mod_pause_b">▶ Resume Test</button>
+  </div>
+</div>
+
+<!-- CLOUD ACCOUNT STARTUP GATE & INSIDE-APP SWITCHER MODAL (NO OTP — INSTANT EMAIL + PASSWORD) -->
+<div id="cloudAuthModal" class="modal-bg hidden">
+  <div class="modal-card" style="max-width:450px;"><div class="modal-grabber"></div>
+    <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+      <div class="row" style="gap:8px;">
+        <span class="lg-ico lg-cyan" style="width:30px; height:30px; border-radius:10px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        </span>
+        <div>
+          <strong style="font-size:0.96rem; display:block; line-height:1.2;">☁️ Cloud Account & Sync</strong>
+          <span class="small-muted" style="font-size:0.71rem;">Phone + Laptop Same History • No OTP • No Device Gmail Needed</span>
+        </div>
+      </div>
+      <button id="btnCloseCloudModal" type="button" class="btn btn-sm btn-outline" onclick="closeCloudAuthModal()">✕</button>
+    </div>
+
+    <!-- LOGGED-IN ACCOUNT DASHBOARD VIEW -->
+    <div id="cloudLoggedInView" class="hidden">
+      <div style="padding:12px; background:rgba(34,197,94,.12); border:1px solid rgba(134,239,172,.45); border-radius:15px; margin-bottom:12px;">
+        <div class="row" style="justify-content:space-between; margin-bottom:4px;">
+          <strong id="cloudModalUserName" style="color:#86efac; font-size:0.92rem;">Shubham</strong>
+          <span id="cloudModalSyncBadge" class="badge b-green">☁️ Synced</span>
+        </div>
+        <div id="cloudModalUserEmail" class="small-muted" style="word-break:break-all; margin-bottom:6px;"></div>
+        <div id="cloudModalLastSync" class="small-muted" style="font-size:0.72rem;">Last sync: Just now</div>
+      </div>
+
+      <div class="row" style="margin-bottom:10px;">
+        <button id="btnCloudSyncNowModal" type="button" class="btn btn-green btn-sm" style="flex:1;" onclick="syncCloudNow(true)">🔄 Sync Now</button>
+        <button type="button" class="btn btn-amber btn-sm" style="flex:1;" onclick="showCloudSwitchForm()">🔁 Switch Account</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-red btn-sm" style="flex:1;" onclick="cloudLogout()">🚪 Logout (Guest Mode)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeCloudAuthModal()">Continue App</button>
+      </div>
+    </div>
+
+    <!-- LOGIN / SIGN UP FORM VIEW -->
+    <div id="cloudAuthFormView">
+      <p id="cloudGateIntro" class="small-muted" style="margin-bottom:10px; font-size:0.78rem;">
+        Apna <strong>Gmail + Password</strong> banayein ya login karein — kisi bhi phone ya laptop par (bina Google login ke) saari <strong>History, Saved Tests, Mistake Bank & Bookmarks</strong> turant aa jayengi.
+      </p>
+
+      <div class="auth-tabs">
+        <button type="button" id="authTabLogin" class="auth-tab-btn active" onclick="setCloudAuthMode('login')">🔑 Login</button>
+        <button type="button" id="authTabSignup" class="auth-tab-btn" onclick="setCloudAuthMode('signup')">✨ Create Account</button>
+      </div>
+
+      <div id="cloudNameWrap" class="hidden" style="margin-bottom:9px;">
+        <label>Your Name (Optional)</label>
+        <input type="text" id="cloudInpName" placeholder="e.g. Shubham Patel" autocomplete="name" />
+      </div>
+
+      <div style="margin-bottom:9px;">
+        <label>Gmail / Email ID</label>
+        <input type="text" id="cloudInpEmail" placeholder="example@gmail.com" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" />
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>App Account Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="cloudInpPass" placeholder="Min 4 characters" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitCloudAuth()" />
+          <button type="button" class="pw-eye" onclick="toggleCloudPassVis()" title="Show/Hide Password">👁</button>
+        </div>
+      </div>
+
+      <div id="cloudReplaceOptWrap" class="hidden" style="margin-bottom:10px; font-size:0.76rem; color:var(--muted);">
+        <label style="display:flex; align-items:center; gap:7px; cursor:pointer; margin:0;">
+          <input type="checkbox" id="chkReplaceLocalOnSwitch" checked style="width:auto;" />
+          <span>Purane account ka local data clear karke sirf naye account ki history load karein</span>
+        </label>
+      </div>
+
+      <button id="btnCloudAuthSubmit" type="button" class="btn btn-green" style="width:100%;" onclick="submitCloudAuth()">☁️ Login & Sync Data</button>
+
+      <div id="cloudAuthMsg" class="small-muted" style="margin-top:8px; min-height:18px; font-weight:700;"></div>
+
+      <div id="cloudGuestRowWrap">
+        <div class="auth-divider">OR</div>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="continueAsGuest()">🚀 Continue without Login (Guest Mode)</button>
+        <p class="small-muted" style="text-align:center; margin-top:6px; font-size:0.71rem;">Aap andar jaakar upar <strong>👤 Guest</strong> button ya Settings se kabhi bhi Login / Switch kar sakte hain.</p>
+      </div>
+
+      <div id="cloudBackToAcctWrap" class="hidden" style="margin-top:8px; text-align:center;">
+        <button type="button" class="btn btn-sm btn-outline" onclick="renderCloudModalView()">← Wapas Current Account par</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1418,6 +1541,27 @@
   <!-- SCREEN 6: SETTINGS & ALL-TOP-AI + GOV WEB SOURCES -->
   <section id="sec-settings" class="hidden">
 
+    <!-- CLOUD ACCOUNT & MULTI-DEVICE SYNC CARD -->
+    <div class="card" style="border-color: rgba(56,189,248,.48);">
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <h2 style="margin:0;" class="h-title-row">
+          <span class="lg-ico lg-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+          <span>Cloud Account & Multi-Device Sync</span>
+        </h2>
+        <span id="settingsCloudBadge" class="badge b-grey">Guest Mode</span>
+      </div>
+      <p id="settingsCloudDesc" class="small-muted" style="margin-bottom:10px;">
+        Phone aur Laptop dono par ek hi History, Saved Tests, Mistake Bank aur Bookmarks rakhne ke liye apne Gmail + Password se login karein (device mein Google login hona zaroori nahi hai).
+      </p>
+      <div class="row">
+        <button id="btnSettingsCloudOpen" type="button" class="btn btn-sm btn-green" onclick="openCloudAuthModal()">☁️ Login / Create Account</button>
+        <button id="btnSettingsCloudSync" type="button" class="btn btn-sm btn-outline hidden" onclick="syncCloudNow(true)">🔄 Sync Now</button>
+        <button id="btnSettingsCloudSwitch" type="button" class="btn btn-sm btn-amber hidden" onclick="openCloudAuthModal(true)">🔁 Switch Account</button>
+        <button id="btnSettingsCloudLogout" type="button" class="btn btn-sm btn-red hidden" onclick="cloudLogout()">🚪 Logout</button>
+      </div>
+      <div id="settingsCloudMeta" class="small-muted" style="margin-top:8px;"></div>
+    </div>
+
     <!-- SHARED ACCESS PASS CARD (PRIVACY LOCK — HIDES SERVER URL & CODE WHEN ACTIVE) -->
     <div class="card" style="border-color: rgba(74,222,128,.45);">
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
@@ -1567,7 +1711,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v17.8 Privacy Lock Pro • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v18.0 Cloud Sync Pro • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1600,7 +1744,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v17.8 Privacy Lock Pro';
+const APP_VERSION = 'v18.0 Cloud Sync Pro';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -1625,11 +1769,16 @@ function openDB() {
     req.onerror = e => reject(e.target.error);
   });
 }
+const CLOUD_SYNC_STORES = new Set(['history', 'tests', 'mistakes', 'bookmarks']);
+let _suppressCloudAutoPush = false;
 function dbPut(store, val) {
   return new Promise((res, rej) => {
     const tx = db.transaction(store, 'readwrite');
     tx.objectStore(store).put(val);
-    tx.oncomplete = () => res();
+    tx.oncomplete = () => {
+      if (!_suppressCloudAutoPush && CLOUD_SYNC_STORES.has(store)) scheduleCloudPush();
+      res();
+    };
     tx.onerror = e => rej(e.target.error);
   });
 }
@@ -1653,7 +1802,10 @@ function dbDelete(store, id) {
   return new Promise((res, rej) => {
     const tx = db.transaction(store, 'readwrite');
     tx.objectStore(store).delete(id);
-    tx.oncomplete = () => res();
+    tx.oncomplete = () => {
+      if (!_suppressCloudAutoPush && CLOUD_SYNC_STORES.has(store)) scheduleCloudPush();
+      res();
+    };
     tx.onerror = e => rej(e.target.error);
   });
 }
@@ -1661,7 +1813,10 @@ function dbClear(store) {
   return new Promise((res, rej) => {
     const tx = db.transaction(store, 'readwrite');
     tx.objectStore(store).clear();
-    tx.oncomplete = () => res();
+    tx.oncomplete = () => {
+      if (!_suppressCloudAutoPush && CLOUD_SYNC_STORES.has(store)) scheduleCloudPush();
+      res();
+    };
     tx.onerror = e => rej(e.target.error);
   });
 }
@@ -7961,6 +8116,403 @@ document.getElementById('importBackupInput').addEventListener('change', async (e
   e.target.value = '';
 });
 
+// ==================== CLOUD ACCOUNT (NO OTP) & MULTI-DEVICE SYNC ENGINE ====================
+const CLOUD_SYNC_API = 'https://shubham-quiz-api.shubham92353.workers.dev';
+let cloudAuthMode = 'login';
+let cloudPushTimer = null;
+let cloudSyncInFlight = false;
+let cloudLastPullAt = 0;
+
+function getCloudToken() { return (localStorage.getItem('cloud_auth_token') || '').trim(); }
+function getCloudUser() {
+  try {
+    const raw = localStorage.getItem('cloud_auth_user');
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+function isCloudLoggedIn() { return !!(getCloudToken() && getCloudUser()?.email); }
+function isGuestModeChosen() { return localStorage.getItem('cloud_guest_mode') === '1'; }
+
+function saveCloudSession(token, user) {
+  localStorage.setItem('cloud_auth_token', token);
+  localStorage.setItem('cloud_auth_user', JSON.stringify(user));
+  localStorage.setItem('cloud_guest_mode', '0');
+  updateCloudAccountUI();
+}
+
+function clearCloudSessionLocal() {
+  localStorage.removeItem('cloud_auth_token');
+  localStorage.removeItem('cloud_auth_user');
+  localStorage.setItem('cloud_guest_mode', '1');
+  updateCloudAccountUI();
+}
+
+function setCloudSyncStatusLabel(txt) {
+  const b = document.getElementById('cloudModalSyncBadge');
+  const m = document.getElementById('settingsCloudMeta');
+  if (b) b.textContent = txt;
+  if (m && isCloudLoggedIn()) m.textContent = txt;
+}
+
+function updateCloudAccountUI() {
+  const user = getCloudUser();
+  const logged = isCloudLoggedIn();
+  const pill = document.getElementById('btnHeaderAccount');
+  const sBadge = document.getElementById('settingsCloudBadge');
+  const sDesc = document.getElementById('settingsCloudDesc');
+  const sMeta = document.getElementById('settingsCloudMeta');
+  const bOpen = document.getElementById('btnSettingsCloudOpen');
+  const bSync = document.getElementById('btnSettingsCloudSync');
+  const bSw = document.getElementById('btnSettingsCloudSwitch');
+  const bOut = document.getElementById('btnSettingsCloudLogout');
+
+  if (logged) {
+    const shortName = (user.name || user.email.split('@')[0]).slice(0, 14);
+    if (pill) { pill.textContent = '☁️ ' + shortName; pill.classList.add('synced'); }
+    if (sBadge) { sBadge.textContent = '☁️ Synced'; sBadge.className = 'badge b-green'; }
+    if (sDesc) sDesc.innerHTML = `Logged in as <strong>${escHtml(user.name || shortName)}</strong> (<code>${escHtml(user.email)}</code>). Aapki History, Saved Tests, Mistake Bank aur Bookmarks har device par auto-sync ho rahe hain.`;
+    const lastTs = Number(localStorage.getItem('cloud_last_sync_at') || '0');
+    if (sMeta) sMeta.textContent = lastTs ? `✅ Last synced: ${fmtDateTime(lastTs)}` : '✅ Cloud Auto-Sync ON';
+    if (bOpen) bOpen.classList.add('hidden');
+    if (bSync) bSync.classList.remove('hidden');
+    if (bSw) bSw.classList.remove('hidden');
+    if (bOut) bOut.classList.remove('hidden');
+  } else {
+    if (pill) { pill.textContent = '👤 Guest'; pill.classList.remove('synced'); }
+    if (sBadge) { sBadge.textContent = 'Guest Mode'; sBadge.className = 'badge b-grey'; }
+    if (sDesc) sDesc.textContent = 'Phone aur Laptop dono par ek hi History, Saved Tests, Mistake Bank aur Bookmarks rakhne ke liye apne Gmail + Password se login karein (device mein Google login hona zaroori nahi hai).';
+    if (sMeta) sMeta.textContent = 'Currently local Guest Mode — data sirf is device mein save ho raha hai.';
+    if (bOpen) bOpen.classList.remove('hidden');
+    if (bSync) bSync.classList.add('hidden');
+    if (bSw) bSw.classList.add('hidden');
+    if (bOut) bOut.classList.add('hidden');
+  }
+}
+
+function setCloudAuthMode(mode) {
+  cloudAuthMode = mode === 'signup' ? 'signup' : 'login';
+  document.getElementById('authTabLogin').classList.toggle('active', cloudAuthMode === 'login');
+  document.getElementById('authTabSignup').classList.toggle('active', cloudAuthMode === 'signup');
+  document.getElementById('cloudNameWrap').classList.toggle('hidden', cloudAuthMode !== 'signup');
+  document.getElementById('btnCloudAuthSubmit').textContent = cloudAuthMode === 'signup' ? '✨ Create Account & Sync' : '☁️ Login & Sync Data';
+  const msg = document.getElementById('cloudAuthMsg');
+  if (msg) msg.textContent = '';
+}
+
+function toggleCloudPassVis() {
+  const inp = document.getElementById('cloudInpPass');
+  if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function renderCloudModalView(forceSwitchForm = false) {
+  const logged = isCloudLoggedIn();
+  const loggedView = document.getElementById('cloudLoggedInView');
+  const formView = document.getElementById('cloudAuthFormView');
+  const guestRow = document.getElementById('cloudGuestRowWrap');
+  const backRow = document.getElementById('cloudBackToAcctWrap');
+  const repWrap = document.getElementById('cloudReplaceOptWrap');
+  const msg = document.getElementById('cloudAuthMsg');
+  if (msg) msg.textContent = '';
+
+  if (logged && !forceSwitchForm) {
+    const u = getCloudUser();
+    loggedView.classList.remove('hidden');
+    formView.classList.add('hidden');
+    document.getElementById('cloudModalUserName').textContent = '👤 ' + (u.name || u.email.split('@')[0]);
+    document.getElementById('cloudModalUserEmail').textContent = u.email;
+    const lastTs = Number(localStorage.getItem('cloud_last_sync_at') || '0');
+    document.getElementById('cloudModalLastSync').textContent = lastTs ? `Last synced: ${fmtDateTime(lastTs)}` : 'Cloud Auto-Sync Active';
+  } else {
+    loggedView.classList.add('hidden');
+    formView.classList.remove('hidden');
+    if (logged && forceSwitchForm) {
+      guestRow.classList.add('hidden');
+      backRow.classList.remove('hidden');
+      repWrap.classList.remove('hidden');
+    } else {
+      guestRow.classList.remove('hidden');
+      backRow.classList.add('hidden');
+      repWrap.classList.add('hidden');
+    }
+  }
+}
+
+function openCloudAuthModal(forceSwitchForm = false) {
+  hapticTap();
+  setCloudAuthMode('login');
+  renderCloudModalView(forceSwitchForm);
+  document.getElementById('cloudAuthModal').classList.remove('hidden');
+}
+
+function showCloudSwitchForm() {
+  setCloudAuthMode('login');
+  renderCloudModalView(true);
+  document.getElementById('cloudInpEmail').value = '';
+  document.getElementById('cloudInpPass').value = '';
+  document.getElementById('cloudInpEmail').focus();
+}
+
+function closeCloudAuthModal() {
+  if (!isCloudLoggedIn() && !isGuestModeChosen()) {
+    localStorage.setItem('cloud_guest_mode', '1');
+    updateCloudAccountUI();
+  }
+  document.getElementById('cloudAuthModal').classList.add('hidden');
+}
+
+function continueAsGuest() {
+  hapticTap();
+  localStorage.setItem('cloud_guest_mode', '1');
+  updateCloudAccountUI();
+  document.getElementById('cloudAuthModal').classList.add('hidden');
+  toast('🚀 Guest Mode chalu! Aap kabhi bhi upar 👤 Guest dabakar Login kar sakte hain.');
+}
+
+function stripTransientTestFields(tObj) {
+  if (!tObj || typeof tObj !== 'object') return tObj;
+  const qs = Array.isArray(tObj.questions) ? tObj.questions.map(q => {
+    const copy = { ...q };
+    delete copy.realImageData;
+    delete copy.realImageVer;
+    return copy;
+  }) : [];
+  return { ...tObj, questions: qs };
+}
+
+async function collectLocalSyncPayload() {
+  const [history, tests, mistakes, bookmarks] = await Promise.all([
+    dbGetAll('history'),
+    dbGetAll('tests'),
+    dbGetAll('mistakes'),
+    dbGetAll('bookmarks')
+  ]);
+  return {
+    history,
+    tests: tests.map(stripTransientTestFields),
+    mistakes: mistakes.map(m => { const c = { ...m }; delete c.realImageData; delete c.realImageVer; return c; }),
+    bookmarks: bookmarks.map(b => { const c = { ...b }; delete c.realImageData; delete c.realImageVer; return c; }),
+    streak: {
+      date: localStorage.getItem('study_streak_date') || '',
+      count: parseInt(localStorage.getItem('study_streak_count') || '0', 10) || 0
+    },
+    prefs: {
+      theme: localStorage.getItem('ui_theme') || 'midnight',
+      lang: localStorage.getItem('ui_lang') || 'hinglish',
+      autoImg: localStorage.getItem('auto_real_images') || '1'
+    }
+  };
+}
+
+async function applyCloudSnapshotToLocal(cloudData, replaceLocal = false) {
+  _suppressCloudAutoPush = true;
+  try {
+    if (replaceLocal) {
+      await Promise.all([dbClear('history'), dbClear('tests'), dbClear('mistakes'), dbClear('bookmarks')]);
+    }
+    if (cloudData && typeof cloudData === 'object') {
+      // Merge History (prefer item with more attempts or newer createdAt)
+      const localHistMap = new Map((await dbGetAll('history')).map(h => [h.id, h]));
+      for (const ch of (cloudData.history || [])) {
+        const lh = localHistMap.get(ch.id);
+        if (!lh || (ch.attempts?.length || 0) >= (lh.attempts?.length || 0)) {
+          await dbPut('history', ch);
+        }
+      }
+      // Merge Tests
+      const localTestsMap = new Map((await dbGetAll('tests')).map(t => [t.id, t]));
+      for (const ct of (cloudData.tests || [])) {
+        if (!localTestsMap.has(ct.id) || replaceLocal) {
+          await dbPut('tests', ct);
+        }
+      }
+      // Merge Mistakes & Bookmarks
+      for (const cm of (cloudData.mistakes || [])) await dbPut('mistakes', cm);
+      for (const cb of (cloudData.bookmarks || [])) await dbPut('bookmarks', cb);
+
+      // Sync Streak
+      if (cloudData.streak && cloudData.streak.count) {
+        const curCnt = parseInt(localStorage.getItem('study_streak_count') || '0', 10) || 0;
+        if (replaceLocal || cloudData.streak.count > curCnt) {
+          localStorage.setItem('study_streak_date', cloudData.streak.date || '');
+          localStorage.setItem('study_streak_count', String(cloudData.streak.count));
+        }
+      }
+    }
+    await loadBookmarkSet();
+  } finally {
+    _suppressCloudAutoPush = false;
+  }
+  renderLibrary();
+  if (!document.getElementById('sec-history').classList.contains('hidden')) renderHistory();
+  if (!document.getElementById('sec-vault').classList.contains('hidden')) renderVault();
+}
+
+async function pushToCloud(showToast = false) {
+  if (!isCloudLoggedIn() || cloudSyncInFlight) return false;
+  cloudSyncInFlight = true;
+  setCloudSyncStatusLabel('🔄 Syncing...');
+  try {
+    const payload = await collectLocalSyncPayload();
+    const r = await fetchWithTimeout(`${CLOUD_SYNC_API}/sync/push`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + getCloudToken()
+      },
+      body: JSON.stringify({ data: payload })
+    }, 20000);
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401 || d.error === 'SESSION_EXPIRED') {
+      clearCloudSessionLocal();
+      if (showToast) toast('Session expire ho gaya — dobara Login karein.');
+      return false;
+    }
+    if (!r.ok || !d.ok) throw new Error(d.message || d.error || ('Sync Error ' + r.status));
+    localStorage.setItem('cloud_last_sync_at', String(d.updatedAt || Date.now()));
+    setCloudSyncStatusLabel('☁️ Synced');
+    updateCloudAccountUI();
+    if (showToast) toast('✅ Cloud Sync complete! Sabhi devices par update ho gaya.');
+    return true;
+  } catch (err) {
+    setCloudSyncStatusLabel('⚠️ Sync Pending');
+    if (showToast) toast('Sync error: ' + err.message);
+    return false;
+  } finally {
+    cloudSyncInFlight = false;
+  }
+}
+
+async function pullFromCloud(showToast = false, replaceLocal = false) {
+  if (!isCloudLoggedIn()) return false;
+  cloudLastPullAt = Date.now();
+  setCloudSyncStatusLabel('🔄 Pulling...');
+  try {
+    const r = await fetchWithTimeout(`${CLOUD_SYNC_API}/sync/pull`, {
+      method: 'GET',
+      headers: { 'Authorization': 'Bearer ' + getCloudToken() }
+    }, 15000);
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401 || d.error === 'SESSION_EXPIRED') {
+      clearCloudSessionLocal();
+      return false;
+    }
+    if (!r.ok || !d.ok) throw new Error(d.message || d.error || ('Pull Error ' + r.status));
+    if (d.user) localStorage.setItem('cloud_auth_user', JSON.stringify(d.user));
+    await applyCloudSnapshotToLocal(d.data, replaceLocal);
+    localStorage.setItem('cloud_last_sync_at', String(d.data?.updatedAt || Date.now()));
+    setCloudSyncStatusLabel('☁️ Synced');
+    updateCloudAccountUI();
+    if (showToast) toast('✅ Latest Cloud data load ho gaya!');
+    return true;
+  } catch (err) {
+    setCloudSyncStatusLabel('⚠️ Offline');
+    if (showToast) toast('Pull error: ' + err.message);
+    return false;
+  }
+}
+
+async function syncCloudNow(showToast = true) {
+  if (!isCloudLoggedIn()) { openCloudAuthModal(); return; }
+  await pullFromCloud(false, false);
+  await pushToCloud(showToast);
+  if (!document.getElementById('cloudAuthModal').classList.contains('hidden')) renderCloudModalView(false);
+}
+
+function scheduleCloudPush() {
+  if (!isCloudLoggedIn()) return;
+  clearTimeout(cloudPushTimer);
+  cloudPushTimer = setTimeout(() => { pushToCloud(false); }, 1200);
+}
+
+async function submitCloudAuth() {
+  const email = (document.getElementById('cloudInpEmail')?.value || '').trim().toLowerCase();
+  const password = (document.getElementById('cloudInpPass')?.value || '');
+  const name = (document.getElementById('cloudInpName')?.value || '').trim();
+  const msgEl = document.getElementById('cloudAuthMsg');
+  const btn = document.getElementById('btnCloudAuthSubmit');
+  const wasLoggedIn = isCloudLoggedIn();
+  const prevEmail = getCloudUser()?.email || '';
+  const replaceLocal = wasLoggedIn && prevEmail !== email && !!document.getElementById('chkReplaceLocalOnSwitch')?.checked;
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    msgEl.textContent = '❌ Sahi Gmail / Email ID dalein (e.g. name@gmail.com).';
+    msgEl.style.color = '#f87171';
+    return;
+  }
+  if (password.length < 4) {
+    msgEl.textContent = '❌ Password kam se kam 4 characters ka hona chahiye.';
+    msgEl.style.color = '#f87171';
+    return;
+  }
+
+  btn.disabled = true;
+  msgEl.textContent = cloudAuthMode === 'signup' ? '🔄 Account ban raha hai...' : '🔄 Login aur Cloud Sync ho raha hai...';
+  msgEl.style.color = '#fcd34d';
+
+  try {
+    const endpoint = cloudAuthMode === 'signup' ? '/auth/register' : '/auth/login';
+    const r = await fetchWithTimeout(`${CLOUD_SYNC_API}${endpoint}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password, name })
+    }, 18000);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) {
+      throw new Error(d.message || d.error || ('Auth Error ' + r.status));
+    }
+
+    saveCloudSession(d.token, d.user);
+
+    // Apply cloud data (replace local if switching accounts, merge if logging in from guest mode)
+    await applyCloudSnapshotToLocal(d.data, replaceLocal);
+    // Push merged/initial local data back to cloud so both devices match 100%
+    await pushToCloud(false);
+
+    document.getElementById('cloudInpPass').value = '';
+    document.getElementById('cloudAuthModal').classList.add('hidden');
+    const histCnt = (await dbGetAll('history')).length;
+    toast(`☁️ Welcome ${d.user.name}! Cloud Sync Active (${histCnt} history records ready)`);
+  } catch (err) {
+    msgEl.textContent = '❌ ' + err.message;
+    msgEl.style.color = '#f87171';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function cloudLogout() {
+  const user = getCloudUser();
+  if (!confirm(`${user?.email || 'Account'} se Logout karein?`)) return;
+  const clearLocal = confirm('Kya is device ki local History & Saved Tests bhi clear karein? (OK = Clear kar dein, Cancel = Device par rehne dein)');
+  const tok = getCloudToken();
+  if (tok) {
+    fetch(`${CLOUD_SYNC_API}/auth/logout`, {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + tok }
+    }).catch(() => {});
+  }
+  clearCloudSessionLocal();
+  if (clearLocal) {
+    _suppressCloudAutoPush = true;
+    try {
+      await Promise.all([dbClear('history'), dbClear('tests'), dbClear('mistakes'), dbClear('bookmarks')]);
+      await loadBookmarkSet();
+    } finally { _suppressCloudAutoPush = false; }
+    renderLibrary();
+    if (!document.getElementById('sec-history').classList.contains('hidden')) renderHistory();
+    if (!document.getElementById('sec-vault').classList.contains('hidden')) renderVault();
+  }
+  document.getElementById('cloudAuthModal').classList.add('hidden');
+  toast('🚪 Logout ho gaya. Guest Mode active hai.');
+}
+
+// Auto-pull latest data when returning to app tab from another device
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && isCloudLoggedIn() && (Date.now() - cloudLastPullAt) > 20000) {
+    pullFromCloud(false, false);
+  }
+});
+
 // ==================== INIT & AUTO-UPDATE SW ====================
 (async function init() {
   applyTheme(localStorage.getItem('ui_theme') || 'midnight');
@@ -7995,8 +8547,16 @@ document.getElementById('importBackupInput').addEventListener('change', async (e
   }
 
   updateApiStatus();
+  updateCloudAccountUI();
   if (getApiKey()) loadLiveModelsUI(false);
   renderLibrary();
+
+  // Startup Gate or Auto-Sync Pull
+  if (isCloudLoggedIn()) {
+    pullFromCloud(false, false);
+  } else if (!isGuestModeChosen()) {
+    openCloudAuthModal(false);
+  }
 })();
 </script>
 </body>

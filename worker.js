@@ -14,7 +14,7 @@ const GOV_DOMAINS = [
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, X-Access-Code, X-Owner-Key, X-Pass-Pin',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Sync-Token, X-Access-Code, X-Owner-Key, X-Pass-Pin',
   'Access-Control-Max-Age': '86400'
 };
 
@@ -566,6 +566,204 @@ async function handleAiImage(payload, env) {
   return { ok: true, hit: null, diagErrors };
 }
 
+
+// ==================== CLOUD ACCOUNT AUTH (NO OTP — PBKDF2-SHA256) & KV MULTI-DEVICE SYNC ====================
+const SESSION_TTL_SEC = 60 * 60 * 24 * 180; // 180 days persistent login
+
+function normalizeEmail(raw) {
+  const e = String(raw || '').trim().toLowerCase();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 120 ? e : '';
+}
+
+function bytesToHex(bytes) {
+  return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function hexToBytes(hex) {
+  const clean = String(hex || '').trim();
+  const out = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  return out;
+}
+
+function randomHex(byteLen = 24) {
+  const arr = new Uint8Array(byteLen);
+  crypto.getRandomValues(arr);
+  return bytesToHex(arr);
+}
+
+async function hashPasswordPBKDF2(password, saltHex) {
+  const enc = new TextEncoder();
+  const keyMat = await crypto.subtle.importKey('raw', enc.encode(String(password)), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: hexToBytes(saltHex), iterations: 100000, hash: 'SHA-256' },
+    keyMat,
+    256
+  );
+  return bytesToHex(new Uint8Array(bits));
+}
+
+function timingSafeEqualStr(a, b) {
+  const sa = String(a || '');
+  const sb = String(b || '');
+  if (sa.length !== sb.length) return false;
+  let diff = 0;
+  for (let i = 0; i < sa.length; i++) diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+  return diff === 0;
+}
+
+function getBearerToken(request) {
+  const auth = request.headers.get('Authorization') || '';
+  if (auth.toLowerCase().startsWith('bearer ')) return auth.slice(7).trim();
+  return (request.headers.get('X-Sync-Token') || '').trim();
+}
+
+async function createUserSession(env, email) {
+  const token = randomHex(32);
+  await env.QUIZ_SYNC_KV.put(`sess:${token}`, JSON.stringify({ email, createdAt: Date.now() }), {
+    expirationTtl: SESSION_TTL_SEC
+  });
+  return token;
+}
+
+async function resolveAuthSession(request, env) {
+  if (!env.QUIZ_SYNC_KV) return { error: 'KV_NOT_BOUND' };
+  const token = getBearerToken(request);
+  if (!token || token.length < 20) return null;
+  const raw = await env.QUIZ_SYNC_KV.get(`sess:${token}`);
+  if (!raw) return null;
+  try {
+    const sess = JSON.parse(raw);
+    if (!sess || !sess.email) return null;
+    return { token, email: sess.email };
+  } catch {
+    return null;
+  }
+}
+
+async function handleCloudAuthAndSync(url, request, env) {
+  if (!env.QUIZ_SYNC_KV) {
+    return jsonRes({
+      ok: false,
+      error: 'KV_NOT_BOUND',
+      message: 'Cloudflare Worker mein QUIZ_SYNC_KV storage bind nahi hai! Cloudflare Dashboard → Workers KV mein QUIZ_SYNC_KV bana kar Worker Settings → Bindings mein add karein.'
+    }, 503);
+  }
+
+  // 1) REGISTER (Direct Gmail + Password — No OTP)
+  if (url.pathname === '/auth/register' && request.method === 'POST') {
+    const body = await request.json().catch(() => ({}));
+    const email = normalizeEmail(body.email);
+    const password = String(body.password || '');
+    const name = String(body.name || '').trim().slice(0, 40) || (email ? email.split('@')[0] : 'Student');
+
+    if (!email) return jsonRes({ ok: false, error: 'Sahi Email / Gmail ID dalein (e.g. name@gmail.com).' }, 400);
+    if (password.length < 4) return jsonRes({ ok: false, error: 'Password kam se kam 4 characters ka rakhein.' }, 400);
+
+    const existing = await env.QUIZ_SYNC_KV.get(`user:${email}`);
+    if (existing) {
+      return jsonRes({ ok: false, error: 'Ye email pehle se registered hai! "Login" tab par jakar apna password dalein.' }, 409);
+    }
+
+    const salt = randomHex(16);
+    const hash = await hashPasswordPBKDF2(password, salt);
+    const userRec = { email, name, salt, hash, createdAt: Date.now() };
+    await env.QUIZ_SYNC_KV.put(`user:${email}`, JSON.stringify(userRec));
+
+    const token = await createUserSession(env, email);
+    return jsonRes({ ok: true, token, user: { email, name }, data: null });
+  }
+
+  // 2) LOGIN (Direct Gmail + Password — Returns Token + Cloud Data in 1 Fast Call)
+  if (url.pathname === '/auth/login' && request.method === 'POST') {
+    const body = await request.json().catch(() => ({}));
+    const email = normalizeEmail(body.email);
+    const password = String(body.password || '');
+
+    if (!email || !password) return jsonRes({ ok: false, error: 'Email aur Password dono dalein.' }, 400);
+
+    const rawUser = await env.QUIZ_SYNC_KV.get(`user:${email}`);
+    if (!rawUser) {
+      return jsonRes({ ok: false, error: 'Is email se koi account nahi mila. Pehle "Create Account" karein.' }, 401);
+    }
+
+    let userRec;
+    try { userRec = JSON.parse(rawUser); } catch { return jsonRes({ ok: false, error: 'Account data corrupt.' }, 500); }
+
+    const checkHash = await hashPasswordPBKDF2(password, userRec.salt);
+    if (!timingSafeEqualStr(checkHash, userRec.hash)) {
+      return jsonRes({ ok: false, error: 'Password galat hai! Sahi password dalein.' }, 401);
+    }
+
+    const token = await createUserSession(env, email);
+    const rawData = await env.QUIZ_SYNC_KV.get(`data:${email}`);
+    let data = null;
+    if (rawData) { try { data = JSON.parse(rawData); } catch {} }
+
+    return jsonRes({
+      ok: true,
+      token,
+      user: { email: userRec.email, name: userRec.name || email.split('@')[0] },
+      data
+    });
+  }
+
+  // 3) LOGOUT
+  if (url.pathname === '/auth/logout' && request.method === 'POST') {
+    const token = getBearerToken(request);
+    if (token) await env.QUIZ_SYNC_KV.delete(`sess:${token}`);
+    return jsonRes({ ok: true });
+  }
+
+  // 4) SYNC PULL (Download latest cloud snapshot)
+  if (url.pathname === '/sync/pull' && request.method === 'GET') {
+    const sess = await resolveAuthSession(request, env);
+    if (!sess || sess.error) return jsonRes({ ok: false, error: 'SESSION_EXPIRED', message: 'Session expire ho gaya, dobara login karein.' }, 401);
+
+    const [rawUser, rawData] = await Promise.all([
+      env.QUIZ_SYNC_KV.get(`user:${sess.email}`),
+      env.QUIZ_SYNC_KV.get(`data:${sess.email}`)
+    ]);
+    let user = { email: sess.email, name: sess.email.split('@')[0] };
+    if (rawUser) { try { const u = JSON.parse(rawUser); user = { email: u.email, name: u.name || user.name }; } catch {} }
+    let data = null;
+    if (rawData) { try { data = JSON.parse(rawData); } catch {} }
+    return jsonRes({ ok: true, user, data });
+  }
+
+  // 5) SYNC PUSH (Save latest local snapshot to Cloudflare KV)
+  if (url.pathname === '/sync/push' && request.method === 'POST') {
+    const sess = await resolveAuthSession(request, env);
+    if (!sess || sess.error) return jsonRes({ ok: false, error: 'SESSION_EXPIRED', message: 'Session expire ho gaya, dobara login karein.' }, 401);
+
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body.data !== 'object' || !body.data) {
+      return jsonRes({ ok: false, error: 'Invalid sync payload.' }, 400);
+    }
+
+    const updatedAt = Date.now();
+    const payloadToStore = {
+      history: Array.isArray(body.data.history) ? body.data.history : [],
+      tests: Array.isArray(body.data.tests) ? body.data.tests : [],
+      mistakes: Array.isArray(body.data.mistakes) ? body.data.mistakes : [],
+      bookmarks: Array.isArray(body.data.bookmarks) ? body.data.bookmarks : [],
+      streak: body.data.streak || null,
+      prefs: body.data.prefs || null,
+      updatedAt
+    };
+
+    const serialized = JSON.stringify(payloadToStore);
+    if (serialized.length > 20 * 1024 * 1024) {
+      return jsonRes({ ok: false, error: 'Sync data limit (20MB) cross ho gayi. Purane tests clear karein.' }, 413);
+    }
+
+    await env.QUIZ_SYNC_KV.put(`data:${sess.email}`, serialized);
+    return jsonRes({ ok: true, updatedAt, bytes: serialized.length });
+  }
+
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') {
@@ -573,17 +771,29 @@ export default {
     }
 
     const url = new URL(request.url);
-    const code = request.headers.get('X-Access-Code') || url.searchParams.get('code') || '';
 
-    // Public health ping so owner.html can instantly verify server is alive
+    // Public health ping so owner.html & app can verify server + KV status
     if (url.pathname === '/ping' && request.method === 'GET') {
       return jsonRes({
         ok: true,
         service: 'Shubham Exam Quiz Pro Server',
         owner: OWNER_NAME,
-        codesConfigured: splitList(env.ACCESS_CODES).length > 0
+        codesConfigured: splitList(env.ACCESS_CODES).length > 0,
+        cloudSyncReady: !!env.QUIZ_SYNC_KV
       });
     }
+
+    // Cloud Account Auth & Multi-Device Sync Routes (Independent of Shared AI ACCESS_CODES)
+    if (url.pathname.startsWith('/auth/') || url.pathname.startsWith('/sync/')) {
+      try {
+        const res = await handleCloudAuthAndSync(url, request, env);
+        if (res) return res;
+      } catch (err) {
+        return jsonRes({ ok: false, error: err.message || 'Cloud sync error' }, 500);
+      }
+    }
+
+    const code = request.headers.get('X-Access-Code') || url.searchParams.get('code') || '';
 
     if (!isCodeAuthorized(code, env)) {
       const hasAnyCodes = splitList(env.ACCESS_CODES).length > 0;
@@ -618,6 +828,6 @@ export default {
       }
     }
 
-    return jsonRes({ ok: true, service: 'Shubham Exam Quiz Pro Shared Access Server', owner: OWNER_NAME });
+    return jsonRes({ ok: true, service: 'Shubham Exam Quiz Pro Shared Access & Sync Server', owner: OWNER_NAME });
   }
 };
