@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro — Dedicated Owner Panel & 1-Click Code Manager | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v21 — Owner Panel: Central API Key Pool + 1-Click Code Manager | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#040814" />
-  <title>👑 Owner Panel v19 — Shubham Exam Quiz Pro</title>
+  <title>👑 Owner Panel v21 — Central API Keys & Codes</title>
   <style>
     :root {
       --bg: #040814;
@@ -23,34 +23,35 @@
         radial-gradient(55% 45% at 90% 18%, rgba(168,85,247,0.30), transparent 65%),
         radial-gradient(55% 45% at 50% 92%, rgba(16,185,129,0.22), transparent 65%),
         linear-gradient(165deg, #040917 0%, #0a1329 52%, #050a18 100%);
-      padding: 16px 14px 44px; line-height: 1.5;
+      padding: 16px 14px 48px; line-height: 1.5;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
+    .wrap { max-width: 600px; margin: 0 auto; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 22px;
       padding: 16px; margin-bottom: 14px;
       box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.40), 0 14px 32px rgba(0,0,0,0.42);
     }
     .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-    .title { font-size: 1.12rem; font-weight: 900; letter-spacing: -0.02em; }
-    .sub { font-size: 0.74rem; color: #7dd3fc; font-weight: 700; }
-    .badge { font-size: 0.71rem; padding: 4px 10px; border-radius: 999px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+    .title { font-size: 1.08rem; font-weight: 900; letter-spacing: -0.02em; }
+    .sub { font-size: 0.73rem; color: #7dd3fc; font-weight: 700; }
+    .badge { font-size: 0.70rem; padding: 3px 9px; border-radius: 999px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
     .b-green { background: rgba(34,197,94,0.22); color: #bbf7d0; border: 1px solid rgba(134,239,172,0.52); }
     .b-red { background: rgba(239,68,68,0.22); color: #fecaca; border: 1px solid rgba(252,165,165,0.52); }
     .b-amber { background: rgba(245,158,11,0.22); color: #fde68a; border: 1px solid rgba(252,211,77,0.52); }
-    label { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+    .b-blue { background: rgba(59,130,246,0.24); color: #bfdbfe; border: 1px solid rgba(147,197,253,0.52); }
+    label { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
     input[type=text], input[type=password], select {
       width: 100%; background: var(--input-bg); color: var(--text);
       border: 1px solid rgba(255,255,255,0.2); border-radius: 13px;
-      padding: 10px 12px; font-size: 0.9rem; outline: none;
+      padding: 9px 12px; font-size: 0.88rem; outline: none;
     }
     input:focus, select:focus { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(59,130,246,0.28); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
     .btn {
       border: 1px solid rgba(255,255,255,0.38); border-radius: 13px;
-      padding: 9px 14px; font-size: 0.84rem; font-weight: 800; color: #fff; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; font-size: 0.82rem; font-weight: 800; color: #fff; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       text-decoration: none; transition: transform .15s, filter .15s;
       box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.45), 0 6px 16px rgba(0,0,0,0.28);
     }
@@ -58,74 +59,178 @@
     .btn-amber { background: linear-gradient(180deg, #fbbf24, #b45309); }
     .btn-green { background: linear-gradient(180deg, #34d399, #15803d); }
     .btn-blue { background: linear-gradient(180deg, #60a5fa, #2563eb); }
+    .btn-purple { background: linear-gradient(180deg, #c084fc, #7e22ce); }
     .btn-red { background: linear-gradient(180deg, #f87171, #b91c1c); }
     .btn-outline { background: rgba(255,255,255,0.10); color: var(--text); border-color: rgba(255,255,255,0.24); }
-    .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 11px; }
+    .btn-sm { padding: 5px 10px; font-size: 0.74rem; border-radius: 10px; }
     .out-box { margin-top: 12px; padding: 12px; border-radius: 15px; background: rgba(6, 12, 26, 0.72); border: 1px solid rgba(134,239,172,0.42); }
-    .code-row {
+    .item-row {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       padding: 10px 12px; border-radius: 14px; margin-bottom: 8px;
       background: rgba(7, 13, 28, 0.72); border: 1px solid rgba(255,255,255,0.14);
     }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 9px 10px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(7, 13, 28, 0.65); color: var(--muted); font-weight: 800; font-size: 0.82rem; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(180deg, #60a5fa, #2563eb); color: #fff; border-color: rgba(255,255,255,0.48);
+    }
     .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .chip { background: rgba(59,130,246,0.18); border: 1px solid rgba(147,197,253,0.42); color: #dbeafe; border-radius: 999px; padding: 4px 11px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
-    .status { font-size: 0.8rem; margin-top: 8px; min-height: 20px; font-weight: 700; }
-    .muted { font-size: 0.76rem; color: var(--muted); }
+    .status { font-size: 0.79rem; margin-top: 7px; min-height: 18px; font-weight: 700; }
+    .muted { font-size: 0.75rem; color: var(--muted); }
     .hidden { display: none !important; }
+    .pool-pill { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 10px; }
     details { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.16); }
     summary { cursor: pointer; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- CARD 1: 1-CLICK LIVE ACCESS CODE MANAGER (NO CLOUDFLARE DASHBOARD NEEDED!) -->
+    <!-- TOP HEADER + PIN GATE -->
     <div class="card" style="border-color: rgba(134,239,172,0.45);">
       <div class="top-bar">
         <div>
-          <div class="title">👑 Shubham Owner Panel v19</div>
-          <div class="sub">Owner: Shubham Patel • 1-Click Code Manager & Link Maker</div>
+          <div class="title">👑 Shubham Owner Panel v21</div>
+          <div class="sub">Owner: Shubham Patel • Central API Pool + 1-Click Code Manager</div>
         </div>
-        <span id="srvLiveBadge" class="badge b-green">🔄 Checking Server...</span>
+        <span id="srvLiveBadge" class="badge b-green">🔄 Checking...</span>
       </div>
 
       <div id="ownerPinGate">
-        <label for="inpOwnerPin">🔐 Owner PIN (Cloudflare Worker ka <code>OWNER_PIN</code> — 1-Click Code Control ke liye)</label>
+        <label for="inpOwnerPin">🔐 Owner PIN (Cloudflare Worker ka <code>OWNER_PIN</code> dalein — Central Keys & Codes dono unlock honge)</label>
         <div class="row" style="margin-bottom:8px;">
-          <input type="password" id="inpOwnerPin" placeholder="Apna OWNER_PIN dalein..." style="flex:1;" onkeydown="if(event.key==='Enter') loadOwnerCodes(true)" />
-          <button type="button" class="btn btn-green btn-sm" onclick="loadOwnerCodes(true)">🔓 Unlock Codes</button>
+          <input type="password" id="inpOwnerPin" placeholder="Apna OWNER_PIN dalein..." style="flex:1;" onkeydown="if(event.key==='Enter') unlockOwnerPanel(true)" />
+          <button type="button" class="btn btn-green btn-sm" onclick="unlockOwnerPanel(true)">🔓 Unlock Panel</button>
         </div>
         <div id="ownerMgrStatus" class="status"></div>
       </div>
 
-      <div id="ownerMgrBody" class="hidden">
-        <div class="grid2" style="margin-bottom:9px;">
-          <div>
-            <label>New Friend Code</label>
-            <input type="text" id="mgrNewCode" placeholder="e.g. rohit01, didi02" />
+      <div id="ownerUnlockedWrap" class="hidden">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <span class="badge b-green">🔓 Owner Unlocked</span>
+          <div class="row" style="gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="refreshAllOwnerData()">🔄 Refresh</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="lockOwnerPin()">🔒 Lock</button>
           </div>
-          <div>
-            <label>Friend Name / Note (Optional)</label>
-            <input type="text" id="mgrNewLabel" placeholder="e.g. Rohit Laptop" />
-          </div>
-          <div>
-            <label>Validity / Expiry</label>
-            <select id="mgrNewDays">
-              <option value="0">∞ Unlimited (Manual Off)</option>
-              <option value="1">⏳ 1 Day</option>
-              <option value="7">⏳ 7 Days</option>
-              <option value="30">⏳ 30 Days</option>
-              <option value="90">⏳ 90 Days</option>
-            </select>
-          </div>
-        </div>
-        <div class="row" style="margin-bottom:12px;">
-          <button type="button" class="btn btn-green btn-sm" style="flex:1;" onclick="addOwnerCode()">➕ Create Code & Make Link</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="loadOwnerCodes(false)">🔄 Refresh</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="lockOwnerPin()">🔒 Lock</button>
         </div>
 
-        <div id="kvCodesList"></div>
-        <div id="envCodesNote" class="muted" style="margin-top:6px;"></div>
+        <div class="tabs">
+          <button type="button" id="tabBtnKeys" class="tab-btn active" onclick="switchOwnerTab('keys')">🔑 Central API Keys</button>
+          <button type="button" id="tabBtnCodes" class="tab-btn" onclick="switchOwnerTab('codes')">👥 Friend Access Codes</button>
+        </div>
+
+        <!-- TAB 1: CENTRAL API KEY MANAGER (SABKE LIYE + APNE PHONE/LAPTOP KE LIYE!) -->
+        <div id="paneKeys">
+          <p class="muted" style="margin-bottom:8px;">
+            Yahan jo bhi API key add karoge, wo <strong>turant live server</strong> par save hogi — aapke sabhi <strong>Shared Pass friends</strong> aur aapke <strong>khud ke phone/laptop</strong> par ek saath chalne lagegi (Cloudflare kholne ki zaroorat nahi!).
+          </p>
+
+          <div id="activePoolSummary" class="pool-pill"></div>
+
+          <div style="margin-bottom:9px;">
+            <label>Step 1: Koi bhi 1-Line API Key / Token Paste Karein (Auto-Detect)</label>
+            <input type="text" id="keyValInp" oninput="autoDetectOwnerKey()" placeholder="gsk_... / AIza... / github_pat_... / csk-... / sk-or-... / tvly-... / nvapi-..." />
+            <div id="keyAutoHint" class="status" style="margin-top:4px;"></div>
+          </div>
+
+          <div class="grid2" style="margin-bottom:9px;">
+            <div>
+              <label>Step 2: Provider</label>
+              <select id="keyProvSel" onchange="onOwnerProvChange()">
+                <optgroup label="🔥 Best Free AI & Vision OCR">
+                  <option value="gemini">🔵 Gemini (Vision OCR + Quiz + Search)</option>
+                  <option value="groq">🔥 Groq Cloud (Fast Llama/Qwen + Vision)</option>
+                  <option value="github">🐙 GitHub Models (FREE GPT-4o Vision + Grok)</option>
+                  <option value="cerebras">⚡ Cerebras (Fastest 70B Quiz Gen)</option>
+                  <option value="mistral">🟠 Mistral (Best Hindi + Pixtral Vision)</option>
+                  <option value="sambanova">🟢 SambaNova (Free Llama 70B)</option>
+                  <option value="nvidia">💚 Nvidia NIM (Free Llama / DeepSeek / Qwen)</option>
+                  <option value="openrouter">🟣 OpenRouter (Free Multi-Model Pool)</option>
+                  <option value="cohere">🔷 Cohere (Strong Indian Languages)</option>
+                  <option value="huggingface">🤗 HuggingFace Free Router</option>
+                </optgroup>
+                <optgroup label="👑 Flagship AIs">
+                  <option value="deepseek">🐋 DeepSeek (V3 / R1)</option>
+                  <option value="openai">🤖 ChatGPT / OpenAI (GPT-4o)</option>
+                  <option value="xai">⚡ Grok by xAI</option>
+                  <option value="perplexity">🌐 Perplexity Sonar</option>
+                  <option value="claude">🧠 Claude (Anthropic)</option>
+                </optgroup>
+                <optgroup label="🏛️ Gov Search & Photo Stores">
+                  <option value="tavily">🏛️ Tavily Gov Search (1000/mo Free)</option>
+                  <option value="serper">🔎 Serper Google Gov Search (2500 Free)</option>
+                  <option value="unsplash">📷 Unsplash Real Photos</option>
+                  <option value="pexels">📸 Pexels Real Photos</option>
+                </optgroup>
+                <optgroup label="🎨 Fast AI Image Generation">
+                  <option value="pollinations">🌸 Pollinations AI Image</option>
+                  <option value="together">⚡ Together Free FLUX</option>
+                  <option value="fal">🚀 Fal.ai Fast Image</option>
+                  <option value="seedream">🎨 Seedream Direct</option>
+                </optgroup>
+                <optgroup label="🛠️ Custom">
+                  <option value="custom">🛠️ Custom OpenAI-Compatible API</option>
+                </optgroup>
+              </select>
+            </div>
+            <div>
+              <label>Label / Naam (Optional)</label>
+              <input type="text" id="keyLabelInp" placeholder="e.g. Gemini Gmail 2" />
+            </div>
+          </div>
+
+          <div class="grid2" style="margin-bottom:10px;">
+            <div>
+              <label>Custom Model (Optional — Blank = Auto)</label>
+              <input type="text" id="keyModelInp" placeholder="Auto (Latest Best Model)" />
+            </div>
+            <div id="keyCustomUrlWrap" class="hidden">
+              <label>Custom Endpoint URL</label>
+              <input type="text" id="keyBaseUrlInp" placeholder="https://api.example.com/v1/chat/completions" />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-green" style="width:100%; margin-bottom:12px;" onclick="addCentralKey()">➕ Add Key to Live Server (Sabke Liye ON)</button>
+          <div id="keyActionStatus" class="status" style="margin-top:-6px; margin-bottom:8px;"></div>
+
+          <div id="kvKeysList"></div>
+          <div id="envKeysNote" class="muted" style="margin-top:6px;"></div>
+        </div>
+
+        <!-- TAB 2: FRIEND ACCESS CODES + 1-TAP ACTIVATE ON MY OWN DEVICE -->
+        <div id="paneCodes" class="hidden">
+          <div class="grid2" style="margin-bottom:9px;">
+            <div>
+              <label>New Code (Apne ya Friend ke liye)</label>
+              <input type="text" id="mgrNewCode" placeholder="e.g. shubham, didi01, rohit" />
+            </div>
+            <div>
+              <label>Name / Note (Optional)</label>
+              <input type="text" id="mgrNewLabel" placeholder="e.g. My Phone+Laptop" />
+            </div>
+            <div>
+              <label>Validity / Expiry</label>
+              <select id="mgrNewDays">
+                <option value="0">∞ Unlimited (Manual Off)</option>
+                <option value="1">⏳ 1 Day</option>
+                <option value="7">⏳ 7 Days</option>
+                <option value="30">⏳ 30 Days</option>
+                <option value="90">⏳ 90 Days</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" style="margin-bottom:12px;">
+            <button type="button" class="btn btn-green btn-sm" style="flex:1;" onclick="addOwnerCode()">➕ Create Code & Make Link</button>
+          </div>
+          <div id="kvCodesList"></div>
+          <div id="envCodesNote" class="muted" style="margin-top:6px;"></div>
+          <p class="muted" style="margin-top:8px;">
+            💡 <strong>Apne khud ke phone & laptop ke liye:</strong> Ek personal code (jaise <code>shubham</code>) banayein aur uske saamne <strong>📱 My Device</strong> daba dein — aapke phone/laptop par bhi yahi Central API Pool chalne lagega!
+          </p>
+        </div>
       </div>
     </div>
 
@@ -134,7 +239,7 @@
       <div class="title" style="font-size:1rem; margin-bottom:8px;">🔗 Quick 1-Click Share Link Maker</div>
       <label for="inpCode">Access Code</label>
       <div class="row" style="margin-bottom:10px;">
-        <input type="text" id="inpCode" placeholder="e.g. f1, f2, rohit01" style="flex:1;" onkeydown="if(event.key==='Enter') makeLink()" />
+        <input type="text" id="inpCode" placeholder="e.g. shubham, f1, didi01" style="flex:1;" onkeydown="if(event.key==='Enter') makeLink()" />
       </div>
       <div class="row">
         <button type="button" class="btn btn-amber" style="flex:1;" onclick="makeLink()">🔗 Link Banayein & Copy</button>
@@ -152,8 +257,8 @@
         <input type="text" id="outLink" readonly onclick="this.select()" style="font-size:0.78rem; color:#86efac; margin-bottom:10px;" />
         <div class="row">
           <button type="button" class="btn btn-blue btn-sm" onclick="copyOutLink()">📋 Copy Link</button>
-          <a id="waShareBtn" href="#" target="_blank" rel="noopener" class="btn btn-green btn-sm">💬 WhatsApp Par Bhejein</a>
-          <a id="testOpenBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">↗ Open Test</a>
+          <a id="waShareBtn" href="#" target="_blank" rel="noopener" class="btn btn-green btn-sm">💬 WhatsApp</a>
+          <a id="testOpenBtn" href="#" class="btn btn-purple btn-sm">📱 Activate on This Device</a>
         </div>
       </div>
 
@@ -175,7 +280,7 @@
         <a href="https://dash.cloudflare.com/?to=/:account/workers/services/view/shubham-quiz-api/production/settings" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="flex:1;">☁️ Cloudflare Settings</a>
       </div>
       <p class="muted" style="margin-top:10px; text-align:center;">
-        Tip: Is Owner page ko apne phone mein <strong>Add to Home screen</strong> karke save kar lein — kisi aur ko mat bhejna!
+        Tip: Is Owner page ko sirf apne phone mein <strong>Add to Home screen</strong> karke rakhein — kisi aur ko ye URL mat bhejna!
       </p>
     </div>
   </div>
@@ -193,35 +298,202 @@ function encodeProxy(u) { return btoa(String(u).trim()).replace(/\+/g, '-').repl
 function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function setStatus(txt, color = '#93c5fd') { const el = document.getElementById('statusMsg'); el.textContent = txt; el.style.color = color; }
 function setMgrStatus(txt, color = '#93c5fd') { const el = document.getElementById('ownerMgrStatus'); el.textContent = txt; el.style.color = color; }
+function setKeyStatus(txt, color = '#93c5fd') { const el = document.getElementById('keyActionStatus'); el.textContent = txt; el.style.color = color; }
 
-async function loadOwnerCodes(fromInput = false) {
+function switchOwnerTab(tab) {
+  document.getElementById('tabBtnKeys').classList.toggle('active', tab === 'keys');
+  document.getElementById('tabBtnCodes').classList.toggle('active', tab === 'codes');
+  document.getElementById('paneKeys').classList.toggle('hidden', tab !== 'keys');
+  document.getElementById('paneCodes').classList.toggle('hidden', tab !== 'codes');
+}
+
+function buildMagicLinkForCode(code) {
+  const srv = getServerUrl();
+  return `${MAIN_APP_BASE}?p=${encodeURIComponent(encodeProxy(srv))}&code=${encodeURIComponent(code)}`;
+}
+
+async function unlockOwnerPanel(fromInput = false) {
   const pin = fromInput ? (document.getElementById('inpOwnerPin').value || '').trim() : getOwnerPin();
   if (!pin) { setMgrStatus('Pehle apna OWNER_PIN dalein.', '#fca5a5'); return; }
-  setMgrStatus('🔄 Codes load ho rahe hain...', '#fcd34d');
+  setMgrStatus('🔄 Server se Central Keys & Codes load ho rahe hain...', '#fcd34d');
   try {
-    const r = await fetch(`${getServerUrl()}/owner/codes`, { headers: { 'X-Owner-Key': pin } });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.ok) {
-      setMgrStatus('❌ ' + (d.error || 'Error ' + r.status), '#fca5a5');
+    const [rCodes, rKeys] = await Promise.all([
+      fetch(`${getServerUrl()}/owner/codes`, { headers: { 'X-Owner-Key': pin } }),
+      fetch(`${getServerUrl()}/owner/keys`, { headers: { 'X-Owner-Key': pin } })
+    ]);
+    const dCodes = await rCodes.json().catch(() => ({}));
+    const dKeys = await rKeys.json().catch(() => ({}));
+    if (!rCodes.ok || !dCodes.ok) {
+      setMgrStatus('❌ ' + (dCodes.error || 'Error ' + rCodes.status), '#fca5a5');
       return;
     }
     localStorage.setItem('owner_panel_pin', pin);
     document.getElementById('ownerPinGate').classList.add('hidden');
-    document.getElementById('ownerMgrBody').classList.remove('hidden');
-    renderKvCodes(d.kvCodes || [], d.envCodes || []);
+    document.getElementById('ownerUnlockedWrap').classList.remove('hidden');
+    renderKvCodes(dCodes.kvCodes || [], dCodes.envCodes || []);
+    if (rKeys.ok && dKeys.ok) {
+      renderKvKeys(dKeys.kvKeys || [], dKeys.envProviders || [], dKeys.activeProviders || []);
+    } else {
+      setKeyStatus('⚠️ Worker v21 deploy karein taaki Central API Key Manager chalu ho sake.', '#fcd34d');
+    }
   } catch (e) {
     setMgrStatus('❌ Network error: ' + e.message, '#fca5a5');
   }
 }
 
+function refreshAllOwnerData() { unlockOwnerPanel(false); }
+
 function lockOwnerPin() {
   localStorage.removeItem('owner_panel_pin');
   document.getElementById('inpOwnerPin').value = '';
-  document.getElementById('ownerMgrBody').classList.add('hidden');
+  document.getElementById('ownerUnlockedWrap').classList.add('hidden');
   document.getElementById('ownerPinGate').classList.remove('hidden');
   setMgrStatus('🔒 Panel locked.', '#93c5fd');
 }
 
+// ==================== CENTRAL API KEY MANAGER ====================
+function detectProviderByKey(rawKey) {
+  const k = String(rawKey || '').trim();
+  if (k.length < 6) return null;
+  if (/^(github_pat_|ghp_|gho_|ghu_)/i.test(k)) return 'github';
+  if (/^gsk_/i.test(k)) return 'groq';
+  if (/^(AIza|AQ\.)/.test(k)) return 'gemini';
+  if (/^tvly-/i.test(k)) return 'tavily';
+  if (/^csk-/i.test(k)) return 'cerebras';
+  if (/^sk-or-/i.test(k)) return 'openrouter';
+  if (/^xai-/i.test(k)) return 'xai';
+  if (/^pplx-/i.test(k)) return 'perplexity';
+  if (/^sk-ant-/i.test(k)) return 'claude';
+  if (/^nvapi-/i.test(k)) return 'nvidia';
+  if (/^hf_/i.test(k)) return 'huggingface';
+  if (/^sk-proj-/i.test(k)) return 'openai';
+  if (/^(pk_|sk_)[A-Za-z0-9_-]{8,}$/.test(k)) return 'pollinations';
+  if (/^fal_/i.test(k) || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9a-f]{16,}$/i.test(k)) return 'fal';
+  if (/^tgp_v1_/i.test(k) || /^[0-9a-f]{64}$/i.test(k)) return 'together';
+  if (/^[0-9a-f]{40}$/i.test(k)) return 'serper';
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(k)) return 'seedream';
+  return null;
+}
+
+function autoDetectOwnerKey() {
+  const k = (document.getElementById('keyValInp').value || '').trim();
+  const hint = document.getElementById('keyAutoHint');
+  if (!k) { hint.textContent = ''; return; }
+  const det = detectProviderByKey(k);
+  if (det) {
+    document.getElementById('keyProvSel').value = det;
+    onOwnerProvChange();
+    hint.textContent = `✨ Auto-Detected: ${det.toUpperCase()} — seedha "Add Key to Live Server" daba dein!`;
+    hint.style.color = '#86efac';
+  } else {
+    hint.textContent = 'ℹ️ Step 2 dropdown se sahi Provider select kar lein (jaise Mistral / Cohere / SambaNova / Unsplash).';
+    hint.style.color = '#fcd34d';
+  }
+}
+
+function onOwnerProvChange() {
+  const p = document.getElementById('keyProvSel').value;
+  document.getElementById('keyCustomUrlWrap').classList.toggle('hidden', p !== 'custom');
+}
+
+function renderKvKeys(kvKeys, envProviders, activeProviders) {
+  const poolEl = document.getElementById('activePoolSummary');
+  poolEl.innerHTML = activeProviders.length
+    ? '<span class="muted" style="width:100%;">⚡ Live Combined Pool (Sabhi Users + Aapke Devices):</span>' +
+      activeProviders.map(p => `<span class="badge b-blue">${esc(p)}</span>`).join('')
+    : '<span class="badge b-red">No AI Keys Active</span>';
+
+  const listEl = document.getElementById('kvKeysList');
+  if (!kvKeys.length) {
+    listEl.innerHTML = '<p class="muted" style="margin-bottom:8px;">Abhi Owner Panel mein koi extra key add nahi ki gayi hai. Upar koi bhi key paste karke add karein!</p>';
+  } else {
+    listEl.innerHTML = kvKeys.map(k => {
+      const stBadge = k.active !== false
+        ? '<span class="badge b-green">✅ ON</span>'
+        : '<span class="badge b-red">⛔ OFF</span>';
+      const safeId = esc(k.id).replace(/'/g, '');
+      return `
+        <div class="item-row">
+          <div>
+            <div class="row" style="gap:6px;">
+              <strong>${esc(k.label)}</strong>
+              <span class="badge b-blue">${esc(k.provider.toUpperCase())}${k.model ? ' • ' + esc(k.model.split('/').pop()) : ''}</span>
+              ${stBadge}
+            </div>
+            <div class="muted" style="font-family:monospace; font-size:0.72rem;">${esc(k.maskedKey)}</div>
+          </div>
+          <div class="row" style="gap:5px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="testCentralKey('${safeId}')">🧪 Test</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleCentralKey('${safeId}')">${k.active !== false ? '⏸ Off' : '▶ On'}</button>
+            <button type="button" class="btn btn-red btn-sm" onclick="deleteCentralKey('${safeId}')">✕</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  document.getElementById('envKeysNote').innerHTML = envProviders.length
+    ? `☁️ Cloudflare Secrets pehle se active hain: <code>${esc(envProviders.join(', '))}</code> (ye bhi saath mein chalte rahenge)`
+    : '';
+}
+
+async function mutateCentralKey(payload) {
+  const pin = getOwnerPin();
+  if (!pin) return null;
+  const r = await fetch(`${getServerUrl()}/owner/keys`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Owner-Key': pin },
+    body: JSON.stringify(payload)
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.ok) {
+    setKeyStatus('❌ ' + (d.error || 'Error ' + r.status), '#fca5a5');
+    return null;
+  }
+  if (d.kvKeys) renderKvKeys(d.kvKeys, d.envProviders || [], d.activeProviders || []);
+  return d;
+}
+
+async function addCentralKey() {
+  const apiKey = (document.getElementById('keyValInp').value || '').trim();
+  const provider = document.getElementById('keyProvSel').value;
+  const label = (document.getElementById('keyLabelInp').value || '').trim();
+  const model = (document.getElementById('keyModelInp').value || '').trim();
+  const baseUrl = (document.getElementById('keyBaseUrlInp').value || '').trim();
+  if (!apiKey || apiKey.length < 8) { setKeyStatus('❌ Sahi API key paste karein.', '#fca5a5'); return; }
+  setKeyStatus('🔄 Live server par key save ho rahi hai...', '#fcd34d');
+  const res = await mutateCentralKey({ action: 'add', provider, apiKey, label, model, baseUrl });
+  if (res) {
+    document.getElementById('keyValInp').value = '';
+    document.getElementById('keyLabelInp').value = '';
+    document.getElementById('keyModelInp').value = '';
+    document.getElementById('keyBaseUrlInp').value = '';
+    document.getElementById('keyAutoHint').textContent = '';
+    setKeyStatus('✅ Key LIVE ho gayi! Ab sabhi Shared Pass users aur aapke devices par turant chalegi.', '#4ade80');
+  }
+}
+
+async function toggleCentralKey(id) {
+  setKeyStatus('🔄 Updating...', '#fcd34d');
+  const res = await mutateCentralKey({ action: 'toggle', id });
+  if (res) setKeyStatus('✅ Key status update ho gaya.', '#4ade80');
+}
+
+async function deleteCentralKey(id) {
+  if (!confirm('Is API key ko live server se permanently delete karein?')) return;
+  setKeyStatus('🔄 Deleting...', '#fcd34d');
+  const res = await mutateCentralKey({ action: 'delete', id });
+  if (res) setKeyStatus('🗑️ Key server se remove ho gayi.', '#93c5fd');
+}
+
+async function testCentralKey(id) {
+  setKeyStatus('🧪 Live server par key test ho rahi hai...', '#fcd34d');
+  const res = await mutateCentralKey({ action: 'test', id });
+  if (res && res.testRes) {
+    setKeyStatus(res.testRes.ok ? `✅ Test Passed: ${res.testRes.info}` : `❌ Test Failed: ${res.testRes.info}`, res.testRes.ok ? '#4ade80' : '#fca5a5');
+  }
+}
+
+// ==================== FRIEND ACCESS CODES MANAGER ====================
 function renderKvCodes(kvCodes, envCodes) {
   const el = document.getElementById('kvCodesList');
   if (!kvCodes.length) {
@@ -235,7 +507,7 @@ function renderKvCodes(kvCodes, envCodes) {
       const expTxt = c.expiresAt ? (' • Exp: ' + new Date(c.expiresAt).toLocaleDateString('en-IN')) : ' • ∞ Unlimited';
       const safeCode = esc(c.code).replace(/'/g, '');
       return `
-        <div class="code-row">
+        <div class="item-row">
           <div>
             <div class="row" style="gap:6px;">
               <strong><code>${esc(c.code)}</code></strong>
@@ -245,6 +517,7 @@ function renderKvCodes(kvCodes, envCodes) {
             <div class="muted" style="font-size:0.71rem;">Created: ${new Date(c.createdAt || Date.now()).toLocaleDateString('en-IN')}${expTxt}</div>
           </div>
           <div class="row" style="gap:5px;">
+            <button type="button" class="btn btn-purple btn-sm" onclick="activateOnMyDevice('${safeCode}')" title="Is device par apna Central API Pool activate karein">📱 My Device</button>
             <button type="button" class="btn btn-amber btn-sm" onclick="useCodeForLink('${safeCode}')">🔗 Link</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="toggleKvCode('${safeCode}')">${c.active !== false ? '⏸ Off' : '▶ On'}</button>
             <button type="button" class="btn btn-red btn-sm" onclick="deleteKvCode('${safeCode}')">✕</button>
@@ -256,6 +529,10 @@ function renderKvCodes(kvCodes, envCodes) {
   envNote.innerHTML = envCodes.length
     ? `☁️ Static Cloudflare ACCESS_CODES bhi active hain: <code>${esc(envCodes.join(', '))}</code>`
     : '';
+}
+
+function activateOnMyDevice(code) {
+  location.href = buildMagicLinkForCode(code);
 }
 
 async function mutateOwnerCode(payload, afterCode = null) {
@@ -285,6 +562,7 @@ function toggleKvCode(code) { mutateOwnerCode({ action: 'toggle', code }); }
 function deleteKvCode(code) { if (confirm(`Code "${code}" ko permanently delete karein?`)) mutateOwnerCode({ action: 'delete', code }); }
 function useCodeForLink(code) { document.getElementById('inpCode').value = code; makeLink(); }
 
+// ==================== QUICK LINK MAKER ====================
 function saveRecentCode(code) {
   const list = JSON.parse(localStorage.getItem('owner_recent_codes') || '[]');
   const next = [code, ...list.filter(x => x.toLowerCase() !== code.toLowerCase())].slice(0, 8);
@@ -304,12 +582,12 @@ async function checkCodeLive(silent = false) {
   const code = (document.getElementById('inpCode').value || '').trim();
   const srv = getServerUrl();
   if (!code) { if (!silent) setStatus('Pehle koi code likhein (jaise f1).', '#fca5a5'); return false; }
-  setStatus('🔄 Cloudflare server par code verify ho raha hai...', '#fcd34d');
+  setStatus('🔄 Server par code verify ho raha hai...', '#fcd34d');
   try {
     const r = await fetch(`${srv}/status`, { headers: { 'X-Access-Code': code } });
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.ok) {
-      setStatus(`✅ Code "${code}" ACTIVE hai! (${(d.providers || []).join(', ') || 'Ready'})`, '#4ade80');
+      setStatus(`✅ Code "${code}" ACTIVE hai! Pool: ${(d.providers || []).join(', ') || 'Ready'}`, '#4ade80');
       return true;
     }
     setStatus(`❌ Code "${code}" ACTIVE nahi hai (Band / Expired / Galat)!`, '#fca5a5');
@@ -322,20 +600,16 @@ async function checkCodeLive(silent = false) {
 
 async function makeLink() {
   const code = (document.getElementById('inpCode').value || '').trim();
-  if (!code) { setStatus('Pehle friend ka code likhein (jaise f1 ya rohit01).', '#fca5a5'); return; }
-  const srv = getServerUrl();
-  const pEnc = encodeProxy(srv);
-  const link = `${MAIN_APP_BASE}?p=${encodeURIComponent(pEnc)}&code=${encodeURIComponent(code)}`;
-
+  if (!code) { setStatus('Pehle code likhein (jaise shubham ya rohit01).', '#fca5a5'); return; }
+  const link = buildMagicLinkForCode(code);
   document.getElementById('outLink').value = link;
   document.getElementById('resultBox').classList.remove('hidden');
   document.getElementById('testOpenBtn').href = link;
   const waText = `Shubham Exam Quiz Pro (Direct Access Link — Bina API Key Full Use Karein):\n${link}`;
   document.getElementById('waShareBtn').href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
-
   saveRecentCode(code);
   try { await navigator.clipboard.writeText(link); } catch {}
-  setStatus(`🔗 Link ready & copy ho gaya! Live verify chal raha hai...`, '#93c5fd');
+  setStatus('🔗 Link ready & copy ho gaya! Live verify chal raha hai...', '#93c5fd');
   checkCodeLive(true);
 }
 
@@ -364,10 +638,10 @@ async function pingServerHealth() {
     const r = await fetch(`${getServerUrl()}/ping`);
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.ok) {
-      b.textContent = d.ownerManagerReady ? '✅ Live + KV Manager Ready' : '✅ Server Live';
+      b.textContent = d.ownerManagerReady ? `✅ v21 Live (${(d.providers || []).length} APIs)` : '✅ Server Live';
       b.className = 'badge b-green';
-      if (d.ownerManagerReady && getOwnerPin()) loadOwnerCodes(false);
-      else if (!d.ownerManagerReady) setMgrStatus('ℹ️ 1-Click Code Manager unlock karne ke liye Cloudflare Worker Variables mein OWNER_PIN add karein.', '#fcd34d');
+      if (d.ownerManagerReady && getOwnerPin()) unlockOwnerPanel(false);
+      else if (!d.ownerManagerReady) setMgrStatus('ℹ️ Cloudflare Worker Variables mein OWNER_PIN secret add karein.', '#fcd34d');
       return;
     }
     b.textContent = `❌ Error (${r.status})`; b.className = 'badge b-red';

@@ -123,17 +123,266 @@ async function handleOwnerCodesApi(url, request, env) {
   return jsonRes({ ok: false, error: 'Method not allowed' }, 405);
 }
 
+// ==================== CENTRAL OWNER API KEY VAULT (KV + CLOUDFLARE SECRETS MERGED) ====================
+const SUPPORTED_KV_PROVIDERS = new Set([
+  'groq', 'gemini', 'github', 'cerebras', 'openrouter', 'mistral', 'sambanova',
+  'nvidia', 'cohere', 'huggingface', 'deepseek', 'openai', 'xai', 'perplexity',
+  'claude', 'tavily', 'serper', 'unsplash', 'pexels', 'pollinations', 'together',
+  'fal', 'seedream', 'custom'
+]);
+
+async function getKvApiKeys(env) {
+  if (!env.QUIZ_SYNC_KV) return [];
+  try {
+    const raw = await env.QUIZ_SYNC_KV.get('owner:api_keys');
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+
+function maskApiKeySafe(k) {
+  const s = String(k || '').trim();
+  if (s.length <= 10) return '••••••••';
+  return s.slice(0, 6) + '••••••' + s.slice(-4);
+}
+
+function listStaticEnvProviders(env) {
+  const out = [];
+  if (splitList(env.GROQ_KEYS).length) out.push(`Groq (${splitList(env.GROQ_KEYS).length})`);
+  if (splitList(env.GEMINI_KEYS).length) out.push(`Gemini (${splitList(env.GEMINI_KEYS).length})`);
+  if (env.GITHUB_TOKEN) out.push('GitHub');
+  if (env.CEREBRAS_KEY) out.push('Cerebras');
+  if (env.OPENROUTER_KEY) out.push('OpenRouter');
+  if (env.MISTRAL_KEY) out.push('Mistral');
+  if (env.SAMBANOVA_KEY) out.push('SambaNova');
+  if (env.NVIDIA_KEY) out.push('Nvidia NIM');
+  if (env.COHERE_KEY) out.push('Cohere');
+  if (env.HUGGINGFACE_KEY) out.push('HuggingFace');
+  if (env.DEEPSEEK_KEY) out.push('DeepSeek');
+  if (env.OPENAI_KEY) out.push('OpenAI');
+  if (env.XAI_KEY) out.push('Grok xAI');
+  if (env.PERPLEXITY_KEY) out.push('Perplexity');
+  if (env.CLAUDE_KEY) out.push('Claude');
+  if (env.TAVILY_KEY) out.push('Tavily');
+  if (env.SERPER_KEY) out.push('Serper');
+  if (env.UNSPLASH_KEY) out.push('Unsplash');
+  if (env.PEXELS_KEY) out.push('Pexels');
+  if (env.POLLINATIONS_KEY) out.push('Pollinations');
+  if (env.TOGETHER_KEY) out.push('Together');
+  if (env.FAL_KEY) out.push('Fal.ai');
+  if (env.SEEDREAM_KEY) out.push('Seedream');
+  return out;
+}
+
+// Merges static Cloudflare Secrets + active owner.html KV keys seamlessly!
+async function buildEffectiveEnv(env) {
+  const kvAll = await getKvApiKeys(env);
+  const activeKv = kvAll.filter(x => x && x.active !== false && x.apiKey);
+  const eff = { ...env, _kvEntries: activeKv };
+
+  const mergeList = (baseVal, prov) => {
+    const base = splitList(baseVal);
+    const extra = activeKv.filter(x => x.provider === prov).map(x => String(x.apiKey).trim());
+    return Array.from(new Set([...extra, ...base])).join(',');
+  };
+  const pickFirst = (baseVal, prov) => {
+    const hit = activeKv.find(x => x.provider === prov);
+    return (hit && hit.apiKey) ? String(hit.apiKey).trim() : (baseVal || '');
+  };
+
+  eff.GROQ_KEYS = mergeList(env.GROQ_KEYS, 'groq');
+  eff.GEMINI_KEYS = mergeList(env.GEMINI_KEYS, 'gemini');
+  eff.GITHUB_TOKEN = pickFirst(env.GITHUB_TOKEN, 'github');
+  eff.CEREBRAS_KEY = pickFirst(env.CEREBRAS_KEY, 'cerebras');
+  eff.OPENROUTER_KEY = pickFirst(env.OPENROUTER_KEY, 'openrouter');
+  eff.MISTRAL_KEY = pickFirst(env.MISTRAL_KEY, 'mistral');
+  eff.SAMBANOVA_KEY = pickFirst(env.SAMBANOVA_KEY, 'sambanova');
+  eff.NVIDIA_KEY = pickFirst(env.NVIDIA_KEY, 'nvidia');
+  eff.COHERE_KEY = pickFirst(env.COHERE_KEY, 'cohere');
+  eff.HUGGINGFACE_KEY = pickFirst(env.HUGGINGFACE_KEY, 'huggingface');
+  eff.DEEPSEEK_KEY = pickFirst(env.DEEPSEEK_KEY, 'deepseek');
+  eff.OPENAI_KEY = pickFirst(env.OPENAI_KEY, 'openai');
+  eff.XAI_KEY = pickFirst(env.XAI_KEY, 'xai');
+  eff.PERPLEXITY_KEY = pickFirst(env.PERPLEXITY_KEY, 'perplexity');
+  eff.CLAUDE_KEY = pickFirst(env.CLAUDE_KEY, 'claude');
+  eff.TAVILY_KEY = pickFirst(env.TAVILY_KEY, 'tavily');
+  eff.SERPER_KEY = pickFirst(env.SERPER_KEY, 'serper');
+  eff.UNSPLASH_KEY = pickFirst(env.UNSPLASH_KEY, 'unsplash');
+  eff.PEXELS_KEY = pickFirst(env.PEXELS_KEY, 'pexels');
+  eff.POLLINATIONS_KEY = pickFirst(env.POLLINATIONS_KEY, 'pollinations');
+  eff.TOGETHER_KEY = pickFirst(env.TOGETHER_KEY, 'together');
+  eff.FAL_KEY = pickFirst(env.FAL_KEY, 'fal');
+  eff.SEEDREAM_KEY = pickFirst(env.SEEDREAM_KEY, 'seedream');
+  return eff;
+}
+
+async function testSingleKeyOnServer(entry) {
+  const p = entry.provider;
+  const k = entry.apiKey;
+  try {
+    if (p === 'gemini') {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(k)}`);
+      return { ok: r.ok, info: r.ok ? 'Gemini Live Active' : `HTTP ${r.status}` };
+    }
+    if (p === 'github') {
+      const r = await fetch('https://models.github.ai/inference/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + k },
+        body: JSON.stringify({ model: entry.model || 'openai/gpt-4o-mini', messages: [{ role: 'user', content: 'OK' }], max_tokens: 4 })
+      });
+      return { ok: r.ok, info: r.ok ? 'GitHub GPT-4o/Grok Active' : `HTTP ${r.status}` };
+    }
+    if (p === 'tavily') {
+      const r = await fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: k, query: 'NCERT India', max_results: 1 })
+      });
+      return { ok: r.ok, info: r.ok ? 'Tavily Gov Active' : `HTTP ${r.status}` };
+    }
+    if (p === 'unsplash') {
+      const r = await fetch('https://api.unsplash.com/search/photos?query=india&per_page=1', { headers: { 'Authorization': 'Client-ID ' + k } });
+      return { ok: r.ok, info: r.ok ? 'Unsplash Active' : `HTTP ${r.status}` };
+    }
+    if (p === 'pexels') {
+      const r = await fetch('https://api.pexels.com/v1/search?query=india&per_page=1', { headers: { 'Authorization': k } });
+      return { ok: r.ok, info: r.ok ? 'Pexels Active' : `HTTP ${r.status}` };
+    }
+    const modelUrls = {
+      groq: 'https://api.groq.com/openai/v1/models',
+      cerebras: 'https://api.cerebras.ai/v1/models',
+      openrouter: 'https://openrouter.ai/api/v1/auth/key',
+      mistral: 'https://api.mistral.ai/v1/models',
+      sambanova: 'https://api.sambanova.ai/v1/models',
+      deepseek: 'https://api.deepseek.com/models',
+      openai: 'https://api.openai.com/v1/models',
+      xai: 'https://api.x.ai/v1/models',
+      together: 'https://api.together.xyz/v1/models'
+    };
+    if (modelUrls[p]) {
+      const r = await fetch(modelUrls[p], { headers: { 'Authorization': 'Bearer ' + k } });
+      return { ok: r.ok, info: r.ok ? 'Active & Verified' : `Invalid (${r.status})` };
+    }
+    return { ok: k.length >= 10, info: k.length >= 10 ? 'Saved & Ready' : 'Key too short' };
+  } catch (e) {
+    return { ok: false, info: e.message || 'Network error' };
+  }
+}
+
+async function handleOwnerKeysApi(url, request, env) {
+  if (!env.QUIZ_SYNC_KV) {
+    return jsonRes({ ok: false, error: 'QUIZ_SYNC_KV not bound in Worker.' }, 503);
+  }
+  const configuredPin = String(env.OWNER_PIN || '').trim();
+  const suppliedPin = String(request.headers.get('X-Owner-Key') || '').trim();
+  if (!configuredPin) {
+    return jsonRes({ ok: false, code: 'OWNER_PIN_NOT_SET', error: 'Cloudflare Worker mein OWNER_PIN secret set karein.' }, 503);
+  }
+  if (!suppliedPin || !timingSafeEqualStr(suppliedPin, configuredPin)) {
+    return jsonRes({ ok: false, code: 'BAD_OWNER_PIN', error: 'Owner PIN galat hai!' }, 401);
+  }
+
+  let kvKeys = await getKvApiKeys(env);
+  const envProviders = listStaticEnvProviders(env);
+  const sanitizeList = arr => arr.map(x => ({
+    id: x.id,
+    provider: x.provider,
+    label: x.label || x.provider,
+    model: x.model || '',
+    baseUrl: x.baseUrl || '',
+    maskedKey: maskApiKeySafe(x.apiKey),
+    active: x.active !== false,
+    createdAt: x.createdAt || Date.now()
+  }));
+
+  if (request.method === 'GET') {
+    const eff = await buildEffectiveEnv(env);
+    return jsonRes({ ok: true, kvKeys: sanitizeList(kvKeys), envProviders, activeProviders: getActiveProviderLabels(eff) });
+  }
+
+  if (request.method === 'POST') {
+    const body = await request.json().catch(() => ({}));
+    const action = String(body.action || 'add');
+
+    if (action === 'add') {
+      const provider = String(body.provider || '').trim().toLowerCase();
+      const apiKey = String(body.apiKey || '').trim();
+      const model = String(body.model || '').trim().slice(0, 120);
+      const baseUrl = String(body.baseUrl || '').trim().slice(0, 260);
+      const label = String(body.label || '').trim().slice(0, 50);
+
+      if (!SUPPORTED_KV_PROVIDERS.has(provider)) {
+        return jsonRes({ ok: false, error: 'Unsupported provider: ' + provider }, 400);
+      }
+      if (!apiKey || apiKey.length < 8) {
+        return jsonRes({ ok: false, error: 'Valid API key paste karein (min 8 chars).' }, 400);
+      }
+      if (provider === 'custom' && (!baseUrl.startsWith('http') || !model)) {
+        return jsonRes({ ok: false, error: 'Custom AI ke liye Endpoint URL aur Model Name dono zaroori hain.' }, 400);
+      }
+      const dup = kvKeys.find(x => x.provider === provider && x.apiKey === apiKey);
+      if (dup) {
+        return jsonRes({ ok: false, error: `Ye key pehle se "${dup.label}" naam se server par active hai!` }, 409);
+      }
+      const sameCnt = kvKeys.filter(x => x.provider === provider).length;
+      kvKeys.unshift({
+        id: 'kvk_' + Date.now() + '_' + randomHex(3),
+        provider,
+        apiKey,
+        model,
+        baseUrl,
+        label: label || `${provider.toUpperCase()} ${sameCnt + 1}`,
+        active: true,
+        createdAt: Date.now()
+      });
+      await env.QUIZ_SYNC_KV.put('owner:api_keys', JSON.stringify(kvKeys));
+    } else if (action === 'toggle') {
+      const id = String(body.id || '');
+      const target = kvKeys.find(x => x.id === id);
+      if (!target) return jsonRes({ ok: false, error: 'Key not found.' }, 404);
+      target.active = target.active === false ? true : false;
+      await env.QUIZ_SYNC_KV.put('owner:api_keys', JSON.stringify(kvKeys));
+    } else if (action === 'delete') {
+      const id = String(body.id || '');
+      kvKeys = kvKeys.filter(x => x.id !== id);
+      await env.QUIZ_SYNC_KV.put('owner:api_keys', JSON.stringify(kvKeys));
+    } else if (action === 'test') {
+      const id = String(body.id || '');
+      const target = kvKeys.find(x => x.id === id);
+      if (!target) return jsonRes({ ok: false, error: 'Key not found.' }, 404);
+      const testRes = await testSingleKeyOnServer(target);
+      return jsonRes({ ok: true, testRes });
+    } else {
+      return jsonRes({ ok: false, error: 'Unknown action' }, 400);
+    }
+
+    const eff = await buildEffectiveEnv(env);
+    return jsonRes({ ok: true, kvKeys: sanitizeList(kvKeys), envProviders, activeProviders: getActiveProviderLabels(eff) });
+  }
+
+  return jsonRes({ ok: false, error: 'Method not allowed' }, 405);
+}
+
 function getActiveProviderLabels(env) {
   const list = [];
-  if (splitList(env.GROQ_KEYS).length) list.push('Groq');
-  if (splitList(env.GEMINI_KEYS).length) list.push('Gemini');
+  const gq = splitList(env.GROQ_KEYS).length;
+  const gm = splitList(env.GEMINI_KEYS).length;
+  if (gq) list.push(gq > 1 ? `Groq x${gq}` : 'Groq');
+  if (gm) list.push(gm > 1 ? `Gemini x${gm}` : 'Gemini');
   if (env.GITHUB_TOKEN) list.push('GitHub GPT-4o/Grok');
   if (env.CEREBRAS_KEY) list.push('Cerebras');
   if (env.OPENROUTER_KEY) list.push('OpenRouter');
+  if (env.MISTRAL_KEY) list.push('Mistral');
+  if (env.SAMBANOVA_KEY) list.push('SambaNova');
+  if (env.NVIDIA_KEY) list.push('Nvidia NIM');
+  if (env.COHERE_KEY) list.push('Cohere');
+  if (env.HUGGINGFACE_KEY) list.push('HuggingFace');
+  if (env.DEEPSEEK_KEY) list.push('DeepSeek');
   if (env.OPENAI_KEY) list.push('ChatGPT');
   if (env.XAI_KEY) list.push('Grok xAI');
   if (env.PERPLEXITY_KEY) list.push('Perplexity');
   if (env.CLAUDE_KEY) list.push('Claude');
+  if ((env._kvEntries || []).some(x => x.provider === 'custom')) list.push('Custom AI');
   if (env.TAVILY_KEY || env.SERPER_KEY) list.push('Gov Search');
   if (env.POLLINATIONS_KEY || env.TOGETHER_KEY || env.SEEDREAM_KEY || env.FAL_KEY) list.push('AI Images');
   if (env.UNSPLASH_KEY || env.PEXELS_KEY) list.push('Photo Stores');
@@ -305,37 +554,119 @@ async function callGeminiPool(parts, opts, env) {
   throw new Error(lastErr);
 }
 
+async function callOpenAIVisionCompat(endpoint, apiKey, model, parts, jsonMode = false, extraHeaders = {}) {
+  const content = [];
+  for (const p of (parts || [])) {
+    if (p.text) content.push({ type: 'text', text: String(p.text) });
+    else if (p.inline_data?.data || p.inlineData?.data) {
+      const idata = p.inline_data || p.inlineData;
+      const mime = idata.mime_type || idata.mimeType || 'image/jpeg';
+      content.push({ type: 'image_url', image_url: { url: `data:${mime};base64,${idata.data}` } });
+    }
+  }
+  const body = { model, temperature: 0.2, messages: [{ role: 'user', content }] };
+  if (jsonMode) body.response_format = { type: 'json_object' };
+  const r = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey, ...extraHeaders },
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error(`Vision HTTP ${r.status}`);
+  const d = await r.json();
+  const text = d.choices?.[0]?.message?.content || '';
+  if (!text) throw new Error('Empty Vision response');
+  return { ok: true, text, sources: [], modelUsed: 'Vision/' + model };
+}
+
+// Upgraded Vision OCR: Gemini Pool FIRST -> automatic fallback to GitHub GPT-4o Vision -> Mistral Pixtral -> Groq Llama-4 Vision -> OpenAI Vision!
+async function handleVisionOcr(parts, opts, env) {
+  let lastErr = 'No Vision AI key configured';
+  if (splitList(env.GEMINI_KEYS).length) {
+    try {
+      return await callGeminiPool(parts, opts, env);
+    } catch (e) {
+      lastErr = e.message;
+    }
+  }
+  const fallbacks = [];
+  if (env.GITHUB_TOKEN) {
+    fallbacks.push(() => callOpenAIVisionCompat('https://models.github.ai/inference/chat/completions', env.GITHUB_TOKEN, 'openai/gpt-4o-mini', parts, opts?.jsonMode));
+    fallbacks.push(() => callOpenAIVisionCompat('https://models.github.ai/inference/chat/completions', env.GITHUB_TOKEN, 'openai/gpt-4o', parts, opts?.jsonMode));
+  }
+  if (env.MISTRAL_KEY) {
+    fallbacks.push(() => callOpenAIVisionCompat('https://api.mistral.ai/v1/chat/completions', env.MISTRAL_KEY, 'pixtral-12b-2409', parts, opts?.jsonMode));
+  }
+  const gqKeys = splitList(env.GROQ_KEYS);
+  if (gqKeys.length) {
+    const gk = gqKeys[(Number(opts?.workerIdx) || 0) % gqKeys.length];
+    fallbacks.push(() => callOpenAIVisionCompat('https://api.groq.com/openai/v1/chat/completions', gk, 'meta-llama/llama-4-scout-17b-16e-instruct', parts, opts?.jsonMode));
+  }
+  if (env.OPENAI_KEY) {
+    fallbacks.push(() => callOpenAIVisionCompat('https://api.openai.com/v1/chat/completions', env.OPENAI_KEY, 'gpt-4o-mini', parts, opts?.jsonMode));
+  }
+  for (const fn of fallbacks) {
+    try { return await fn(); } catch (e) { lastErr = e.message; }
+  }
+  throw new Error(lastErr);
+}
+
 async function handleAiText(payload, env) {
   const { systemPrompt = '', userPrompt = '', jsonMode = false, providerChoice = 'auto', preferGovSearch = false, workerIdx = 0 } = payload || {};
   const groqKeys = splitList(env.GROQ_KEYS);
+  const kvEntries = env._kvEntries || [];
   const slots = [];
+  const pickModel = (prov, def) => {
+    const hit = kvEntries.find(x => x.provider === prov && x.model);
+    return hit ? hit.model : def;
+  };
 
   if (env.CEREBRAS_KEY) {
-    slots.push({ tag: 'cerebras', fn: () => callOpenAICompat('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_KEY, 'llama-3.3-70b', systemPrompt, userPrompt, jsonMode) });
+    slots.push({ tag: 'cerebras', fn: () => callOpenAICompat('https://api.cerebras.ai/v1/chat/completions', env.CEREBRAS_KEY, pickModel('cerebras', 'llama-3.3-70b'), systemPrompt, userPrompt, jsonMode) });
   }
   if (groqKeys.length) {
     const gk = groqKeys[(Number(workerIdx) || 0) % groqKeys.length];
-    slots.push({ tag: 'groq', fn: () => callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', gk, 'llama-3.3-70b-versatile', systemPrompt, userPrompt, jsonMode) });
+    slots.push({ tag: 'groq', fn: () => callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', gk, pickModel('groq', 'llama-3.3-70b-versatile'), systemPrompt, userPrompt, jsonMode) });
     slots.push({ tag: 'groq', fn: () => callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', gk, 'llama-3.1-8b-instant', systemPrompt, userPrompt, jsonMode) });
   }
   if (env.GITHUB_TOKEN) {
-    slots.push({ tag: 'github_gpt4o', fn: () => callOpenAICompat('https://models.github.ai/inference/chat/completions', env.GITHUB_TOKEN, 'openai/gpt-4o-mini', systemPrompt, userPrompt, jsonMode) });
+    slots.push({ tag: 'github_gpt4o', fn: () => callOpenAICompat('https://models.github.ai/inference/chat/completions', env.GITHUB_TOKEN, pickModel('github', 'openai/gpt-4o-mini'), systemPrompt, userPrompt, jsonMode) });
     slots.push({ tag: 'github_grok', fn: () => callOpenAICompat('https://models.github.ai/inference/chat/completions', env.GITHUB_TOKEN, 'xai/grok-3-mini', systemPrompt, userPrompt, jsonMode) });
   }
+  if (env.SAMBANOVA_KEY) {
+    slots.push({ tag: 'sambanova', fn: () => callOpenAICompat('https://api.sambanova.ai/v1/chat/completions', env.SAMBANOVA_KEY, pickModel('sambanova', 'Meta-Llama-3.3-70B-Instruct'), systemPrompt, userPrompt, jsonMode) });
+  }
+  if (env.MISTRAL_KEY) {
+    slots.push({ tag: 'mistral', fn: () => callOpenAICompat('https://api.mistral.ai/v1/chat/completions', env.MISTRAL_KEY, pickModel('mistral', 'mistral-small-latest'), systemPrompt, userPrompt, jsonMode) });
+  }
+  if (env.NVIDIA_KEY) {
+    slots.push({ tag: 'nvidia', fn: () => callOpenAICompat('https://integrate.api.nvidia.com/v1/chat/completions', env.NVIDIA_KEY, pickModel('nvidia', 'meta/llama-3.3-70b-instruct'), systemPrompt, userPrompt, jsonMode) });
+  }
+  if (env.COHERE_KEY) {
+    slots.push({ tag: 'cohere', fn: () => callOpenAICompat('https://api.cohere.ai/compatibility/v1/chat/completions', env.COHERE_KEY, pickModel('cohere', 'command-a-03-2025'), systemPrompt, userPrompt, jsonMode) });
+  }
   if (env.OPENROUTER_KEY) {
-    slots.push({ tag: 'openrouter', fn: () => callOpenAICompat('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_KEY, 'openrouter/free', systemPrompt, userPrompt, jsonMode, { 'X-Title': 'Shubham Exam Quiz Pro' }) });
+    slots.push({ tag: 'openrouter', fn: () => callOpenAICompat('https://openrouter.ai/api/v1/chat/completions', env.OPENROUTER_KEY, pickModel('openrouter', 'openrouter/free'), systemPrompt, userPrompt, jsonMode, { 'X-Title': 'Shubham Exam Quiz Pro' }) });
+  }
+  if (env.HUGGINGFACE_KEY) {
+    slots.push({ tag: 'huggingface', fn: () => callOpenAICompat('https://router.huggingface.co/v1/chat/completions', env.HUGGINGFACE_KEY, pickModel('huggingface', 'meta-llama/Llama-3.3-70B-Instruct'), systemPrompt, userPrompt, jsonMode) });
+  }
+  if (env.DEEPSEEK_KEY) {
+    slots.push({ tag: 'deepseek', fn: () => callOpenAICompat('https://api.deepseek.com/chat/completions', env.DEEPSEEK_KEY, pickModel('deepseek', 'deepseek-chat'), systemPrompt, userPrompt, jsonMode) });
   }
   if (env.OPENAI_KEY) {
-    slots.push({ tag: 'openai', fn: () => callOpenAICompat('https://api.openai.com/v1/chat/completions', env.OPENAI_KEY, 'gpt-4o-mini', systemPrompt, userPrompt, jsonMode) });
+    slots.push({ tag: 'openai', fn: () => callOpenAICompat('https://api.openai.com/v1/chat/completions', env.OPENAI_KEY, pickModel('openai', 'gpt-4o-mini'), systemPrompt, userPrompt, jsonMode) });
   }
   if (env.XAI_KEY) {
-    slots.push({ tag: 'xai', fn: () => callOpenAICompat('https://api.x.ai/v1/chat/completions', env.XAI_KEY, 'grok-3-mini', systemPrompt, userPrompt, jsonMode) });
+    slots.push({ tag: 'xai', fn: () => callOpenAICompat('https://api.x.ai/v1/chat/completions', env.XAI_KEY, pickModel('xai', 'grok-3-mini'), systemPrompt, userPrompt, jsonMode) });
   }
   if (env.PERPLEXITY_KEY) {
-    slots.push({ tag: 'perplexity', fn: () => callOpenAICompat('https://api.perplexity.ai/chat/completions', env.PERPLEXITY_KEY, 'sonar', systemPrompt, userPrompt, false) });
+    slots.push({ tag: 'perplexity', fn: () => callOpenAICompat('https://api.perplexity.ai/chat/completions', env.PERPLEXITY_KEY, pickModel('perplexity', 'sonar'), systemPrompt, userPrompt, false) });
   }
   if (env.CLAUDE_KEY) {
     slots.push({ tag: 'claude', fn: () => callClaude(env.CLAUDE_KEY, systemPrompt, userPrompt) });
+  }
+  for (const ce of kvEntries.filter(x => x.provider === 'custom' && x.baseUrl && x.model)) {
+    slots.push({ tag: 'custom', fn: () => callOpenAICompat(ce.baseUrl, ce.apiKey, ce.model, systemPrompt, userPrompt, jsonMode) });
   }
   if (splitList(env.GEMINI_KEYS).length) {
     slots.push({ tag: 'gemini_live', fn: () => callGeminiPool([{ text: systemPrompt + '\n\n' + userPrompt }], { jsonMode, useSearch: preferGovSearch || providerChoice === 'gemini_live', workerIdx }, env) });
@@ -587,6 +918,22 @@ async function handleAiImage(payload, env) {
     return null;
   }
 
+  async function trySeedream() {
+    if (!env.SEEDREAM_KEY) return null;
+    try {
+      const r = await fetch('https://ark.ap-southeast.bytepluses.com/api/v3/images/generations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + env.SEEDREAM_KEY },
+        body: JSON.stringify({ model: 'seedream-3-0-t2i-250415', prompt, size: '1024x768', response_format: 'url', watermark: false })
+      });
+      if (!r.ok) { diagErrors.push(`Seedream:${r.status}`); return null; }
+      const d = await r.json();
+      const url = d.data?.[0]?.url || (d.data?.[0]?.b64_json ? 'data:image/jpeg;base64,' + d.data[0].b64_json : '');
+      if (url) return done(url, 'Seedream AI', '🎨 Seedream (Owner)');
+    } catch {}
+    return null;
+  }
+
   async function tryOpenAI() {
     if (!env.OPENAI_KEY) return null;
     for (const model of ['gpt-image-1-mini', 'gpt-image-1', 'dall-e-3']) {
@@ -638,10 +985,10 @@ async function handleAiImage(payload, env) {
 
   let pipe = [];
   if (want === 'gptimage') pipe = [() => tryPollinations('gptimage'), tryOpenAI, tryGeminiImg];
-  else if (want === 'seedream') pipe = [() => tryPollinations('seedream'), () => tryFal(true), tryTogether, tryGeminiImg];
+  else if (want === 'seedream') pipe = [trySeedream, () => tryPollinations('seedream'), () => tryFal(true), tryTogether, tryGeminiImg];
   else if (want === 'flux') pipe = [tryTogether, () => tryPollinations('flux'), () => tryFal(false)];
   else if (want === 'gemini') pipe = [tryGeminiImg, () => tryPollinations('flux'), tryTogether];
-  else pipe = [() => tryPollinations(null), tryTogether, () => tryFal(false), tryOpenAI, tryGeminiImg];
+  else pipe = [() => tryPollinations(null), tryTogether, trySeedream, () => tryFal(false), tryOpenAI, tryGeminiImg];
 
   for (const fn of pipe) {
     const res = await fn();
@@ -929,14 +1276,16 @@ export default {
 
     // Public health ping so owner.html & app can verify server + KV status
     if (url.pathname === '/ping' && request.method === 'GET') {
-      const kvCodes = await getKvAccessCodes(env);
+      const [kvCodes, effEnv] = await Promise.all([getKvAccessCodes(env), buildEffectiveEnv(env)]);
       return jsonRes({
         ok: true,
-        service: 'Shubham Exam Quiz Pro Server v20',
+        service: 'Shubham Exam Quiz Pro Server v21',
         owner: OWNER_NAME,
         codesConfigured: splitList(env.ACCESS_CODES).length > 0 || kvCodes.length > 0,
         cloudSyncReady: !!env.QUIZ_SYNC_KV,
-        ownerManagerReady: !!(env.QUIZ_SYNC_KV && env.OWNER_PIN)
+        ownerManagerReady: !!(env.QUIZ_SYNC_KV && env.OWNER_PIN),
+        kvKeyCount: (effEnv._kvEntries || []).length,
+        providers: getActiveProviderLabels(effEnv)
       });
     }
 
@@ -946,6 +1295,15 @@ export default {
         return await handleOwnerCodesApi(url, request, env);
       } catch (err) {
         return jsonRes({ ok: false, error: err.message || 'Owner API error' }, 500);
+      }
+    }
+
+    // Owner Central API Key Manager (Protected by OWNER_PIN — Powers Friends + Owner's Own Devices Instantly!)
+    if (url.pathname === '/owner/keys') {
+      try {
+        return await handleOwnerKeysApi(url, request, env);
+      } catch (err) {
+        return jsonRes({ ok: false, error: err.message || 'Owner Keys API error' }, 500);
       }
     }
 
@@ -971,28 +1329,31 @@ export default {
       return jsonRes({ ok: false, error: 'ACCESS_REVOKED', reason: authRes.reason, message: msg }, 403);
     }
 
+    // Merge Cloudflare Secrets + Owner Panel Central KV API Keys ONCE per request!
+    const effEnv = await buildEffectiveEnv(env);
+
     if (url.pathname === '/status' && request.method === 'GET') {
       return jsonRes({
         ok: true,
         owner: OWNER_NAME,
-        providers: getActiveProviderLabels(env)
+        providers: getActiveProviderLabels(effEnv)
       });
     }
 
     if (url.pathname === '/proxy' && request.method === 'POST') {
       try {
         const { action, payload } = await request.json();
-        if (action === 'ai_text') return jsonRes(await handleAiText(payload, env));
-        if (action === 'gemini_vision') return jsonRes(await callGeminiPool(payload?.parts || [], payload?.opts || {}, env));
-        if (action === 'gov_search') return jsonRes(await handleGovSearch(payload, env));
-        if (action === 'web_images') return jsonRes(await handleWebImages(payload, env));
-        if (action === 'ai_image') return jsonRes(await handleAiImage(payload, env));
+        if (action === 'ai_text') return jsonRes(await handleAiText(payload, effEnv));
+        if (action === 'gemini_vision') return jsonRes(await handleVisionOcr(payload?.parts || [], payload?.opts || {}, effEnv));
+        if (action === 'gov_search') return jsonRes(await handleGovSearch(payload, effEnv));
+        if (action === 'web_images') return jsonRes(await handleWebImages(payload, effEnv));
+        if (action === 'ai_image') return jsonRes(await handleAiImage(payload, effEnv));
         return jsonRes({ ok: false, error: 'Unknown action: ' + action }, 400);
       } catch (err) {
         return jsonRes({ ok: false, error: err.message || 'Server error' }, 500);
       }
     }
 
-    return jsonRes({ ok: true, service: 'Shubham Exam Quiz Pro Shared Access & Sync Server', owner: OWNER_NAME });
+    return jsonRes({ ok: true, service: 'Shubham Exam Quiz Pro Shared Access & Sync Server v21', owner: OWNER_NAME });
   }
 };
