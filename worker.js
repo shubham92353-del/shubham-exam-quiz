@@ -567,12 +567,26 @@ async function handleAiImage(payload, env) {
 }
 
 
-// ==================== CLOUD ACCOUNT AUTH (NO OTP — PBKDF2-SHA256) & KV MULTI-DEVICE SYNC ====================
+// ==================== CLOUD ACCOUNT AUTH (GMAIL OR MOBILE NUMBER • NO OTP • PBKDF2-SHA256) & KV MULTI-DEVICE SYNC ====================
 const SESSION_TTL_SEC = 60 * 60 * 24 * 180; // 180 days persistent login
 
-function normalizeEmail(raw) {
-  const e = String(raw || '').trim().toLowerCase();
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 120 ? e : '';
+function normalizeIdentifier(raw) {
+  const s = String(raw || '').trim();
+  if (!s || s.length > 120) return null;
+  if (s.includes('@')) {
+    const email = s.toLowerCase();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      return { key: email, display: email, type: 'email' };
+    }
+    return null;
+  }
+  // Mobile number normalization (supports 9876543210, +91 98765-43210, 09876543210, international 10-15 digits)
+  let digits = s.replace(/[\s\-().+]/g, '');
+  if (!/^\d+$/.test(digits)) return null;
+  if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+  else if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+  if (digits.length < 10 || digits.length > 15) return null;
+  return { key: `phone:${digits}`, display: digits, type: 'phone' };
 }
 
 function bytesToHex(bytes) {
@@ -618,9 +632,9 @@ function getBearerToken(request) {
   return (request.headers.get('X-Sync-Token') || '').trim();
 }
 
-async function createUserSession(env, email) {
+async function createUserSession(env, userKey, displayId) {
   const token = randomHex(32);
-  await env.QUIZ_SYNC_KV.put(`sess:${token}`, JSON.stringify({ email, createdAt: Date.now() }), {
+  await env.QUIZ_SYNC_KV.put(`sess:${token}`, JSON.stringify({ key: userKey, email: userKey, display: displayId, createdAt: Date.now() }), {
     expirationTtl: SESSION_TTL_SEC
   });
   return token;
@@ -634,8 +648,9 @@ async function resolveAuthSession(request, env) {
   if (!raw) return null;
   try {
     const sess = JSON.parse(raw);
-    if (!sess || !sess.email) return null;
-    return { token, email: sess.email };
+    const key = sess?.key || sess?.email;
+    if (!key) return null;
+    return { token, key, display: sess.display || key.replace(/^phone:/, '') };
   } catch {
     return null;
   }
@@ -645,65 +660,70 @@ async function handleCloudAuthAndSync(url, request, env) {
   if (!env.QUIZ_SYNC_KV) {
     return jsonRes({
       ok: false,
+      code: 'KV_NOT_BOUND',
       error: 'KV_NOT_BOUND',
-      message: 'Cloudflare Worker mein QUIZ_SYNC_KV storage bind nahi hai! Cloudflare Dashboard → Workers KV mein QUIZ_SYNC_KV bana kar Worker Settings → Bindings mein add karein.'
+      message: 'Cloudflare Worker mein QUIZ_SYNC_KV storage bind nahi hai!'
     }, 503);
   }
 
-  // 1) REGISTER (Direct Gmail + Password — No OTP)
+  // 1) REGISTER (Direct Gmail OR Mobile Number + Password — No OTP)
   if (url.pathname === '/auth/register' && request.method === 'POST') {
     const body = await request.json().catch(() => ({}));
-    const email = normalizeEmail(body.email);
+    const ident = normalizeIdentifier(body.identifier || body.email);
     const password = String(body.password || '');
-    const name = String(body.name || '').trim().slice(0, 40) || (email ? email.split('@')[0] : 'Student');
 
-    if (!email) return jsonRes({ ok: false, error: 'Sahi Email / Gmail ID dalein (e.g. name@gmail.com).' }, 400);
-    if (password.length < 4) return jsonRes({ ok: false, error: 'Password kam se kam 4 characters ka rakhein.' }, 400);
+    if (!ident) return jsonRes({ ok: false, code: 'INVALID_ID', error: 'Enter a valid Gmail or 10-digit Mobile Number.' }, 400);
+    if (password.length < 4) return jsonRes({ ok: false, code: 'SHORT_PASS', error: 'Password must be at least 4 characters.' }, 400);
 
-    const existing = await env.QUIZ_SYNC_KV.get(`user:${email}`);
+    const defaultName = ident.type === 'email' ? ident.display.split('@')[0] : ('User ' + ident.display.slice(-4));
+    const name = String(body.name || '').trim().slice(0, 40) || defaultName;
+
+    const existing = await env.QUIZ_SYNC_KV.get(`user:${ident.key}`);
     if (existing) {
-      return jsonRes({ ok: false, error: 'Ye email pehle se registered hai! "Login" tab par jakar apna password dalein.' }, 409);
+      return jsonRes({ ok: false, code: 'ALREADY_EXISTS', error: 'Account already exists. Please Login.' }, 409);
     }
 
     const salt = randomHex(16);
     const hash = await hashPasswordPBKDF2(password, salt);
-    const userRec = { email, name, salt, hash, createdAt: Date.now() };
-    await env.QUIZ_SYNC_KV.put(`user:${email}`, JSON.stringify(userRec));
+    const userRec = { key: ident.key, email: ident.display, identifier: ident.display, type: ident.type, name, salt, hash, createdAt: Date.now() };
+    await env.QUIZ_SYNC_KV.put(`user:${ident.key}`, JSON.stringify(userRec));
 
-    const token = await createUserSession(env, email);
-    return jsonRes({ ok: true, token, user: { email, name }, data: null });
+    const token = await createUserSession(env, ident.key, ident.display);
+    return jsonRes({ ok: true, token, user: { email: ident.display, identifier: ident.display, type: ident.type, name }, data: null });
   }
 
-  // 2) LOGIN (Direct Gmail + Password — Returns Token + Cloud Data in 1 Fast Call)
+  // 2) LOGIN (Direct Gmail OR Mobile Number + Password — Returns Token + Cloud Data in 1 Fast Call)
   if (url.pathname === '/auth/login' && request.method === 'POST') {
     const body = await request.json().catch(() => ({}));
-    const email = normalizeEmail(body.email);
+    const ident = normalizeIdentifier(body.identifier || body.email);
     const password = String(body.password || '');
 
-    if (!email || !password) return jsonRes({ ok: false, error: 'Email aur Password dono dalein.' }, 400);
+    if (!ident) return jsonRes({ ok: false, code: 'INVALID_ID', error: 'Enter a valid Gmail or 10-digit Mobile Number.' }, 400);
+    if (!password) return jsonRes({ ok: false, code: 'SHORT_PASS', error: 'Enter your password.' }, 400);
 
-    const rawUser = await env.QUIZ_SYNC_KV.get(`user:${email}`);
+    const rawUser = await env.QUIZ_SYNC_KV.get(`user:${ident.key}`);
     if (!rawUser) {
-      return jsonRes({ ok: false, error: 'Is email se koi account nahi mila. Pehle "Create Account" karein.' }, 401);
+      return jsonRes({ ok: false, code: 'NOT_FOUND', error: 'No account found. Please Create Account first.' }, 401);
     }
 
     let userRec;
-    try { userRec = JSON.parse(rawUser); } catch { return jsonRes({ ok: false, error: 'Account data corrupt.' }, 500); }
+    try { userRec = JSON.parse(rawUser); } catch { return jsonRes({ ok: false, code: 'SERVER_ERR', error: 'Account data corrupt.' }, 500); }
 
     const checkHash = await hashPasswordPBKDF2(password, userRec.salt);
     if (!timingSafeEqualStr(checkHash, userRec.hash)) {
-      return jsonRes({ ok: false, error: 'Password galat hai! Sahi password dalein.' }, 401);
+      return jsonRes({ ok: false, code: 'WRONG_PASS', error: 'Incorrect password.' }, 401);
     }
 
-    const token = await createUserSession(env, email);
-    const rawData = await env.QUIZ_SYNC_KV.get(`data:${email}`);
+    const disp = userRec.identifier || userRec.email || ident.display;
+    const token = await createUserSession(env, ident.key, disp);
+    const rawData = await env.QUIZ_SYNC_KV.get(`data:${ident.key}`);
     let data = null;
     if (rawData) { try { data = JSON.parse(rawData); } catch {} }
 
     return jsonRes({
       ok: true,
       token,
-      user: { email: userRec.email, name: userRec.name || email.split('@')[0] },
+      user: { email: disp, identifier: disp, type: userRec.type || ident.type, name: userRec.name || disp.split('@')[0] },
       data
     });
   }
@@ -718,14 +738,20 @@ async function handleCloudAuthAndSync(url, request, env) {
   // 4) SYNC PULL (Download latest cloud snapshot)
   if (url.pathname === '/sync/pull' && request.method === 'GET') {
     const sess = await resolveAuthSession(request, env);
-    if (!sess || sess.error) return jsonRes({ ok: false, error: 'SESSION_EXPIRED', message: 'Session expire ho gaya, dobara login karein.' }, 401);
+    if (!sess || sess.error) return jsonRes({ ok: false, code: 'SESSION_EXPIRED', error: 'SESSION_EXPIRED', message: 'Session expired. Please login again.' }, 401);
 
     const [rawUser, rawData] = await Promise.all([
-      env.QUIZ_SYNC_KV.get(`user:${sess.email}`),
-      env.QUIZ_SYNC_KV.get(`data:${sess.email}`)
+      env.QUIZ_SYNC_KV.get(`user:${sess.key}`),
+      env.QUIZ_SYNC_KV.get(`data:${sess.key}`)
     ]);
-    let user = { email: sess.email, name: sess.email.split('@')[0] };
-    if (rawUser) { try { const u = JSON.parse(rawUser); user = { email: u.email, name: u.name || user.name }; } catch {} }
+    let user = { email: sess.display, identifier: sess.display, name: sess.display.includes('@') ? sess.display.split('@')[0] : ('User ' + sess.display.slice(-4)) };
+    if (rawUser) {
+      try {
+        const u = JSON.parse(rawUser);
+        const disp = u.identifier || u.email || sess.display;
+        user = { email: disp, identifier: disp, type: u.type || 'email', name: u.name || user.name };
+      } catch {}
+    }
     let data = null;
     if (rawData) { try { data = JSON.parse(rawData); } catch {} }
     return jsonRes({ ok: true, user, data });
@@ -734,11 +760,11 @@ async function handleCloudAuthAndSync(url, request, env) {
   // 5) SYNC PUSH (Save latest local snapshot to Cloudflare KV)
   if (url.pathname === '/sync/push' && request.method === 'POST') {
     const sess = await resolveAuthSession(request, env);
-    if (!sess || sess.error) return jsonRes({ ok: false, error: 'SESSION_EXPIRED', message: 'Session expire ho gaya, dobara login karein.' }, 401);
+    if (!sess || sess.error) return jsonRes({ ok: false, code: 'SESSION_EXPIRED', error: 'SESSION_EXPIRED', message: 'Session expired. Please login again.' }, 401);
 
     const body = await request.json().catch(() => null);
     if (!body || typeof body.data !== 'object' || !body.data) {
-      return jsonRes({ ok: false, error: 'Invalid sync payload.' }, 400);
+      return jsonRes({ ok: false, code: 'INVALID_PAYLOAD', error: 'Invalid sync payload.' }, 400);
     }
 
     const updatedAt = Date.now();
@@ -754,10 +780,10 @@ async function handleCloudAuthAndSync(url, request, env) {
 
     const serialized = JSON.stringify(payloadToStore);
     if (serialized.length > 20 * 1024 * 1024) {
-      return jsonRes({ ok: false, error: 'Sync data limit (20MB) cross ho gayi. Purane tests clear karein.' }, 413);
+      return jsonRes({ ok: false, code: 'LIMIT_EXCEEDED', error: 'Sync data limit (20MB) exceeded.' }, 413);
     }
 
-    await env.QUIZ_SYNC_KV.put(`data:${sess.email}`, serialized);
+    await env.QUIZ_SYNC_KV.put(`data:${sess.key}`, serialized);
     return jsonRes({ ok: true, updatedAt, bytes: serialized.length });
   }
 

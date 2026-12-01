@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v18.0 Cloud Sync Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v18.1 Slim Sync Pro | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -120,8 +120,8 @@
       backdrop-filter: blur(26px) saturate(215%) brightness(1.08);
       -webkit-backdrop-filter: blur(26px) saturate(215%) brightness(1.08);
       border-bottom: 1px solid var(--glass-border);
-      box-shadow: var(--glass-rim), 0 10px 28px rgba(0, 0, 0, 0.34);
-      padding: 10px 14px;
+      box-shadow: var(--glass-rim), 0 8px 24px rgba(0, 0, 0, 0.34);
+      padding: 8px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -131,8 +131,27 @@
       gap: 8px;
       transform: translateZ(0);
     }
-    .brand-title { font-size: 1.02rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
-    .brand-owner { font-size: 0.71rem; color: #7dd3fc; font-weight: 700; }
+    .hdr-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+    .hdr-ctrl-row { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
+    .brand-text { min-width: 0; }
+    .brand-title { font-size: 0.96rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-owner { font-size: 0.67rem; color: #7dd3fc; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-lang-sel { padding: 4px 7px !important; font-size: 0.70rem !important; border-radius: 999px !important; }
+    @media (max-width: 720px) {
+      header { flex-direction: column; align-items: stretch; padding: 7px 10px; gap: 6px; }
+      .hdr-top-row { width: 100%; }
+      .brand-medallion { width: 30px !important; height: 30px !important; border-radius: 10px !important; }
+      .brand-medallion svg { width: 17px !important; height: 17px !important; }
+      .brand-wrap { gap: 7px !important; min-width: 0; flex: 1; }
+      .brand-title { font-size: 0.88rem; }
+      .brand-owner { font-size: 0.64rem; }
+      .hdr-ctrl-row { width: 100%; justify-content: flex-start; gap: 6px; }
+      .hdr-ctrl-row .hdr-ctrl { padding: 4px 8px; font-size: 0.71rem; }
+      .hdr-ctrl-row .theme-orb-btn { width: 30px; height: 30px; flex-shrink: 0; }
+      .hdr-ctrl-row .acct-pill { padding: 4px 9px; font-size: 0.71rem; max-width: 150px; }
+      #apiStatusBadge { font-size: 0.65rem; padding: 3px 7px; white-space: nowrap; flex-shrink: 0; }
+      #btnHeaderQMap { margin-left: auto; padding: 4px 8px; font-size: 0.70rem; }
+    }
 
     /* CRYSTAL GLASS BADGES (Zero backdrop-filter overhead) */
     .badge {
@@ -504,7 +523,7 @@
     .real-img-cap a { color: #60a5fa; text-decoration: underline; }
     .img-lightbox-img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; background: #000; display: block; margin-bottom: 10px; }
     .toast {
-      position: fixed; top: 68px; right: 14px;
+      position: fixed; top: 76px; right: 12px; left: 12px; margin: 0 auto;
       background: var(--glass-strong); backdrop-filter: blur(22px) saturate(200%); -webkit-backdrop-filter: blur(22px) saturate(200%);
       border: 1px solid rgba(147,197,253,.6); box-shadow: var(--glass-rim), 0 14px 32px rgba(0,0,0,.48);
       padding: 10px 15px; border-radius: 15px; font-size: 0.84rem; z-index: 250; max-width: 320px; font-weight: 700;
@@ -781,20 +800,23 @@
 <div class="liquid-bg" aria-hidden="true"></div>
 
 <header>
-  <div class="brand-wrap">
-    <div class="brand-medallion" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-        <path d="M12 6l1.2 2.4L15.8 9l-2 1.8.5 2.6L12 12l-2.3 1.4.5-2.6-2-1.8 2.6-.6z" fill="currentColor" stroke="none"/>
-      </svg>
+  <div class="hdr-top-row">
+    <div class="brand-wrap">
+      <div class="brand-medallion" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          <path d="M12 6l1.2 2.4L15.8 9l-2 1.8.5 2.6L12 12l-2.3 1.4.5-2.6-2-1.8 2.6-.6z" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">Shubham Exam Quiz Pro</div>
+        <div class="brand-owner">Shubham Patel • v18.1 Slim Sync Pro</div>
+      </div>
     </div>
-    <div>
-      <div class="brand-title">Shubham Exam Quiz Pro</div>
-      <div class="brand-owner">Owner: Shubham Patel • v18.0 Cloud Sync Pro</div>
-    </div>
+    <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
   </div>
-  <div class="row" style="gap:6px;">
+  <div class="hdr-ctrl-row">
     <select id="uiLangSelect" class="hdr-ctrl" onchange="setUILanguage(this.value)" title="UI Language Switcher">
       <option value="hinglish">🌐 Hinglish</option>
       <option value="hi">🌐 हिंदी</option>
@@ -803,12 +825,11 @@
     <button id="btnThemeCycle" type="button" class="theme-orb-btn" onclick="cycleTheme()" title="Theme Change (Midnight / AMOLED / Light)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
+    <button id="btnHeaderAccount" type="button" class="acct-pill" onclick="openCloudAuthModal()" title="Cloud Account & Multi-Device Sync">👤 Guest</button>
     <button id="btnHeaderQMap" type="button" class="btn btn-sm btn-purple hidden" onclick="openResultQMap()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
       <span>Q-Map</span>
     </button>
-    <button id="btnHeaderAccount" type="button" class="acct-pill" onclick="openCloudAuthModal()" title="Cloud Account & Multi-Device Sync">👤 Guest</button>
-    <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
   </div>
 </header>
 
@@ -823,20 +844,27 @@
   </div>
 </div>
 
-<!-- CLOUD ACCOUNT STARTUP GATE & INSIDE-APP SWITCHER MODAL (NO OTP — INSTANT EMAIL + PASSWORD) -->
+<!-- CLOUD ACCOUNT STARTUP GATE & INSIDE-APP SWITCHER MODAL (GMAIL OR MOBILE • NO OTP • 3-LANG ICON) -->
 <div id="cloudAuthModal" class="modal-bg hidden">
   <div class="modal-card" style="max-width:450px;"><div class="modal-grabber"></div>
-    <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-      <div class="row" style="gap:8px;">
-        <span class="lg-ico lg-cyan" style="width:30px; height:30px; border-radius:10px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:nowrap; margin-bottom:10px;">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+        <span class="lg-ico lg-cyan" style="width:28px; height:28px; border-radius:9px; flex-shrink:0;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
         </span>
-        <div>
-          <strong style="font-size:0.96rem; display:block; line-height:1.2;">☁️ Cloud Account & Sync</strong>
-          <span class="small-muted" style="font-size:0.71rem;">Phone + Laptop Same History • No OTP • No Device Gmail Needed</span>
+        <div style="min-width:0;">
+          <strong style="font-size:0.92rem; display:block; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" data-i18n="cl_title">☁️ Cloud Account & Sync</strong>
+          <span class="small-muted" style="font-size:0.68rem; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" data-i18n="cl_sub">Phone + Laptop Sync • No OTP</span>
         </div>
       </div>
-      <button id="btnCloseCloudModal" type="button" class="btn btn-sm btn-outline" onclick="closeCloudAuthModal()">✕</button>
+      <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+        <select id="cloudModalLangSelect" class="hdr-ctrl mini-lang-sel" onchange="setUILanguage(this.value)" title="Select Language">
+          <option value="hinglish">🌐 HG</option>
+          <option value="hi">🌐 हिं</option>
+          <option value="en">🌐 EN</option>
+        </select>
+        <button id="btnCloseCloudModal" type="button" class="btn btn-sm btn-outline" style="padding:4px 8px;" onclick="closeCloudAuthModal()">✕</button>
+      </div>
     </div>
 
     <!-- LOGGED-IN ACCOUNT DASHBOARD VIEW -->
@@ -844,47 +872,47 @@
       <div style="padding:12px; background:rgba(34,197,94,.12); border:1px solid rgba(134,239,172,.45); border-radius:15px; margin-bottom:12px;">
         <div class="row" style="justify-content:space-between; margin-bottom:4px;">
           <strong id="cloudModalUserName" style="color:#86efac; font-size:0.92rem;">Shubham</strong>
-          <span id="cloudModalSyncBadge" class="badge b-green">☁️ Synced</span>
+          <span id="cloudModalSyncBadge" class="badge b-green" data-i18n="cl_synced_b">☁️ Synced</span>
         </div>
         <div id="cloudModalUserEmail" class="small-muted" style="word-break:break-all; margin-bottom:6px;"></div>
         <div id="cloudModalLastSync" class="small-muted" style="font-size:0.72rem;">Last sync: Just now</div>
       </div>
 
       <div class="row" style="margin-bottom:10px;">
-        <button id="btnCloudSyncNowModal" type="button" class="btn btn-green btn-sm" style="flex:1;" onclick="syncCloudNow(true)">🔄 Sync Now</button>
-        <button type="button" class="btn btn-amber btn-sm" style="flex:1;" onclick="showCloudSwitchForm()">🔁 Switch Account</button>
+        <button id="btnCloudSyncNowModal" type="button" class="btn btn-green btn-sm" style="flex:1;" onclick="syncCloudNow(true)" data-i18n="cl_sync_now">🔄 Sync Now</button>
+        <button type="button" class="btn btn-amber btn-sm" style="flex:1;" onclick="showCloudSwitchForm()" data-i18n="cl_switch">🔁 Switch Account</button>
       </div>
       <div class="row">
-        <button type="button" class="btn btn-red btn-sm" style="flex:1;" onclick="cloudLogout()">🚪 Logout (Guest Mode)</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeCloudAuthModal()">Continue App</button>
+        <button type="button" class="btn btn-red btn-sm" style="flex:1;" onclick="cloudLogout()" data-i18n="cl_logout_btn">🚪 Logout (Guest)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeCloudAuthModal()" data-i18n="cl_cont_app">Continue App</button>
       </div>
     </div>
 
     <!-- LOGIN / SIGN UP FORM VIEW -->
     <div id="cloudAuthFormView">
-      <p id="cloudGateIntro" class="small-muted" style="margin-bottom:10px; font-size:0.78rem;">
-        Apna <strong>Gmail + Password</strong> banayein ya login karein — kisi bhi phone ya laptop par (bina Google login ke) saari <strong>History, Saved Tests, Mistake Bank & Bookmarks</strong> turant aa jayengi.
+      <p id="cloudGateIntro" class="small-muted" style="margin-bottom:10px; font-size:0.78rem;" data-i18n="cl_intro">
+        Apna Gmail ya Mobile Number + Password banayein ya login karein — kisi bhi phone ya laptop par (bina Google login ke) saari History, Saved Tests, Mistake Bank & Bookmarks turant aa jayengi.
       </p>
 
       <div class="auth-tabs">
-        <button type="button" id="authTabLogin" class="auth-tab-btn active" onclick="setCloudAuthMode('login')">🔑 Login</button>
-        <button type="button" id="authTabSignup" class="auth-tab-btn" onclick="setCloudAuthMode('signup')">✨ Create Account</button>
+        <button type="button" id="authTabLogin" class="auth-tab-btn active" onclick="setCloudAuthMode('login')" data-i18n="cl_tab_login">🔑 Login</button>
+        <button type="button" id="authTabSignup" class="auth-tab-btn" onclick="setCloudAuthMode('signup')" data-i18n="cl_tab_signup">✨ Create Account</button>
       </div>
 
       <div id="cloudNameWrap" class="hidden" style="margin-bottom:9px;">
-        <label>Your Name (Optional)</label>
-        <input type="text" id="cloudInpName" placeholder="e.g. Shubham Patel" autocomplete="name" />
+        <label data-i18n="cl_lbl_name">Your Name (Optional)</label>
+        <input type="text" id="cloudInpName" data-i18n-ph="cl_ph_name" placeholder="e.g. Shubham Patel" autocomplete="name" />
       </div>
 
       <div style="margin-bottom:9px;">
-        <label>Gmail / Email ID</label>
-        <input type="text" id="cloudInpEmail" placeholder="example@gmail.com" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" />
+        <label data-i18n="cl_lbl_id">Gmail / Mobile Number</label>
+        <input type="text" id="cloudInpEmail" data-i18n-ph="cl_ph_id" placeholder="example@gmail.com ya 9876543210" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" />
       </div>
 
       <div style="margin-bottom:10px;">
-        <label>App Account Password</label>
+        <label data-i18n="cl_lbl_pass">App Account Password</label>
         <div class="pw-wrap">
-          <input type="password" id="cloudInpPass" placeholder="Min 4 characters" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitCloudAuth()" />
+          <input type="password" id="cloudInpPass" data-i18n-ph="cl_ph_pass" placeholder="Min 4 characters" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitCloudAuth()" />
           <button type="button" class="pw-eye" onclick="toggleCloudPassVis()" title="Show/Hide Password">👁</button>
         </div>
       </div>
@@ -892,22 +920,22 @@
       <div id="cloudReplaceOptWrap" class="hidden" style="margin-bottom:10px; font-size:0.76rem; color:var(--muted);">
         <label style="display:flex; align-items:center; gap:7px; cursor:pointer; margin:0;">
           <input type="checkbox" id="chkReplaceLocalOnSwitch" checked style="width:auto;" />
-          <span>Purane account ka local data clear karke sirf naye account ki history load karein</span>
+          <span data-i18n="cl_replace_chk">Purane account ka local data clear karke sirf naye account ki history load karein</span>
         </label>
       </div>
 
-      <button id="btnCloudAuthSubmit" type="button" class="btn btn-green" style="width:100%;" onclick="submitCloudAuth()">☁️ Login & Sync Data</button>
+      <button id="btnCloudAuthSubmit" type="button" class="btn btn-green" style="width:100%;" onclick="submitCloudAuth()" data-i18n="cl_btn_login">☁️ Login & Sync Data</button>
 
       <div id="cloudAuthMsg" class="small-muted" style="margin-top:8px; min-height:18px; font-weight:700;"></div>
 
       <div id="cloudGuestRowWrap">
-        <div class="auth-divider">OR</div>
-        <button type="button" class="btn btn-outline" style="width:100%;" onclick="continueAsGuest()">🚀 Continue without Login (Guest Mode)</button>
-        <p class="small-muted" style="text-align:center; margin-top:6px; font-size:0.71rem;">Aap andar jaakar upar <strong>👤 Guest</strong> button ya Settings se kabhi bhi Login / Switch kar sakte hain.</p>
+        <div class="auth-divider" data-i18n="cl_or">OR</div>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="continueAsGuest()" data-i18n="cl_guest_btn">🚀 Continue without Login (Guest Mode)</button>
+        <p class="small-muted" style="text-align:center; margin-top:6px; font-size:0.71rem;" data-i18n="cl_guest_hint">Aap andar jaakar upar 👤 Guest button ya Settings se kabhi bhi Login / Switch kar sakte hain.</p>
       </div>
 
       <div id="cloudBackToAcctWrap" class="hidden" style="margin-top:8px; text-align:center;">
-        <button type="button" class="btn btn-sm btn-outline" onclick="renderCloudModalView()">← Wapas Current Account par</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="renderCloudModalView()" data-i18n="cl_back_cur">← Wapas Current Account par</button>
       </div>
     </div>
   </div>
@@ -1546,18 +1574,18 @@
       <div class="row" style="justify-content:space-between; margin-bottom:8px;">
         <h2 style="margin:0;" class="h-title-row">
           <span class="lg-ico lg-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
-          <span>Cloud Account & Multi-Device Sync</span>
+          <span data-i18n="cl_card_t">Cloud Account & Multi-Device Sync</span>
         </h2>
-        <span id="settingsCloudBadge" class="badge b-grey">Guest Mode</span>
+        <span id="settingsCloudBadge" class="badge b-grey" data-i18n="cl_guest_b">Guest Mode</span>
       </div>
-      <p id="settingsCloudDesc" class="small-muted" style="margin-bottom:10px;">
-        Phone aur Laptop dono par ek hi History, Saved Tests, Mistake Bank aur Bookmarks rakhne ke liye apne Gmail + Password se login karein (device mein Google login hona zaroori nahi hai).
+      <p id="settingsCloudDesc" class="small-muted" style="margin-bottom:10px;" data-i18n="cl_card_desc">
+        Phone aur Laptop dono par ek hi History, Saved Tests, Mistake Bank aur Bookmarks rakhne ke liye apne Gmail ya Mobile Number + Password se login karein.
       </p>
       <div class="row">
-        <button id="btnSettingsCloudOpen" type="button" class="btn btn-sm btn-green" onclick="openCloudAuthModal()">☁️ Login / Create Account</button>
-        <button id="btnSettingsCloudSync" type="button" class="btn btn-sm btn-outline hidden" onclick="syncCloudNow(true)">🔄 Sync Now</button>
-        <button id="btnSettingsCloudSwitch" type="button" class="btn btn-sm btn-amber hidden" onclick="openCloudAuthModal(true)">🔁 Switch Account</button>
-        <button id="btnSettingsCloudLogout" type="button" class="btn btn-sm btn-red hidden" onclick="cloudLogout()">🚪 Logout</button>
+        <button id="btnSettingsCloudOpen" type="button" class="btn btn-sm btn-green" onclick="openCloudAuthModal()" data-i18n="cl_open_btn">☁️ Login / Create Account</button>
+        <button id="btnSettingsCloudSync" type="button" class="btn btn-sm btn-outline hidden" onclick="syncCloudNow(true)" data-i18n="cl_sync_now">🔄 Sync Now</button>
+        <button id="btnSettingsCloudSwitch" type="button" class="btn btn-sm btn-amber hidden" onclick="openCloudAuthModal(true)" data-i18n="cl_switch">🔁 Switch Account</button>
+        <button id="btnSettingsCloudLogout" type="button" class="btn btn-sm btn-red hidden" onclick="cloudLogout()" data-i18n="cl_logout_sm">🚪 Logout</button>
       </div>
       <div id="settingsCloudMeta" class="small-muted" style="margin-top:8px;"></div>
     </div>
@@ -1711,7 +1739,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v18.0 Cloud Sync Pro • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v18.1 Slim Sync Pro • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -1744,7 +1772,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v18.0 Cloud Sync Pro';
+const APP_VERSION = 'v18.1 Slim Sync Pro';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -1855,12 +1883,28 @@ function cycleTheme() {
   const cur = localStorage.getItem('ui_theme') || 'midnight';
   const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
   applyTheme(next);
-  toast(`🎨 Theme: ${THEME_NAMES[next]}`);
+  toast(tl(`🎨 Theme: ${THEME_NAMES[next]}`, `🎨 थीम: ${THEME_NAMES[next]}`, `🎨 Theme: ${THEME_NAMES[next]}`));
 }
 
 // ==================== 3-LANGUAGE SWITCHER (100% FULL APP: HINGLISH / हिंदी / ENGLISH — 0 API) ====================
 const I18N = {
   hinglish: {
+    cl_title: '☁️ Cloud Account & Sync', cl_sub: 'Phone + Laptop Sync • No OTP',
+    cl_synced_b: '☁️ Synced', cl_sync_now: '🔄 Sync Now', cl_switch: '🔁 Switch Account',
+    cl_logout_btn: '🚪 Logout (Guest)', cl_logout_sm: '🚪 Logout', cl_cont_app: 'Continue App',
+    cl_intro: 'Apna Gmail ya Mobile Number + Password banayein ya login karein — kisi bhi phone ya laptop par (bina Google login ke) saari History, Saved Tests, Mistake Bank & Bookmarks turant aa jayengi.',
+    cl_tab_login: '🔑 Login', cl_tab_signup: '✨ Create Account',
+    cl_lbl_name: 'Aapka Naam (Optional)', cl_ph_name: 'e.g. Shubham Patel',
+    cl_lbl_id: 'Gmail / Mobile Number', cl_ph_id: 'example@gmail.com ya 9876543210',
+    cl_lbl_pass: 'App Account Password', cl_ph_pass: 'Min 4 characters',
+    cl_replace_chk: 'Purane account ka local data clear karke sirf naye account ki history load karein',
+    cl_btn_login: '☁️ Login & Sync Data', cl_btn_signup: '✨ Create Account & Sync',
+    cl_or: 'YA', cl_guest_btn: '🚀 Continue without Login (Guest Mode)',
+    cl_guest_hint: 'Aap andar jaakar upar 👤 Guest button ya Settings se kabhi bhi Login / Switch kar sakte hain.',
+    cl_back_cur: '← Wapas Current Account par',
+    cl_card_t: 'Cloud Account & Multi-Device Sync', cl_guest_b: 'Guest Mode',
+    cl_card_desc: 'Phone aur Laptop dono par ek hi History, Saved Tests, Mistake Bank aur Bookmarks rakhne ke liye apne Gmail ya Mobile Number + Password se login karein.',
+    cl_open_btn: '☁️ Login / Create Account',
         nav_sheets: 'Sheets', hero_sheets: '📄 MCQ Sheets',
     sheet_title: 'MCQ Practice Sheets (Maths / PYQ Direct Quiz)',
     sheet_upload: '+ Upload MCQ Sheet PDF',
@@ -1968,6 +2012,22 @@ const I18N = {
     img_not_found: 'Wikipedia/Wikidata par is exact topic ki real photo uplabdh nahi hai (galat/unrelated photo block kar di gayi hai).'
   },
   hi: {
+    cl_title: '☁️ क्लाउड अकाउंट व सिंक', cl_sub: 'फोन + लैपटॉप सिंक • बिना OTP',
+    cl_synced_b: '☁️ सिंक सक्रिय', cl_sync_now: '🔄 अभी सिंक करें', cl_switch: '🔁 अकाउंट बदलें',
+    cl_logout_btn: '🚪 लॉगआउट (गेस्ट)', cl_logout_sm: '🚪 लॉगआउट', cl_cont_app: 'ऐप जारी रखें',
+    cl_intro: 'अपना Gmail या मोबाइल नंबर + पासवर्ड बनाकर लॉगिन करें — किसी भी फोन या लैपटॉप पर (बिना Google लॉगिन के) सारा इतिहास, सेव टेस्ट, मिस्टेक बैंक व बुकमार्क तुरंत आ जाएँगे।',
+    cl_tab_login: '🔑 लॉगिन', cl_tab_signup: '✨ नया अकाउंट बनाएँ',
+    cl_lbl_name: 'आपका नाम (वैकल्पिक)', cl_ph_name: 'जैसे शुभम पटेल',
+    cl_lbl_id: 'ईमेल (Gmail) / मोबाइल नंबर', cl_ph_id: 'example@gmail.com या 9876543210',
+    cl_lbl_pass: 'ऐप अकाउंट पासवर्ड', cl_ph_pass: 'कम से कम 4 अक्षर',
+    cl_replace_chk: 'पुराने अकाउंट का लोकल डेटा हटाकर केवल नए अकाउंट का इतिहास लोड करें',
+    cl_btn_login: '☁️ लॉगिन व सिंक करें', cl_btn_signup: '✨ अकाउंट बनाएँ व सिंक करें',
+    cl_or: 'या', cl_guest_btn: '🚀 बिना लॉगिन जारी रखें (गेस्ट मोड)',
+    cl_guest_hint: 'आप अंदर जाकर ऊपर 👤 गेस्ट बटन या सेटिंग्स से कभी भी लॉगिन / अकाउंट बदल सकते हैं।',
+    cl_back_cur: '← वर्तमान अकाउंट पर वापस जाएँ',
+    cl_card_t: 'क्लाउड अकाउंट व मल्टी-डिवाइस सिंक', cl_guest_b: 'गेस्ट मोड',
+    cl_card_desc: 'फोन और लैपटॉप दोनों पर एक ही इतिहास, सेव टेस्ट, मिस्टेक बैंक और बुकमार्क रखने के लिए अपने Gmail या मोबाइल नंबर + पासवर्ड से लॉगिन करें।',
+    cl_open_btn: '☁️ लॉगिन / नया अकाउंट',
         nav_sheets: 'शीट्स', hero_sheets: '📄 MCQ शीट्स',
     sheet_title: 'MCQ प्रैक्टिस शीट्स (गणित / PYQ डायरेक्ट क्विज़)',
     sheet_upload: '+ MCQ शीट PDF अपलोड करें',
@@ -2075,6 +2135,22 @@ const I18N = {
     img_not_found: 'इस सटीक विषय की वास्तविक फ़ोटो Wikipedia/Wikidata पर उपलब्ध नहीं है (असंबंधित फ़ोटो ब्लॉक कर दी गई है)।'
   },
   en: {
+    cl_title: '☁️ Cloud Account & Sync', cl_sub: 'Phone + Laptop Sync • No OTP',
+    cl_synced_b: '☁️ Synced', cl_sync_now: '🔄 Sync Now', cl_switch: '🔁 Switch Account',
+    cl_logout_btn: '🚪 Logout (Guest)', cl_logout_sm: '🚪 Logout', cl_cont_app: 'Continue App',
+    cl_intro: 'Sign in or create an account with your Gmail or Mobile Number + Password — sync all History, Saved Tests, Mistake Bank & Bookmarks across any phone or laptop without device Google login.',
+    cl_tab_login: '🔑 Login', cl_tab_signup: '✨ Create Account',
+    cl_lbl_name: 'Your Name (Optional)', cl_ph_name: 'e.g. Shubham Patel',
+    cl_lbl_id: 'Gmail / Mobile Number', cl_ph_id: 'example@gmail.com or 9876543210',
+    cl_lbl_pass: 'App Account Password', cl_ph_pass: 'Min 4 characters',
+    cl_replace_chk: 'Clear previous account local data and load only the new account history',
+    cl_btn_login: '☁️ Login & Sync Data', cl_btn_signup: '✨ Create Account & Sync',
+    cl_or: 'OR', cl_guest_btn: '🚀 Continue without Login (Guest Mode)',
+    cl_guest_hint: 'You can Login or Switch Accounts anytime inside the app via the top 👤 Guest button or Settings.',
+    cl_back_cur: '← Back to Current Account',
+    cl_card_t: 'Cloud Account & Multi-Device Sync', cl_guest_b: 'Guest Mode',
+    cl_card_desc: 'Keep the same History, Saved Tests, Mistake Bank & Bookmarks across Phone and Laptop by signing in with your Gmail or Mobile Number + Password.',
+    cl_open_btn: '☁️ Login / Create Account',
         nav_sheets: 'Sheets', hero_sheets: '📄 MCQ Sheets',
     sheet_title: 'MCQ Practice Sheets (Maths / PYQ Direct Quiz)',
     sheet_upload: '+ Upload MCQ Sheet PDF',
@@ -2191,10 +2267,20 @@ function t(key) {
   const lang = getUILang();
   return I18N[lang]?.[key] || I18N.hinglish[key] || key;
 }
+function tl(hg, hi, en) {
+  const l = getUILang();
+  if (l === 'hi') return hi;
+  if (l === 'en') return en;
+  return hg;
+}
 function applyUILanguage() {
   const lang = getUILang();
   const sel = document.getElementById('uiLangSelect');
   if (sel) sel.value = lang;
+  const cmSel = document.getElementById('cloudModalLangSelect');
+  if (cmSel) cmSel.value = lang;
+  const gSel = document.getElementById('guideLangSelect');
+  if (gSel) gSel.value = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n');
     if (k && t(k)) el.textContent = t(k);
@@ -2218,6 +2304,14 @@ function setUILanguage(lang) {
   const gSel = document.getElementById('guideLangSelect');
   if (gSel) gSel.value = clean;
   if (!document.getElementById('appGuideModal').classList.contains('hidden')) renderAppGuideModal();
+  updateApiStatus();
+  updateCloudAccountUI();
+  updateAutoImgBtnUI();
+  setCloudAuthMode(cloudAuthMode);
+  if (!document.getElementById('cloudAuthModal').classList.contains('hidden')) {
+    const showingForm = !document.getElementById('cloudAuthFormView').classList.contains('hidden');
+    renderCloudModalView(isCloudLoggedIn() && showingForm);
+  }
   if (!document.getElementById('sec-result').classList.contains('hidden') && lastResultState) {
     renderResultSummary();
     renderResultList(currentFilter);
@@ -2554,7 +2648,7 @@ function toggleAutoRealImages() {
   const next = isAutoRealImagesOn() ? '0' : '1';
   localStorage.setItem('auto_real_images', next);
   updateAutoImgBtnUI();
-  toast(next === '1' ? '🖼️ Official + Store + Fast AI Visuals ON!' : '🖼️ Auto-Load OFF — sirf button dabane par image khulegi.');
+  toast(next === '1' ? tl('🖼️ Official + Store + Fast AI Visuals ON!', '🖼️ ऑफ़िशियल + स्टोर + तेज़ AI चित्र चालू!', '🖼️ Official + Store + Fast AI Visuals ON!') : tl('🖼️ Auto-Load OFF — sirf button dabane par image khulegi.', '🖼️ ऑटो-लोड बंद — केवल बटन दबाने पर चित्र खुलेगा।', '🖼️ Auto-Load OFF — visuals load only when tapped.'));
   if (next === '1' && lastResultState) renderResultList(currentFilter);
 }
 
@@ -2583,7 +2677,7 @@ function selectHomeSubject(btn, subjVal) {
   if (btn) btn.classList.add('active');
   const sel = document.getElementById('cfgSubject');
   if (sel) sel.value = subjVal;
-  toast(`📚 Subject preset: ${subjVal === 'Auto-Detect Subject' ? 'All Subjects (Auto)' : subjVal}`);
+  toast(tl(`📚 Subject preset: ${subjVal === 'Auto-Detect Subject' ? 'All Subjects (Auto)' : subjVal}`, `📚 विषय चयन: ${subjVal === 'Auto-Detect Subject' ? 'सभी विषय (ऑटो)' : subjVal}`, `📚 Subject preset: ${subjVal === 'Auto-Detect Subject' ? 'All Subjects (Auto)' : subjVal}`));
 }
 
 // Exact Indian Exam Hindi -> Clean English Visual Query & AI Prompt Context Map (NO Wikipedia!)
@@ -3015,7 +3109,7 @@ function openLMArenaWithPrompt(uid) {
   if (!q) return;
   const prompt = buildEducationalImagePrompt(q);
   navigator.clipboard?.writeText(prompt).catch(() => {});
-  toast('🏟️ Exact Visual Prompt copy ho gaya! LMArena khul raha hai — seedha Paste karke generate karein.');
+  toast(tl('🏟️ Exact Visual Prompt copy ho gaya! LMArena khul raha hai — seedha Paste karke generate karein.', '🏟️ सटीक विज़ुअल प्रॉम्प्ट कॉपी हो गया! LMArena खुल रहा है — सीधे पेस्ट कर बनाएँ।', '🏟️ Visual prompt copied! Opening LMArena — paste to generate.'));
   window.open('https://lmarena.ai/?mode=direct', '_blank', 'noopener');
 }
 
@@ -3873,7 +3967,7 @@ function updateApiStatus() {
   const formWrap = document.getElementById('sharedLoginFormWrap');
   const metaEl = document.getElementById('sharedActiveMeta');
   if (isSharedModeActive()) {
-    badge.textContent = '🔐 Shared Pass Active';
+    badge.textContent = tl('🔐 Shared Pass', '🔐 शेयर्ड पास', '🔐 Shared Pass');
     badge.className = 'badge b-green';
     if (spBadge) { spBadge.textContent = 'Active'; spBadge.className = 'badge b-green'; }
     if (lockBox) lockBox.classList.remove('hidden');
@@ -3896,7 +3990,7 @@ function updateApiStatus() {
     badge.textContent = `Ready (${aiCount} AI${imgCount ? ' + 🎨' + imgCount : ''}${govCount ? ' + 🏛️Gov' : ''})`;
     badge.className = 'badge b-green';
   } else {
-    badge.textContent = 'API Key Missing';
+    badge.textContent = tl('API Key Missing', 'API कुंजी नहीं', 'API Key Missing');
     badge.className = 'badge b-red';
   }
 }
@@ -3965,7 +4059,7 @@ function autoRepairMisclassifiedVaultKeys() {
   }
   if (fixedCount > 0) {
     saveApiVault(vault);
-    setTimeout(() => toast(`✨ ${fixedCount} API keys (Pollinations / Fal / Together) auto-detect hokar fix ho gayi!`), 900);
+    setTimeout(() => toast(tl(`✨ ${fixedCount} API keys auto-detect hokar fix ho gayi!`, `✨ ${fixedCount} API कुंजियाँ स्वतः पहचानकर ठीक हो गईं!`, `✨ ${fixedCount} API keys auto-detected and fixed!`)), 900);
   }
   return fixedCount;
 }
@@ -4008,15 +4102,15 @@ function addApiEntryFromForm() {
   const label = document.getElementById('newApiLabel').value.trim();
   const baseUrl = document.getElementById('newApiBaseUrlVal').value.trim();
 
-  if (!apiKey || apiKey.length < 8) { toast('Sahi API Key / Token paste karein.'); return; }
+  if (!apiKey || apiKey.length < 8) { toast(tl('Sahi API Key / Token paste karein.', 'कृपया सही API कुंजी / टोकन पेस्ट करें।', 'Please paste a valid API Key / Token.')); return; }
   if (provider === 'custom' && (!baseUrl.startsWith('http') || !model)) {
-    toast('Custom AI ke liye Endpoint URL aur Model Name dono dalna zaroori hai.');
+    toast(tl('Custom AI ke liye Endpoint URL aur Model Name dono dalna zaroori hai.', 'कस्टम AI के लिए एंडपॉइंट URL और मॉडल नाम दोनों आवश्यक हैं।', 'Both Endpoint URL and Model Name are required for Custom AI.'));
     return;
   }
 
   const vault = getApiVault();
   const dup = vault.find(v => v.apiKey === apiKey && v.provider === provider);
-  if (dup) { toast(`Ye key pehle se "${dup.label}" naam se active hai!`); return; }
+  if (dup) { toast(tl(`Ye key pehle se "${dup.label}" naam se active hai!`, `यह कुंजी पहले से "${dup.label}" नाम से सक्रिय है!`, `This key is already active as "${dup.label}"!`)); return; }
 
   const meta = PROVIDER_META[provider] || { name: provider };
   const sameCount = vault.filter(v => v.provider === provider).length;
@@ -4034,18 +4128,18 @@ function addApiEntryFromForm() {
   saveApiVault(vault);
   closeAddApiPanel();
   renderApiVault();
-  toast(`✅ ${entry.label} add & Auto-ON ho gaya!`);
+  toast(tl(`✅ ${entry.label} add & Auto-ON ho gaya!`, `✅ ${entry.label} जुड़ गया और चालू है!`, `✅ ${entry.label} added & enabled!`));
   // Silently verify in background & permanently store Active badge
   testSingleApiEntry(entry.id, true);
 }
 
 function deleteApiEntry(id) {
-  if (!confirm('Is API key ko pool se remove karein?')) return;
+  if (!confirm(tl('Is API key ko pool se remove karein?', 'क्या इस API कुंजी को पूल से हटाएँ?', 'Remove this API key from the pool?'))) return;
   const vault = getApiVault().filter(e => e.id !== id);
   saveApiVault(vault);
   delete vaultTestStatus[id];
   renderApiVault();
-  toast('API key remove ho gayi.');
+  toast(tl('API key remove ho gayi.', 'API कुंजी हटा दी गई।', 'API key removed.'));
 }
 
 function maskKeyStr(k) {
@@ -4203,15 +4297,15 @@ async function autoVerifyUncheckedKeysSilent() {
 
 async function testAllKeysLive() {
   const vault = getApiVault();
-  if (!vault.length) { toast('Pehle + dabakar kam se kam 1 API key add karein.'); return; }
+  if (!vault.length) { toast(tl('Pehle + dabakar kam se kam 1 API key add karein.', 'पहले + दबाकर कम से कम 1 API कुंजी जोड़ें।', 'Tap + to add at least 1 API key first.')); return; }
   let okCount = 0;
   for (const e of vault) {
     if (await testSingleApiEntry(e.id, true)) okCount++;
   }
-  toast(`Live Test Complete: ${okCount}/${vault.length} Keys Auto-ON & Verified!`);
+  toast(tl(`Live Test Complete: ${okCount}/${vault.length} Keys Auto-ON & Verified!`, `लाइव जाँच पूर्ण: ${okCount}/${vault.length} कुंजियाँ सक्रिय व सत्यापित!`, `Live Test Complete: ${okCount}/${vault.length} Keys Active & Verified!`));
 }
 async function forceCheckUpdate() {
-  toast('Latest update check ho raha hai...');
+  toast(tl('Latest update check ho raha hai...', 'नवीनतम अपडेट जाँचा जा रहा है...', 'Checking for latest update...'));
   if ('serviceWorker' in navigator) {
     const regs = await navigator.serviceWorker.getRegistrations();
     for (const r of regs) await r.update();
@@ -4229,7 +4323,7 @@ let activeBook = null;
 document.getElementById('pdfUploadInput').addEventListener('change', async (e) => {
   const file = e.target.files[0];
   if (!file) return;
-  toast('PDF Library mein save ho rahi hai...');
+  toast(tl('PDF Library mein save ho rahi hai...', 'PDF लाइब्रेरी में सेव हो रही है...', 'Saving PDF to Library...'));
   try {
     const buffer = await file.arrayBuffer();
     const pdfDoc = await pdfjsLib.getDocument({ data: buffer.slice(0) }).promise;
@@ -4243,7 +4337,7 @@ document.getElementById('pdfUploadInput').addEventListener('change', async (e) =
     };
     await dbPut('pdfs', rec);
     await renderLibrary();
-    toast(`PDF permanently add ho gayi (${pdfDoc.numPages} pages)`);
+    toast(tl(`PDF permanently add ho gayi (${pdfDoc.numPages} pages)`, `PDF स्थायी रूप से जुड़ गई (${pdfDoc.numPages} पेज)`, `PDF saved permanently (${pdfDoc.numPages} pages)`));
   } catch (err) {
     toast('PDF load error: ' + err.message);
   }
@@ -4295,16 +4389,16 @@ async function renderLibrary() {
 }
 
 async function removeBook(id) {
-  if (!confirm('Is PDF ko My Library se permanently remove karein?')) return;
+  if (!confirm(tl('Is PDF ko My Library se permanently remove karein?', 'क्या इस PDF को लाइब्रेरी से स्थायी रूप से हटाएँ?', 'Permanently remove this PDF from My Library?'))) return;
   await dbDelete('pdfs', id);
   if (activeBook && activeBook.id === id) closeSetup();
   await renderLibrary();
-  toast('PDF remove ho gayi.');
+  toast(tl('PDF remove ho gayi.', 'PDF हटा दी गई।', 'PDF removed.'));
 }
 
 async function openSetup(id, presetStartPage = null) {
   activeBook = await dbGet('pdfs', id);
-  if (!activeBook) { toast('Ye PDF Library mein nahi mili (shayad remove ho chuki hai).'); return; }
+  if (!activeBook) { toast(tl('Ye PDF Library mein nahi mili (shayad remove ho chuki hai).', 'यह PDF लाइब्रेरी में नहीं मिली (शायद हटा दी गई है)।', 'PDF not found in Library (it may have been removed).')); return; }
   document.getElementById('selectedBookName').textContent = activeBook.name;
   document.getElementById('maxPageSpan').textContent = activeBook.totalPages;
   document.getElementById('cfgStartPage').max = activeBook.totalPages;
@@ -4633,7 +4727,7 @@ document.getElementById('sheetUploadInput').addEventListener('change', async (e)
   const file = e.target.files[0];
   if (!file) return;
   const t0 = Date.now();
-  toast('⚡ Peak-Speed Sheet Scan shuru...');
+  toast(tl('⚡ Peak-Speed Sheet Scan shuru...', '⚡ पीक-स्पीड शीट स्कैन शुरू...', '⚡ Peak-Speed Sheet Scan started...'));
   try {
     const buffer = await file.arrayBuffer();
     const sid = 'sheet_' + Date.now();
@@ -4658,8 +4752,8 @@ document.getElementById('sheetUploadInput').addEventListener('change', async (e)
     await renderSheetsLibrary();
     const sec = ((Date.now() - t0) / 1000).toFixed(2);
     toast(meta.totalDetectedQs > 0
-      ? `⚡ ${sec}s mein scan! Q${meta.minQ}–Q${meta.maxQ} (${meta.totalDetectedQs} Qs ready)`
-      : `⚡ ${sec}s mein saved (${meta.totalPages} pages — Visual HD ready)`);
+      ? tl(`⚡ ${sec}s mein scan! Q${meta.minQ}–Q${meta.maxQ} (${meta.totalDetectedQs} Qs ready)`, `⚡ ${sec}s में स्कैन! Q${meta.minQ}–Q${meta.maxQ} (${meta.totalDetectedQs} प्रश्न तैयार)`, `⚡ Scanned in ${sec}s! Q${meta.minQ}–Q${meta.maxQ} (${meta.totalDetectedQs} Qs ready)`)
+      : tl(`⚡ ${sec}s mein saved (${meta.totalPages} pages — Visual HD ready)`, `⚡ ${sec}s में सेव (${meta.totalPages} पेज — विज़ुअल HD तैयार)`, `⚡ Saved in ${sec}s (${meta.totalPages} pages — Visual HD ready)`));
     openSheetSetup(rec.id);
   } catch (err) {
     toast('Sheet load error: ' + err.message);
@@ -4697,17 +4791,17 @@ async function renderSheetsLibrary() {
 }
 
 async function removeSheet(id) {
-  if (!confirm('Is MCQ Sheet ko remove karein?')) return;
+  if (!confirm(tl('Is MCQ Sheet ko remove karein?', 'क्या इस MCQ शीट को हटाएँ?', 'Remove this MCQ Sheet?'))) return;
   await dbDelete('sheets', id);
   sheetPdfDocCache.delete(id);
   if (activeSheet && activeSheet.id === id) closeSheetSetup();
   await renderSheetsLibrary();
-  toast('Sheet remove ho gayi.');
+  toast(tl('Sheet remove ho gayi.', 'शीट हटा दी गई।', 'Sheet removed.'));
 }
 
 async function openSheetSetup(id) {
   activeSheet = await dbGet('sheets', id);
-  if (!activeSheet) { toast('Sheet nahi mili.'); return; }
+  if (!activeSheet) { toast(tl('Sheet nahi mili.', 'शीट नहीं मिली।', 'Sheet not found.')); return; }
   document.getElementById('selectedSheetName').textContent = activeSheet.name;
   // Speculatively pre-warm BOTH PDF doc in RAM + Multi-AI slots while user picks Q range (0ms cold start!)
   getCachedSheetPdfDoc(activeSheet).catch(() => {});
@@ -4763,7 +4857,7 @@ function onSheetTimeModeChange() {
 function cancelSheetGeneration() {
   if (activeSheetAbort) {
     activeSheetAbort.abort();
-    toast('Sheet quiz extraction roka ja raha hai...');
+    toast(tl('Sheet quiz extraction roka ja raha hai...', 'शीट क्विज़ निर्माण रोका जा रहा है...', 'Stopping sheet quiz extraction...'));
   }
 }
 
@@ -4816,7 +4910,7 @@ async function generateSheetQuiz() {
   }
 
   if (isNaN(fromQ) || isNaN(toQ) || fromQ < 1 || toQ < fromQ) {
-    toast('Sahi From Question aur To Question number dalein.');
+    toast(tl('Sahi From Question aur To Question number dalein.', 'कृपया सही प्रारंभ व अंतिम प्रश्न संख्या डालें।', 'Please enter valid From and To question numbers.'));
     return;
   }
 
@@ -4844,7 +4938,7 @@ async function generateSheetQuiz() {
   const allHaveOfficialKey = canUseInstantLocal && locallyParsed.every(p => answerKeyMap[p.qNum] !== undefined);
 
   if (!allHaveOfficialKey && !hasAnyAIKey()) {
-    toast('Pehle Settings tab mein koi bhi free AI Key (Groq ya Gemini) save karein!');
+    toast(tl('Pehle Settings tab mein koi bhi free AI Key (Groq ya Gemini) save karein!', 'पहले सेटिंग्स टैब में कोई निःशुल्क AI कुंजी (Groq या Gemini) सेव करें!', 'Please add a free AI Key (Groq or Gemini) in Settings first!'));
     switchTab('settings');
     return;
   }
@@ -5197,12 +5291,12 @@ Return ONLY compact JSON: {"questions":[{"n":1,"p":1,"q":"Exact question","o":["
     };
     await dbPut('history', histRec);
 
-    toast(`🚀 ${allQuestions.length} Exact Sheet Qs (Q${fromQ}–Q${toQ}) sirf ${totalSec}s mein ready!`);
+    toast(tl(`🚀 ${allQuestions.length} Exact Sheet Qs (Q${fromQ}–Q${toQ}) sirf ${totalSec}s mein ready!`, `🚀 ${allQuestions.length} शीट प्रश्न (Q${fromQ}–Q${toQ}) मात्र ${totalSec}s में तैयार!`, `🚀 ${allQuestions.length} Sheet Qs (Q${fromQ}–Q${toQ}) ready in ${totalSec}s!`));
     startExam(testObj);
   } catch (err) {
     if (err.message === 'USER_CANCELLED') {
       pTxt.textContent = 'Sheet extraction rok diya gaya.';
-      toast('Cancel ho gaya.');
+      toast(tl('Cancel ho gaya.', 'रद्द किया गया।', 'Cancelled.'));
     } else {
       toast('Error: ' + err.message);
       pTxt.textContent = 'Error: ' + err.message;
@@ -5295,15 +5389,15 @@ async function renderHistory() {
 
 async function openNextPagesFromHistory(bookId, nextStartPage) {
   const b = await dbGet('pdfs', bookId);
-  if (!b) { toast('Ye PDF ab Library mein nahi hai.'); return; }
-  if (nextStartPage > b.totalPages) { toast('Is PDF ke sabhi pages complete ho chuke hain!'); return; }
+  if (!b) { toast(tl('Ye PDF ab Library mein nahi hai.', 'यह PDF अब लाइब्रेरी में नहीं है।', 'This PDF is no longer in the Library.')); return; }
+  if (nextStartPage > b.totalPages) { toast(tl('Is PDF ke sabhi pages complete ho chuke hain!', 'इस PDF के सभी पेज पूरे हो चुके हैं!', 'All pages of this PDF are already completed!')); return; }
   switchTab('library');
   setTimeout(() => openSetup(bookId, nextStartPage), 100);
 }
 
 async function openNextQsFromHistory(sheetId, nextStartQ) {
   const s = await dbGet('sheets', sheetId);
-  if (!s) { toast('Ye MCQ Sheet ab Sheets tab mein nahi hai.'); return; }
+  if (!s) { toast(tl('Ye MCQ Sheet ab Sheets tab mein nahi hai.', 'यह MCQ शीट अब शीट्स टैब में नहीं है।', 'This MCQ Sheet is no longer in the Sheets tab.')); return; }
   switchTab('sheets');
   setTimeout(async () => {
     await openSheetSetup(sheetId);
@@ -5315,7 +5409,7 @@ async function openNextQsFromHistory(sheetId, nextStartQ) {
 }
 
 async function deleteHistoryItem(id) {
-  if (!confirm('Is history record ko delete karein?')) return;
+  if (!confirm(tl('Is history record ko delete karein?', 'क्या इस इतिहास रिकॉर्ड को हटाएँ?', 'Delete this history record?'))) return;
   await dbDelete('history', id);
   renderHistory();
 }
@@ -5377,7 +5471,7 @@ async function activateSharedAccess(showToast = true, explicitUrl = null, explic
   const infoEl = document.getElementById('sharedProvidersInfo');
 
   if (!url || !code) {
-    if (showToast) toast('Owner Server Link (URL) aur Access Code dono dalein.');
+    if (showToast) toast(tl('Owner Server Link (URL) aur Access Code dono dalein.', 'ओनर सर्वर लिंक (URL) और एक्सेस कोड दोनों डालें।', 'Enter both Owner Server Link (URL) and Access Code.'));
     return false;
   }
   if (/github\.io/i.test(url)) {
@@ -5401,7 +5495,7 @@ async function activateSharedAccess(showToast = true, explicitUrl = null, explic
       sharedProvidersList = [];
       updateApiStatus();
       if (infoEl) { infoEl.textContent = '❌ ' + (d.message || 'Access code invalid ya band kar diya gaya hai.'); infoEl.style.color = '#f87171'; }
-      if (showToast) toast('❌ Access Code invalid ya band hai!');
+      if (showToast) toast(tl('❌ Access Code invalid ya band hai!', '❌ एक्सेस कोड अमान्य या बंद है!', '❌ Access Code is invalid or disabled!'));
       return false;
     }
     if (!r.ok || !d.ok) {
@@ -5419,7 +5513,7 @@ async function activateSharedAccess(showToast = true, explicitUrl = null, explic
       infoEl.textContent = `✅ Shared Access Active (Owner: ${d.owner || APP_OWNER}) • Active AIs: ${sharedProvidersList.join(', ') || 'Ready'}`;
       infoEl.style.color = '#4ade80';
     }
-    if (showToast) toast('✅ Shared Access Activate ho gaya! Ab bina API key ke full app chalayein.');
+    if (showToast) toast(tl('✅ Shared Access Activate ho gaya! Ab bina API key ke full app chalayein.', '✅ शेयर्ड एक्सेस सक्रिय हो गया! अब बिना API कुंजी के पूरा ऐप चलाएँ।', '✅ Shared Access Activated! Use the full app without API keys.'));
     return true;
   } catch (err) {
     const msg = /Failed to fetch|NetworkError/i.test(err.message)
@@ -5439,16 +5533,16 @@ function disconnectSharedAccess() {
   if (document.getElementById('inpProxyUrl')) document.getElementById('inpProxyUrl').value = '';
   document.getElementById('sharedProvidersInfo').textContent = 'Shared Pass disconnect ho gaya. Ab aap apni khud ki API keys use kar sakte hain.';
   updateApiStatus();
-  toast('Shared Access band kiya gaya. Own Keys mode active!');
+  toast(tl('Shared Access band kiya gaya. Own Keys mode active!', 'शेयर्ड एक्सेस बंद किया गया। अपनी API कुंजी मोड सक्रिय!', 'Shared Access disconnected. Own Keys mode active!'));
 }
 
 function generateInviteLink() {
   const rawTypedUrl = (document.getElementById('inpProxyUrl')?.value || '').trim();
   const url = sanitizeProxyUrl(rawTypedUrl.startsWith('🔒') ? '' : rawTypedUrl);
   const code = (document.getElementById('inpInviteCode')?.value || '').trim();
-  if (!url) { toast('Pehle upar sahi Cloudflare Server Link (https://...workers.dev) dalein! (Owner ke liye owner.html kholein)'); return; }
-  if (/github\.io/i.test(url)) { toast('❌ GitHub link mat dalein! Cloudflare Worker URL (...workers.dev) dalein.'); return; }
-  if (!code) { toast('Friend ka code likhein (jaise f1 ya f2).'); return; }
+  if (!url) { toast(tl('Pehle upar sahi Cloudflare Server Link (https://...workers.dev) dalein! (Owner ke liye owner.html kholein)', 'पहले ऊपर सही Cloudflare सर्वर लिंक (https://...workers.dev) डालें!', 'Enter a valid Cloudflare Server Link (https://...workers.dev) above first!')); return; }
+  if (/github\.io/i.test(url)) { toast(tl('❌ GitHub link mat dalein! Cloudflare Worker URL (...workers.dev) dalein.', '❌ GitHub लिंक न डालें! Cloudflare Worker URL (...workers.dev) डालें।', '❌ Do not enter a GitHub URL! Enter your Cloudflare Worker URL (...workers.dev).')); return; }
+  if (!code) { toast(tl('Friend ka code likhein (jaise f1 ya f2).', 'दोस्त का कोड लिखें (जैसे f1 या f2)।', 'Enter a friend code (e.g. f1 or f2).')); return; }
   const base = location.origin + location.pathname;
   const pEnc = encodeProxyParam(url);
   const link = pEnc
@@ -5464,7 +5558,7 @@ function generateInviteLink() {
     waBtn.href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
     waBtn.classList.remove('hidden');
   }
-  toast('🔗 1-Click Access Link ready & copy ho gaya!');
+  toast(tl('🔗 1-Click Access Link ready & copy ho gaya!', '🔗 1-क्लिक एक्सेस लिंक तैयार व कॉपी हो गया!', '🔗 1-Click Access Link generated & copied!'));
 }
 
 // ==================== GEMINI ZERO-ERROR ENGINE (SELF-HEALING PAYLOAD + 3-KEY + GROQ) ====================
@@ -6252,14 +6346,14 @@ async function renderPageCanvasImage(pdfDoc, pageNum, scale, quality, enhanceCon
 function cancelGeneration() {
   if (activeGenAbort) {
     activeGenAbort.abort();
-    toast('Test generation roka ja raha hai...');
+    toast(tl('Test generation roka ja raha hai...', 'टेस्ट निर्माण रोका जा रहा है...', 'Stopping test generation...'));
   }
 }
 
 async function generateTest() {
   if (!activeBook) return;
   if (!hasAnyAIKey()) {
-    toast('Pehle Settings tab mein koi bhi free AI Key (Groq ya Gemini) save karein!');
+    toast(tl('Pehle Settings tab mein koi bhi free AI Key (Groq ya Gemini) save karein!', 'पहले सेटिंग्स टैब में कोई निःशुल्क AI कुंजी (Groq या Gemini) सेव करें!', 'Please add a free AI Key (Groq or Gemini) in Settings first!'));
     switchTab('settings');
     return;
   }
@@ -6287,7 +6381,7 @@ async function generateTest() {
   }
 
   if (isNaN(startP) || isNaN(endP) || startP < 1 || endP > activeBook.totalPages || startP > endP) {
-    toast('Sahi Start aur End page number dalein.');
+    toast(tl('Sahi Start aur End page number dalein.', 'सही प्रारंभ और अंतिम पेज संख्या डालें।', 'Enter valid Start and End page numbers.'));
     return;
   }
 
@@ -6616,12 +6710,12 @@ ${combinedText}`;
     await dbPut('history', histRec);
 
     const warnNote = batchErrors.length ? ` (${batchErrors.length} batch skip hue)` : '';
-    toast(`⚡ ${allQuestions.length} MCQs sirf ${totalSec}s mein ready!${warnNote}`);
+    toast(tl(`⚡ ${allQuestions.length} MCQs sirf ${totalSec}s mein ready!${warnNote}`, `⚡ ${allQuestions.length} प्रश्न मात्र ${totalSec}s में तैयार!${warnNote}`, `⚡ ${allQuestions.length} MCQs ready in ${totalSec}s!${warnNote}`));
     startExam(testObj);
   } catch (err) {
     if (err.message === 'USER_CANCELLED') {
       pTxt.textContent = 'Generation rok diya gaya.';
-      toast('Test generation cancel ho gaya.');
+      toast(tl('Test generation cancel ho gaya.', 'टेस्ट निर्माण रद्द हो गया।', 'Test generation cancelled.'));
     } else {
       toast('Error: ' + err.message);
       pTxt.textContent = 'Error: ' + err.message;
@@ -6720,7 +6814,7 @@ async function startExam(testObj, subsetQuestions = null) {
       exam.remainingSec--;
       if (exam.remainingSec <= 0) {
         updateExamTimerDisplays();
-        toast('⏰ Total Quiz Time khatam ho gaya — auto submitting!');
+        toast(tl('⏰ Total Quiz Time khatam ho gaya — auto submitting!', '⏰ कुल समय समाप्त हो गया — ऑटो सबमिट हो रहा है!', '⏰ Total Quiz Time is up — auto submitting!'));
         submitExam();
         return;
       }
@@ -6742,11 +6836,11 @@ async function startExam(testObj, subsetQuestions = null) {
           }
         }
         if (nextAvail !== -1) {
-          toast(`⏰ Q${exam.idx + 1} Time Up! Next Q${nextAvail + 1} par ja rahe hain.`);
+          toast(tl(`⏰ Q${exam.idx + 1} Time Up! Next Q${nextAvail + 1} par ja rahe hain.`, `⏰ प्रश्न ${exam.idx + 1} का समय समाप्त! अगले प्रश्न ${nextAvail + 1} पर जा रहे हैं।`, `⏰ Q${exam.idx + 1} Time Up! Moving to Q${nextAvail + 1}.`));
           exam.idx = nextAvail;
           renderExamQuestion();
         } else {
-          toast('⏰ Sabhi questions ka time khatam — auto submitting!');
+          toast(tl('⏰ Sabhi questions ka time khatam — auto submitting!', '⏰ सभी प्रश्नों का समय समाप्त — ऑटो सबमिट हो रहा है!', '⏰ Time is up for all questions — auto submitting!'));
           submitExam();
           return;
         }
@@ -6876,7 +6970,7 @@ async function translateSheetQuestionLive(q, targetLang, qIdxForRender = null) {
   const lockKey = `${q.uid}:${targetLang}`;
   if (activeSheetTranslateUids.has(lockKey)) return;
   if (!hasAnyAIKey()) {
-    if (qIdxForRender !== null) toast('AI translate ke liye Settings mein API key chahiye (bilingual sheet offline switch hoti hai).');
+    if (qIdxForRender !== null) toast(tl('AI translate ke liye Settings mein API key chahiye (bilingual sheet offline switch hoti hai).', 'AI अनुवाद के लिए सेटिंग्स में API कुंजी आवश्यक है।', 'An API key in Settings is needed for AI translation (bilingual sheets switch offline).'));
     return;
   }
   activeSheetTranslateUids.add(lockKey);
@@ -6985,7 +7079,7 @@ function applyCurrentLangToUpcoming() {
   renderExamQuestion();
 
   const langLbl = curLang === 'hi' ? '🇮🇳 Hindi Only' : (curLang === 'en' ? '🇬🇧 English Only' : '📄 Exact Sheet');
-  toast(`✅ ${langLbl} ab Q${curIdx + 1} se aage ke sabhi upcoming questions par apply ho gaya!`);
+  toast(tl(`✅ ${langLbl} ab Q${curIdx + 1} se aage ke sabhi upcoming questions par apply ho gaya!`, `✅ ${langLbl} अब प्रश्न ${curIdx + 1} से आगे के सभी प्रश्नों पर लागू हो गया!`, `✅ ${langLbl} applied to all upcoming questions from Q${curIdx + 1}!`));
 
   // Background pre-translate next question if it's single-language and needs AI translation
   if (curIdx + 1 < exam.questions.length) {
@@ -7177,11 +7271,11 @@ async function toggleBookmarkObj(q) {
   if (bookmarkedIds.has(q.uid)) {
     await dbDelete('bookmarks', q.uid);
     bookmarkedIds.delete(q.uid);
-    toast('Bookmark hataya gaya.');
+    toast(tl('Bookmark hataya gaya.', 'बुकमार्क हटा दिया गया।', 'Bookmark removed.'));
   } else {
     await dbPut('bookmarks', { id: q.uid, q, savedAt: Date.now() });
     bookmarkedIds.add(q.uid);
-    toast('Question bookmark mein save ho gaya!');
+    toast(tl('Question bookmark mein save ho gaya!', 'प्रश्न बुकमार्क में सेव हो गया!', 'Question saved to bookmarks!'));
   }
 }
 
@@ -7468,37 +7562,37 @@ async function deleteCurrentResultTest() {
   if (!lastResultState?.testObj) return;
   const t = lastResultState.testObj;
   if (t.id === 'global_mistakes') {
-    toast('Mistake Bank practice test hai — Vault se Mistake Bank clear kar sakte hain.');
+    toast(tl('Mistake Bank practice test hai — Vault se Mistake Bank clear kar sakte hain.', 'यह मिस्टेक बैंक अभ्यास टेस्ट है — वॉल्ट से मिस्टेक बैंक साफ़ कर सकते हैं।', 'This is a Mistake Bank practice test — clear it from Vault.'));
     return;
   }
-  if (!confirm(`"${t.title}" test ko Saved Tests aur History se delete karein?`)) return;
+  if (!confirm(tl(`"${t.title}" test ko Saved Tests aur History se delete karein?`, `क्या "${t.title}" टेस्ट को सेव टेस्ट और इतिहास से हटाएँ?`, `Delete "${t.title}" from Saved Tests and History?`))) return;
   await dbDelete('tests', t.id);
   const allHist = await dbGetAll('history');
   for (const h of allHist) {
     if (h.testId === t.id) await dbDelete('history', h.id);
   }
   lastResultState = null;
-  toast('🗑️ Test permanently delete ho gaya!');
+  toast(tl('🗑️ Test permanently delete ho gaya!', '🗑️ टेस्ट स्थायी रूप से हटा दिया गया!', '🗑️ Test permanently deleted!'));
   switchTab('library');
 }
 
 async function clearAllSavedTests() {
-  if (!confirm('Sabhi Saved Tests ko delete karein? (Aapki uploaded PDFs safe rahengi)')) return;
+  if (!confirm(tl('Sabhi Saved Tests ko delete karein? (Aapki uploaded PDFs safe rahengi)', 'क्या सभी सेव टेस्ट हटाएँ? (आपकी अपलोड PDF सुरक्षित रहेंगी)', 'Delete all Saved Tests? (Your uploaded PDFs will stay safe)'))) return;
   await dbClear('tests');
   renderVault();
-  toast('🗑️ Sabhi Saved Tests delete ho gaye.');
+  toast(tl('🗑️ Sabhi Saved Tests delete ho gaye.', '🗑️ सभी सेव किए गए टेस्ट हटा दिए गए।', '🗑️ All Saved Tests deleted.'));
 }
 
 async function clearAllHistory() {
   const isSh = currentHistorySubTab === 'sheets';
   const lbl = isSh ? 'Only Sheets History' : 'Normal PDF History';
-  if (!confirm(`Sirf ${lbl} clear karein? (Dusre section ki history safe rahegi)`)) return;
+  if (!confirm(tl(`Sirf ${lbl} clear karein? (Dusre section ki history safe rahegi)`, `क्या केवल ${lbl} साफ़ करें? (दूसरे अनुभाग का इतिहास सुरक्षित रहेगा)`, `Clear only ${lbl}? (Other section history will stay safe)`))) return;
   const all = await dbGetAll('history');
   for (const h of all) {
     if (isSheetHistoryRecord(h) === isSh) await dbDelete('history', h.id);
   }
   renderHistory();
-  toast(`🗑️ ${lbl} clear ho gayi.`);
+  toast(tl(`🗑️ ${lbl} clear ho gayi.`, `🗑️ ${lbl} साफ़ कर दिया गया।`, `🗑️ ${lbl} cleared.`));
 }
 
 // ==================== OFFICIAL INDIAN GOV WEB + LIVE KNOWLEDGE ENGINE ====================
@@ -7768,9 +7862,9 @@ async function callChosenProvider(providerChoice, sysPrompt, userPrompt, preferG
 // ==================== IN-APP AI + GOV WEB EXPLANATION (ZERO APP SWITCH) ====================
 async function runInAppAI(uid, ctx, mode) {
   const q = renderedQCache[uid];
-  if (!q) { toast('Question data reload karein.'); return; }
+  if (!q) { toast(tl('Question data reload karein.', 'कृपया प्रश्न डेटा रीलोड करें।', 'Please reload question data.')); return; }
   if (!hasAnyAIKey()) {
-    toast('Pehle Settings mein apni Free Groq, GitHub ya Gemini key save karein!');
+    toast(tl('Pehle Settings mein apni Free Groq, GitHub ya Gemini key save karein!', 'पहले सेटिंग्स में अपनी निःशुल्क Groq, GitHub या Gemini कुंजी सेव करें!', 'Please add a Free Groq, GitHub, or Gemini key in Settings first!'));
     switchTab('settings');
     return;
   }
@@ -7785,7 +7879,7 @@ async function runInAppAI(uid, ctx, mode) {
   let customDoubt = '';
   if (mode === 'custom') {
     customDoubt = (inpEl?.value || '').trim();
-    if (!customDoubt) { toast('Apna doubt likh kar Poochein dabayein.'); inpEl?.focus(); return; }
+    if (!customDoubt) { toast(tl('Apna doubt likh kar Poochein dabayein.', 'अपना संदेह लिखकर "पूछें" दबाएँ।', 'Type your doubt and tap Ask.')); inpEl?.focus(); return; }
   }
 
   replyEl.classList.remove('hidden');
@@ -7921,8 +8015,8 @@ ${qBlock}`;
 
 async function fetchSingleResultExp(itemIndex, forceLive = false) {
   const it = lastResultState.items.find(x => x.i === itemIndex);
-  if (!it || !hasAnyAIKey()) { toast('Koi AI API key save nahi hai.'); return; }
-  toast('🏛️ Gov Web + Multi-AI explanation load ho raha hai...');
+  if (!it || !hasAnyAIKey()) { toast(tl('Koi AI API key save nahi hai.', 'कोई AI API कुंजी सेव नहीं है।', 'No AI API key saved.')); return; }
+  toast(tl('🏛️ Gov Web + Multi-AI explanation load ho raha hai...', '🏛️ सरकारी वेब + मल्टी-AI व्याख्या लोड हो रही है...', '🏛️ Loading Gov Web + Multi-AI explanation...'));
   try {
     const res = await fetchLiveExplanationBatch([{ index: it.i, q: it.q }], 0);
     if (res[it.i]) {
@@ -7932,7 +8026,7 @@ async function fetchSingleResultExp(itemIndex, forceLive = false) {
       it.q.liveVerified = true;
       await syncQuestionToTestDB(it.q);
       renderResultList(currentFilter);
-      toast('✅ Gov Web Hindi explanation updated!');
+      toast(tl('✅ Gov Web Hindi explanation updated!', '✅ सरकारी वेब व्याख्या अपडेट हो गई!', '✅ Official Gov Web explanation updated!'));
     }
   } catch (e) { toast('Error: ' + e.message); }
 }
@@ -7944,7 +8038,7 @@ async function fetchWrongSkippedExplanations(forceRefreshAll = false) {
     return forceRefreshAll ? !it.q.liveVerified : !it.q.explanation;
   });
   if (!targets.length) {
-    toast('✅ Sabhi galat aur skipped sawalon ke explanations pehle se ready hain!');
+    toast(tl('✅ Sabhi galat aur skipped sawalon ke explanations pehle se ready hain!', '✅ सभी गलत व छोड़े गए प्रश्नों की व्याख्याएँ पहले से तैयार हैं!', '✅ Explanations for all wrong & skipped questions are already ready!'));
     return;
   }
 
@@ -7993,7 +8087,7 @@ async function fetchWrongSkippedExplanations(forceRefreshAll = false) {
     await Promise.all(Array.from({ length: Math.min(3, expBatches.length) }, (_, wIdx) => expWorker(wIdx)));
     bar.style.width = '100%';
     txt.textContent = '✅ Sabhi galat aur skipped sawalon ka official Gov Web verified Hindi explanation ready hai!';
-    toast('🏛️ Official Gov Hindi explanations ready!');
+    toast(tl('🏛️ Official Gov Hindi explanations ready!', '🏛️ आधिकारिक सरकारी वेब व्याख्याएँ तैयार हैं!', '🏛️ Official Gov Web explanations ready!'));
     setTimeout(() => box.classList.add('hidden'), 2500);
   } catch (err) {
     txt.textContent = 'Error: ' + err.message;
@@ -8061,25 +8155,25 @@ async function launchGlobalMistakeTest() {
   });
 }
 async function clearMistakeBank() {
-  if (!confirm('Global Mistake Bank clear karein?')) return;
+  if (!confirm(tl('Global Mistake Bank clear karein?', 'क्या ग्लोबल मिस्टेक बैंक साफ़ करें?', 'Clear Global Mistake Bank?'))) return;
   await dbClear('mistakes');
   renderVault();
-  toast('Mistake Bank clear ho gaya.');
+  toast(tl('Mistake Bank clear ho gaya.', 'मिस्टेक बैंक साफ़ हो गया।', 'Mistake Bank cleared.'));
 }
 async function launchSavedTest(id) {
   const t = await dbGet('tests', id);
-  if (!t) { toast('Ye saved test delete ho chuka hai.'); return; }
+  if (!t) { toast(tl('Ye saved test delete ho chuka hai.', 'यह सेव टेस्ट हटा दिया गया है।', 'This saved test has been deleted.')); return; }
   startExam(t);
 }
 async function deleteSavedTest(id) {
-  if (!confirm('Is saved test ko permanently delete karein?')) return;
+  if (!confirm(tl('Is saved test ko permanently delete karein?', 'क्या इस सेव टेस्ट को स्थायी रूप से हटाएँ?', 'Permanently delete this saved test?'))) return;
   await dbDelete('tests', id);
   const allHist = await dbGetAll('history');
   for (const h of allHist) {
     if (h.testId === id) await dbDelete('history', h.id);
   }
   renderVault();
-  toast('🗑️ Saved test delete ho gaya.');
+  toast(tl('🗑️ Saved test delete ho gaya.', '🗑️ सेव टेस्ट हटा दिया गया।', '🗑️ Saved test deleted.'));
 }
 async function removeBookmark(id) {
   await dbDelete('bookmarks', id);
@@ -8097,7 +8191,7 @@ async function exportBackup() {
   a.href = URL.createObjectURL(blob);
   a.download = 'shubham-exam-quiz-all-subjects-backup.json';
   a.click();
-  toast('Full backup (Tests, History, Bookmarks, Mistakes) download ho gaya!');
+  toast(tl('Full backup (Tests, History, Bookmarks, Mistakes) download ho gaya!', 'पूरा बैकअप (टेस्ट, इतिहास, बुकमार्क, गलतियाँ) डाउनलोड हो गया!', 'Full backup (Tests, History, Bookmarks, Mistakes) downloaded!'));
 }
 
 document.getElementById('importBackupInput').addEventListener('change', async (e) => {
@@ -8111,12 +8205,12 @@ document.getElementById('importBackupInput').addEventListener('change', async (e
     for (const h of (data.history || [])) await dbPut('history', h);
     await loadBookmarkSet();
     await renderVault();
-    toast('Backup import ho gaya!');
-  } catch { toast('Invalid backup file.'); }
+    toast(tl('Backup import ho gaya!', 'बैकअप सफलतापूर्वक इम्पोर्ट हो गया!', 'Backup imported successfully!'));
+  } catch { toast(tl('Invalid backup file.', 'अमान्य बैकअप फ़ाइल।', 'Invalid backup file.')); }
   e.target.value = '';
 });
 
-// ==================== CLOUD ACCOUNT (NO OTP) & MULTI-DEVICE SYNC ENGINE ====================
+// ==================== CLOUD ACCOUNT (GMAIL OR MOBILE • NO OTP) & MULTI-DEVICE SYNC ENGINE ====================
 const CLOUD_SYNC_API = 'https://shubham-quiz-api.shubham92353.workers.dev';
 let cloudAuthMode = 'login';
 let cloudPushTimer = null;
@@ -8130,8 +8224,34 @@ function getCloudUser() {
     return raw ? JSON.parse(raw) : null;
   } catch { return null; }
 }
-function isCloudLoggedIn() { return !!(getCloudToken() && getCloudUser()?.email); }
+function isCloudLoggedIn() { return !!(getCloudToken() && (getCloudUser()?.identifier || getCloudUser()?.email)); }
 function isGuestModeChosen() { return localStorage.getItem('cloud_guest_mode') === '1'; }
+
+function validateClientIdentifier(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  if (s.includes('@')) {
+    const em = s.toLowerCase();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? em : null;
+  }
+  let digits = s.replace(/[\s\-().+]/g, '');
+  if (!/^\d+$/.test(digits)) return null;
+  if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+  else if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+  return (digits.length >= 10 && digits.length <= 15) ? digits : null;
+}
+
+function mapCloudServerError(code, fallbackMsg) {
+  if (code === 'INVALID_ID') return tl('Sahi Gmail ya 10-digit Mobile Number dalein.', 'सही Gmail या 10 अंकों का मोबाइल नंबर डालें।', 'Enter a valid Gmail or 10-digit Mobile Number.');
+  if (code === 'SHORT_PASS') return tl('Password kam se kam 4 characters ka rakhein.', 'पासवर्ड कम से कम 4 अक्षरों का रखें।', 'Password must be at least 4 characters.');
+  if (code === 'ALREADY_EXISTS') return tl('Ye Gmail/Number pehle se registered hai! "Login" tab par jakar password dalein.', 'यह ईमेल/नंबर पहले से पंजीकृत है! "लॉगिन" टैब पर जाकर पासवर्ड डालें।', 'This Gmail/Number is already registered! Switch to the Login tab.');
+  if (code === 'NOT_FOUND') return tl('Is Gmail/Number se koi account nahi mila. Pehle "Create Account" karein.', 'इस ईमेल/नंबर से कोई अकाउंट नहीं मिला। पहले "नया अकाउंट बनाएँ" करें।', 'No account found with this Gmail/Number. Please Create Account first.');
+  if (code === 'WRONG_PASS') return tl('Password galat hai! Sahi password dalein.', 'पासवर्ड गलत है! कृपया सही पासवर्ड डालें।', 'Incorrect password! Please try again.');
+  if (code === 'KV_NOT_BOUND') return tl('Cloudflare mein QUIZ_SYNC_KV storage connect nahi hai.', 'Cloudflare में QUIZ_SYNC_KV स्टोरेज कनेक्ट नहीं है।', 'QUIZ_SYNC_KV storage is not bound in Cloudflare.');
+  if (code === 'SESSION_EXPIRED') return tl('Session expire ho gaya — dobara Login karein.', 'सत्र समाप्त हो गया — कृपया दोबारा लॉगिन करें।', 'Session expired — please login again.');
+  if (code === 'LIMIT_EXCEEDED') return tl('Sync limit (20MB) cross ho gayi. Purane tests clear karein.', 'सिंक सीमा (20MB) पार हो गई। पुराने टेस्ट हटाएँ।', 'Sync data limit (20MB) exceeded. Clear old tests.');
+  return fallbackMsg || tl('Server error hua, dobara try karein.', 'सर्वर त्रुटि हुई, दोबारा प्रयास करें।', 'Server error occurred, please try again.');
+}
 
 function saveCloudSession(token, user) {
   localStorage.setItem('cloud_auth_token', token);
@@ -8167,21 +8287,36 @@ function updateCloudAccountUI() {
   const bOut = document.getElementById('btnSettingsCloudLogout');
 
   if (logged) {
-    const shortName = (user.name || user.email.split('@')[0]).slice(0, 14);
+    const dispId = user.identifier || user.email || '';
+    const shortName = (user.name || (dispId.includes('@') ? dispId.split('@')[0] : dispId.slice(-4))).slice(0, 14);
     if (pill) { pill.textContent = '☁️ ' + shortName; pill.classList.add('synced'); }
-    if (sBadge) { sBadge.textContent = '☁️ Synced'; sBadge.className = 'badge b-green'; }
-    if (sDesc) sDesc.innerHTML = `Logged in as <strong>${escHtml(user.name || shortName)}</strong> (<code>${escHtml(user.email)}</code>). Aapki History, Saved Tests, Mistake Bank aur Bookmarks har device par auto-sync ho rahe hain.`;
+    if (sBadge) { sBadge.textContent = t('cl_synced_b'); sBadge.className = 'badge b-green'; }
+    if (sDesc) {
+      sDesc.innerHTML = tl(
+        `Logged in as <strong>${escHtml(user.name || shortName)}</strong> (<code>${escHtml(dispId)}</code>). Aapki History, Saved Tests, Mistake Bank aur Bookmarks har device par auto-sync ho rahe hain.`,
+        `<strong>${escHtml(user.name || shortName)}</strong> (<code>${escHtml(dispId)}</code>) से लॉगिन हैं। आपका इतिहास, सेव टेस्ट, मिस्टेक बैंक व बुकमार्क हर डिवाइस पर ऑटो-सिंक हो रहे हैं।`,
+        `Logged in as <strong>${escHtml(user.name || shortName)}</strong> (<code>${escHtml(dispId)}</code>). Your History, Saved Tests, Mistake Bank & Bookmarks auto-sync across all devices.`
+      );
+    }
     const lastTs = Number(localStorage.getItem('cloud_last_sync_at') || '0');
-    if (sMeta) sMeta.textContent = lastTs ? `✅ Last synced: ${fmtDateTime(lastTs)}` : '✅ Cloud Auto-Sync ON';
+    if (sMeta) {
+      sMeta.textContent = lastTs
+        ? tl(`✅ Last synced: ${fmtDateTime(lastTs)}`, `✅ अंतिम सिंक: ${fmtDateTime(lastTs)}`, `✅ Last synced: ${fmtDateTime(lastTs)}`)
+        : tl('✅ Cloud Auto-Sync ON', '✅ क्लाउड ऑटो-सिंक चालू है', '✅ Cloud Auto-Sync ON');
+    }
     if (bOpen) bOpen.classList.add('hidden');
     if (bSync) bSync.classList.remove('hidden');
     if (bSw) bSw.classList.remove('hidden');
     if (bOut) bOut.classList.remove('hidden');
   } else {
-    if (pill) { pill.textContent = '👤 Guest'; pill.classList.remove('synced'); }
-    if (sBadge) { sBadge.textContent = 'Guest Mode'; sBadge.className = 'badge b-grey'; }
-    if (sDesc) sDesc.textContent = 'Phone aur Laptop dono par ek hi History, Saved Tests, Mistake Bank aur Bookmarks rakhne ke liye apne Gmail + Password se login karein (device mein Google login hona zaroori nahi hai).';
-    if (sMeta) sMeta.textContent = 'Currently local Guest Mode — data sirf is device mein save ho raha hai.';
+    if (pill) { pill.textContent = tl('👤 Guest', '👤 गेस्ट', '👤 Guest'); pill.classList.remove('synced'); }
+    if (sBadge) { sBadge.textContent = t('cl_guest_b'); sBadge.className = 'badge b-grey'; }
+    if (sDesc) sDesc.textContent = t('cl_card_desc');
+    if (sMeta) sMeta.textContent = tl(
+      'Currently local Guest Mode — data sirf is device mein save ho raha hai.',
+      'अभी लोकल गेस्ट मोड चालू है — डेटा केवल इस डिवाइस में सेव हो रहा है।',
+      'Currently in local Guest Mode — data is stored on this device only.'
+    );
     if (bOpen) bOpen.classList.remove('hidden');
     if (bSync) bSync.classList.add('hidden');
     if (bSw) bSw.classList.add('hidden');
@@ -8194,7 +8329,7 @@ function setCloudAuthMode(mode) {
   document.getElementById('authTabLogin').classList.toggle('active', cloudAuthMode === 'login');
   document.getElementById('authTabSignup').classList.toggle('active', cloudAuthMode === 'signup');
   document.getElementById('cloudNameWrap').classList.toggle('hidden', cloudAuthMode !== 'signup');
-  document.getElementById('btnCloudAuthSubmit').textContent = cloudAuthMode === 'signup' ? '✨ Create Account & Sync' : '☁️ Login & Sync Data';
+  document.getElementById('btnCloudAuthSubmit').textContent = cloudAuthMode === 'signup' ? t('cl_btn_signup') : t('cl_btn_login');
   const msg = document.getElementById('cloudAuthMsg');
   if (msg) msg.textContent = '';
 }
@@ -8214,14 +8349,20 @@ function renderCloudModalView(forceSwitchForm = false) {
   const msg = document.getElementById('cloudAuthMsg');
   if (msg) msg.textContent = '';
 
+  const cmSel = document.getElementById('cloudModalLangSelect');
+  if (cmSel) cmSel.value = getUILang();
+
   if (logged && !forceSwitchForm) {
     const u = getCloudUser();
+    const dispId = u.identifier || u.email || '';
     loggedView.classList.remove('hidden');
     formView.classList.add('hidden');
-    document.getElementById('cloudModalUserName').textContent = '👤 ' + (u.name || u.email.split('@')[0]);
-    document.getElementById('cloudModalUserEmail').textContent = u.email;
+    document.getElementById('cloudModalUserName').textContent = '👤 ' + (u.name || (dispId.includes('@') ? dispId.split('@')[0] : dispId));
+    document.getElementById('cloudModalUserEmail').textContent = dispId;
     const lastTs = Number(localStorage.getItem('cloud_last_sync_at') || '0');
-    document.getElementById('cloudModalLastSync').textContent = lastTs ? `Last synced: ${fmtDateTime(lastTs)}` : 'Cloud Auto-Sync Active';
+    document.getElementById('cloudModalLastSync').textContent = lastTs
+      ? tl(`Last synced: ${fmtDateTime(lastTs)}`, `अंतिम सिंक: ${fmtDateTime(lastTs)}`, `Last synced: ${fmtDateTime(lastTs)}`)
+      : tl('Cloud Auto-Sync Active', 'क्लाउड ऑटो-सिंक सक्रिय', 'Cloud Auto-Sync Active');
   } else {
     loggedView.classList.add('hidden');
     formView.classList.remove('hidden');
@@ -8265,7 +8406,11 @@ function continueAsGuest() {
   localStorage.setItem('cloud_guest_mode', '1');
   updateCloudAccountUI();
   document.getElementById('cloudAuthModal').classList.add('hidden');
-  toast('🚀 Guest Mode chalu! Aap kabhi bhi upar 👤 Guest dabakar Login kar sakte hain.');
+  toast(tl(
+    '🚀 Guest Mode chalu! Aap kabhi bhi upar 👤 Guest dabakar Login kar sakte hain.',
+    '🚀 गेस्ट मोड चालू! आप कभी भी ऊपर 👤 गेस्ट बटन दबाकर लॉगिन कर सकते हैं।',
+    '🚀 Guest Mode active! Tap 👤 Guest at the top anytime to Login.'
+  ));
 }
 
 function stripTransientTestFields(tObj) {
@@ -8310,7 +8455,6 @@ async function applyCloudSnapshotToLocal(cloudData, replaceLocal = false) {
       await Promise.all([dbClear('history'), dbClear('tests'), dbClear('mistakes'), dbClear('bookmarks')]);
     }
     if (cloudData && typeof cloudData === 'object') {
-      // Merge History (prefer item with more attempts or newer createdAt)
       const localHistMap = new Map((await dbGetAll('history')).map(h => [h.id, h]));
       for (const ch of (cloudData.history || [])) {
         const lh = localHistMap.get(ch.id);
@@ -8318,18 +8462,15 @@ async function applyCloudSnapshotToLocal(cloudData, replaceLocal = false) {
           await dbPut('history', ch);
         }
       }
-      // Merge Tests
       const localTestsMap = new Map((await dbGetAll('tests')).map(t => [t.id, t]));
       for (const ct of (cloudData.tests || [])) {
         if (!localTestsMap.has(ct.id) || replaceLocal) {
           await dbPut('tests', ct);
         }
       }
-      // Merge Mistakes & Bookmarks
       for (const cm of (cloudData.mistakes || [])) await dbPut('mistakes', cm);
       for (const cb of (cloudData.bookmarks || [])) await dbPut('bookmarks', cb);
 
-      // Sync Streak
       if (cloudData.streak && cloudData.streak.count) {
         const curCnt = parseInt(localStorage.getItem('study_streak_count') || '0', 10) || 0;
         if (replaceLocal || cloudData.streak.count > curCnt) {
@@ -8350,7 +8491,7 @@ async function applyCloudSnapshotToLocal(cloudData, replaceLocal = false) {
 async function pushToCloud(showToast = false) {
   if (!isCloudLoggedIn() || cloudSyncInFlight) return false;
   cloudSyncInFlight = true;
-  setCloudSyncStatusLabel('🔄 Syncing...');
+  setCloudSyncStatusLabel(tl('🔄 Syncing...', '🔄 सिंक हो रहा है...', '🔄 Syncing...'));
   try {
     const payload = await collectLocalSyncPayload();
     const r = await fetchWithTimeout(`${CLOUD_SYNC_API}/sync/push`, {
@@ -8364,18 +8505,18 @@ async function pushToCloud(showToast = false) {
     const d = await r.json().catch(() => ({}));
     if (r.status === 401 || d.error === 'SESSION_EXPIRED') {
       clearCloudSessionLocal();
-      if (showToast) toast('Session expire ho gaya — dobara Login karein.');
+      if (showToast) toast(mapCloudServerError('SESSION_EXPIRED'));
       return false;
     }
-    if (!r.ok || !d.ok) throw new Error(d.message || d.error || ('Sync Error ' + r.status));
+    if (!r.ok || !d.ok) throw new Error(mapCloudServerError(d.code, d.message || d.error || ('Sync Error ' + r.status)));
     localStorage.setItem('cloud_last_sync_at', String(d.updatedAt || Date.now()));
-    setCloudSyncStatusLabel('☁️ Synced');
+    setCloudSyncStatusLabel(t('cl_synced_b'));
     updateCloudAccountUI();
-    if (showToast) toast('✅ Cloud Sync complete! Sabhi devices par update ho gaya.');
+    if (showToast) toast(tl('✅ Cloud Sync complete! Sabhi devices par update ho gaya.', '✅ क्लाउड सिंक पूर्ण! सभी डिवाइस पर अपडेट हो गया।', '✅ Cloud Sync complete! Updated across all devices.'));
     return true;
   } catch (err) {
-    setCloudSyncStatusLabel('⚠️ Sync Pending');
-    if (showToast) toast('Sync error: ' + err.message);
+    setCloudSyncStatusLabel(tl('⚠️ Sync Pending', '⚠️ सिंक लंबित', '⚠️ Sync Pending'));
+    if (showToast) toast(tl('Sync error: ', 'सिंक त्रुटि: ', 'Sync error: ') + err.message);
     return false;
   } finally {
     cloudSyncInFlight = false;
@@ -8385,7 +8526,7 @@ async function pushToCloud(showToast = false) {
 async function pullFromCloud(showToast = false, replaceLocal = false) {
   if (!isCloudLoggedIn()) return false;
   cloudLastPullAt = Date.now();
-  setCloudSyncStatusLabel('🔄 Pulling...');
+  setCloudSyncStatusLabel(tl('🔄 Pulling...', '🔄 लोड हो रहा है...', '🔄 Pulling...'));
   try {
     const r = await fetchWithTimeout(`${CLOUD_SYNC_API}/sync/pull`, {
       method: 'GET',
@@ -8396,17 +8537,17 @@ async function pullFromCloud(showToast = false, replaceLocal = false) {
       clearCloudSessionLocal();
       return false;
     }
-    if (!r.ok || !d.ok) throw new Error(d.message || d.error || ('Pull Error ' + r.status));
+    if (!r.ok || !d.ok) throw new Error(mapCloudServerError(d.code, d.message || d.error || ('Pull Error ' + r.status)));
     if (d.user) localStorage.setItem('cloud_auth_user', JSON.stringify(d.user));
     await applyCloudSnapshotToLocal(d.data, replaceLocal);
     localStorage.setItem('cloud_last_sync_at', String(d.data?.updatedAt || Date.now()));
-    setCloudSyncStatusLabel('☁️ Synced');
+    setCloudSyncStatusLabel(t('cl_synced_b'));
     updateCloudAccountUI();
-    if (showToast) toast('✅ Latest Cloud data load ho gaya!');
+    if (showToast) toast(tl('✅ Latest Cloud data load ho gaya!', '✅ नवीनतम क्लाउड डेटा लोड हो गया!', '✅ Latest Cloud data loaded!'));
     return true;
   } catch (err) {
-    setCloudSyncStatusLabel('⚠️ Offline');
-    if (showToast) toast('Pull error: ' + err.message);
+    setCloudSyncStatusLabel(tl('⚠️ Offline', '⚠️ ऑफ़लाइन', '⚠️ Offline'));
+    if (showToast) toast(tl('Pull error: ', 'लोड त्रुटि: ', 'Pull error: ') + err.message);
     return false;
   }
 }
@@ -8425,28 +8566,31 @@ function scheduleCloudPush() {
 }
 
 async function submitCloudAuth() {
-  const email = (document.getElementById('cloudInpEmail')?.value || '').trim().toLowerCase();
+  const rawId = (document.getElementById('cloudInpEmail')?.value || '').trim();
+  const cleanId = validateClientIdentifier(rawId);
   const password = (document.getElementById('cloudInpPass')?.value || '');
   const name = (document.getElementById('cloudInpName')?.value || '').trim();
   const msgEl = document.getElementById('cloudAuthMsg');
   const btn = document.getElementById('btnCloudAuthSubmit');
   const wasLoggedIn = isCloudLoggedIn();
-  const prevEmail = getCloudUser()?.email || '';
-  const replaceLocal = wasLoggedIn && prevEmail !== email && !!document.getElementById('chkReplaceLocalOnSwitch')?.checked;
+  const prevId = (getCloudUser()?.identifier || getCloudUser()?.email || '').toLowerCase();
+  const replaceLocal = wasLoggedIn && prevId !== (cleanId || '').toLowerCase() && !!document.getElementById('chkReplaceLocalOnSwitch')?.checked;
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    msgEl.textContent = '❌ Sahi Gmail / Email ID dalein (e.g. name@gmail.com).';
+  if (!cleanId) {
+    msgEl.textContent = '❌ ' + mapCloudServerError('INVALID_ID');
     msgEl.style.color = '#f87171';
     return;
   }
   if (password.length < 4) {
-    msgEl.textContent = '❌ Password kam se kam 4 characters ka hona chahiye.';
+    msgEl.textContent = '❌ ' + mapCloudServerError('SHORT_PASS');
     msgEl.style.color = '#f87171';
     return;
   }
 
   btn.disabled = true;
-  msgEl.textContent = cloudAuthMode === 'signup' ? '🔄 Account ban raha hai...' : '🔄 Login aur Cloud Sync ho raha hai...';
+  msgEl.textContent = cloudAuthMode === 'signup'
+    ? tl('🔄 Account ban raha hai...', '🔄 अकाउंट बन रहा है...', '🔄 Creating account...')
+    : tl('🔄 Login aur Cloud Sync ho raha hai...', '🔄 लॉगिन और क्लाउड सिंक हो रहा है...', '🔄 Logging in & syncing...');
   msgEl.style.color = '#fcd34d';
 
   try {
@@ -8454,24 +8598,25 @@ async function submitCloudAuth() {
     const r = await fetchWithTimeout(`${CLOUD_SYNC_API}${endpoint}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password, name })
+      body: JSON.stringify({ identifier: cleanId, email: cleanId, password, name })
     }, 18000);
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !d.ok) {
-      throw new Error(d.message || d.error || ('Auth Error ' + r.status));
+      throw new Error(mapCloudServerError(d.code, d.message || d.error || ('Auth Error ' + r.status)));
     }
 
     saveCloudSession(d.token, d.user);
-
-    // Apply cloud data (replace local if switching accounts, merge if logging in from guest mode)
     await applyCloudSnapshotToLocal(d.data, replaceLocal);
-    // Push merged/initial local data back to cloud so both devices match 100%
     await pushToCloud(false);
 
     document.getElementById('cloudInpPass').value = '';
     document.getElementById('cloudAuthModal').classList.add('hidden');
     const histCnt = (await dbGetAll('history')).length;
-    toast(`☁️ Welcome ${d.user.name}! Cloud Sync Active (${histCnt} history records ready)`);
+    toast(tl(
+      `☁️ Welcome ${d.user.name}! Cloud Sync Active (${histCnt} history records ready)`,
+      `☁️ स्वागत है ${d.user.name}! क्लाउड सिंक सक्रिय (${histCnt} इतिहास रिकॉर्ड तैयार)`,
+      `☁️ Welcome ${d.user.name}! Cloud Sync Active (${histCnt} history records ready)`
+    ));
   } catch (err) {
     msgEl.textContent = '❌ ' + err.message;
     msgEl.style.color = '#f87171';
@@ -8482,8 +8627,13 @@ async function submitCloudAuth() {
 
 async function cloudLogout() {
   const user = getCloudUser();
-  if (!confirm(`${user?.email || 'Account'} se Logout karein?`)) return;
-  const clearLocal = confirm('Kya is device ki local History & Saved Tests bhi clear karein? (OK = Clear kar dein, Cancel = Device par rehne dein)');
+  const disp = user?.identifier || user?.email || 'Account';
+  if (!confirm(tl(`${disp} se Logout karein?`, `${disp} से लॉगआउट करें?`, `Logout from ${disp}?`))) return;
+  const clearLocal = confirm(tl(
+    'Kya is device ki local History & Saved Tests bhi clear karein? (OK = Clear kar dein, Cancel = Device par rehne dein)',
+    'क्या इस डिवाइस का लोकल इतिहास और सेव टेस्ट भी हटाएँ? (OK = हटाएँ, Cancel = डिवाइस पर रहने दें)',
+    'Also clear local History & Saved Tests on this device? (OK = Clear, Cancel = Keep locally)'
+  ));
   const tok = getCloudToken();
   if (tok) {
     fetch(`${CLOUD_SYNC_API}/auth/logout`, {
@@ -8503,7 +8653,7 @@ async function cloudLogout() {
     if (!document.getElementById('sec-vault').classList.contains('hidden')) renderVault();
   }
   document.getElementById('cloudAuthModal').classList.add('hidden');
-  toast('🚪 Logout ho gaya. Guest Mode active hai.');
+  toast(tl('🚪 Logout ho gaya. Guest Mode active hai.', '🚪 लॉगआउट हो गया। गेस्ट मोड सक्रिय है।', '🚪 Logged out. Guest Mode is now active.'));
 }
 
 // Auto-pull latest data when returning to app tab from another device
