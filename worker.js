@@ -14,7 +14,7 @@ const GOV_DOMAINS = [
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Sync-Token, X-Access-Code, X-Owner-Key, X-Pass-Pin',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Sync-Token, X-Access-Code, X-Owner-Key, X-Owner-Id, X-Pass-Pin',
   'Access-Control-Max-Age': '86400'
 };
 
@@ -60,28 +60,118 @@ async function isCodeAuthorizedAsync(code, env) {
   return { ok: false, reason: 'INVALID', hasAny: kvCodes.length > 0 || envAllowed.length > 0 };
 }
 
-async function handleOwnerCodesApi(url, request, env) {
+// ==================== OWNER STEALTH SECURITY GATE: 3 WRONG TRIES = 60 MIN HARD BLOCK ====================
+const OWNER_MAX_TRIES = 3;
+const OWNER_BLOCK_MS = 60 * 60 * 1000; // 60 minutes
+
+async function verifyOwnerAccess(request, env) {
   if (!env.QUIZ_SYNC_KV) {
-    return jsonRes({ ok: false, error: 'QUIZ_SYNC_KV not bound in Worker.' }, 503);
+    return { ok: false, res: jsonRes({ ok: false, error: 'QUIZ_SYNC_KV not bound in Worker.' }, 503) };
   }
   const configuredPin = String(env.OWNER_PIN || '').trim();
-  const suppliedPin = String(request.headers.get('X-Owner-Key') || '').trim();
+  const configuredId = String(env.OWNER_ID || '').trim().toLowerCase();
   if (!configuredPin) {
-    return jsonRes({
+    return {
       ok: false,
-      code: 'OWNER_PIN_NOT_SET',
-      error: 'Cloudflare Worker Settings → Variables & Secrets mein OWNER_PIN (apna secret password) add karein, tabhi 1-Click Code Manager unlock hoga.'
-    }, 503);
+      res: jsonRes({
+        ok: false,
+        code: 'OWNER_PIN_NOT_SET',
+        error: 'Cloudflare Worker Settings → Variables & Secrets mein OWNER_PIN (Secret) add karein.'
+      }, 503)
+    };
   }
-  if (!suppliedPin || !timingSafeEqualStr(suppliedPin, configuredPin)) {
-    return jsonRes({ ok: false, code: 'BAD_OWNER_PIN', error: 'Owner PIN galat hai!' }, 401);
+
+  const clientIp = (request.headers.get('CF-Connecting-IP') || 'unknown').replace(/[^a-zA-Z0-9.:_-]/g, '').slice(0, 64);
+  const ipKey = `rl:owner_ip:${clientIp}`;
+  const globKey = 'rl:owner_global';
+
+  const [rawIp, rawGlob] = await Promise.all([
+    env.QUIZ_SYNC_KV.get(ipKey),
+    env.QUIZ_SYNC_KV.get(globKey)
+  ]);
+
+  let ipRec = { count: 0, lockedUntil: 0 };
+  let glRec = { count: 0, lockedUntil: 0 };
+  if (rawIp) { try { ipRec = JSON.parse(rawIp); } catch {} }
+  if (rawGlob) { try { glRec = JSON.parse(rawGlob); } catch {} }
+
+  const activeLockUntil = Math.max(Number(ipRec.lockedUntil) || 0, Number(glRec.lockedUntil) || 0);
+  if (activeLockUntil > Date.now()) {
+    const waitMin = Math.max(1, Math.ceil((activeLockUntil - Date.now()) / 60000));
+    return {
+      ok: false,
+      res: jsonRes({
+        ok: false,
+        code: 'OWNER_LOCKED',
+        lockedUntil: activeLockUntil,
+        waitMin,
+        error: `🔒 3 baar galat credentials! Security ke liye ${waitMin} minute ke liye BLOCK kar diya gaya hai.`
+      }, 429)
+    };
   }
+
+  const suppliedPin = String(request.headers.get('X-Owner-Key') || '').trim();
+  const suppliedId = String(request.headers.get('X-Owner-Id') || '').trim().toLowerCase();
+
+  const pinMatch = !!(suppliedPin && timingSafeEqualStr(suppliedPin, configuredPin));
+  const idMatch = configuredId ? !!(suppliedId && timingSafeEqualStr(suppliedId, configuredId)) : true;
+
+  if (!pinMatch || !idMatch) {
+    const nextIp = (Number(ipRec.count) || 0) + 1;
+    const nextGl = (Number(glRec.count) || 0) + 1;
+    const hitLimit = nextIp >= OWNER_MAX_TRIES || nextGl >= OWNER_MAX_TRIES;
+    const lockedUntil = hitLimit ? (Date.now() + OWNER_BLOCK_MS) : 0;
+    const ttl = 3660;
+
+    await Promise.all([
+      env.QUIZ_SYNC_KV.put(ipKey, JSON.stringify({ count: hitLimit ? 0 : nextIp, lockedUntil }), { expirationTtl: ttl }),
+      env.QUIZ_SYNC_KV.put(globKey, JSON.stringify({ count: hitLimit ? 0 : nextGl, lockedUntil }), { expirationTtl: ttl })
+    ]);
+
+    if (hitLimit) {
+      return {
+        ok: false,
+        res: jsonRes({
+          ok: false,
+          code: 'OWNER_LOCKED',
+          lockedUntil,
+          waitMin: 60,
+          error: '🔒 3 baar lagatar galat ID/PIN! Panel 60 minute ke liye BLOCK ho gaya hai.'
+        }, 429)
+      };
+    }
+
+    const left = Math.max(1, OWNER_MAX_TRIES - Math.max(nextIp, nextGl));
+    return {
+      ok: false,
+      res: jsonRes({
+        ok: false,
+        code: 'BAD_OWNER_AUTH',
+        attemptsLeft: left,
+        error: `❌ Galat Owner ID ya PIN! Sirf ${left} try bacha hai (3 galat par 60 min block).`
+      }, 401)
+    };
+  }
+
+  // Valid login -> reset any prior strikes immediately!
+  if (rawIp || rawGlob) {
+    await Promise.all([
+      rawIp ? env.QUIZ_SYNC_KV.delete(ipKey) : Promise.resolve(),
+      rawGlob ? env.QUIZ_SYNC_KV.delete(globKey) : Promise.resolve()
+    ]);
+  }
+  return { ok: true, ownerIdConfigured: !!configuredId };
+}
+
+async function handleOwnerCodesApi(url, request, env) {
+  const guard = await verifyOwnerAccess(request, env);
+  if (!guard.ok) return guard.res;
 
   const envCodes = splitList(env.ACCESS_CODES);
   let kvCodes = await getKvAccessCodes(env);
 
   if (request.method === 'GET') {
-    return jsonRes({ ok: true, kvCodes, envCodes });
+    return jsonRes({ ok: true, kvCodes, envCodes, ownerIdConfigured: guard.ownerIdConfigured });
   }
 
   if (request.method === 'POST') {
@@ -399,17 +489,8 @@ async function testSingleKeyOnServer(entry) {
 }
 
 async function handleOwnerKeysApi(url, request, env) {
-  if (!env.QUIZ_SYNC_KV) {
-    return jsonRes({ ok: false, error: 'QUIZ_SYNC_KV not bound in Worker.' }, 503);
-  }
-  const configuredPin = String(env.OWNER_PIN || '').trim();
-  const suppliedPin = String(request.headers.get('X-Owner-Key') || '').trim();
-  if (!configuredPin) {
-    return jsonRes({ ok: false, code: 'OWNER_PIN_NOT_SET', error: 'Cloudflare Worker mein OWNER_PIN secret set karein.' }, 503);
-  }
-  if (!suppliedPin || !timingSafeEqualStr(suppliedPin, configuredPin)) {
-    return jsonRes({ ok: false, code: 'BAD_OWNER_PIN', error: 'Owner PIN galat hai!' }, 401);
-  }
+  const guard = await verifyOwnerAccess(request, env);
+  if (!guard.ok) return guard.res;
 
   let kvKeys = await getKvApiKeys(env);
   const envProviders = listStaticEnvProviders(env);
@@ -493,6 +574,7 @@ async function handleOwnerKeysApi(url, request, env) {
 
       if (addedCount > 0) {
         await env.QUIZ_SYNC_KV.put('owner:api_keys', JSON.stringify(kvKeys));
+      await invalidateHealthCache(env);
       }
       const eff = await buildEffectiveEnv(env);
       return jsonRes({ ok: true, addedCount, report, kvKeys: sanitizeList(kvKeys), envProviders, activeProviders: getActiveProviderLabels(eff) });
@@ -536,6 +618,7 @@ async function handleOwnerKeysApi(url, request, env) {
         createdAt: Date.now()
       });
       await env.QUIZ_SYNC_KV.put('owner:api_keys', JSON.stringify(kvKeys));
+      await invalidateHealthCache(env);
       const eff = await buildEffectiveEnv(env);
       return jsonRes({ ok: true, detectedProvider: provider, kvKeys: sanitizeList(kvKeys), envProviders, activeProviders: getActiveProviderLabels(eff) });
     }
@@ -546,10 +629,12 @@ async function handleOwnerKeysApi(url, request, env) {
       if (!target) return jsonRes({ ok: false, error: 'Key not found.' }, 404);
       target.active = target.active === false ? true : false;
       await env.QUIZ_SYNC_KV.put('owner:api_keys', JSON.stringify(kvKeys));
+      await invalidateHealthCache(env);
     } else if (action === 'delete') {
       const id = String(body.id || '');
       kvKeys = kvKeys.filter(x => x.id !== id);
       await env.QUIZ_SYNC_KV.put('owner:api_keys', JSON.stringify(kvKeys));
+      await invalidateHealthCache(env);
     } else if (action === 'test') {
       const id = String(body.id || '');
       const target = kvKeys.find(x => x.id === id);
@@ -565,6 +650,100 @@ async function handleOwnerKeysApi(url, request, env) {
   }
 
   return jsonRes({ ok: false, error: 'Method not allowed' }, 405);
+}
+
+// ==================== REAL-TIME WORKING AI HEALTH COUNTER (5-MIN CACHE) ====================
+const TEXT_AI_PROVS = new Set([
+  'groq', 'gemini', 'github', 'cerebras', 'openrouter', 'mistral', 'sambanova',
+  'nvidia', 'cohere', 'huggingface', 'deepseek', 'openai', 'xai', 'perplexity', 'claude', 'custom'
+]);
+const IMG_AI_PROVS = new Set(['pollinations', 'together', 'fal', 'seedream']);
+const SEARCH_PROVS = new Set(['tavily', 'serper', 'unsplash', 'pexels']);
+
+async function invalidateHealthCache(env) {
+  if (env.QUIZ_SYNC_KV) {
+    await env.QUIZ_SYNC_KV.delete('owner:live_health_v22').catch(() => {});
+  }
+}
+
+async function computeLiveWorkingHealth(effEnv, rawEnv, forceRefresh = false) {
+  const CACHE_KEY = 'owner:live_health_v22';
+  const CACHE_MS = 5 * 60 * 1000;
+
+  if (!forceRefresh && rawEnv.QUIZ_SYNC_KV) {
+    try {
+      const raw = await rawEnv.QUIZ_SYNC_KV.get(CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && (Date.now() - (parsed.checkedAt || 0)) < CACHE_MS) {
+          return parsed;
+        }
+      }
+    } catch {}
+  }
+
+  const pools = effEnv._pools || {};
+  const tasks = [];
+
+  for (const [prov, keys] of Object.entries(pools)) {
+    for (const k of (keys || [])) {
+      if (!k) continue;
+      tasks.push({ prov, apiKey: k });
+    }
+  }
+  for (const ce of (effEnv._kvEntries || []).filter(x => x.provider === 'custom' && x.apiKey)) {
+    tasks.push({ prov: 'custom', apiKey: ce.apiKey, model: ce.model });
+  }
+
+  const results = await Promise.all(tasks.map(async tItem => {
+    const res = await testSingleKeyOnServer({ provider: tItem.prov, apiKey: tItem.apiKey, model: tItem.model || '' });
+    return { prov: tItem.prov, ok: !!res.ok };
+  }));
+
+  let workingAiCount = 0, totalAiCount = 0;
+  let workingImgCount = 0, workingGovCount = 0;
+  const workingByProv = {};
+
+  for (const r of results) {
+    if (TEXT_AI_PROVS.has(r.prov)) {
+      totalAiCount++;
+      if (r.ok) {
+        workingAiCount++;
+        workingByProv[r.prov] = (workingByProv[r.prov] || 0) + 1;
+      }
+    } else if (IMG_AI_PROVS.has(r.prov)) {
+      if (r.ok) workingImgCount++;
+    } else if (SEARCH_PROVS.has(r.prov)) {
+      if (r.ok) workingGovCount++;
+    }
+  }
+
+  const friendlyName = {
+    groq: 'Groq', gemini: 'Gemini', github: 'GitHub GPT-4o/Grok', cerebras: 'Cerebras',
+    openrouter: 'OpenRouter', mistral: 'Mistral', sambanova: 'SambaNova', nvidia: 'Nvidia NIM',
+    cohere: 'Cohere', huggingface: 'HuggingFace', deepseek: 'DeepSeek', openai: 'ChatGPT',
+    xai: 'Grok xAI', perplexity: 'Perplexity', claude: 'Claude', custom: 'Custom AI'
+  };
+  const workingProviders = Object.entries(workingByProv).map(([p, c]) => {
+    const nm = friendlyName[p] || p;
+    return c > 1 ? `${nm} x${c}` : nm;
+  });
+  if (workingGovCount > 0) workingProviders.push('Gov Search');
+  if (workingImgCount > 0) workingProviders.push(`AI Images (${workingImgCount})`);
+
+  const report = {
+    workingAiCount,
+    totalAiCount,
+    workingImgCount,
+    workingGovCount,
+    providers: workingProviders,
+    checkedAt: Date.now()
+  };
+
+  if (rawEnv.QUIZ_SYNC_KV) {
+    await rawEnv.QUIZ_SYNC_KV.put(CACHE_KEY, JSON.stringify(report), { expirationTtl: 360 }).catch(() => {});
+  }
+  return report;
 }
 
 function getActiveProviderLabels(env) {
@@ -1477,15 +1656,19 @@ export default {
     // Public health ping so owner.html & app can verify server + KV status
     if (url.pathname === '/ping' && request.method === 'GET') {
       const [kvCodes, effEnv] = await Promise.all([getKvAccessCodes(env), buildEffectiveEnv(env)]);
+      const health = await computeLiveWorkingHealth(effEnv, env, false);
       return jsonRes({
         ok: true,
-        service: 'Shubham Exam Quiz Pro Server v21.1',
+        service: 'Shubham Exam Quiz Pro Server v22.0',
         owner: OWNER_NAME,
         codesConfigured: splitList(env.ACCESS_CODES).length > 0 || kvCodes.length > 0,
         cloudSyncReady: !!env.QUIZ_SYNC_KV,
         ownerManagerReady: !!(env.QUIZ_SYNC_KV && env.OWNER_PIN),
+        ownerIdConfigured: !!env.OWNER_ID,
         kvKeyCount: (effEnv._kvEntries || []).length,
-        providers: getActiveProviderLabels(effEnv)
+        workingAiCount: health.workingAiCount,
+        totalAiCount: health.totalAiCount,
+        providers: health.providers
       });
     }
 
@@ -1533,10 +1716,17 @@ export default {
     const effEnv = await buildEffectiveEnv(env);
 
     if (url.pathname === '/status' && request.method === 'GET') {
+      const force = url.searchParams.get('fresh') === '1';
+      const health = await computeLiveWorkingHealth(effEnv, env, force);
       return jsonRes({
         ok: true,
         owner: OWNER_NAME,
-        providers: getActiveProviderLabels(effEnv)
+        providers: health.providers.length ? health.providers : getActiveProviderLabels(effEnv),
+        workingAiCount: health.workingAiCount,
+        totalAiCount: health.totalAiCount,
+        workingImgCount: health.workingImgCount,
+        workingGovCount: health.workingGovCount,
+        checkedAt: health.checkedAt
       });
     }
 
@@ -1554,6 +1744,6 @@ export default {
       }
     }
 
-    return jsonRes({ ok: true, service: 'Shubham Exam Quiz Pro Shared Access & Sync Server v21', owner: OWNER_NAME });
+    return jsonRes({ ok: true, service: 'Shubham Exam Quiz Pro Shared Access & Sync Server v22.0', owner: OWNER_NAME });
   }
 };
