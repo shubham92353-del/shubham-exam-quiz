@@ -6,5 +6,11 @@
   "keep_vars": true,
   "observability": {
     "enabled": true
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "QUIZ_SYNC_KV",
+      "id": "77be4a9ec00641b29b98be3053db4ad4"
+    }
+  ]
 }
