@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Private Stealth Admin Console v22.0 | Owner: Shubham Patel -->
+<!-- Private Stealth Admin Console v22.1 | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -107,6 +107,10 @@
       background: rgba(220,38,38,0.22); border: 1.5px solid rgba(248,113,113,0.65);
       color: #fecaca; font-size: 0.82rem; font-weight: 800; text-align: center;
     }
+    .pin-mask { -webkit-text-security: disc; }
+    .pin-wrap { position: relative; display: flex; align-items: center; }
+    .pin-wrap input { padding-right: 38px; }
+    .pin-eye { position: absolute; right: 8px; background: transparent; border: none; color: #94a3b8; cursor: pointer; font-size: 0.95rem; padding: 4px; }
   </style>
 </head>
 <body>
@@ -122,26 +126,29 @@
     <div class="card" style="border-color: rgba(134,239,172,0.45);">
       <div class="top-bar">
         <div>
-          <div class="title">👑 Shubham Stealth Vault v22.0</div>
+          <div class="title">👑 Shubham Stealth Vault v22.1</div>
           <div class="sub">Owner: Shubham Patel • Live Deep Auto-Detect + Central Pool</div>
         </div>
         <span id="srvLiveBadge" class="badge b-green">🔄 Checking...</span>
       </div>
 
-      <div id="ownerPinGate">
+      <div id="ownerPinGate" autocomplete="off">
         <div id="ownerLockBanner" class="lock-banner hidden"></div>
         <div class="grid2" style="margin-bottom:9px;">
           <div>
             <label for="inpOwnerId">👤 Owner Secret ID</label>
-            <input type="text" id="inpOwnerId" autocomplete="off" placeholder="Apna OWNER_ID dalein..." onkeydown="if(event.key==='Enter') document.getElementById('inpOwnerPin').focus()" />
+            <input type="text" id="inpOwnerId" name="sp_oid_field_x" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="Haath se OWNER_ID likhein..." />
           </div>
           <div>
             <label for="inpOwnerPin">🔐 Owner Secret PIN</label>
-            <input type="password" id="inpOwnerPin" placeholder="Apna OWNER_PIN dalein..." onkeydown="if(event.key==='Enter') unlockOwnerPanel(true)" />
+            <div class="pin-wrap">
+              <input type="text" id="inpOwnerPin" name="sp_opin_field_x" class="pin-mask" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="Haath se OWNER_PIN likhein..." />
+              <button type="button" class="pin-eye" onclick="toggleOwnerPinVis()" title="Show/Hide PIN">👁</button>
+            </div>
           </div>
         </div>
         <button id="btnUnlockOwner" type="button" class="btn btn-green" style="width:100%;" onclick="unlockOwnerPanel(true)">🔓 Unlock Stealth Panel</button>
-        <p class="muted" style="margin-top:6px;">⚠️ Security Rule: 3 baar lagatar galat ID/PIN dalne par server 60 minute ke liye BLOCK kar dega.</p>
+        <p class="muted" style="margin-top:6px;">🛡️ Anti-Autofill ON • Sirf Unlock button dabane par hi submit hoga • 3 baar galat = 60 min block.</p>
         <div id="ownerMgrStatus" class="status"></div>
       </div>
 
@@ -356,6 +363,7 @@ function getServerUrl() {
   const saved = (localStorage.getItem('owner_panel_worker_url') || '').trim().replace(/\/+$/, '');
   return /^https?:\/\/[a-zA-Z0-9.-]+/.test(saved) ? saved : DEFAULT_WORKER_URL;
 }
+function toggleOwnerPinVis() { const el = document.getElementById("inpOwnerPin"); if (el) el.classList.toggle("pin-mask"); }
 function getOwnerPin() { return (localStorage.getItem('owner_panel_pin') || '').trim(); }
 function getOwnerId() { return (localStorage.getItem('owner_panel_id') || '').trim(); }
 function getOwnerHeaders(extra = {}) {
@@ -384,7 +392,10 @@ function onStealthTap() {
 function revealStealthPanel() {
   document.getElementById('stealth404Screen').classList.add('hidden');
   document.getElementById('ownerMainWrap').classList.remove('hidden');
-  document.title = '👑 Stealth Owner Vault v22.0';
+  document.title = '👑 Stealth Owner Vault v22.1';
+  const i1 = document.getElementById('inpOwnerId'); const i2 = document.getElementById('inpOwnerPin');
+  if (i1 && !getOwnerId()) i1.value = '';
+  if (i2 && !getOwnerPin()) i2.value = '';
   updateLockCountdownUI();
   pingServerHealth();
 }
@@ -892,7 +903,7 @@ async function pingServerHealth() {
     const r = await fetch(`${getServerUrl()}/ping`);
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.ok) {
-      b.textContent = d.ownerManagerReady ? `✅ v22.0 Live (${d.workingAiCount ?? 0}/${d.totalAiCount ?? 0} AI Working)` : '✅ Server Live';
+      b.textContent = d.ownerManagerReady ? `✅ v22.1 Live (${d.workingAiCount ?? 0}/${d.totalAiCount ?? 0} AI Working)` : '✅ Server Live';
       b.className = 'badge b-green';
       if (d.ownerManagerReady && getOwnerPin()) unlockOwnerPanel(false);
       else if (!d.ownerManagerReady) setMgrStatus('ℹ️ Cloudflare Worker Variables mein OWNER_PIN secret add karein.', '#fcd34d');
