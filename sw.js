@@ -1,5 +1,5 @@
-// Shubham Exam Quiz Pro v20.0 — Network-First Auto-Update Service Worker
-const CACHE_NAME = 'shubham-exam-quiz-v20.0';
+// Shubham Exam Quiz Pro v20.1 — Network-First Auto-Update Service Worker
+const CACHE_NAME = 'shubham-exam-quiz-v20.1';
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', event => {

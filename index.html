@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Shubham Exam Quiz Pro v20.0 Combined Results Pro | Owner: Shubham Patel -->
+<!-- Shubham Exam Quiz Pro v20.1 Clean Visuals & Image Upload | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -908,6 +908,21 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     }
 
+        /* v20.1 COMPACT VISUALS TOGGLE & IMAGE UPLOAD POLISH */
+    .vis-drawer {
+      margin: 6px 0 6px; padding: 7px 9px; border-radius: 13px;
+      background: var(--panel-soft); border: 1px solid var(--glass-border-soft);
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    }
+    .vis-mini-det { margin-top: 7px; }
+    .vis-mini-det > summary {
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none;
+      background: var(--card2); border: 1px solid var(--glass-border-soft); color: var(--text);
+      border-radius: 999px; padding: 4px 11px; font-size: 0.74rem; font-weight: 800;
+      list-style: none; box-shadow: var(--glass-rim-sm);
+    }
+    .vis-mini-det > summary::-webkit-details-marker { display: none; }
+
     table.mini-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
     table.mini-tbl th, table.mini-tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
     table.mini-tbl th { color: var(--muted); font-weight: 600; }
@@ -929,7 +944,7 @@
       </div>
       <div class="brand-text">
         <div class="brand-title">Shubham Exam Quiz Pro</div>
-        <div class="brand-owner">Owner: Shubham Patel • v20.0 Combined Results Pro</div>
+        <div class="brand-owner">Owner: Shubham Patel • v20.1 Clean Visuals & Image Upload</div>
       </div>
     </div>
     <span id="apiStatusBadge" class="badge b-red">API Key Missing</span>
@@ -1189,21 +1204,17 @@
   </div>
 </div>
 
-<!-- REAL IMAGE FULLSCREEN LIGHTBOX MODAL (0 API) -->
+<!-- REAL IMAGE FULLSCREEN LIGHTBOX MODAL -->
 <div id="imgLightboxModal" class="modal-bg hidden" onclick="if(event.target===this) closeImgLightbox()">
   <div class="modal-card" style="max-width:680px;"><div class="modal-grabber"></div>
     <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-      <strong id="imgLightboxTitle" style="font-size:0.9rem;">🖼️ Real Reference Image</strong>
+      <strong id="imgLightboxTitle" style="font-size:0.9rem;">🖼️ Visual Reference</strong>
       <button type="button" class="btn btn-sm btn-outline" onclick="closeImgLightbox()">✕</button>
     </div>
     <img id="imgLightboxEl" class="img-lightbox-img" src="" alt="Topic Reference Image" />
     <div class="row" style="justify-content:space-between;">
-      <a id="imgLightboxSource" href="#" target="_blank" rel="noopener" class="small-muted" style="color:#60a5fa; text-decoration:underline;">Wikipedia / Wikimedia Source</a>
-      <div class="row" style="gap:6px;">
-        <a id="imgLightboxUnsplash" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline" style="text-decoration:none;">📷 Unsplash</a>
-        <a id="imgLightboxGetty" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline" style="text-decoration:none;">🏛️ Getty</a>
-        <a id="imgLightboxGoogle" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-amber" style="text-decoration:none;">🔎 Google Images</a>
-      </div>
+      <a id="imgLightboxSource" href="#" target="_blank" rel="noopener" class="small-muted" style="color:#60a5fa; text-decoration:underline;">Reference Source</a>
+      <a id="imgLightboxGoogle" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-amber" style="text-decoration:none;">🔎 Google Images</a>
     </div>
   </div>
 </div>
@@ -1292,7 +1303,7 @@
         <h2 style="margin:0;" class="h-title-row"><span class="lg-ico lg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="lib_title">My Library (Sabhi Subjects ki PDFs)</span></h2>
         <label class="btn btn-sm btn-green" style="margin:0; color:#fff;">
           <span data-i18n="lib_upload">+ Apni PDF Upload Karein</span>
-          <input type="file" id="pdfUploadInput" accept="application/pdf" class="hidden" />
+          <input type="file" id="pdfUploadInput" accept="application/pdf,image/*" multiple class="hidden" />
         </label>
       </div>
       <p class="small-muted" style="margin-bottom:10px;" data-i18n="lib_desc">Apni kisi bhi subject ki PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) ek baar upload karein—permanently save rahegi aur 1 click mein remove bhi hogi.</p>
@@ -1389,7 +1400,7 @@
         <div>
           <label data-i18n="lbl_exp_mode">Explanation & API Saver Mode</label>
           <select id="cfgExpMode">
-            <option value="zero_waste" selected data-i18n="opt_exp_zero">⚡ Fastest + 0 API Waste (Sahi = Google AI Mode | Galat/Skip = Auto In-App)</option>
+            <option value="zero_waste" selected data-i18n="opt_exp_zero">⚡ Fastest + API Saver (Sahi = Google AI Mode | Galat/Skip = Auto In-App)</option>
             <option value="preload_all" data-i18n="opt_exp_all">📦 Pre-Load All Explanations (Offline Revision ke Liye)</option>
           </select>
         </div>
@@ -1480,7 +1491,7 @@
         </h2>
         <label class="btn btn-sm btn-green" style="margin:0; color:#fff;">
           <span data-i18n="sheet_upload">+ Upload MCQ Sheet PDF</span>
-          <input type="file" id="sheetUploadInput" accept="application/pdf" class="hidden" />
+          <input type="file" id="sheetUploadInput" accept="application/pdf,image/*" multiple class="hidden" />
         </label>
       </div>
       <p class="small-muted" style="margin-bottom:10px;" data-i18n="sheet_desc">Jis PDF mein Question Number (1, 2, 3...) aur Options [A] [B] [C] [D] pehle se likhe hon (jaise Maths Number System Sheet, Reasoning, English, GK PYQ Sheet), use yahan upload karein — direct Question Number select karke exact wahi questions ka Testbook-style quiz banega!</p>
@@ -2037,7 +2048,7 @@
       <h2 class="h-title-row"><span class="lg-ico lg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-i18n="set_info">App Update & Owner Info</span></h2>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_app_name">App Name:</strong> Shubham Exam Quiz Pro</p>
       <p style="font-size:0.9rem; margin-bottom:6px;"><strong data-i18n="lbl_owner_name">Owner:</strong> Shubham Patel</p>
-      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v20.0 Combined Results Pro • 24x7 Auto-Hosted PWA</p>
+      <p class="small-muted" id="appVersionText" style="margin-bottom:12px;">Version: v20.1 Clean Visuals & Image Upload • 24x7 Auto-Hosted PWA</p>
       <button class="btn btn-sm btn-outline" onclick="forceCheckUpdate()" data-i18n="btn_check_upd">🔄 Check & Apply Latest Update Now</button>
     </div>
   </section>
@@ -2074,7 +2085,7 @@
 
 <script>
 // ==================== APP CONFIG ====================
-const APP_VERSION = 'v20.0 Combined Results Pro';
+const APP_VERSION = 'v20.1 Clean Visuals & Image Upload';
 const APP_OWNER = 'Shubham Patel';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -2264,7 +2275,7 @@ const I18N = {
     cl_open_btn: '☁️ Login / Create Account',
         nav_sheets: 'Sheets', hero_sheets: '📄 MCQ Sheets',
     sheet_title: 'MCQ Practice Sheets (Maths / PYQ Direct Quiz)',
-    sheet_upload: '+ Upload MCQ Sheet PDF',
+    sheet_upload: '+ Upload Sheet PDF / Images',
     sheet_desc: 'Jis PDF mein Question Number (1, 2, 3...) aur Options [A] [B] [C] [D] pehle se likhe hon (jaise Maths Number System Sheet, Reasoning, English, GK PYQ Sheet), use yahan upload karein — direct Question Number select karke exact wahi questions ka Testbook-style quiz banega!',
     sheet_empty: 'Abhi koi MCQ Sheet PDF upload nahi hai. Upar "+ Upload MCQ Sheet PDF" dabakar apni Maths / Reasoning / PYQ sheet upload karein.',
     sheet_setup_t: '📋 Direct Sheet Quiz Setup:',
@@ -2282,7 +2293,7 @@ const I18N = {
     hero_sub: 'All-Subject AI Quiz Engine • SSC CGL • UPSSSC • Railway • PCS',
     hero_ready: 'Liquid Glass Ready',
     hs_books: 'PDFs Saved', hs_tests: 'Saved Tests', hs_acc: 'Avg Accuracy', hs_mistakes: 'Mistake Bank',
-    hero_prac_m: '🔁 Practice Mistakes', hero_up: '📤 Upload PDF', hero_apis: '🔑 AI & APIs',
+    hero_prac_m: '🔁 Practice Mistakes', hero_up: '📤 Upload PDF / Img', hero_apis: '🔑 AI & APIs',
     hero_resume: '⚡ Continue Next Pages',
     hero_quotes: [
       'Rozana 30 min mock + mistake revision aapko top 1% mein le jaata hai.',
@@ -2291,7 +2302,7 @@ const I18N = {
     ],
     greet_m: '🌅 Good Morning, Shubham!', greet_a: '☀️ Good Afternoon, Shubham!', greet_e: '🌙 Good Evening, Shubham!',
     lib_title: 'My Library (Sabhi Subjects ki PDFs)',
-    lib_upload: '+ Apni PDF Upload Karein',
+    lib_upload: '+ PDF / Image Upload Karein',
     lib_desc: 'Apni kisi bhi subject ki PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) ek baar upload karein—permanently save rahegi aur 1 click mein remove bhi hogi.',
     lib_empty: 'Abhi koi PDF upload nahi hai. Upar "+ Apni PDF Upload Karein" dabakar kisi bhi subject ki PDF upload karein.',
     setup_title: '⚙️ Custom Test Setup:', btn_close: 'Band Karein', btn_close_x: '✕ Band', btn_cancel: 'Cancel', btn_stop: '✕ Stop', btn_home: 'Home',
@@ -2314,7 +2325,7 @@ const I18N = {
     opt_pat_tot: '🔢 Custom: Total Quiz Type-Wise Count (Optional)',
     opt_pat_rat: '⚖️ Custom: Type Ratio Mode (e.g. 5 : 2 : 2 : 1)',
     lbl_exp_mode: 'Explanation & API Saver Mode',
-    opt_exp_zero: '⚡ Fastest + 0 API Waste (Sahi = Google AI Mode | Galat/Skip = Auto In-App)',
+    opt_exp_zero: '⚡ Fastest + API Saver (Sahi = Google AI Mode | Galat/Skip = Auto In-App)',
     opt_exp_all: '📦 Pre-Load All Explanations (Offline Revision ke Liye)',
     pat_hint_def: 'Jo type nahi chahiye use 0 ya khali chhod dein:',
     btn_start_gen: '⚡ Turbo Test Banayein',
@@ -2360,7 +2371,7 @@ const I18N = {
     lbl_your_ans: 'Aapka Jawab', lbl_correct_ans: '✅ Sahi Jawab (Touch karein direct AI Mode solution ke liye)',
     lbl_sahi: 'Sahi', lbl_galat: 'Galat', lbl_skipped: 'Skipped',
     lbl_score: 'Final Score', lbl_acc: 'Accuracy', lbl_time: 'Total Time',
-    btn_real_img: '🖼️ Real Image Dekhein (0 API)',
+    btn_real_img: '🖼️ Real Image',
     inapp_head: '✨ In-App AI + 🏛️ Gov Web Mode (No App Switch)',
     chip_gov: '🏛️ Gov & NCERT Explain', chip_det: '📖 Detail Explain', chip_trk: '🧠 Yaad Trick', chip_fct: '📌 5 Extra Exam Facts',
     ph_doubt: 'Is sawal par koi bhi doubt yahi poochein...', btn_ask: 'Poochein',
@@ -2407,7 +2418,7 @@ const I18N = {
     cl_open_btn: '☁️ लॉगिन / नया अकाउंट',
         nav_sheets: 'शीट्स', hero_sheets: '📄 MCQ शीट्स',
     sheet_title: 'MCQ प्रैक्टिस शीट्स (गणित / PYQ डायरेक्ट क्विज़)',
-    sheet_upload: '+ MCQ शीट PDF अपलोड करें',
+    sheet_upload: '+ शीट PDF / फ़ोटो अपलोड करें',
     sheet_desc: 'जिस PDF में प्रश्न संख्या (1, 2, 3...) और विकल्प [A] [B] [C] [D] पहले से लिखे हों (जैसे गणित नंबर सिस्टम शीट, रीजनिंग, अंग्रेज़ी, GK PYQ शीट), उसे यहाँ अपलोड करें — सीधे प्रश्न संख्या चुनकर ठीक उन्हीं प्रश्नों का टेस्ट बनाएँ!',
     sheet_empty: 'अभी कोई MCQ शीट PDF अपलोड नहीं है। ऊपर "+ MCQ शीट PDF अपलोड करें" दबाकर अपनी गणित / रीजनिंग / PYQ शीट अपलोड करें।',
     sheet_setup_t: '📋 डायरेक्ट शीट क्विज़ सेटअप:',
@@ -2425,7 +2436,7 @@ const I18N = {
     hero_sub: 'सभी विषयों का AI क्विज़ इंजन • SSC CGL • UPSSSC • रेलवे • PCS',
     hero_ready: 'लिक्विड ग्लास सक्रिय',
     hs_books: 'सेव PDFs', hs_tests: 'सेव टेस्ट', hs_acc: 'औसत सटीकता', hs_mistakes: 'मिस्टेक बैंक',
-    hero_prac_m: '🔁 गलतियों का अभ्यास', hero_up: '📤 PDF अपलोड करें', hero_apis: '🔑 AI व APIs',
+    hero_prac_m: '🔁 गलतियों का अभ्यास', hero_up: '📤 PDF / फ़ोटो अपलोड', hero_apis: '🔑 AI व APIs',
     hero_resume: '⚡ अगले पेज से जारी रखें',
     hero_quotes: [
       'रोज़ाना 30 मिनट मॉक टेस्ट और गलतियों का रिवीज़न आपको टॉप 1% में पहुँचा देता है।',
@@ -2434,7 +2445,7 @@ const I18N = {
     ],
     greet_m: '🌅 सुप्रभात, शुभम!', greet_a: '☀️ नमस्कार, शुभम!', greet_e: '🌙 शुभ संध्या, शुभम!',
     lib_title: 'मेरी लाइब्रेरी (सभी विषयों की PDF)',
-    lib_upload: '+ अपनी PDF अपलोड करें',
+    lib_upload: '+ PDF / फ़ोटो अपलोड करें',
     lib_desc: 'अपनी किसी भी विषय की PDF (इतिहास, राजव्यवस्था, भूगोल, अर्थव्यवस्था, विज्ञान, कंप्यूटर, सामान्य ज्ञान, हिंदी/अंग्रेज़ी, गणित) एक बार अपलोड करें—हमेशा सुरक्षित रहेगी और 1 क्लिक में हट भी जाएगी।',
     lib_empty: 'अभी कोई PDF अपलोड नहीं है। ऊपर "+ अपनी PDF अपलोड करें" दबाकर किसी भी विषय की PDF अपलोड करें।',
     setup_title: '⚙️ कस्टम टेस्ट सेटअप:', btn_close: 'बंद करें', btn_close_x: '✕ बंद', btn_cancel: 'रद्द करें', btn_stop: '✕ रोकें', btn_home: 'होम',
@@ -2457,7 +2468,7 @@ const I18N = {
     opt_pat_tot: '🔢 कस्टम: कुल क्विज़ प्रकार-वार संख्या (वैकल्पिक)',
     opt_pat_rat: '⚖️ कस्टम: प्रश्न प्रकार अनुपात (जैसे 5 : 2 : 2 : 1)',
     lbl_exp_mode: 'व्याख्या व API सेवर मोड',
-    opt_exp_zero: '⚡ सबसे तेज़ + 0 API बर्बादी (सही = Google AI मोड | गलत/छोड़े = इन-ऐप)',
+    opt_exp_zero: '⚡ सबसे तेज़ + API सेवर (सही = Google AI मोड | गलत/छोड़े = इन-ऐप)',
     opt_exp_all: '📦 सभी व्याख्याएँ पहले से लोड करें (ऑफ़लाइन रिवीज़न)',
     pat_hint_def: 'जो प्रकार नहीं चाहिए उसे 0 या खाली छोड़ दें:',
     btn_start_gen: '⚡ टर्बो टेस्ट बनाएँ',
@@ -2503,7 +2514,7 @@ const I18N = {
     lbl_your_ans: 'आपका उत्तर', lbl_correct_ans: '✅ सही उत्तर (सीधे AI मोड समाधान के लिए टच करें)',
     lbl_sahi: 'सही', lbl_galat: 'गलत', lbl_skipped: 'छोड़ा गया',
     lbl_score: 'अंतिम स्कोर', lbl_acc: 'सटीकता', lbl_time: 'कुल समय',
-    btn_real_img: '🖼️ असली फ़ोटो देखें (0 API)',
+    btn_real_img: '🖼️ असली फ़ोटो',
     inapp_head: '✨ इन-ऐप AI + 🏛️ सरकारी वेब मोड (बिना ऐप बदले)',
     chip_gov: '🏛️ सरकारी व NCERT व्याख्या', chip_det: '📖 विस्तृत व्याख्या', chip_trk: '🧠 याद करने की ट्रिक', chip_fct: '📌 5 अतिरिक्त परीक्षा तथ्य',
     ph_doubt: 'इस प्रश्न पर कोई भी संदेह यहीं पूछें...', btn_ask: 'पूछें',
@@ -2550,7 +2561,7 @@ const I18N = {
     cl_open_btn: '☁️ Login / Create Account',
         nav_sheets: 'Sheets', hero_sheets: '📄 MCQ Sheets',
     sheet_title: 'MCQ Practice Sheets (Maths / PYQ Direct Quiz)',
-    sheet_upload: '+ Upload MCQ Sheet PDF',
+    sheet_upload: '+ Upload Sheet PDF / Images',
     sheet_desc: 'Upload any PDF that already has numbered questions (1, 2, 3...) and [A] [B] [C] [D] options (like Maths Number System Sheets, Reasoning, English, or PYQ sheets) — select exact Question Numbers to launch a clean quiz directly!',
     sheet_empty: 'No MCQ Sheet PDF uploaded yet. Tap "+ Upload MCQ Sheet PDF" above to add your Maths / Reasoning / PYQ sheet.',
     sheet_setup_t: '📋 Direct Sheet Quiz Setup:',
@@ -2568,7 +2579,7 @@ const I18N = {
     hero_sub: 'All-Subject AI Quiz Engine • SSC CGL • UPSSSC • Railway • PCS',
     hero_ready: 'Liquid Glass Ready',
     hs_books: 'PDFs Saved', hs_tests: 'Saved Tests', hs_acc: 'Avg Accuracy', hs_mistakes: 'Mistake Bank',
-    hero_prac_m: '🔁 Practice Mistakes', hero_up: '📤 Upload PDF', hero_apis: '🔑 AI & APIs',
+    hero_prac_m: '🔁 Practice Mistakes', hero_up: '📤 Upload PDF / Img', hero_apis: '🔑 AI & APIs',
     hero_resume: '⚡ Continue Next Pages',
     hero_quotes: [
       'Daily 30-minute mock practice + mistake revision puts you in the top 1%.',
@@ -2577,7 +2588,7 @@ const I18N = {
     ],
     greet_m: '🌅 Good Morning, Shubham!', greet_a: '☀️ Good Afternoon, Shubham!', greet_e: '🌙 Good Evening, Shubham!',
     lib_title: 'My Library (All-Subject PDFs)',
-    lib_upload: '+ Upload Your PDF',
+    lib_upload: '+ Upload PDF / Images',
     lib_desc: 'Upload any subject PDF (History, Polity, Geography, Economy, Science, Computer, GK, English, Maths, UP Special) once—stored permanently on your device with 1-click removal.',
     lib_empty: 'No PDF uploaded yet. Tap "+ Upload Your PDF" above to add any subject PDF.',
     setup_title: '⚙️ Custom Test Setup:', btn_close: 'Close', btn_close_x: '✕ Close', btn_cancel: 'Cancel', btn_stop: '✕ Stop', btn_home: 'Home',
@@ -2600,7 +2611,7 @@ const I18N = {
     opt_pat_tot: '🔢 Custom: Total Quiz Type-Wise Count (Optional)',
     opt_pat_rat: '⚖️ Custom: Type Ratio Mode (e.g. 5 : 2 : 2 : 1)',
     lbl_exp_mode: 'Explanation & API Saver Mode',
-    opt_exp_zero: '⚡ Fastest + 0 API Waste (Correct = Google AI Mode | Wrong/Skip = Auto In-App)',
+    opt_exp_zero: '⚡ Fastest + API Saver (Correct = Google AI Mode | Wrong/Skip = Auto In-App)',
     opt_exp_all: '📦 Pre-Load All Explanations (For Offline Revision)',
     pat_hint_def: 'Enter 0 or leave blank for any question type you do not need:',
     btn_start_gen: '⚡ Generate Turbo Test',
@@ -2646,7 +2657,7 @@ const I18N = {
     lbl_your_ans: 'Your Answer', lbl_correct_ans: '✅ Correct Answer (Tap for direct Google AI Mode solution)',
     lbl_sahi: 'Correct', lbl_galat: 'Wrong', lbl_skipped: 'Skipped',
     lbl_score: 'Final Score', lbl_acc: 'Accuracy', lbl_time: 'Total Time',
-    btn_real_img: '🖼️ View Real Image (0 API)',
+    btn_real_img: '🖼️ Real Image',
     inapp_head: '✨ In-App AI + 🏛️ Gov Web Mode (No App Switch)',
     chip_gov: '🏛️ Gov & NCERT Explain', chip_det: '📖 Detail Explain', chip_trk: '🧠 Memory Trick', chip_fct: '📌 5 Extra Exam Facts',
     ph_doubt: 'Ask any doubt on this question right here...', btn_ask: 'Ask',
@@ -2742,7 +2753,7 @@ const APP_GUIDE_DATA = {
           ['Exam Marking Pattern', 'Apne target exam ke hisab se chunein: SSC CGL (+2 / -0.5), UPSSSC/Railway (+1 / -0.25), RRB NTPC (+1 / -0.33), ya No Negative (+1 / 0).'],
           ['Time Limit Mode', 'Auto Exam Timer (48s/Q), No Time Limit (Untimed Practice), ya Custom Time (chahein to sirf Total Time dalein, sirf Per-Question Time dalein, ya dono).'],
           ['Question Pattern & Customisation', '🔥 Latest Exam Pattern (2025-26 SSC/UPSSSC/PCS mix: Normal + Statement + Match + A&R), Direct One-Liner Only, ya Custom Per-Page / Total / Ratio mode.'],
-          ['Explanation & API Saver Mode', '⚡ Fastest + 0 API Waste chunein (Best): Sahi sawalon par API waste nahi hoti (direct 0-API Google AI Mode milta hai) aur Galat/Skipped par auto In-App Hindi explanation load hota hai.']
+          ['Explanation & API Saver Mode', '⚡ Fastest + 0 API Waste chunein (Best): Sahi sawalon par API waste nahi hoti (direct Google AI Mode milta hai) aur Galat/Skipped par auto In-App Hindi explanation load hota hai.']
         ]
       },
       {
@@ -2767,7 +2778,7 @@ const APP_GUIDE_DATA = {
           ['Accuracy Ring, Page Breakdown & 🧭 Q-Jump Map', 'Apna score, accuracy %, page-wise performance aur 🧭 Q-Jump Map se kisi bhi sawal par 1 tap mein jump karein.'],
           ['Official Sites + Unsplash / Getty / Pexels / Openverse Visuals', 'Galat aur Skipped sawalon par Official Govt sites, Getty, Unsplash, Pexels aur Openverse 800M+ stores se exact visuals load hote hain (Wikipedia preference band hai).'],
           ['🎨 Wrong? AI Fix (GPT-Image / Seedream / FLUX / Gemini / Grok / LMArena)', 'Agar kisi sawal ki photo accurate na lage ya na mile, to wahi par chhote model dropdown se top AI (Auto, Seedream, GPT Image, FLUX, Gemini Image, Grok) chunkar "🎨 Wrong? AI Fix" daba dein — usi question aur answer ke reference ki exact AI image turant ban jayegi! Saath mein 🏟️ LMArena 1-tap button prompt copy karke LMArena bhi khol deta hai.'],
-          ['✅ Sahi Jawab Card & In-App AI + Gov Web', 'Green Sahi Jawab card touch karne par 0-API Google AI Mode khulta hai. Galat/Skipped par In-App chips (🏛️ Gov & NCERT Explain, 📖 Detail, 🧠 Yaad Trick, 📌 5 Exam Facts, aur Custom Doubt) bina app badle jawab dete hain.']
+          ['✅ Sahi Jawab Card & In-App AI + Gov Web', 'Green Sahi Jawab card touch karne par Google AI Mode khulta hai. Galat/Skipped par In-App chips (🏛️ Gov & NCERT Explain, 📖 Detail, 🧠 Yaad Trick, 📌 5 Exam Facts, aur Custom Doubt) bina app badle jawab dete hain.']
         ]
       },
       {
@@ -2913,7 +2924,7 @@ const APP_GUIDE_DATA = {
           ['Score Ring, Page Breakdown & 🧭 Q-Jump Map', 'View final marks, accuracy ring, page-wise stats, and jump directly to any question via Q-Jump Map.'],
           ['Official Sites + Unsplash / Getty / Pexels / Openverse', 'Loads authentic visual references from official Indian Govt sites, Getty, Unsplash, Pexels, and Openverse 800M+ archives (no Wikipedia preference).'],
           ['🎨 Wrong? AI Fix (Seedream / GPT-Image / FLUX / Gemini / Grok / LMArena)', 'If a store photo is missing or inaccurate, pick any top AI image model right on the card and tap "🎨 Wrong? AI Fix" to generate an exact visual reference for that question & answer. Tap 🏟️ LMArena to copy the prompt and open LMArena directly.'],
-          ['✅ Correct Answer Card & In-App AI', 'Tap the green Correct Answer card for 0-API Google AI Mode. Use In-App chips (🏛️ Gov & NCERT, 📖 Detail, 🧠 Memory Trick, 📌 5 Facts, Custom Doubt) without leaving the app.']
+          ['✅ Correct Answer Card & In-App AI', 'Tap the green Correct Answer card for Google AI Mode. Use In-App chips (🏛️ Gov & NCERT, 📖 Detail, 🧠 Memory Trick, 📌 5 Facts, Custom Doubt) without leaving the app.']
         ]
       },
       {
@@ -3807,15 +3818,11 @@ async function generateFastAIImageForQuestion(q, preferredEngine = 'auto') {
   return { imgUrl: null, diagErrors };
 }
 
-function openImgLightbox(imgUrl, title, pageUrl, gImgUrl, uUrl = '', gtUrl = '') {
+function openImgLightbox(imgUrl, title, pageUrl, gImgUrl) {
   document.getElementById('imgLightboxEl').src = imgUrl;
   document.getElementById('imgLightboxTitle').textContent = '🖼️ ' + (title || 'Visual Reference');
   document.getElementById('imgLightboxSource').href = pageUrl || '#';
   document.getElementById('imgLightboxGoogle').href = gImgUrl || '#';
-  const uEl = document.getElementById('imgLightboxUnsplash');
-  const gtEl = document.getElementById('imgLightboxGetty');
-  if (uEl) uEl.href = uUrl || 'https://unsplash.com';
-  if (gtEl) gtEl.href = gtUrl || 'https://www.gettyimages.in';
   document.getElementById('imgLightboxModal').classList.remove('hidden');
 }
 function closeImgLightbox() {
@@ -3826,7 +3833,7 @@ function closeImgLightbox() {
 function buildInlineAiModelPickerHtml(uid, ctx, isAlreadyAi = false) {
   const safeId = String(uid).replace(/[^a-zA-Z0-9_-]/g, '_');
   const selId = `img_ai_sel_${ctx}_${safeId}`;
-  const btnLbl = isAlreadyAi ? '🔄 Re-Gen AI' : '🎨 Wrong? AI Fix';
+  const btnLbl = isAlreadyAi ? tl('🔄 Re-Gen AI', '🔄 फिर बनाएँ', '🔄 Re-Gen AI') : tl('🎨 Wrong? AI Fix', '🎨 गलत? AI से बनाएँ', '🎨 Wrong? AI Fix');
   return `
     <div class="img-ai-bar">
       <select id="${selId}" class="img-model-sel" title="Choose AI Image Model">
@@ -3838,12 +3845,10 @@ function buildInlineAiModelPickerHtml(uid, ctx, isAlreadyAi = false) {
         <option value="grok">⚡ Grok Aurora</option>
       </select>
       <button type="button" class="img-fix-btn" onclick="forceAiGenerateVisual('${escHtml(uid)}','${ctx}')">${btnLbl}</button>
-      <button type="button" class="img-ctl-btn" onclick="openLMArenaWithPrompt('${escHtml(uid)}')" title="Copy exact prompt & open LMArena">🏟️ LMArena</button>
     </div>`;
 }
 
 function renderRealImageBoxHTML(uid, ctx, box, hit, primarySubject, gImgUrl) {
-  const qObj = renderedQCache[uid];
   const photos = (hit.photos && hit.photos.length) ? hit.photos : [{ imgUrl: hit.imgUrl, caption: hit.title }];
   const pIdx = (hit.activeIdx || 0) % photos.length;
   const curP = photos[pIdx];
@@ -3866,17 +3871,12 @@ function renderRealImageBoxHTML(uid, ctx, box, hit, primarySubject, gImgUrl) {
       </span>
     </div>
     ${tagNote}
-    <img class="real-img-thumb" loading="lazy" decoding="async" src="${escHtml(curP.imgUrl)}" alt="${safeTitle}" onclick="openImgLightbox('${escHtml(curP.imgUrl)}','${safeTitle}','${escHtml(hit.pageUrl)}','${escHtml(gImgUrl)}','${escHtml(getUnsplashSearchUrl(qObj))}','${escHtml(getGettySearchUrl(qObj))}')" />
+    <img class="real-img-thumb" loading="lazy" decoding="async" src="${escHtml(curP.imgUrl)}" alt="${safeTitle}" onclick="openImgLightbox('${escHtml(curP.imgUrl)}','${safeTitle}','${escHtml(hit.pageUrl)}','${escHtml(gImgUrl)}')" />
     <div class="real-img-cap">
-      <span><strong>${escHtml(curP.caption || hit.title)}</strong> (Tap to zoom)</span>
-      <a href="${escHtml(hit.pageUrl)}" target="_blank" rel="noopener">Source</a>
+      <span><strong>${escHtml(curP.caption || hit.title)}</strong> (${tl('Tap to zoom', 'ज़ूम करने के लिए टैप करें', 'Tap to zoom')})</span>
+      <a href="${escHtml(hit.pageUrl)}" target="_blank" rel="noopener">${tl('Source', 'स्रोत', 'Source')}</a>
     </div>
-    ${buildInlineAiModelPickerHtml(uid, ctx, !!hit.isAiGenerated)}
-    <div class="img-ext-links">
-      <a class="img-ext-pill" href="${escHtml(getUnsplashSearchUrl(qObj))}" target="_blank" rel="noopener">📷 Unsplash</a>
-      <a class="img-ext-pill" href="${escHtml(getGettySearchUrl(qObj))}" target="_blank" rel="noopener">🏛️ Getty Images</a>
-      <a class="img-ext-pill" href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 Google Images</a>
-    </div>`;
+    ${buildInlineAiModelPickerHtml(uid, ctx, !!hit.isAiGenerated)}`;
 }
 
 function cycleRealImagePhoto(uid, ctx = 'res') {
@@ -3902,9 +3902,9 @@ async function forceAiGenerateVisual(uid, ctx = 'res', explicitEngine = null) {
   if (!box) return;
   const { primarySubject } = buildSmartImageCandidates(q);
   const gImgUrl = getGoogleImagesUrl(q);
-  const engLabel = chosenEngine === 'auto' ? 'Top Multi-AI (Seedream / GPT / FLUX / Gemini)' : chosenEngine.toUpperCase();
+  const engLabel = chosenEngine === 'auto' ? 'Auto Top AI' : chosenEngine.toUpperCase();
   box.classList.remove('hidden');
-  box.innerHTML = `<div class="real-img-head"><span>🎨 ${tl(`"${escHtml(primarySubject)}" ka exact AI Visual (${escHtml(engLabel)}) generate ho raha hai...`, `"${escHtml(primarySubject)}" का AI चित्र (${escHtml(engLabel)}) बन रहा है...`, `Generating exact AI Visual for "${escHtml(primarySubject)}" (${escHtml(engLabel)})...`)}</span></div>`;
+  box.innerHTML = `<div class="real-img-head"><span>🎨 ${tl(`"${escHtml(primarySubject)}" ka AI Visual (${escHtml(engLabel)}) ban raha hai...`, `"${escHtml(primarySubject)}" का AI चित्र (${escHtml(engLabel)}) बन रहा है...`, `Generating AI Visual for "${escHtml(primarySubject)}" (${escHtml(engLabel)})...`)}</span></div>`;
 
   const aiHit = await generateFastAIImageForQuestion(q, chosenEngine);
   if (aiHit && aiHit.imgUrl) {
@@ -3915,15 +3915,12 @@ async function forceAiGenerateVisual(uid, ctx = 'res', explicitEngine = null) {
     if (nextSel) nextSel.value = chosenEngine;
   } else {
     const diagTxt = (aiHit && aiHit.diagErrors && aiHit.diagErrors.length)
-      ? `<div class="small-muted" style="color:#fca5a5; margin-bottom:6px;">Status: ${escHtml(aiHit.diagErrors.slice(0, 4).join(' • '))}</div>`
+      ? `<div class="small-muted" style="color:#fca5a5; margin-bottom:6px;">Status: ${escHtml(aiHit.diagErrors.slice(0, 3).join(' • '))}</div>`
       : '';
     box.innerHTML = `
       ${diagTxt}
-      <div style="margin-bottom:7px;"><span class="small-muted">🎨 AI Image generate nahi hui — Settings mein check karein ki aapki Pollinations (<code>sk_...</code>) / Together / Fal / OpenAI key <strong>sahi provider</strong> ke andar saved ho (Groq mein nahi), ya 1-tap <strong>🏟️ LMArena</strong> / Stores kholein:</span></div>
+      <div style="margin-bottom:7px;"><span class="small-muted">${tl('🎨 AI Visual generate nahi hua — Settings mein Image AI key check karein ya Google Images dekhein:', '🎨 AI चित्र नहीं बन सका — सेटिंग्स में इमेज AI कुंजी जाँचें या Google Images देखें:', '🎨 Could not generate AI Visual — check your Image AI key in Settings or view Google Images:')}</span></div>
       <div class="img-ext-links">
-        <button type="button" class="img-fix-btn" onclick="openLMArenaWithPrompt('${escHtml(uid)}')">🏟️ LMArena (Prompt Copy)</button>
-        <a class="img-ext-pill" href="${escHtml(getUnsplashSearchUrl(q))}" target="_blank" rel="noopener">📷 Unsplash</a>
-        <a class="img-ext-pill" href="${escHtml(getGettySearchUrl(q))}" target="_blank" rel="noopener">🏛️ Getty Images</a>
         <a class="btn btn-sm btn-amber" style="text-decoration:none;" href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 Google Images</a>
       </div>`;
   }
@@ -3940,7 +3937,7 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
   const gImgUrl = getGoogleImagesUrl(q);
   if (!silentIfMissing) {
     box.classList.remove('hidden');
-    box.innerHTML = `<div class="real-img-head"><span>🔍 Official Sites → Unsplash / Getty / Pexels / Openverse → Top AI Visual ("${escHtml(primarySubject)}")...</span></div>`;
+    box.innerHTML = `<div class="real-img-head"><span>🔍 ${tl(`"${escHtml(primarySubject)}" ki Real Image khoj rahe hain...`, `"${escHtml(primarySubject)}" का वास्तविक चित्र खोजा जा रहा है...`, `Searching real visual for "${escHtml(primarySubject)}"...`)}</span></div>`;
   }
 
   let hit = (q.realImageVer === REAL_IMG_VER) ? q.realImageData : undefined;
@@ -3949,7 +3946,6 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
     if (realImageCache[cacheKey] !== undefined) {
       hit = realImageCache[cacheKey];
     } else {
-      // Check persistent IndexedDB visual image cache (0 wait on revisit!)
       let dbCached = null;
       try {
         const rec = await dbGet('imgcache', cacheKey);
@@ -3961,44 +3957,38 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
         hit = dbCached;
         realImageCache[cacheKey] = hit;
       } else {
-      const topNote = cands[0]?.customNote || '';
-      const topTag = cands[0]?.tag || 'Verified Visual';
+        const topNote = cands[0]?.customNote || '';
+        const topTag = cands[0]?.tag || 'Verified Visual';
 
-      // STEP 1 (PARALLEL RACE): Official Sites & Getty + Photo Stores + NASA (Uses Owner Shared Pass if active!)
-      let found = null;
-      if (isSharedModeActive()) {
-        const [ownerHit, nasaHit] = await Promise.all([
-          callOwnerProxy('web_images', { query: bestSearchQuery, domain }, { timeoutMs: 12000 }).then(r => r?.hit || null).catch(() => null),
-          searchNasaPhotos(bestSearchQuery)
-        ]);
-        found = ownerHit || nasaHit;
-      } else {
-        const [serperHit, tavilyHit, unsplashHit, pexelsHit, nasaHit] = await Promise.all([
-          searchOfficialWebImagesViaSerper(bestSearchQuery, domain),
-          searchOfficialGovImagesViaTavily(bestSearchQuery, domain),
-          searchUnsplashApiPhotos(bestSearchQuery, domain),
-          searchPexelsApiPhotos(bestSearchQuery, domain),
-          searchNasaPhotos(bestSearchQuery)
-        ]);
-        found = serperHit || tavilyHit || unsplashHit || pexelsHit || nasaHit;
-      }
+        let found = null;
+        if (isSharedModeActive()) {
+          const [ownerHit, nasaHit] = await Promise.all([
+            callOwnerProxy('web_images', { query: bestSearchQuery, domain }, { timeoutMs: 12000 }).then(r => r?.hit || null).catch(() => null),
+            searchNasaPhotos(bestSearchQuery)
+          ]);
+          found = ownerHit || nasaHit;
+        } else {
+          const [serperHit, tavilyHit, unsplashHit, pexelsHit, nasaHit] = await Promise.all([
+            searchOfficialWebImagesViaSerper(bestSearchQuery, domain),
+            searchOfficialGovImagesViaTavily(bestSearchQuery, domain),
+            searchUnsplashApiPhotos(bestSearchQuery, domain),
+            searchPexelsApiPhotos(bestSearchQuery, domain),
+            searchNasaPhotos(bestSearchQuery)
+          ]);
+          found = serperHit || tavilyHit || unsplashHit || pexelsHit || nasaHit;
+        }
 
-      // STEP 2: Openverse 800M+ Museum/Flickr Store (strictly excludes Wikimedia/Wikipedia!)
-      if (!found) {
-        found = await searchOpenverseStorePhotos(bestSearchQuery, domain);
-      }
+        if (!found) found = await searchOpenverseStorePhotos(bestSearchQuery, domain);
+        if (!found) {
+          const aiTry = await generateFastAIImageForQuestion(q, 'auto');
+          if (aiTry && aiTry.imgUrl) found = aiTry;
+        }
 
-      // STEP 3: TOP MULTI-AI IMAGE GENERATION FALLBACK (Seedream / GPT-Image / FLUX / Grok / Gemini)
-      if (!found) {
-        const aiTry = await generateFastAIImageForQuestion(q, 'auto');
-        if (aiTry && aiTry.imgUrl) found = aiTry;
-      }
-
-      hit = found ? { ...found, matchedLabel: primarySubject, matchedTag: found.isAiGenerated ? 'Exact AI Reference' : topTag, customNote: topNote, activeIdx: 0 } : null;
-      realImageCache[cacheKey] = hit;
-      if (hit && hit.imgUrl && !String(hit.imgUrl).startsWith('blob:')) {
-        dbPut('imgcache', { key: cacheKey, hit, savedAt: Date.now() }).catch(() => {});
-      }
+        hit = found ? { ...found, matchedLabel: primarySubject, matchedTag: found.isAiGenerated ? 'Exact AI Reference' : topTag, customNote: topNote, activeIdx: 0 } : null;
+        realImageCache[cacheKey] = hit;
+        if (hit && hit.imgUrl && !String(hit.imgUrl).startsWith('blob:')) {
+          dbPut('imgcache', { key: cacheKey, hit, savedAt: Date.now() }).catch(() => {});
+        }
       }
     }
     q.realImageData = hit;
@@ -4010,29 +4000,48 @@ async function loadRealImageIntoBox(uid, ctx = 'res', silentIfMissing = false) {
   } else if (!silentIfMissing) {
     box.classList.remove('hidden');
     box.innerHTML = `
-      <div style="margin-bottom:7px;"><span class="small-muted"><strong>"${escHtml(primarySubject)}"</strong> — Direct photo nahi mili. Niche <strong>🎨 AI Fix</strong>, <strong>🏟️ LMArena</strong>, ya Stores kholein:</span></div>
+      <div style="margin-bottom:7px;"><span class="small-muted"><strong>"${escHtml(primarySubject)}"</strong> — ${tl('Direct photo nahi mili. Niche AI Visual banayein ya Google Images dekhein:', 'सीधी फ़ोटो नहीं मिली। नीचे AI चित्र बनाएँ या Google Images देखें:', 'No direct photo found. Generate an AI Visual below or check Google Images:')}</span></div>
       ${buildInlineAiModelPickerHtml(uid, ctx, false)}
       <div class="img-ext-links">
-        <a class="img-ext-pill" href="${escHtml(getUnsplashSearchUrl(q))}" target="_blank" rel="noopener">📷 Unsplash</a>
-        <a class="img-ext-pill" href="${escHtml(getGettySearchUrl(q))}" target="_blank" rel="noopener">🏛️ Getty Images</a>
         <a class="btn btn-sm btn-amber" style="text-decoration:none;" href="${escHtml(gImgUrl)}" target="_blank" rel="noopener">🔎 Google Images</a>
       </div>`;
   }
 }
 
-function buildRealImageSectionHtml(q, ctx = 'res') {
+function toggleVisualDrawer(uid, ctx = 'res') {
+  hapticTap();
+  const safeId = String(uid).replace(/[^a-zA-Z0-9_-]/g, '_');
+  const dr = document.getElementById(`vis_drawer_${ctx}_${safeId}`);
+  const btn = document.getElementById(`vis_tbtn_${ctx}_${safeId}`);
+  if (!dr) return;
+  const nowHidden = dr.classList.toggle('hidden');
+  if (btn) btn.innerHTML = nowHidden
+    ? `🖼️ ${tl('Visuals ▾', 'चित्र ▾', 'Visuals ▾')}`
+    : `🖼️ ${tl('Visuals ▴', 'चित्र ▴', 'Visuals ▴')}`;
+}
+
+function buildRealImageSectionHtml(q, ctx = 'res', inlineOnlyBox = false) {
   if (!q || !q.uid) return '';
   renderedQCache[q.uid] = q;
   const safeId = String(q.uid).replace(/[^a-zA-Z0-9_-]/g, '_');
   const boxId = `real_img_${ctx}_${safeId}`;
+  const drawerId = `vis_drawer_${ctx}_${safeId}`;
+  if (inlineOnlyBox) {
+    return `
+      <div id="${drawerId}" class="vis-drawer hidden">
+        <button type="button" class="btn btn-sm btn-outline" onclick="hapticTap(); loadRealImageIntoBox('${escHtml(q.uid)}','${ctx}', false)">${t('btn_real_img')}</button>
+        <button type="button" class="btn btn-sm btn-purple" onclick="forceAiGenerateVisual('${escHtml(q.uid)}','${ctx}')">🎨 ${tl('AI Visual', 'AI चित्र', 'AI Visual')}</button>
+      </div>
+      <div id="${boxId}" class="real-img-wrap hidden"></div>`;
+  }
   return `
-    <div class="row" style="margin-top:8px; gap:6px;">
-      <button type="button" class="btn btn-sm btn-outline" onclick="hapticTap(); loadRealImageIntoBox('${escHtml(q.uid)}','${ctx}', false)">${t('btn_real_img')}</button>
-      <button type="button" class="btn btn-sm btn-purple" onclick="forceAiGenerateVisual('${escHtml(q.uid)}','${ctx}')">🎨 AI Visual</button>
-      <button type="button" class="btn btn-sm btn-outline" onclick="openLMArenaWithPrompt('${escHtml(q.uid)}')">🏟️ LMArena</button>
-      <a class="btn btn-sm btn-outline" style="text-decoration:none;" href="${escHtml(getUnsplashSearchUrl(q))}" target="_blank" rel="noopener">📷 Unsplash</a>
-      <a class="btn btn-sm btn-outline" style="text-decoration:none;" href="${escHtml(getGettySearchUrl(q))}" target="_blank" rel="noopener">🏛️ Getty</a>
-    </div>
+    <details class="vis-mini-det">
+      <summary>🖼️ ${tl('Visuals ▾', 'चित्र ▾', 'Visuals ▾')}</summary>
+      <div class="vis-drawer">
+        <button type="button" class="btn btn-sm btn-outline" onclick="hapticTap(); loadRealImageIntoBox('${escHtml(q.uid)}','${ctx}', false)">${t('btn_real_img')}</button>
+        <button type="button" class="btn btn-sm btn-purple" onclick="forceAiGenerateVisual('${escHtml(q.uid)}','${ctx}')">🎨 ${tl('AI Visual', 'AI चित्र', 'AI Visual')}</button>
+      </div>
+    </details>
     <div id="${boxId}" class="real-img-wrap hidden"></div>`;
 }
 
@@ -4737,26 +4746,98 @@ async function forceCheckUpdate() {
 // ==================== MY LIBRARY ====================
 let activeBook = null;
 
-document.getElementById('pdfUploadInput').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  toast(tl('PDF Library mein save ho rahi hai...', 'PDF लाइब्रेरी में सेव हो रही है...', 'Saving PDF to Library...'));
-  try {
-    const buffer = await file.arrayBuffer();
-    const pdfDoc = await pdfjsLib.getDocument({ data: buffer.slice(0) }).promise;
-    const rec = {
-      id: 'pdf_' + Date.now(),
-      name: file.name,
-      size: file.size,
-      totalPages: pdfDoc.numPages,
-      addedAt: Date.now(),
-      data: buffer
+// SHARED IMAGE-TO-BASE64 HD COMPRESSOR (Supports JPG, PNG, WEBP — Single or Multiple Photos!)
+function compressImageFileToBase64(file, maxDim = 1800, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Image read failed'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image file'));
+      img.onload = () => {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.max(1, Math.round(w * ratio));
+          h = Math.max(1, Math.round(h * ratio));
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        canvas.width = 0; canvas.height = 0;
+        resolve(dataUrl.split(',')[1]);
+      };
+      img.src = reader.result;
     };
-    await dbPut('pdfs', rec);
-    await renderLibrary();
-    toast(tl(`PDF permanently add ho gayi (${pdfDoc.numPages} pages)`, `PDF स्थायी रूप से जुड़ गई (${pdfDoc.numPages} पेज)`, `PDF saved permanently (${pdfDoc.numPages} pages)`));
+    reader.readAsDataURL(file);
+  });
+}
+
+function sortFilesNaturally(fileList) {
+  return Array.from(fileList || []).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+}
+
+document.getElementById('pdfUploadInput').addEventListener('change', async (e) => {
+  const files = sortFilesNaturally(e.target.files);
+  if (!files.length) return;
+  const pdfFiles = files.filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
+  const imgFiles = files.filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|bmp|gif)$/i.test(f.name));
+
+  try {
+    // 1) Handle PDF file(s)
+    for (const file of pdfFiles) {
+      toast(tl('PDF Library mein save ho rahi hai...', 'PDF लाइब्रेरी में सेव हो रही है...', 'Saving PDF to Library...'));
+      const buffer = await file.arrayBuffer();
+      const pdfDoc = await pdfjsLib.getDocument({ data: buffer.slice(0) }).promise;
+      const rec = {
+        id: 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        name: file.name,
+        size: file.size,
+        totalPages: pdfDoc.numPages,
+        isImageSet: false,
+        addedAt: Date.now(),
+        data: buffer
+      };
+      await dbPut('pdfs', rec);
+      toast(tl(`PDF permanently add ho gayi (${pdfDoc.numPages} pages)`, `PDF स्थायी रूप से जुड़ गई (${pdfDoc.numPages} पेज)`, `PDF saved permanently (${pdfDoc.numPages} pages)`));
+    }
+
+    // 2) Handle Single or Multiple Images (Notes / Book Photos -> Saved as Multi-Page Image Set!)
+    if (imgFiles.length) {
+      toast(tl(`🖼️ ${imgFiles.length} Image(s) optimize & save ho rahi hain...`, `🖼️ ${imgFiles.length} फ़ोटो सेव हो रही हैं...`, `🖼️ Optimizing & saving ${imgFiles.length} image(s)...`));
+      const b64List = [];
+      let totalSz = 0;
+      for (const f of imgFiles) {
+        totalSz += f.size;
+        b64List.push(await compressImageFileToBase64(f, 1800, 0.82));
+      }
+      const baseName = imgFiles.length === 1
+        ? imgFiles[0].name
+        : `${imgFiles[0].name.replace(/\.[^.]+$/, '')} (+${imgFiles.length - 1} Photos)`;
+      const rec = {
+        id: 'imgbook_' + Date.now(),
+        name: baseName,
+        size: totalSz,
+        totalPages: b64List.length,
+        isImageSet: true,
+        images: b64List,
+        addedAt: Date.now()
+      };
+      await dbPut('pdfs', rec);
+      toast(tl(`🖼️ ${b64List.length} Image(s) Library mein save ho gayi!`, `🖼️ ${b64List.length} फ़ोटो लाइब्रेरी में सेव हो गईं!`, `🖼️ ${b64List.length} image(s) saved to Library!`));
+      await renderLibrary();
+      openSetup(rec.id);
+    } else {
+      await renderLibrary();
+    }
   } catch (err) {
-    toast('PDF load error: ' + err.message);
+    toast('Upload error: ' + err.message);
   }
   e.target.value = '';
 });
@@ -4797,7 +4878,7 @@ async function renderLibrary() {
       <div class="book-item">
         <div>
           <strong>${escHtml(b.name)}</strong>
-          <div class="book-meta">📄 ${b.totalPages} Pages • 💾 ${fmtBytes(b.size)}${lastInfo}</div>
+          <div class="book-meta">${b.isImageSet ? `🖼️ ${b.totalPages} Image(s)` : `📄 ${b.totalPages} Pages`} • 💾 ${fmtBytes(b.size)}${lastInfo}</div>
         </div>
         <div class="row">
           <button class="btn btn-sm btn-green" onclick="hapticTap(); openSetup('${b.id}')">${t('btn_make_test')}</button>
@@ -5145,37 +5226,80 @@ async function scanMcqSheetMetadata(arrayBuffer, sheetIdForCache = null) {
 }
 
 document.getElementById('sheetUploadInput').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
+  const files = sortFilesNaturally(e.target.files);
+  if (!files.length) return;
+  const pdfFiles = files.filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
+  const imgFiles = files.filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|bmp|gif)$/i.test(f.name));
   const t0 = Date.now();
-  toast(tl('⚡ Peak-Speed Sheet Scan shuru...', '⚡ पीक-स्पीड शीट स्कैन शुरू...', '⚡ Peak-Speed Sheet Scan started...'));
+
   try {
-    const buffer = await file.arrayBuffer();
-    const sid = 'sheet_' + Date.now();
-    const meta = await scanMcqSheetMetadata(buffer, sid);
-    const rec = {
-      id: sid,
-      name: file.name,
-      size: file.size,
-      totalPages: meta.totalPages,
-      minQ: meta.minQ,
-      maxQ: meta.maxQ,
-      totalDetectedQs: meta.totalDetectedQs,
-      hasMathSymbols: meta.hasMathSymbols,
-      answerKeyCount: meta.answerKeyCount,
-      answerKeyMap: meta.answerKeyMap,
-      qIndex: meta.qIndex,
-      lastToQ: 0,
-      addedAt: Date.now(),
-      data: buffer
-    };
-    await dbPut('sheets', rec);
+    let lastRecId = null;
+
+    for (const file of pdfFiles) {
+      toast(tl('⚡ Peak-Speed Sheet Scan shuru...', '⚡ पीक-स्पीड शीट स्कैन शुरू...', '⚡ Peak-Speed Sheet Scan started...'));
+      const buffer = await file.arrayBuffer();
+      const sid = 'sheet_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+      const meta = await scanMcqSheetMetadata(buffer, sid);
+      const rec = {
+        id: sid,
+        name: file.name,
+        size: file.size,
+        totalPages: meta.totalPages,
+        minQ: meta.minQ,
+        maxQ: meta.maxQ,
+        totalDetectedQs: meta.totalDetectedQs,
+        hasMathSymbols: meta.hasMathSymbols,
+        answerKeyCount: meta.answerKeyCount,
+        answerKeyMap: meta.answerKeyMap,
+        qIndex: meta.qIndex,
+        isImageSet: false,
+        lastToQ: 0,
+        addedAt: Date.now(),
+        data: buffer
+      };
+      await dbPut('sheets', rec);
+      lastRecId = rec.id;
+      const sec = ((Date.now() - t0) / 1000).toFixed(2);
+      toast(meta.totalDetectedQs > 0
+        ? tl(`⚡ ${sec}s mein scan! Q${meta.minQ}–Q${meta.maxQ} (${meta.totalDetectedQs} Qs ready)`, `⚡ ${sec}s में स्कैन! Q${meta.minQ}–Q${meta.maxQ} (${meta.totalDetectedQs} प्रश्न तैयार)`, `⚡ Scanned in ${sec}s! Q${meta.minQ}–Q${meta.maxQ} (${meta.totalDetectedQs} Qs ready)`)
+        : tl(`⚡ ${sec}s mein saved (${meta.totalPages} pages — Visual HD ready)`, `⚡ ${sec}s में सेव (${meta.totalPages} पेज — विज़ुअल HD तैयार)`, `⚡ Saved in ${sec}s (${meta.totalPages} pages — Visual HD ready)`));
+    }
+
+    if (imgFiles.length) {
+      toast(tl(`🖼️ ${imgFiles.length} Sheet Image(s) save ho rahi hain...`, `🖼️ ${imgFiles.length} शीट फ़ोटो सेव हो रही हैं...`, `🖼️ Saving ${imgFiles.length} sheet image(s)...`));
+      const b64List = [];
+      let totalSz = 0;
+      for (const f of imgFiles) {
+        totalSz += f.size;
+        b64List.push(await compressImageFileToBase64(f, 1850, 0.84));
+      }
+      const baseName = imgFiles.length === 1
+        ? imgFiles[0].name
+        : `${imgFiles[0].name.replace(/\.[^.]+$/, '')} (+${imgFiles.length - 1} Photos)`;
+      const rec = {
+        id: 'sheet_img_' + Date.now(),
+        name: baseName,
+        size: totalSz,
+        totalPages: b64List.length,
+        minQ: 1,
+        maxQ: Math.max(15, b64List.length * 10),
+        totalDetectedQs: 0,
+        hasMathSymbols: true,
+        answerKeyCount: 0,
+        answerKeyMap: {},
+        qIndex: {},
+        isImageSet: true,
+        images: b64List,
+        lastToQ: 0,
+        addedAt: Date.now()
+      };
+      await dbPut('sheets', rec);
+      lastRecId = rec.id;
+      toast(tl(`🖼️ ${b64List.length} Sheet Image(s) ready!`, `🖼️ ${b64List.length} शीट फ़ोटो तैयार!`, `🖼️ ${b64List.length} sheet image(s) ready!`));
+    }
+
     await renderSheetsLibrary();
-    const sec = ((Date.now() - t0) / 1000).toFixed(2);
-    toast(meta.totalDetectedQs > 0
-      ? tl(`⚡ ${sec}s mein scan! Q${meta.minQ}–Q${meta.maxQ} (${meta.totalDetectedQs} Qs ready)`, `⚡ ${sec}s में स्कैन! Q${meta.minQ}–Q${meta.maxQ} (${meta.totalDetectedQs} प्रश्न तैयार)`, `⚡ Scanned in ${sec}s! Q${meta.minQ}–Q${meta.maxQ} (${meta.totalDetectedQs} Qs ready)`)
-      : tl(`⚡ ${sec}s mein saved (${meta.totalPages} pages — Visual HD ready)`, `⚡ ${sec}s में सेव (${meta.totalPages} पेज — विज़ुअल HD तैयार)`, `⚡ Saved in ${sec}s (${meta.totalPages} pages — Visual HD ready)`));
-    openSheetSetup(rec.id);
+    if (lastRecId) openSheetSetup(lastRecId);
   } catch (err) {
     toast('Sheet load error: ' + err.message);
   }
@@ -5195,7 +5319,7 @@ async function renderSheetsLibrary() {
   el.innerHTML = filteredSheets.map(s => {
     const qBadge = s.totalDetectedQs > 0
       ? `🔢 Q${s.minQ}–Q${s.maxQ} (${s.totalDetectedQs} Qs)`
-      : `📄 ${s.totalPages} Pages (Visual OCR)`;
+      : (s.isImageSet ? `🖼️ ${s.totalPages} Image(s) (Visual HD)` : `📄 ${s.totalPages} Pages (Visual OCR)`);
     const akBadge = s.answerKeyCount > 0 ? ` • 🔑 ${s.answerKeyCount} Ans Key` : '';
     const lastTxt = s.lastToQ > 0 ? ` • 🕒 Last: up to Q${s.lastToQ}` : '';
     return `
@@ -5227,7 +5351,7 @@ async function openSheetSetup(id) {
   if (!activeSheet) { toast(tl('Sheet nahi mili.', 'शीट नहीं मिली।', 'Sheet not found.')); return; }
   document.getElementById('selectedSheetName').textContent = activeSheet.name;
   // Speculatively pre-warm BOTH PDF doc in RAM + Multi-AI slots while user picks Q range (0ms cold start!)
-  getCachedSheetPdfDoc(activeSheet).catch(() => {});
+  if (!activeSheet.isImageSet) getCachedSheetPdfDoc(activeSheet).catch(() => {});
   if (!isSharedModeActive()) buildTextAISlots(false).catch(() => {});
 
   const minQ = activeSheet.minQ || 1;
@@ -5245,7 +5369,7 @@ async function openSheetSetup(id) {
   const akTag = activeSheet.answerKeyCount > 0 ? ` • 🔑 Answer Key Found (${activeSheet.answerKeyCount} Qs — 0.1s Instant Mode!)` : ' • ⚡ Peak Turbo 12x Parallel Solver Ready';
   document.getElementById('sheetDetectedBanner').innerHTML = activeSheet.totalDetectedQs > 0
     ? `<strong>⚡ Sheet Indexed:</strong> Q${minQ} se Q${maxQ} (${activeSheet.totalDetectedQs} Questions, ${activeSheet.totalPages} Pages)${akTag}`
-    : `<strong>📷 Image/Scanned Sheet (${activeSheet.totalPages} Pages):</strong> Question range dalein — Parallel Visual HD OCR extract karega.`;
+    : (activeSheet.isImageSet ? tl(`<strong>🖼️ Image MCQ Sheet (${activeSheet.totalPages} Photo):</strong> Seedha "Start Exact Sheet Quiz" dabayein — saare visible MCQs (chahe jo bhi Q number ho) Visual HD OCR se extract ho jayenge!`, `<strong>🖼️ इमेज MCQ शीट (${activeSheet.totalPages} फ़ोटो):</strong> सीधे क्विज़ शुरू करें — फ़ोटो के सभी प्रश्न स्वतः निकल आएँगे!`, `<strong>🖼️ Image MCQ Sheet (${activeSheet.totalPages} Photo(s)):</strong> Tap "Start Exact Sheet Quiz" — all visible MCQs on the image(s) will be extracted accurately via Visual HD OCR!`) : `<strong>📷 Scanned Sheet (${activeSheet.totalPages} Pages):</strong> Enter question range — Parallel Visual HD OCR will extract them.`);
 
   const chips = [];
   if (nextStart > minQ) chips.push({ lbl: `⚡ Next 15 (Q${nextStart}–${Math.min(maxQ, nextStart + 14)})`, a: nextStart, b: Math.min(maxQ, nextStart + 14) });
@@ -5482,10 +5606,15 @@ async function generateSheetQuiz() {
       );
     } else {
       // =========================================================================
-      // PATH 2 (PEAK PARALLEL COMPACT EXTRACTION — FOR SCANNED / COMPLEX VISION SHEETS)
+      // PATH 2 (PEAK PARALLEL COMPACT EXTRACTION — FOR IMAGE SHEETS & SCANNED / COMPLEX VISION SHEETS)
       // =========================================================================
+      const isImgSheet = !!activeSheet.isImageSet;
+      if (isImgSheet && !getAllApiKeys().length && !isSharedModeActive()) {
+        throw new Error(tl('Image Sheet scan ke liye Settings mein Gemini API key ya Owner Shared Pass active hona zaroori hai.', 'इमेज शीट स्कैन के लिए सेटिंग्स में Gemini API कुंजी या ओनर शेयर्ड पास सक्रिय होना चाहिए।', 'Gemini API key or Owner Shared Pass is required to scan image sheets.'));
+      }
+
       const [pdfDoc] = await Promise.all([
-        getCachedSheetPdfDoc(activeSheet),
+        isImgSheet ? Promise.resolve(null) : getCachedSheetPdfDoc(activeSheet),
         isSharedModeActive() ? Promise.resolve([]) : buildTextAISlots(false)
       ]);
 
@@ -5499,7 +5628,7 @@ async function generateSheetQuiz() {
       const hasRuntimeGarbledOrImgOpts = matchedQTexts.some(it =>
         isGarbledLegacyHindiFont(it.text) || !tryParseSingleMcqLocally(it)
       );
-      const useVision = (readMode === 'vision_hd') ||
+      const useVision = isImgSheet || (readMode === 'vision_hd') ||
         (readMode === 'auto' && (activeSheet.hasMathSymbols || hasRuntimeGarbledOrImgOpts || matchedQTexts.length < Math.max(1, Math.floor(totalTargetQs * 0.55))));
 
       const batches = [];
@@ -5508,11 +5637,16 @@ async function generateSheetQuiz() {
       if (useVision && (getAllApiKeys().length > 0 || isSharedModeActive())) {
         const pageList = [];
         for (let p = startPage; p <= endPage; p++) pageList.push(p);
-        // PARALLEL CANVAS RENDERING (renders ALL target pages concurrently in ~0.4s!)
         pBar.style.width = '10%'; pPct.textContent = '10%';
-        refreshSheetUI(`📷 Rendering ${pageList.length} pages in parallel (HD Crisp)...`);
-        const imgs = await Promise.all(pageList.map(pNum => renderPageCanvasImage(pdfDoc, pNum, 1.24, 0.66, true)));
-        pageList.forEach((pNum, idx) => { renderedImgsByPage[pNum] = imgs[idx]; });
+        if (isImgSheet) {
+          refreshSheetUI(`🖼️ Preparing ${pageList.length} uploaded sheet image(s)...`);
+          pageList.forEach(pNum => { renderedImgsByPage[pNum] = activeSheet.images[pNum - 1]; });
+        } else {
+          // PARALLEL CANVAS RENDERING (renders ALL target pages concurrently in ~0.4s!)
+          refreshSheetUI(`📷 Rendering ${pageList.length} pages in parallel (HD Crisp)...`);
+          const imgs = await Promise.all(pageList.map(pNum => renderPageCanvasImage(pdfDoc, pNum, 1.24, 0.66, true)));
+          pageList.forEach((pNum, idx) => { renderedImgsByPage[pNum] = imgs[idx]; });
+        }
 
         // Tight 2-page overlapping batches so ALL Gemini keys fire concurrently!
         const step = 2;
@@ -5562,7 +5696,7 @@ Return ONLY compact JSON: {"questions":[{"n":1,"p":1,"q":"Exact question","o":["
         let resp;
         if (b.mode === 'vision') {
           const pStr = b.pages.join(',');
-          const prompt = `Pages ${pStr}: Visually read and transcribe ONLY Q${fromQ}–Q${toQ} accurately from these sheet images. Keep clean English AND clean shuddh Unicode Devanagari Hindi (if bilingual), plus exact mathematical symbols/roots/fractions (e.g. √(-16), 1/√7, 2/3, x²). Put the REAL option values (NOT letters A/B/C/D) in "o", exam PYQ tag in "y", and mathematically solved correct index (0=A,1=B,2=C,3=D) in "a". Ignore coaching watermarks/Telegram links. Compact JSON ONLY: {"questions":[{"n":${fromQ},"p":${b.pages[0]},"q":"Exact bilingual question text","o":["val1","val2","val3","val4"],"a":0,"y":"Exam tag"}]}`;
+          const rangeClause = isImgSheet ? `ALL visible MCQ questions on these image(s) (if many exist, focus on Q${fromQ}–Q${toQ}; if the screenshot shows other numbers like Q16–Q25 or unnumbered MCQs, STILL extract every visible MCQ cleanly!)` : `ONLY Q${fromQ}–Q${toQ}`; const prompt = `Pages ${pStr}: Visually read and transcribe ${rangeClause} accurately from these sheet images. Keep clean English AND clean shuddh Unicode Devanagari Hindi (if bilingual), plus exact mathematical symbols/roots/fractions (e.g. √(-16), 1/√7, 2/3, x²). Put the REAL option values (NOT letters A/B/C/D) in "o", exam PYQ tag in "y", and mathematically solved correct index (0=A,1=B,2=C,3=D) in "a". Ignore coaching watermarks/Telegram links. Compact JSON ONLY: {"questions":[{"n":${fromQ},"p":${b.pages[0]},"q":"Exact bilingual question text","o":["val1","val2","val3","val4"],"a":0,"y":"Exam tag"}]}`;
           const parts = [{ text: prompt }];
           for (const pNum of b.pages) {
             parts.push({ inline_data: { mime_type: 'image/jpeg', data: renderedImgsByPage[pNum] } });
@@ -5602,7 +5736,7 @@ Return ONLY compact JSON: {"questions":[{"n":1,"p":1,"q":"Exact question","o":["
           const optsArr = item?.o || item?.options;
           const qNumVal = parseInt(item?.n || item?.qNo || item?.number, 10);
           if (qText && Array.isArray(optsArr) && optsArr.length === 4) {
-            if (!isNaN(qNumVal) && (qNumVal < fromQ || qNumVal > toQ)) return;
+            if (!isImgSheet && !isNaN(qNumVal) && (qNumVal < fromQ || qNumVal > toQ)) return;
             const cleanOpts = optsArr.map(o => String(o || '').replace(/^[\[\(]?\s*[A-Da-d]\s*[\]\)\.\-:]\s*/, '').trim());
             const cleanQ = String(qText).replace(/^(?:Q\.?\s*)?\d{1,3}\s*[\.\)]\s*/, '').trim();
             const officialKeyAns = (!isNaN(qNumVal) && answerKeyMap[qNumVal] !== undefined) ? answerKeyMap[qNumVal] : null;
@@ -6866,33 +7000,46 @@ async function generateTest() {
     pBar.style.width = '4%';
     pPct.textContent = '4%';
 
-    // Pre-warm PDF doc AND Multi-AI slot pool in parallel ONCE!
+    const isImgBook = !!activeBook.isImageSet;
+    if (isImgBook && !getAllApiKeys().length && !isSharedModeActive()) {
+      throw new Error(tl('Image scan ke liye Settings mein Gemini API key ya Owner Shared Pass active hona zaroori hai.', 'इमेज स्कैन के लिए सेटिंग्स में Gemini API कुंजी या ओनर शेयर्ड पास सक्रिय होना चाहिए।', 'Gemini API key or Owner Shared Pass is required to scan images.'));
+    }
+
+    // Pre-warm PDF doc (only if PDF) AND Multi-AI slot pool in parallel ONCE!
     const [pdfDoc, prebuiltSlots] = await Promise.all([
-      pdfjsLib.getDocument({ data: activeBook.data.slice(0) }).promise,
+      isImgBook ? Promise.resolve(null) : pdfjsLib.getDocument({ data: activeBook.data.slice(0) }).promise,
       isSharedModeActive() ? Promise.resolve([]) : buildTextAISlots(true)
     ]);
 
-    // EXTREME PARALLEL PHASE-1 PDF SCAN (16 pages concurrently -> 200 pages in ~1.5s!)
     const pageNums = Array.from({ length: totalPagesToScan }, (_, i) => startP + i);
     const pageInfos = new Array(totalPagesToScan);
-    const SCAN_CHUNK = 16;
-    for (let i = 0; i < pageNums.length; i += SCAN_CHUNK) {
-      if (signal.aborted) throw new Error('USER_CANCELLED');
-      const slice = pageNums.slice(i, i + SCAN_CHUNK);
-      const chunkOut = await Promise.all(slice.map(p => extractMultiLayerText(pdfDoc, p)));
-      chunkOut.forEach((info, ci) => {
-        let mode = scanModePref;
-        if (scanModePref === 'auto') {
-          mode = (info.detectedType === 'text_fast') ? 'text_fast' : 'scanned_hd';
-        } else if (scanModePref === 'hybrid' && info.rawText.length < 25) {
-          mode = 'scanned_hd';
-        }
-        info.effectiveMode = mode;
-        pageInfos[i + ci] = info;
+
+    if (isImgBook) {
+      pageNums.forEach((p, idx) => {
+        pageInfos[idx] = { pageNum: p, rawText: '', structuredText: '', detectedType: 'scanned', effectiveMode: 'scanned_hd', imgBase64: activeBook.images[p - 1] };
       });
-      const scanPct = 4 + Math.round(((i + slice.length) / pageNums.length) * 5);
-      pBar.style.width = scanPct + '%';
-      pPct.textContent = scanPct + '%';
+      pBar.style.width = '9%'; pPct.textContent = '9%';
+    } else {
+      // EXTREME PARALLEL PHASE-1 PDF SCAN (16 pages concurrently -> 200 pages in ~1.5s!)
+      const SCAN_CHUNK = 16;
+      for (let i = 0; i < pageNums.length; i += SCAN_CHUNK) {
+        if (signal.aborted) throw new Error('USER_CANCELLED');
+        const slice = pageNums.slice(i, i + SCAN_CHUNK);
+        const chunkOut = await Promise.all(slice.map(p => extractMultiLayerText(pdfDoc, p)));
+        chunkOut.forEach((info, ci) => {
+          let mode = scanModePref;
+          if (scanModePref === 'auto') {
+            mode = (info.detectedType === 'text_fast') ? 'text_fast' : 'scanned_hd';
+          } else if (scanModePref === 'hybrid' && info.rawText.length < 25) {
+            mode = 'scanned_hd';
+          }
+          info.effectiveMode = mode;
+          pageInfos[i + ci] = info;
+        });
+        const scanPct = 4 + Math.round(((i + slice.length) / pageNums.length) * 5);
+        pBar.style.width = scanPct + '%';
+        pPct.textContent = scanPct + '%';
+      }
     }
 
     // Extreme Mega-Batching: up to 6 pages / 40 Qs per batch in Zero-Waste mode!
@@ -7004,7 +7151,7 @@ ${combinedText}`;
         const prompt = `Hindi OCR + SSC/UPSSSC/PCS setter (${subjectLabel}). Scanned pages ${pageListStr} se TOTAL ${totalQForBatch} Hindi MCQs banayein.\n${patternRule}\nJSON array: [{"p":${b.pages[0].pageNum},"q":"...","o":["A","B","C","D"],"a":0,"y":"Important Fact"${embedExpNow ? ',"e":"2 line exp"' : ''}}]`;
         const parts = [{ text: prompt }];
         for (const p of b.pages) {
-          const img = await renderPageCanvasImage(pdfDoc, p.pageNum, 1.45, 0.70, true);
+          const img = p.imgBase64 || await renderPageCanvasImage(pdfDoc, p.pageNum, 1.45, 0.70, true);
           parts.push({ inline_data: { mime_type: 'image/jpeg', data: img } });
         }
         resp = await callGemini(parts, {
@@ -7576,7 +7723,7 @@ function renderExamQuestion() {
     const gAiUrl = getGoogleAIModeUrl(q);
     expBox.innerHTML = `<a class="sahi-ai-card" style="margin-top:0; margin-bottom:8px;" href="${gAiUrl}" target="_blank" rel="noopener">
       <span><strong>✅ (${letters[q.ans]}) ${escHtml(displayOpts[q.ans] || q.options[q.ans])}</strong></span>
-      <span class="sahi-ai-pill">✨ Touch → Google AI Mode (0 API)</span>
+      <span class="sahi-ai-pill">✨ Google AI Mode</span>
     </a>${q.explanation ? escHtml(q.explanation) : 'In-App Hindi explanation load ho raha hai...'}${buildRealImageSectionHtml(q, "exam")}${buildInAppAIPanel(q, "exam")}`;
   } else {
     expBox.classList.add('hidden');
@@ -8012,12 +8159,12 @@ function renderResultList(filter) {
     const gAiUrl = getGoogleAIModeUrl(q);
 
     const sahiTouchCard = `
-      <a class="sahi-ai-card" href="${gAiUrl}" target="_blank" rel="noopener" title="${tl('Touch karein — Google AI Mode mein direct free solution (0 API)', 'टच करें — Google AI मोड में सीधा समाधान (0 API)', 'Tap for direct free Google AI Mode solution (0 API)')}">
+      <a class="sahi-ai-card" href="${gAiUrl}" target="_blank" rel="noopener" title="${tl('Touch karein — Google AI Mode mein direct free solution', 'टच करें — Google AI मोड में सीधा समाधान', 'Tap for direct Google AI Mode solution')}">
         <div>
           <div style="font-size:0.74rem; color:#bbf7d0; font-weight:600;">${t('lbl_correct_ans')}</div>
           <div style="font-size:0.95rem; font-weight:800; color:#4ade80;">${letters[q.ans]}) ${renderMathHtml(q.options[q.ans])}</div>
         </div>
-        <span class="sahi-ai-pill">✨ Google AI Mode (0 API)</span>
+        <span class="sahi-ai-pill">✨ Google AI Mode</span>
       </a>`;
 
     // Expandable All-4-Options Arrow + "Apply to All" Control
@@ -8033,14 +8180,18 @@ function renderResultList(filter) {
         }).join('')}
       </div>` : '';
 
+    const safeUid = String(q.uid || '').replace(/[^a-zA-Z0-9_-]/g, '_');
     const optsBarHtml = `
       <div class="res-opts-bar">
-        <button type="button" class="res-opts-toggle" onclick="toggleResultSingleOptions(${it.i})">
-          <span>${optsOpen ? '▴' : '▾'}</span>
-          <span>${optsOpen
-            ? tl('Hide Options', 'विकल्प छिपाएँ', 'Hide Options')
-            : tl('All 4 Options', 'सभी 4 विकल्प देखें', 'Show All 4 Options')}</span>
-        </button>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="res-opts-toggle" onclick="toggleResultSingleOptions(${it.i})">
+            <span>${optsOpen ? '▴' : '▾'}</span>
+            <span>${optsOpen
+              ? tl('Hide Options', 'विकल्प छिपाएँ', 'Hide Options')
+              : tl('All 4 Options', 'सभी 4 विकल्प देखें', 'Show All 4 Options')}</span>
+          </button>
+          <button type="button" id="vis_tbtn_res_${safeUid}" class="res-opts-toggle" onclick="toggleVisualDrawer('${escHtml(q.uid)}','res')">🖼️ ${tl('Visuals ▾', 'चित्र ▾', 'Visuals ▾')}</button>
+        </div>
         ${optsOpen ? `<button type="button" class="res-opts-all-btn ${resultShowAllOpts ? 'active' : ''}" onclick="toggleResultApplyOptionsAll()">
           ${resultShowAllOpts
             ? tl('✅ Applied to All (Reset)', '✅ सभी पर लागू (हटाएँ)', '✅ Applied to All (Reset)')
@@ -8049,7 +8200,7 @@ function renderResultList(filter) {
       </div>
       ${allOptsListHtml}`;
 
-    const realImgHtml = buildRealImageSectionHtml(q, 'res');
+    const realImgHtml = buildRealImageSectionHtml(q, 'res', true);
 
     let expSectionHtml = '';
     if (isCorrect) {
@@ -8065,7 +8216,7 @@ function renderResultList(filter) {
         ? `${realImgHtml}<div class="exp-box"><strong>${q.liveVerified
             ? tl('🏛️ Live Gov & Web Verified Explanation:', '🏛️ सरकारी वेब सत्यापित व्याख्या:', '🏛️ Live Gov & Web Verified Explanation:')
             : tl('⚡ Instant Explanation:', '⚡ त्वरित व्याख्या:', '⚡ Instant Explanation:')}</strong>\n${escHtml(q.explanation)}${srcHtml}${!q.liveVerified ? `<div style="margin-top:8px;"><button class="btn btn-sm btn-outline" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ ${tl('Live Gov Web Deep Verify', 'सरकारी वेब डीप सत्यापन', 'Live Gov Web Deep Verify')}</button></div>` : ''}${buildInAppAIPanel(q, "res")}</div>`
-        : `${realImgHtml}<div style="margin-top:8px;"><span class="small-muted" style="display:block; margin-bottom:6px;">${tl('⚡ Galat/Skipped explanation live load ho raha hai (ya upar Sahi Jawab touch karke 0-API Google AI Mode dekhein)...', '⚡ गलत/छोड़े गए प्रश्न की व्याख्या लोड हो रही है...', '⚡ Loading explanation for wrong/skipped question (or tap Correct Answer above for 0-API Google AI Mode)...')}</span><button class="btn btn-sm btn-amber" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ ${tl('In-App Gov + Explanation Load Karein', 'इन-ऐप सरकारी व्याख्या लोड करें', 'Load In-App Gov Explanation')}</button>${buildInAppAIPanel(q, "res")}</div>`;
+        : `${realImgHtml}<div style="margin-top:8px;"><span class="small-muted" style="display:block; margin-bottom:6px;">${tl('⚡ Galat/Skipped explanation live load ho raha hai (ya upar Sahi Jawab touch karke Google AI Mode dekhein)...', '⚡ गलत/छोड़े गए प्रश्न की व्याख्या लोड हो रही है...', '⚡ Loading explanation for wrong/skipped question (or tap Correct Answer above for Google AI Mode)...')}</span><button class="btn btn-sm btn-amber" onclick="fetchSingleResultExp(${it.i}, true)">🏛️ ${tl('In-App Gov + Explanation Load Karein', 'इन-ऐप सरकारी व्याख्या लोड करें', 'Load In-App Gov Explanation')}</button>${buildInAppAIPanel(q, "res")}</div>`;
     }
 
     const ttsKey = `res_${it.i}`;
@@ -8085,7 +8236,7 @@ function renderResultList(filter) {
             <span class="small-muted">⏱ ${it.timeSec}s</span>
           </div>
           <div class="row" style="gap:5px;">
-            <button type="button" class="tts-btn ${isSpeakingThis ? 'speaking' : ''}" data-tts-key="${ttsKey}" onclick="speakResultQuestion(${it.i})" title="${tl('Listen / Stop Voice (0 API)', 'सुनें / रोकें (0 API)', 'Listen / Stop Voice (0 API)')}">${isSpeakingThis ? '⏹️' : '🔊'}</button>
+            <button type="button" class="tts-btn ${isSpeakingThis ? 'speaking' : ''}" data-tts-key="${ttsKey}" onclick="speakResultQuestion(${it.i})" title="${tl('Listen / Stop Voice', 'सुनें / रोकें', 'Listen / Stop Voice')}">${isSpeakingThis ? '⏹️' : '🔊'}</button>
             <button class="btn btn-sm btn-outline" onclick="hapticTap(); bookmarkFromResult('${q.uid}')">${saveLbl}</button>
           </div>
         </div>
@@ -9566,6 +9717,7 @@ async function loadPdfChaptersForSetup(book) {
   wrap.classList.add('hidden');
   box.innerHTML = '';
 
+  if (book.isImageSet || !book.data) return;
   if (Array.isArray(book.chapters) && book.chapters.length) {
     renderChapterChips(book.chapters, book.totalPages);
     return;
