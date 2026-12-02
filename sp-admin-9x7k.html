@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Private Stealth Admin Console v22.1 | Owner: Shubham Patel -->
+<!-- Private Stealth Admin Console v22.2 | Owner: Shubham Patel -->
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -126,7 +126,7 @@
     <div class="card" style="border-color: rgba(134,239,172,0.45);">
       <div class="top-bar">
         <div>
-          <div class="title">👑 Shubham Stealth Vault v22.1</div>
+          <div class="title">👑 Shubham Stealth Vault v22.2</div>
           <div class="sub">Owner: Shubham Patel • Live Deep Auto-Detect + Central Pool</div>
         </div>
         <span id="srvLiveBadge" class="badge b-green">🔄 Checking...</span>
@@ -275,7 +275,7 @@
           <div class="grid2" style="margin-bottom:9px;">
             <div>
               <label>New Code (Apne ya Friend ke liye)</label>
-              <input type="text" id="mgrNewCode" placeholder="e.g. shubham, didi01, rohit" />
+              <input type="text" id="mgrNewCode" placeholder="e.g. virat18" />
             </div>
             <div>
               <label>Name / Note (Optional)</label>
@@ -304,12 +304,14 @@
       </div>
     </div>
 
+    <!-- LOCKED UNTIL OWNER UNLOCKS WITH ID + PIN -->
+    <div id="ownerPostUnlockCards" class="hidden">
     <!-- CARD 2: INSTANT LINK GENERATOR -->
     <div class="card">
       <div class="title" style="font-size:1rem; margin-bottom:8px;">🔗 Quick 1-Click Share Link Maker</div>
       <label for="inpCode">Access Code</label>
       <div class="row" style="margin-bottom:10px;">
-        <input type="text" id="inpCode" placeholder="e.g. shubham, f1, didi01" style="flex:1;" onkeydown="if(event.key==='Enter') makeLink()" />
+        <input type="text" id="inpCode" placeholder="e.g. virat18" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1;" onkeydown="if(event.key==='Enter') makeLink()" />
       </div>
       <div class="row">
         <button type="button" class="btn btn-amber" style="flex:1;" onclick="makeLink()">🔗 Link Banayein & Copy</button>
@@ -353,6 +355,7 @@
         Tip: Is Owner page ko sirf apne phone mein <strong>Add to Home screen</strong> karke rakhein — kisi aur ko ye URL mat bhejna!
       </p>
     </div>
+    </div>
   </div>
 
 <script>
@@ -382,6 +385,7 @@ function encodeMagicShareToken(url, code) {
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
+let isOwnerUnlocked = false;
 let _stealthTaps = 0, _stealthTapTimer = null;
 function onStealthTap() {
   _stealthTaps++;
@@ -392,7 +396,7 @@ function onStealthTap() {
 function revealStealthPanel() {
   document.getElementById('stealth404Screen').classList.add('hidden');
   document.getElementById('ownerMainWrap').classList.remove('hidden');
-  document.title = '👑 Stealth Owner Vault v22.1';
+  document.title = '👑 Stealth Owner Vault v22.2';
   const i1 = document.getElementById('inpOwnerId'); const i2 = document.getElementById('inpOwnerPin');
   if (i1 && !getOwnerId()) i1.value = '';
   if (i2 && !getOwnerPin()) i2.value = '';
@@ -562,8 +566,11 @@ async function unlockOwnerPanel(fromInput = false) {
     });
     const dKeys = await rKeys.json().catch(() => ({}));
 
+    isOwnerUnlocked = true;
     document.getElementById('ownerPinGate').classList.add('hidden');
     document.getElementById('ownerUnlockedWrap').classList.remove('hidden');
+    document.getElementById('ownerPostUnlockCards').classList.remove('hidden');
+    renderRecent();
     renderPhoneSyncBox();
     renderKvCodes(dCodes.kvCodes || [], dCodes.envCodes || []);
     if (rKeys.ok && dKeys.ok) {
@@ -580,11 +587,19 @@ async function unlockOwnerPanel(fromInput = false) {
 function refreshAllOwnerData() { unlockOwnerPanel(false); }
 
 function lockOwnerPin() {
+  isOwnerUnlocked = false;
   localStorage.removeItem('owner_panel_pin');
   localStorage.removeItem('owner_panel_id');
   document.getElementById('inpOwnerPin').value = '';
   document.getElementById('inpOwnerId').value = '';
+  document.getElementById('inpCode').value = '';
+  document.getElementById('outLink').value = '';
+  document.getElementById('resultBox').classList.add('hidden');
+  document.getElementById('recentChips').innerHTML = '';
+  document.getElementById('recentWrap').classList.add('hidden');
+  setStatus('');
   document.getElementById('ownerUnlockedWrap').classList.add('hidden');
+  document.getElementById('ownerPostUnlockCards').classList.add('hidden');
   document.getElementById('ownerPinGate').classList.remove('hidden');
   setMgrStatus('🔒 Panel locked.', '#93c5fd');
 }
@@ -825,7 +840,15 @@ async function addOwnerCode() {
 }
 function toggleKvCode(code) { mutateOwnerCode({ action: 'toggle', code }); }
 function deleteKvCode(code) { if (confirm(`Code "${code}" ko permanently delete karein?`)) mutateOwnerCode({ action: 'delete', code }); }
-function useCodeForLink(code) { document.getElementById('inpCode').value = code; makeLink(); }
+function requireOwnerUnlocked() {
+  if (!isOwnerUnlocked) {
+    setMgrStatus('🔒 Pehle upar Owner Secret ID aur PIN daal kar Unlock karein!', '#fca5a5');
+    return false;
+  }
+  return true;
+}
+
+function useCodeForLink(code) { if (!requireOwnerUnlocked()) return;  document.getElementById('inpCode').value = code; makeLink(); }
 
 // ==================== QUICK LINK MAKER ====================
 function saveRecentCode(code) {
@@ -844,9 +867,10 @@ function renderRecent() {
 }
 
 async function checkCodeLive(silent = false) {
+  if (!requireOwnerUnlocked()) return false;
   const code = (document.getElementById('inpCode').value || '').trim();
   const srv = getServerUrl();
-  if (!code) { if (!silent) setStatus('Pehle koi code likhein (jaise f1).', '#fca5a5'); return false; }
+  if (!code) { if (!silent) setStatus('Pehle koi code likhein (jaise virat18).', '#fca5a5'); return false; }
   setStatus('🔄 Server par code verify ho raha hai...', '#fcd34d');
   try {
     const r = await fetch(`${srv}/status`, { headers: { 'X-Access-Code': code } });
@@ -864,8 +888,9 @@ async function checkCodeLive(silent = false) {
 }
 
 async function makeLink() {
+  if (!requireOwnerUnlocked()) return;
   const code = (document.getElementById('inpCode').value || '').trim();
-  if (!code) { setStatus('Pehle code likhein (jaise shubham ya rohit01).', '#fca5a5'); return; }
+  if (!code) { setStatus('Pehle code likhein (jaise virat18).', '#fca5a5'); return; }
   const link = buildMagicLinkForCode(code);
   document.getElementById('outLink').value = link;
   document.getElementById('resultBox').classList.remove('hidden');
@@ -879,6 +904,7 @@ async function makeLink() {
 }
 
 async function copyOutLink() {
+  if (!requireOwnerUnlocked()) return;
   const el = document.getElementById('outLink');
   el.select();
   try { await navigator.clipboard.writeText(el.value); } catch {}
@@ -886,12 +912,14 @@ async function copyOutLink() {
 }
 
 function saveServerUrl() {
+  if (!requireOwnerUnlocked()) return;
   const u = (document.getElementById('inpServerUrl').value || '').trim().replace(/\/+$/, '');
   if (!/^https?:\/\/[a-zA-Z0-9.-]+/.test(u)) { setStatus('❌ Sahi https:// URL dalein.', '#fca5a5'); return; }
   localStorage.setItem('owner_panel_worker_url', u);
   setStatus('✅ Server URL save ho gaya!', '#4ade80');
 }
 function resetServerUrl() {
+  if (!requireOwnerUnlocked()) return;
   localStorage.removeItem('owner_panel_worker_url');
   document.getElementById('inpServerUrl').value = DEFAULT_WORKER_URL;
   setStatus('✅ Default Server URL restore ho gaya.', '#4ade80');
@@ -903,7 +931,7 @@ async function pingServerHealth() {
     const r = await fetch(`${getServerUrl()}/ping`);
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.ok) {
-      b.textContent = d.ownerManagerReady ? `✅ v22.1 Live (${d.workingAiCount ?? 0}/${d.totalAiCount ?? 0} AI Working)` : '✅ Server Live';
+      b.textContent = d.ownerManagerReady ? `✅ v22.2 Live (${d.workingAiCount ?? 0}/${d.totalAiCount ?? 0} AI Working)` : '✅ Server Live';
       b.className = 'badge b-green';
       if (d.ownerManagerReady && getOwnerPin()) unlockOwnerPanel(false);
       else if (!d.ownerManagerReady) setMgrStatus('ℹ️ Cloudflare Worker Variables mein OWNER_PIN secret add karein.', '#fcd34d');
@@ -916,7 +944,6 @@ async function pingServerHealth() {
 }
 
 document.getElementById('inpServerUrl').value = getServerUrl();
-renderRecent();
 if (location.hash === '#sp' || location.hash === '#owner') { revealStealthPanel(); }
 </script>
 </body>
